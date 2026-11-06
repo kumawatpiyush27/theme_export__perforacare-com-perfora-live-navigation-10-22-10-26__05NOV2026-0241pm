@@ -1,0 +1,947 @@
+<style type="text/css">
+/* Image banners: kill the stuck zoomOut entrance scale that crops the image */
+.why-makes-section .anm-zoomOut,
+.combo-banner-section .anm-zoomOut{
+  transform:none !important;
+}
+/* Combo banner: size the box to the creative's exact ratio (adapt_img uses vw, but this banner is inset) */
+@media (min-width: 769px){
+  .combo-banner-section .ctnr[style*="--mh-"]{
+    min-height:0 !important;
+    aspect-ratio:1920/720;
+  }
+}
+@media (max-width: 768px){
+  .combo-banner-section .ctnr[style*="--mh-"]{
+    min-height:0 !important;
+    aspect-ratio:1080/1350;
+  }
+}
+/* Why Us banner (desktop): custom-css.liquid pins the box to min-height:40vh —
+   tuned for the old 3:1 creative. The current square creative was being
+   cover-cropped on every side. Honor the section's own adapt_img height
+   variable instead, so the box always matches the uploaded image's aspect. */
+@media (min-width: 768px){
+  .why-makes-section .ctnr[style*="--mh-sm"]{
+    min-height:var(--mh-sm) !important;
+  }
+}
+
+/* Mobile: match the box exactly to the image's adapt_img height. (The old
+   *1.1 fudge predates aspect-true sizing and cover-cropped ~5% per side.) */
+@media (max-width: 767px){
+  .why-makes-section .ctnr[style*="--mh-xs"]{
+    min-height:var(--mh-xs) !important;
+  }
+}
+
+/* SearchTap overlay (mobile) search bar: white pill, centered icon */
+.st-search-root .st-autocomplete-container span.st-search-bar-inner.st-search-bar-inner{
+  background:#fff !important;
+  border:1px solid #e2dcf5 !important;
+  border-radius:21px !important;
+  display:flex !important;
+  align-items:center !important;
+  padding:0 12px 0 14px !important;
+}
+.st-search-root .st-autocomplete-container .st-search-bar-inner #st-search-box{
+  background:transparent !important;
+  border:none !important;
+}
+.st-search-root .st-autocomplete-container .st-search-bar-inner span.st-icon.st-icon{
+  display:flex !important;
+  align-items:center !important;
+  justify-content:center !important;
+  margin:0 !important;
+  align-self:center !important;
+}
+.st-search-root .st-autocomplete-container .st-search-bar-inner .st-search-box-icon svg{
+  fill:#a094c0 !important;
+}
+
+/* ===== Standardize collection-grid product cards to the homepage hero-card style ===== */
+.main-collection-product .product.product-card,
+#mainCollectionProductContainer .product.product-card{
+  background:#ede9fa !important;
+  border:1px solid #c4bde8 !important;
+  border-radius:20px !important;
+  overflow:hidden;
+  font-family:Inter,"Inter Fallback",sans-serif;
+  padding-bottom:60px !important;
+}
+.main-collection-product .product-card .card__content{
+  height:auto !important;
+  position:static !important;
+  max-width:100%;
+  padding:13px 13px 0 !important;
+  background:#ede9fa !important;
+  display:flex;
+  flex-direction:column;
+  text-align:left;
+}
+.main-collection-product .product-card .media-wrapper{
+  aspect-ratio:1/1;
+  padding:0;
+  background:#fff;
+  border-radius:0 !important;
+}
+/* the hover-image wrapper overlays the first image — it must stay transparent */
+.product-card .product__image-second .media-wrapper,
+.product-card .product__image-second.media-wrapper{
+  background:transparent !important;
+}
+/* Rating: plain inline row like the standard card (was a white strip / yellow chip) */
+#mainCollectionProductContainer ecx-product-rating .js-rating,
+#mainCollectionProductContainer .product-card .rating-wrapper{
+  background:transparent !important;
+  padding:0 !important;
+  margin:0 0 2px !important;
+  border-radius:0 !important;
+}
+#mainCollectionProductContainer .product-card .rating-star{
+  color:#1b1340 !important;
+  --color-rating:#1b1340 !important;
+}
+#mainCollectionProductContainer .product-card .rating-star::before,
+#mainCollectionProductContainer .product-card .rating-star::after{
+  color:#1b1340 !important;
+}
+#mainCollectionProductContainer .js-product-grid .js-rating-value{
+  font-size:12.5px !important;
+  color:#1a0a3d !important;
+  line-height:1 !important;
+}
+#mainCollectionProductContainer .js-rating-count{
+  font-size:11.5px !important;
+  color:#232323 !important;
+  line-height:1 !important;
+}
+/* Discount pill: filled green, standard */
+.main-collection-product .product-card .discount-percentage{
+  background:#dcfce7 !important;
+  color:#15803d !important;
+  border:none !important;
+  border-radius:20px !important;
+  font-size:10.5px !important;
+}
+
+/* Collection pages: hide the featured-product hero card on mobile (breaks scroll) */
+@media (max-width: 767px){
+  .collection-section2{
+    display:none !important;
+  }
+}
+
+/* Collection page featured-product card: 1.5px black stroke around the whole card */
+.collection-section2 .featured-product-details{
+  border:1.5px solid #000 !important;
+  border-radius:20px;
+  overflow:hidden;
+}
+/* keep the price/CTA footer bar inside the clipped card (it had margin-bottom:-20px) */
+.collection-section2 .featured-product-details .product__price-and-extrainfo{
+  margin-bottom:0 !important;
+}
+
+/* Card badges (Founder's Fav, tags, etc.): bottom-right of the product image, clear of the artwork */
+.product-card .card__media .card__badge-container{
+  top:auto !important;
+  bottom:8px !important;
+  left:auto !important;
+  right:8px !important;
+  width:auto !important;
+  justify-content:flex-end;
+}
+.product-card .card__media .card__badge{
+  align-items:flex-end;
+  text-align:right;
+}
+/* Hide the discount (% OFF) image chip on cards for now */
+.product-card .badge--sale{
+  display:none !important;
+}
+/* Unavailable variant options in card dropdowns */
+.custom-variant-selects option:disabled{
+  color:#b3adc4;
+}
+
+/* PDP bundle cards: product name + subtitle lines */
+.bundle-card .bundle-product-title{
+  font-family:Inter,"Inter Fallback",sans-serif;
+  font-size:14px;
+  font-weight:600;
+  color:#1a0a3d;
+  margin:4px 0 2px;
+  line-height:1.35;
+}
+.bundle-card .bundle-product-subtitle{
+  font-family:Inter,"Inter Fallback",sans-serif;
+  font-size:12px;
+  font-weight:400;
+  color:#545558;
+  margin:0 0 6px;
+  line-height:1.4;
+}
+
+/* PDP mobile: rating was absolutely pinned over the title — put it in flow, above the title */
+@media (max-width: 767px){
+  .product-details.ctnr .main-product-info-container .js-rating{
+    position:static !important;
+    top:auto !important;
+    margin:0 0 6px !important;
+  }
+  .product-details.ctnr .main-product-info-container ecx-product-rating{
+    display:block;
+  }
+  .product-details.ctnr .main-product-info-container > .mt-1x{
+    order:-1;
+  }
+}
+/* PDP single-variant price box: same UI as the selected pack box */
+.single-variant-price li.product-option__value{
+  max-width:300px;
+}
+.product-option.single-variant-price .form__label.product-option__label{
+  background:#6460b7;
+  border:2px solid #2d0162;
+  color:#fff;
+  cursor:default;
+}
+.single-variant-price .save{
+  display:block;
+  border:2px solid #2d0162;
+  border-top:0;
+  border-radius:0 0 10px 10px;
+  padding:10px;
+}
+.single-variant-price .inner-save{
+  background:#aafdcb;
+}
+.single-variant-price .perfcoins:empty{
+  display:none;
+}
+
+/* Site-wide type: headings in Spectral, body in Inter (Spectral is imported in custom-css.liquid) */
+:root{
+  --font-heading-family: 'Spectral', serif;
+  --font-body-family: Inter, 'Inter Fallback', sans-serif;
+}
+
+/* Founders section: light lavender background, dark navy text */
+.home-bottom-imgtext{
+  background:#eee9fb !important;
+}
+.home-bottom-imgtext .s-header__title,
+.home-bottom-imgtext .s-header__title em,
+.home-bottom-imgtext .s-header__desc,
+.home-bottom-imgtext .s-header__desc p,
+.home-bottom-imgtext p,
+.home-bottom-imgtext .s-header__sub{
+  color:#1a0a3d !important;
+}
+/* body copy: 15px -> 19px */
+.home-bottom-imgtext .s-header__desc p{
+  font-size:19px !important;
+}
+/* Know More button: dark navy fill, white label and arrow */
+.home-bottom-imgtext .s-header__buttons .btn,
+.home-bottom-imgtext .s-header__buttons .btn:before{
+  background:#1a0a3d !important;
+  border-color:#1a0a3d !important;
+}
+.home-bottom-imgtext .s-header__buttons .btn,
+.home-bottom-imgtext .s-header__buttons .btn .btn-primary__content{
+  color:#fff !important;
+}
+.home-bottom-imgtext .s-header__buttons .btn svg path{
+  stroke:#fff !important;
+}
+
+/* Announcement strip: black */
+.anmb{
+  background:#000 !important;
+  color:#fff !important;
+}
+.anmb a, .anmb button, .anmb svg{
+  color:#fff !important;
+}
+
+/* Accent colour for highlighted heading words (Oral Care, Concern, millions of teeth, …) */
+.section-heading em,
+.s-header__title em,
+.text-block__heading em,
+.home-image-with-text .s-header__title em,
+.image-with-text-pro .s-header__title em,
+h1 em, h2 em, h3 em{
+  color:#9372FF !important;
+}
+
+/* PDP personalization pill: bold text + dark purple border */
+.main-product .addcustomper_accordionBtn{
+  font-weight:700 !important;
+  border:1.5px solid #3D1F8F !important;
+}
+
+/* Tab/chip strips: hide the grey scrollbar track under them */
+.category-tabs,
+.shop-concern-mobile,
+.tab__header{
+  scrollbar-width:none;
+  -ms-overflow-style:none;
+}
+.category-tabs::-webkit-scrollbar,
+.shop-concern-mobile::-webkit-scrollbar,
+.tab__header::-webkit-scrollbar{
+  display:none;
+}
+
+/* Mobile: card personalization placeholder gets truncated — show it as a slow ticker inside the box */
+@media (max-width: 767px){
+  .product-card .personalization-wrapper{
+    position:relative;
+    overflow:hidden;
+  }
+  .product-card .personalization-input::placeholder{
+    color:transparent;
+  }
+  .product-card .personalization-wrapper::after{
+    content:"Print your name - ₹99 \00a0\00a0\00a0\00a0\00a0\00a0 Print your name - ₹99 \00a0\00a0\00a0\00a0\00a0\00a0 ";
+    position:absolute;
+    left:0;
+    top:50%;
+    white-space:nowrap;
+    pointer-events:none;
+    font-family:Inter,"Inter Fallback",sans-serif;
+    font-size:12px;
+    color:#444;
+    animation:pers-ticker 12s linear infinite;
+  }
+  .product-card .personalization-wrapper:has(.personalization-input:focus)::after,
+  .product-card .personalization-wrapper:has(.personalization-input:not(:placeholder-shown))::after{
+    display:none;
+  }
+  @keyframes pers-ticker{
+    0%{transform:translate(0, -50%);}
+    100%{transform:translate(-50%, -50%);}
+  }
+}
+
+/* PDP: breathing room between the personalization accordion and Add to Cart */
+.main-product .perosnalization-wrap{
+  margin-bottom:16px !important;
+}
+.main-product .personalize-wrapper .addcustomper_accordionBtn{
+  margin-bottom:6px;
+}
+
+/* Rating click-throughs: cards/hero rating links to PDP; PDP badge scrolls to reviews */
+.rating-pdp-link{
+  text-decoration:none;
+  color:inherit;
+  display:block;
+  cursor:pointer;
+}
+.rating-pdp-link .jdgm-widget,
+.rating-pdp-link .jdgm-prev-badge{
+  pointer-events:none; /* let the wrapping link receive the click */
+}
+.jdgm-preview-badge,
+.jdgm-prev-badge,
+.custom_rating .jdgm-widget,
+.product-card ecx-product-rating,
+.product-card .rating-wrapper{
+  cursor:pointer;
+}
+
+/* Cart drawer free-gift progress bar: sans-serif for readability */
+#ecxCartDrawer .custom-progressbar,
+#ecxCartDrawer .custom-progressbar .top-message,
+#ecxCartDrawer .custom-progressbar .metafield-rich_text_field,
+#ecxCartDrawer .custom-progressbar .metafield-rich_text_field p,
+#ecxCartDrawer .custom-progressbar .icon-message{
+  font-family:Inter,"Inter Fallback",sans-serif !important;
+}
+#ecxCartDrawer .custom-progressbar .icon-message strong{
+  font-weight:600 !important;
+}
+
+/* Press/media logo tiles: 20% smaller on mobile, 10% smaller on desktop */
+.running-gallery__media .js-wrap-image-lazy img{width:80%;display:block;margin-inline:auto}
+@media (min-width:64em){
+  .running-gallery__media .js-wrap-image-lazy img{width:90%}
+}
+
+/* ---- SearchTap results page: align with new homepage design ---- */
+/* Page background: white (covers /search and /pages/searchtap-search) */
+body.page-search-results main,
+main:has(#st-search-container){
+  background:#fff !important;
+}
+/* Mobile: near-full-bleed container on the search page */
+@media (max-width: 767px){
+  .return-page:has(#st-search-container) .ctnr,
+  body.page-search-results main .ctnr:has(#st-search-container){
+    padding-left:6px !important;
+    padding-right:6px !important;
+  }
+}
+/* Product cards */
+.st-search-root .st-search-container #st-results-list .st-outer-box{
+  background:#ede9fa !important;
+  border:1px solid #c4bde8 !important;
+  border-radius:20px !important;
+  overflow:hidden;
+  font-family:Inter,"Inter Fallback",sans-serif !important;
+}
+.st-search-root .st-search-container #st-results-list .st-image-container,
+.st-search-root .st-search-container #st-results-list .st-image-wrapper{
+  background:#fff !important;
+  border-radius:0 !important;
+}
+.st-search-root .st-search-container #st-results-list .st-row{
+  display:flex !important;
+  flex-wrap:wrap !important;
+  align-items:stretch !important;
+}
+.st-search-root .st-search-container #st-results-list .st-product-card{
+  margin-bottom:20px !important;
+  display:flex !important;
+}
+.st-search-root .st-search-container #st-results-list .st-product-card > .st-outer-box{
+  width:100% !important;
+}
+.st-search-root .st-search-container #st-results-list .st-outer-box{
+  display:flex !important;
+  flex-direction:column !important;
+  height:100% !important;
+}
+.st-search-root .st-search-container #st-results-list .st-inner-box{
+  padding:13px 13px 16px !important;
+  background:#ede9fa !important;
+  display:flex !important;
+  flex-direction:column !important;
+  flex:1 1 auto !important;
+}
+/* Align title/price flush with rating (kill the 10px inner padding) */
+.st-search-root .st-search-container #st-results-list .st-name,
+.st-search-root .st-search-container #st-results-list .st-price-box{
+  padding-left:0 !important;
+  padding-right:0 !important;
+}
+/* Title */
+.st-search-root .st-search-container #st-results-list .st-name,
+.st-search-root .st-search-container #st-results-list .st-name a,
+.st-search-root .st-search-container #st-results-list .st-name a span{
+  font-family:Inter,"Inter Fallback",sans-serif !important;
+  font-size:14px !important;
+  font-weight:600 !important;
+  color:#1a0a3d !important;
+  line-height:1.38 !important;
+}
+/* Rating: was a black chip absolutely positioned over the image — make it an inline row above the title */
+.st-search-root .st-search-container #st-results-list .st_reviews_rating,
+.st-search-root .st-search-container #st-results-list .st_reviews_rating .st-extra-field-value{
+  font-family:Inter,"Inter Fallback",sans-serif !important;
+  font-size:12.5px !important;
+  font-weight:600 !important;
+  color:#1a0a3d !important;
+}
+.st-search-root .st-search-container #st-results-list .st_reviews_rating{
+  position:static !important;
+  background:transparent !important;
+  padding:0 !important;
+  border-radius:0 !important;
+  display:flex !important;
+  align-items:center;
+  gap:3px;
+  order:-1;
+  margin:0 0 4px !important;
+}
+.st-search-root .st-search-container #st-results-list .st_reviews_rating svg,
+.st-search-root .st-search-container #st-results-list .st_reviews_rating [class*="star"]{
+  fill:#1a0a3d !important;
+  color:#1a0a3d !important;
+}
+/* Price row */
+.st-search-root .st-search-container #st-results-list .st-price-box{
+  display:flex !important;
+  align-items:center !important;
+  gap:6px;
+  flex-wrap:wrap;
+}
+.st-search-root .st-search-container #st-results-list .st-sale-price-wrapper,
+.st-search-root .st-search-container #st-results-list .st-sale-price-wrapper .st-currency-symbol,
+.st-search-root .st-search-container #st-results-list .st-sale-price{
+  font-family:Inter,"Inter Fallback",sans-serif !important;
+  font-size:18px !important;
+  font-weight:700 !important;
+  color:#1a0a3d !important;
+}
+.st-search-root .st-search-container #st-results-list .st-main-price-wrapper,
+.st-search-root .st-search-container #st-results-list .st-main-price-wrapper .st-currency-symbol,
+.st-search-root .st-search-container #st-results-list .st-main-price{
+  font-family:Inter,"Inter Fallback",sans-serif !important;
+  font-size:12.5px !important;
+  font-weight:400 !important;
+  color:#a899cc !important;
+  text-decoration:line-through;
+}
+.st-search-root .st-search-container #st-results-list .st-discount-label{
+  background:#dcfce7 !important;
+  color:#15803d !important;
+  font-family:Inter,"Inter Fallback",sans-serif !important;
+  font-size:10.5px !important;
+  font-weight:600 !important;
+  text-transform:uppercase;
+  border-radius:20px !important;
+  padding:4px 8px 3px !important;
+  line-height:1 !important;
+  display:inline-flex;
+  align-items:center;
+}
+/* Variant swatches: white selector */
+.st-search-root .st-search-container #st-results-list .st-swatch-element,
+.st-search-root .st-search-container #st-results-list .st-size-box{
+  font-family:Inter,"Inter Fallback",sans-serif !important;
+  color:#3d1f8f !important;
+}
+.st-search-root .st-search-container #st-results-list .st-swatch-element,
+.st-search-root .st-search-container #st-results-list .st-swatch-element .st-row,
+.st-search-root .st-search-container #st-main-content#st-main-content #st-results-list#st-results-list .st-swatch-container .st-swatch-element .st-row select.st-swatch-dropdown{
+  background-color:#fff !important;
+}
+.st-search-root .st-search-container #st-results-list .st-swatch-element{
+  border:1px solid #e2dcf5 !important;
+  border-radius:8px !important;
+}
+.st-search-root .st-search-container #st-results-list .st-swatch-dropdown{
+  border:none !important;
+}
+/* CTA button: was absolutely hung below the card edge — bring it into the card flow as a pill */
+.st-search-root .st-search-container #st-main-content#st-main-content #st-results-list#st-results-list .st-inner-box .st-action-button{
+  position:static !important;
+  inset:auto !important;
+  height:auto !important;
+  margin-top:auto !important;
+  padding:12px 0 0 !important;
+  background:transparent !important;
+}
+.st-search-root .st-search-container #st-results-list .st-action-button button{
+  width:100% !important;
+  background:#1b1340 !important;
+  color:#fff !important;
+  border:none !important;
+  border-radius:50px !important;
+  height:45px !important;
+  font-family:Inter,"Inter Fallback",sans-serif !important;
+  font-size:14px !important;
+  font-weight:600 !important;
+  letter-spacing:0 !important;
+  text-transform:none !important;
+}
+/* Filter sidebar + header */
+.st-search-root .st-search-container #st-filter-sidebar,
+.st-search-root .st-search-container #st-filter-sidebar .st-filter-title,
+.st-search-root .st-search-container #st-filter-sidebar .st-filter-label,
+.st-search-root .st-search-container #st-filter-sidebar .st-filter-value,
+.st-search-root .st-search-container #st-results-header{
+  font-family:Inter,"Inter Fallback",sans-serif !important;
+  color:#1a0a3d !important;
+}
+.st-search-root .st-search-container #st-filter-sidebar .st-filter-title{
+  font-size:14px !important;
+  font-weight:600 !important;
+}
+.st-search-root .st-search-container #st-filter-sidebar .st-filter-label{
+  font-size:12.5px !important;
+  font-weight:400 !important;
+  color:#232323 !important;
+}
+.st-search-root .st-search-container #st-filter-sidebar input[type="checkbox"]{
+  accent-color:#3d1f8f;
+}
+/* Sort + mobile filter/sort buttons + selected-filter chips */
+.st-search-root .st-search-container #st-sort,
+.st-search-root .st-search-container #st-sort select,
+.st-search-root .st-search-container .st-sorting-label{
+  font-family:Inter,"Inter Fallback",sans-serif !important;
+  color:#3d3557 !important;
+}
+.st-search-root .st-search-container #st-sort select,
+.st-search-root .st-search-container #st-selected-filter-bus .st-bus-item{
+  background-color:#f7f5ff !important;
+  border:1px solid #e2dcf5 !important;
+  border-radius:21px !important;
+}
+.st-search-root .st-search-container #st-sort select{
+  appearance:none;
+  -webkit-appearance:none;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 24 24' fill='none'%3E%3Cpath d='M6 9l6 6 6-6' stroke='%233d3557' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") !important;
+  background-repeat:no-repeat !important;
+  background-position:right 14px center !important;
+  background-size:12px !important;
+  padding-right:36px !important;
+}
+
+/* Founders section: centered stack — heading, image, subheading, Know More */
+.home-bottom-imgtext .imgtext-right{display:flex !important;flex-direction:column;align-items:center;text-align:center;gap:20px}
+.home-bottom-imgtext .imgtext-right > .s-header,
+.home-bottom-imgtext .imgtext-right .s-header__content,
+.home-bottom-imgtext .imgtext-right .s-header-content{display:contents !important}
+.home-bottom-imgtext .imgtext-right .s-header__title{order:1;margin:0 !important;max-width:900px}
+.home-bottom-imgtext .imgtext-right > div[style*="section-media-s"]{order:2;width:100%;max-width:560px}
+.home-bottom-imgtext .imgtext-right .section-content__media{padding-bottom:0 !important;height:auto !important;aspect-ratio:584/436;background:#fff;border-radius:16px;overflow:hidden}
+.home-bottom-imgtext .imgtext-right .s-header__desc{order:3;margin:0 auto !important;max-width:720px}
+.home-bottom-imgtext .imgtext-right .s-header__buttons{order:4;justify-content:center}
+
+/* Explore Oral Care: one-line horizontal carousel on desktop */
+@media (min-width:769px){
+  .image-with-text-pro .js-carousel-items{display:flex !important;flex-wrap:nowrap !important;overflow-x:auto;scroll-snap-type:x proximity;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+  .image-with-text-pro .js-carousel-items::-webkit-scrollbar{display:none}
+  .image-with-text-pro .js-carousel-items > .clm{flex:0 0 calc((100% - 5 * 24px) / 6.5) !important;max-width:none !important;scroll-snap-align:start}
+}
+
+/* Collection grid mobile: whole card = one tap to PDP (stretched link);
+   variant picker, personalization and ATC stay interactive above it */
+@media (max-width:768px){
+  #mainCollectionProductContainer .product.product-card{position:relative}
+  #mainCollectionProductContainer .product.product-card .card__heading a::after{content:"";position:absolute;inset:0;z-index:4}
+  #mainCollectionProductContainer .product.product-card .custom-variant-swatchs,
+  #mainCollectionProductContainer .product.product-card .product-options,
+  #mainCollectionProductContainer .product.product-card .product-options-buttons,
+  #mainCollectionProductContainer .product.product-card .personalization-wrapper,
+  #mainCollectionProductContainer .product.product-card .product-atc-btn{position:relative;z-index:5}
+}
+
+/* FAQ sections: all group icons rendered white */
+.product-faq img.faq-icon-image{filter:brightness(0) invert(1) !important}
+/* /pages/faq: match the PDP purple FAQ panel */
+.template-page .product-faq .shopify_explorer__content.faq{background:#593A6F !important;border-radius:20px;padding:34px 22px}
+.template-page .product-faq .faq__controls-title,
+.template-page .product-faq .faq__controls-description,
+.template-page .product-faq .faqList__item-title,
+.template-page .product-faq .faqList__item-heading{color:#fff !important}
+.template-page .product-faq .faqList__item-toggler:before,
+.template-page .product-faq .faqList__item-toggler:after{background:#fff !important}
+.template-page .product-faq .toggle-faq-wraper{border-color:rgba(255,255,255,.35) !important}
+.template-page .product-faq .left-section:before{content:none !important}
+
+/* Collection cards mobile: pack dropdown wide enough to show full label + gap before ATC */
+@media (max-width:768px){
+  #mainCollectionProductContainer .product-card .custom-variant-swatchs{width:100% !important}
+  #mainCollectionProductContainer .product-card .custom-variant-swatchs .product-options{flex:0 0 calc(100% + 6px) !important;width:calc(100% + 6px) !important;max-width:none !important;margin-left:-3px}
+  #mainCollectionProductContainer .product-card select.custom-variant-selects{width:100% !important;font-size:12px;padding:10px 22px 10px 8px !important;text-overflow:ellipsis}
+  #mainCollectionProductContainer .product-card:has(select.custom-variant-selects) .product-atc-btn{margin-top:12px;top:0 !important}
+}
+
+/* PDP: reviews + View Clinical Reports on one row (button pinned right of rating) */
+@media (max-width:768px){
+  .product-details .main-product-info-container .view-clinical-text{position:absolute !important;top:-4px;right:0;margin:0 !important;z-index:2}
+}
+@media (min-width:769px){
+  /* desktop: button already lives inside the rating row - keep it inline, right after the rating */
+  .product-details .rating-wrapper{align-items:center}
+  .product-details .rating-wrapper .view-clinical-text{position:static !important;margin:0 0 0 12px !important;flex:0 0 auto}
+}
+
+/* Collection cards mobile: no dead space — content grows, picker+ATC pinned to card bottom */
+@media (max-width:768px){
+  #mainCollectionProductContainer .product.product-card{display:flex;flex-direction:column;height:100%}
+  #mainCollectionProductContainer .product.product-card > .card__content--outer{display:flex;flex-direction:column;flex:1 1 auto;height:auto !important}
+  #mainCollectionProductContainer .product.product-card .card__content--outer .custom-variant-swatchs{margin-top:auto}
+  #mainCollectionProductContainer .product.product-card .card__content--outer:not(:has(.custom-variant-swatchs .product-options)) .personalization-wrapper{margin-top:auto}
+  #mainCollectionProductContainer .product.product-card .product-atc-btn{margin-top:12px;margin-bottom:2px;top:0 !important}
+  #mainCollectionProductContainer .product.product-card{padding-bottom:14px !important}
+}
+
+/* Return & Exchange page: CTA buttons below the policy pointers */
+.rx-cta-row{display:flex;gap:18px;flex-wrap:wrap;margin:26px 0 8px}
+.rx-btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:58px;padding:14px 36px;border-radius:44px;font-weight:700;font-size:19px;font-family:var(--font-heading-family);text-decoration:none;line-height:1.2}
+.rx-btn--black{background:#000;color:#fff !important}
+.rx-btn--wa{background:#5ECB71;color:#fff !important}
+.rx-btn:hover{opacity:.9}
+.rte a.rx-btn, a.rx-btn, .rx-btn span{text-decoration:none !important;border-bottom:none !important}
+@media (max-width:768px){.rx-cta-row{flex-direction:column;gap:12px}.rx-btn{width:100%}}
+
+/* Product cards: softer card corners, image rounded on all four corners */
+#mainCollectionProductContainer .product.product-card,
+.tab-section-wrap .product.product-card,
+.shop-concern-wrapper .product.product-card{border-radius:12px !important}
+#mainCollectionProductContainer .product-card .card__media,
+.tab-section-wrap .product-card .card__media,
+.shop-concern-wrapper .product-card .card__media{border-radius:10px !important;overflow:hidden !important}
+#mainCollectionProductContainer .product-card .card__media img,
+#mainCollectionProductContainer .product-card .card__media .media-wrapper,
+.tab-section-wrap .product-card .card__media img,
+.tab-section-wrap .product-card .card__media .media-wrapper,
+.shop-concern-wrapper .product-card .card__media img,
+.shop-concern-wrapper .product-card .card__media .media-wrapper{border-radius:10px !important}
+
+/* Product card titles: one weight step bolder (600 -> 700) */
+.product-card .card__heading,
+.product-card .card__heading a{font-weight:700 !important}
+/* card corners + image corners everywhere product cards appear */
+.product-card{border-radius:12px !important}
+.product-card .card__media{border-radius:10px !important;overflow:hidden !important}
+.product-card .card__media img,.product-card .card__media .media-wrapper{border-radius:10px !important}
+/* hero image banner: make the whole banner clickable (theme leaves the anchor collapsed) */
+.home-slidershow1 .p-relative > a[href]{position:absolute !important;inset:0 !important;display:block !important;z-index:3}
+/* founders heading: fit in two lines on mobile */
+@media (max-width:768px){
+  .home-bottom-imgtext .s-header__title{font-size:20px !important;line-height:1.25 !important}
+}
+
+/* founders section: tighten gap above the Know More button */
+.home-bottom-imgtext .s-header__desc{margin-bottom:0 !important}
+.home-bottom-imgtext .imgtext-right .s-header__buttons{margin-top:-14px !important}
+
+/* Product cards: halve the left/right padding for text + CTA (image padding unchanged) */
+#mainCollectionProductContainer .product-card .card__content,
+.tab-section-wrap .product-card .card__content,
+.shop-concern-wrapper .product-card .card__content{padding-left:6px !important;padding-right:6px !important}
+#mainCollectionProductContainer .product-card .product-atc-btn,
+.tab-section-wrap .product-card .product-atc-btn,
+.shop-concern-wrapper .product-card .product-atc-btn{margin-left:7px !important;margin-right:7px !important;width:auto !important;left:0 !important;max-width:none !important}
+@media (max-width:768px){
+  #mainCollectionProductContainer .product-card .custom-variant-swatchs .product-options{flex-basis:100% !important;width:100% !important;margin-left:0 !important}
+}
+
+/* Announcement bar: capped height, 11px text, 10px stars */
+.anmb{max-height:26px !important;overflow:hidden}
+.anmb .ctnr{padding-top:2px !important;padding-bottom:2px !important}
+.anmb .js-anmb-item,
+.anmb .js-anmb-item a,
+.anmb .js-anmb-item span{font-size:11px !important;line-height:1.4 !important}
+.anmb .js-anmb-item span.anmb-star,.anmb .js-anmb-item a .anmb-star,.anmb .anmb-star{font-size:10px !important;line-height:1 !important;display:inline-block;vertical-align:middle;width:10px;height:10px;overflow:hidden}
+.anmb .js-anmb-control-prev,
+.anmb .js-anmb-control-next{--form-field-sm:18px !important;min-height:0 !important;height:18px !important}
+.anmb .js-anmb-control-prev svg,
+.anmb .js-anmb-control-next svg{width:16px !important;height:16px !important}
+
+/* Cart drawer: hide the duplicate "Add products worth X more to unlock" banner
+   (the same message already appears on the gift tier below the cart items) */
+#ecxCartDrawer .custom-progressbar .top-message{display:none !important}
+
+/* Cart drawer trust strip: compact text badges instead of large icons */
+#ecxCartDrawer .footer_bottom_drawer_icons{padding:6px 16px 8px !important;min-height:0 !important}
+#ecxCartDrawer .footer-icons.cart-trust-row{display:flex !important;align-items:center;justify-content:center;gap:22px;flex-wrap:nowrap}
+#ecxCartDrawer .cart-trust{display:inline-flex;align-items:center;gap:6px;font-family:Inter,"Inter Fallback",sans-serif;font-size:11px;font-weight:600;letter-spacing:.2px;color:#1A0A3E;white-space:nowrap}
+#ecxCartDrawer .cart-trust svg{flex:0 0 auto;color:#3D1F8F}
+
+/* Cart savings bar: continuous shimmer across the text (GPU-cheap: one background-position tween) */
+#ecxCartDrawer .cart-total-savings-bar .save-shimmer{
+  background-image:linear-gradient(100deg,#5C4E9A 0%,#5C4E9A 40%,#9372FF 47%,#D7C4FF 50%,#9372FF 53%,#5C4E9A 60%,#5C4E9A 100%);
+  background-size:220% 100%;
+  -webkit-background-clip:text;background-clip:text;
+  -webkit-text-fill-color:transparent;color:transparent;
+  animation:cart-save-shimmer 3.2s linear infinite;
+  will-change:background-position;
+}
+@keyframes cart-save-shimmer{from{background-position:110% 0}to{background-position:-10% 0}}
+@media (prefers-reduced-motion:reduce){
+  #ecxCartDrawer .cart-total-savings-bar .save-shimmer{animation:none;-webkit-text-fill-color:#5C4E9A;color:#5C4E9A}
+}
+
+/* PDP desktop: larger review text and slightly larger benefit-strip chips */
+@media (min-width:769px){
+  .product-details .rating-wrapper .rating-count,
+  .product-details .rating-wrapper .rating-count span{font-size:14px !important}
+  .product-details .adv-text,
+  .main-product .adv-text{font-size:12.5px !important}
+}
+
+/* PDP mobile: rating stars 20% smaller */
+@media (max-width:768px){
+  .product-details .js-rating .rating .rating-star{letter-spacing:2.4px !important}
+  .product-details .js-rating .rating .rating-star::before,
+  .product-details .js-rating .rating .rating-star::after{font-size:14.4px !important}
+}
+
+/* Keep the Add to Cart label on screen while a variant switch reloads the
+   section. custom-css.liquid collapses it with
+   `.loading .js-product-form-submit-btn-text{font-size:0}`, which blanked the
+   button mid-switch. `inherit` gives back the button's own size, so this
+   restores current sizing rather than hard-coding one. This file loads after
+   custom-css.liquid, so no !important is needed. */
+.loading .js-product-form-submit-btn-text{font-size:inherit}
+
+/* PDP sticky Add to Cart bar */
+.pf-sticky-atc{position:fixed;left:0;right:0;bottom:0;z-index:20;display:flex;align-items:center;gap:14px;
+  padding:10px 16px calc(10px + env(safe-area-inset-bottom,0px));background:#fff;
+  border-top:1px solid #E4DEF6;box-shadow:0 -6px 20px rgba(26,10,62,.10);
+  transform:translateY(110%);opacity:0;pointer-events:none;transition:transform .28s ease,opacity .28s ease}
+.pf-sticky-atc.is-visible{transform:translateY(0);opacity:1;pointer-events:auto}
+/* Stand down while a drawer or dialog is open. The bar sat at z-index 20 over
+   the cart drawer (z-index 9), covering Check out and able to swallow the tap
+   meant for it. Values below are the bar's own resting state. */
+body:has(.drawer.active) .pf-sticky-atc.is-visible,
+body:has(.ecx-dialog.active) .pf-sticky-atc.is-visible{
+  transform:translateY(110%);opacity:0;pointer-events:none}
+.pf-sticky-atc__left{display:flex;align-items:center;gap:12px;flex:1 1 auto;min-width:0}
+.pf-sticky-atc__select{flex:0 1 190px;min-width:110px;max-width:230px;height:42px;border:1.5px solid #3D1F8F;border-radius:10px;
+  background-color:#fff;color:#1A0A3E;font-family:Inter,"Inter Fallback",sans-serif;font-size:13px;font-weight:600;
+  padding:0 30px 0 10px;-webkit-appearance:none;appearance:none;text-overflow:ellipsis;
+  background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 24 24' fill='none' stroke='%233D1F8F' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'><polyline points='6 9 12 15 18 9'/></svg>");
+  background-repeat:no-repeat;background-position:right 10px center}
+.pf-sticky-atc__price{display:flex;align-items:baseline;gap:7px;font-family:Inter,"Inter Fallback",sans-serif;white-space:nowrap}
+.pf-sticky-atc__now{font-size:18px;font-weight:700;color:#1A0A3E}
+.pf-sticky-atc__was{font-size:13px;color:#8A82A6}
+.pf-sticky-atc__btn{flex:0 0 auto;min-width:150px;height:46px;padding:0 28px;border:0;border-radius:40px;cursor:pointer;
+  background:#1A0A3E;color:#fff;font-family:Inter,"Inter Fallback",sans-serif;font-size:15px;font-weight:700}
+.pf-sticky-atc__btn:hover{opacity:.92}
+@media (min-width:769px){
+  .pf-sticky-atc{justify-content:center;gap:26px;padding:12px 40px}
+  .pf-sticky-atc__left{flex:0 1 auto;gap:22px}
+  .pf-sticky-atc__btn{min-width:210px}
+}
+@media (max-width:768px){
+  .pf-sticky-atc{gap:10px;padding:8px 12px calc(8px + env(safe-area-inset-bottom,0px))}
+  .pf-sticky-atc__select{flex:1 1 auto;max-width:none;height:40px;font-size:12px}
+  .pf-sticky-atc__now{font-size:16px}
+  .pf-sticky-atc__was{font-size:12px}
+  .pf-sticky-atc__btn{min-width:0;padding:0 20px;height:42px;font-size:14px}
+}
+
+/* PDP pack boxes: the whole box (label + price + save + coins) selects the variant */
+.product-details .js-variant-picker li.js-variant-option-value{position:relative}
+.product-details .js-variant-picker li.js-variant-option-value{cursor:pointer}
+.product-details .js-variant-picker li.js-variant-option-value .save,
+.product-details .js-variant-picker li.js-variant-option-value .perfcoins{cursor:pointer}
+
+/* Hide the Shopify theme-preview bar (A/B test: variant theme must look identical to live).
+   Remove this block when you need the bar back for previewing/publishing. */
+#preview-bar-iframe,
+iframe#preview-bar-iframe,
+#PreviewBarInjector,
+.shopify-preview-bar{display:none !important;height:0 !important;visibility:hidden !important;pointer-events:none !important}
+
+/* ============================================================
+   FONT LOCKDOWN - Spectral (headings) + Inter (all other text)
+   Two fonts only, site-wide. No italics anywhere.
+   Spectral and Inter are both loaded by the Google Fonts
+   @import at the top of custom-css.liquid. Spectral is not a
+   Shopify font-picker font, so the heading family is set here
+   rather than in the theme settings.
+   ============================================================ */
+
+/* 1. Headings -> Spectral, everything else -> Inter.
+      Button / menu-item / subheading families inherit from the
+      body family, so header, menu and footer follow Inter too. */
+:root{
+  --font-heading-family:"Spectral",Georgia,"Times New Roman",serif !important;
+  --font-body-family:"Inter",-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif !important;
+  --font-heading-style:normal !important;
+  --font-body-style:normal !important;
+}
+
+/* 2. No italics anywhere - covers <em>/<i> browser defaults,
+      CSS rules and inline styles across header, menu, PDP,
+      collection and footer. */
+*,
+*::before,
+*::after{font-style:normal !important}
+
+/* 3. Form controls don't inherit fonts by default, so bare
+      <button>/<input> fall back to the browser's Arial.
+      Also .button is hard-coded to Helvetica in custom-css. */
+button,
+input,
+select,
+textarea,
+optgroup,
+.button{font-family:var(--font-body-family) !important}
+
+/* 4. Stray third-party families -> Inter.
+      (Poppins in the cart, Helvetica in the result timeline,
+      and the "sprectrum" typo on the press page.) */
+.top-message,
+.bottom_msg,
+.newfxcart-wrapper,
+.newfxcart-wrapper *,
+.result-timeline-wrapper [class*="timeline"],
+.press-page-inner-content .review-card__quote p:first-child{
+  font-family:var(--font-body-family) !important;
+}
+
+/* 5. Headings stay on Spectral. */
+h1,h2,h3,h4,h5,h6,
+.h0,.h1,.h2,.h3,.h4,.h5,.h6,
+.s-header__title,
+.text-block__heading{
+  font-family:var(--font-heading-family) !important;
+}
+
+/* ============================================================
+   PDP: keep the Add to Cart label readable while the button is
+   momentarily disabled.
+
+   On every variant switch the component runs toggleAddButton(true),
+   which puts [disabled] on the button for the ~250ms the section
+   fetch takes. `.btn[disabled]` then recolours the label to
+   --color-disabled-text (rgba(27,19,64,.3)) - but the button's dark
+   fill comes from its ::before, which [disabled] does not touch. So
+   the label rendered as 30% navy on #1a0a3d and looked like the text
+   had vanished and come back.
+
+   Re-using the theme's own --color-btn-label token means this tracks
+   any future button-colour change instead of hard-coding white. The
+   main and sticky PDP buttons share this class, so both are covered.
+   The button stays genuinely disabled - only its colour is corrected.
+   This also makes a real "Sold out" label legible.
+   ============================================================ */
+.js-product-form-submit-btn[disabled],
+.js-product-form-submit-btn[disabled] .btn-primary__content,
+.js-product-form-submit-btn[disabled] .btn-secondary__content,
+.js-product-form-submit-btn[disabled] .js-product-form-submit-btn-text{
+  color:var(--color-btn-label) !important;
+}
+
+/* Spacing tweaks — Simran 2026-08-21 */
+/* Press-logo marquee: top/bottom padding -15% (was --spacing * 2) */
+.running-gallery.section{
+  padding-block-start:calc(var(--spacing) * 1.7) !important;
+  padding-block-end:calc(var(--spacing) * 1.7) !important;
+}
+/* "Explore Oral Care" columns: top/bottom padding -15% (was --spacing * 3.15) */
+.image-with-text-pro.section{
+  padding-block-start:calc(var(--spacing) * 2.6775) !important;
+  padding-block-end:calc(var(--spacing) * 2.6775) !important;
+}
+/* Announcement bar: strip height +15% (22px -> ~25.3px) */
+.anmb .ctnr{
+  padding-top:3.7px !important;
+  padding-bottom:3.7px !important;
+}
+
+/* Decorative section titles (e.g. "REAL PEOPLE, REAL RESULTS") — Simran 2026-08-21.
+   Was rendering at 10.5/13/18/32px depending on template + breakpoint. Locked to one
+   look on every page and breakpoint: Spectral, uppercase, 18px. */
+.title h1{
+  font-family:Spectral,Georgia,"Times New Roman",serif !important;
+  font-size:18px !important;
+  font-weight:700 !important;
+  line-height:1 !important;
+  letter-spacing:2.73px !important;
+  text-transform:uppercase !important;
+}
+.title h1:after{ top:50% !important; }
+
+/* Keep the cart drawer above the floating widgets (Verifast chatbot, A/B
+   preview pill). Their scripts pin them with inline `display:block !important`
+   and a max z-index on the iframe, so out-stacking them is not possible —
+   instead hide them while the drawer is open. `visibility` (not display) is
+   the lever their inline styles don't fight over, and it must also hit the
+   container's children because the iframe resets visibility back on itself. */
+.cart-drawer__footer .js-cart-total{ padding-top:4px; }
+#retainley-cart-total{ font-weight:700; }
+
+body:has(.js-cart-drawer[open]) #react-chatbot-container,
+body:has(.js-cart-drawer[open]) #react-chatbot-container *,
+body:has(.js-cart-drawer[open]) #eab-preview-bar{
+  visibility:hidden !important;
+}
+
+/* Apps-section title on product pages: black, shown as typed (no forced uppercase) */
+.template-product .o-hidden .title h1,
+#shopify-section-template--17265257480399__1784006042450da154 .title h1{ color:#111111 !important; text-transform:none !important; }
+</style>

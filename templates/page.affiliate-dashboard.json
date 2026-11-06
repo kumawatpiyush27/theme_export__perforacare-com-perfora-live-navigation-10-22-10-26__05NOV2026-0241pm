@@ -1,0 +1,9 @@
+{
+  "sections": {
+    "main": {
+      "type": "affiliate-dashboard",
+      "settings": { "endpoint": "https://perfora-affiliate.simran-6d3.workers.dev" }
+    }
+  },
+  "order": ["main"]
+}

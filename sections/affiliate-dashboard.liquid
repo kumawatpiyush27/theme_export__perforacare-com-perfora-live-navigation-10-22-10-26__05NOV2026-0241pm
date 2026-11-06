@@ -1,0 +1,215 @@
+<section class="aff" id="aff-{{ section.id }}" data-endpoint="{{ section.settings.endpoint }}" data-note="{{ section.settings.history_note | escape }}">
+  <style>
+    #aff-{{ section.id }}{
+      --ink:#1B0A3E; --ink-soft:rgba(27,10,62,.62); --line:rgba(91,63,209,.16);
+      --violet:#5B3FD1; --tint:#E8E1FF; --card:#F4F0FF;
+      --ok-bg:#E3F6EA; --ok:#13743A; --wait-bg:#FFF1D6; --wait:#8A5A00; --mute-bg:#ECEAF3; --mute:#4A4560;
+      max-width:1000px;margin:0 auto;padding:56px 20px 72px;color:var(--ink);background:#fff;box-shadow:0 0 0 100vmax #fff;clip-path:inset(0 -100vmax);font-family:var(--font-body-family,Inter,sans-serif);
+    }
+    #aff-{{ section.id }} *{box-sizing:border-box}
+    #aff-{{ section.id }} .eyebrow{font-size:1.2rem;letter-spacing:.14em;text-transform:uppercase;font-weight:600;color:var(--violet);margin:0 0 12px}
+    #aff-{{ section.id }} h1{margin:0 0 12px;font-size:clamp(2.8rem,5vw,4.4rem);line-height:1.08;font-weight:500}
+    #aff-{{ section.id }} .lede{margin:0;max-width:56ch;font-size:1.6rem;line-height:1.55;color:var(--ink-soft)}
+    #aff-{{ section.id }} .lookup{margin-top:32px;background:var(--card);border:1px solid var(--line);border-radius:24px;padding:20px;}
+    #aff-{{ section.id }} .lookup label{display:block;font-size:1.3rem;font-weight:600;margin:0 0 8px;padding-left:6px}
+    #aff-{{ section.id }} .row{display:flex;gap:10px;flex-wrap:wrap}
+    #aff-{{ section.id }} input[type=text]{flex:1 1 220px;min-width:0;height:52px;padding:0 20px;border-radius:999px;border:1.5px solid var(--line);background:#fff;color:var(--ink);font:inherit;font-size:1.6rem;text-transform:uppercase;letter-spacing:.04em}
+    #aff-{{ section.id }} input[type=text]::placeholder{text-transform:none;letter-spacing:0;color:rgba(27,10,62,.4)}
+    #aff-{{ section.id }} input[type=text]:focus-visible{outline:3px solid rgba(91,63,209,.35);border-color:var(--violet)}
+    #aff-{{ section.id }} .btn{height:52px;padding:0 28px;border:0;border-radius:999px;background:var(--ink);color:#fff;font:inherit;font-size:1.5rem;font-weight:600;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:10px;transition:transform .15s,background .15s}
+    #aff-{{ section.id }} .btn:hover{background:#2c1766}
+    #aff-{{ section.id }} .btn:active{transform:scale(.98)}
+    #aff-{{ section.id }} .btn:focus-visible{outline:3px solid rgba(91,63,209,.5);outline-offset:2px}
+    #aff-{{ section.id }} .btn[disabled]{opacity:.65;cursor:progress}
+    #aff-{{ section.id }} .btn.ghost{background:#fff;color:var(--ink);border:1.5px solid var(--line);height:42px;padding:0 18px;font-size:1.3rem}
+    #aff-{{ section.id }} .btn.ghost:hover{background:var(--tint)}
+    #aff-{{ section.id }} .spin{width:16px;height:16px;border-radius:50%;border:2px solid rgba(255,255,255,.4);border-top-color:#fff;animation:aff-spin .7s linear infinite}
+    #aff-{{ section.id }} .hint{margin:10px 0 0 6px;font-size:1.25rem;color:var(--ink-soft)}
+    #aff-{{ section.id }} .err{margin:14px 0 0;padding:12px 16px;border-radius:14px;background:#FDECEC;color:#9B1C1C;font-size:1.4rem;display:flex;gap:10px;align-items:center}
+    #aff-{{ section.id }} .err::before{content:"!";flex:none;width:20px;height:20px;border-radius:50%;background:#9B1C1C;color:#fff;font-weight:700;font-size:1.2rem;display:grid;place-items:center}
+    #aff-{{ section.id }} [hidden]{display:none!important}
+
+    #aff-{{ section.id }} .results{margin-top:36px}
+    #aff-{{ section.id }} .head{display:flex;justify-content:space-between;align-items:flex-end;gap:16px;flex-wrap:wrap;margin-bottom:20px}
+    #aff-{{ section.id }} .hello{margin:0;font-size:clamp(2.2rem,3.4vw,3rem);font-weight:500;line-height:1.15}
+    #aff-{{ section.id }} .chip{display:inline-block;margin-top:8px;padding:5px 12px;border-radius:999px;background:var(--tint);color:var(--violet);font-size:1.2rem;font-weight:600;letter-spacing:.06em}
+    #aff-{{ section.id }} .stats{display:grid;grid-template-columns:1.4fr 1fr 1fr 1fr;gap:14px}
+    #aff-{{ section.id }} .stat{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:20px 22px}
+    #aff-{{ section.id }} .stat span{display:block;font-size:1.25rem;font-weight:600;color:var(--ink-soft);letter-spacing:.02em}
+    #aff-{{ section.id }} .stat b{display:block;margin-top:8px;font-size:clamp(2rem,2.6vw,2.8rem);font-weight:600;line-height:1.1;font-variant-numeric:tabular-nums;white-space:nowrap}
+    #aff-{{ section.id }} .stat.main{background:var(--ink);color:#fff;border-color:var(--ink)}
+    #aff-{{ section.id }} .stat.main span{color:rgba(255,255,255,.7)}
+    #aff-{{ section.id }} .stat.main small{display:block;margin-top:6px;font-size:1.2rem;color:rgba(255,255,255,.65)}
+
+    #aff-{{ section.id }} .panel{margin-top:18px;background:var(--card);border:1px solid var(--line);border-radius:20px;overflow:hidden}
+    #aff-{{ section.id }} .panel h2{margin:0;padding:18px 22px;font-size:1.6rem;font-weight:600;border-bottom:1px solid var(--line)}
+    #aff-{{ section.id }} .panel h2 em{display:block;margin-top:2px;font-style:normal;font-weight:400;font-size:1.25rem;color:var(--ink-soft)}
+    #aff-{{ section.id }} table{width:100%;border-collapse:collapse;font-size:1.4rem}
+    #aff-{{ section.id }} th{padding:12px 22px;text-align:left;font-size:1.15rem;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:var(--ink-soft);background:#ECE6FF}
+    #aff-{{ section.id }} td{padding:16px 22px;border-top:1px solid var(--line);white-space:nowrap}
+    #aff-{{ section.id }} tbody tr:first-child td{border-top:0}
+    #aff-{{ section.id }} .n{text-align:right;font-variant-numeric:tabular-nums}
+    #aff-{{ section.id }} td.comm{font-weight:600}
+    #aff-{{ section.id }} .pill{display:inline-block;padding:4px 11px;border-radius:999px;font-size:1.2rem;font-weight:600;background:var(--mute-bg);color:var(--mute)}
+    #aff-{{ section.id }} .pill.ok{background:var(--ok-bg);color:var(--ok)}
+    #aff-{{ section.id }} .pill.wait{background:var(--wait-bg);color:var(--wait)}
+    #aff-{{ section.id }} .pill.info{background:var(--tint);color:var(--violet)}
+    #aff-{{ section.id }} .pill.bad{background:#FDECEC;color:#9B1C1C}
+    #aff-{{ section.id }} .empty{padding:44px 22px;text-align:center;color:var(--ink-soft);font-size:1.5rem;line-height:1.6}
+    #aff-{{ section.id }} .empty b{display:block;color:var(--ink);font-size:1.8rem;margin-bottom:6px}
+    #aff-{{ section.id }} .foot{margin:16px 6px 0;font-size:1.25rem;line-height:1.6;color:var(--ink-soft)}
+
+    #aff-{{ section.id }} .skel .stat b,#aff-{{ section.id }} .skel .stat span{color:transparent;background:linear-gradient(90deg,#e6dfff,#f1ecff,#e6dfff);background-size:200% 100%;animation:aff-sh 1.2s infinite;border-radius:8px}
+    @keyframes aff-spin{to{transform:rotate(360deg)}}
+    @keyframes aff-sh{to{background-position:-200% 0}}
+    @keyframes aff-in{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+    #aff-{{ section.id }} .results:not(.skel){animation:aff-in .35s ease both}
+    @media (prefers-reduced-motion:reduce){#aff-{{ section.id }} *{animation:none!important;transition:none!important}}
+
+    @media (max-width:900px){
+      #aff-{{ section.id }} .stats{grid-template-columns:1fr 1fr}
+      #aff-{{ section.id }} .stat.main,#aff-{{ section.id }} .stat:last-child{grid-column:1/-1}
+    }
+    @media (max-width:640px){
+      #aff-{{ section.id }}{padding:36px 16px 56px}
+      #aff-{{ section.id }} .btn:not(.ghost){width:100%}
+      #aff-{{ section.id }} thead{display:none}
+      #aff-{{ section.id }} table,#aff-{{ section.id }} tbody,#aff-{{ section.id }} tr,#aff-{{ section.id }} td{display:block;width:100%}
+      #aff-{{ section.id }} tr{padding:14px 18px;border-top:1px solid var(--line)}
+      #aff-{{ section.id }} tbody tr:first-child{border-top:0}
+      #aff-{{ section.id }} td{padding:5px 0;border:0;display:flex;justify-content:space-between;gap:12px;white-space:normal}
+      #aff-{{ section.id }} td::before{content:attr(data-l);color:var(--ink-soft);font-size:1.2rem;font-weight:600}
+      #aff-{{ section.id }} .n{text-align:right}
+    }
+  </style>
+
+  <p class="eyebrow">{{ section.settings.eyebrow }}</p>
+  <h1>{{ section.settings.heading }}</h1>
+  <p class="lede">{{ section.settings.subheading }}</p>
+
+  <form class="lookup" data-form novalidate>
+    <label for="aff-code-{{ section.id }}">Your referral code</label>
+    <div class="row">
+      <input type="text" id="aff-code-{{ section.id }}" data-code placeholder="Enter your code" autocomplete="off" autocapitalize="characters" spellcheck="false" maxlength="40" required>
+      <button class="btn" type="submit"><span data-label>View my earnings</span></button>
+    </div>
+    <p class="hint">Use the same code your patients enter at checkout.</p>
+    <div class="err" data-err role="alert" hidden></div>
+  </form>
+
+  <div class="results" data-results aria-live="polite" hidden>
+    <div class="head">
+      <div>
+        <h2 class="hello" data-hello></h2>
+        <span class="chip" data-chip></span>
+      </div>
+      <button type="button" class="btn ghost" data-csv>Download CSV</button>
+    </div>
+    <div class="stats">
+      <div class="stat main"><span>Commission earned</span><b data-comm>—</b><small data-rate></small></div>
+      <div class="stat"><span>Delivered orders</span><b data-delivered>—</b></div>
+      <div class="stat"><span>On the way</span><b data-inprogress>—</b></div>
+      <div class="stat"><span>Delivered value</span><b data-sales>—</b></div>
+    </div>
+
+    <div class="panel" data-wait-panel>
+      <h2>On the way <em>Commission is added once an order is delivered</em></h2>
+      <div data-wait-table>
+        <table>
+          <thead><tr><th>Ordered on</th><th>Order</th><th>Customer</th><th>Status</th><th class="n">Order value</th></tr></thead>
+          <tbody data-wait-rows></tbody>
+        </table>
+      </div>
+      <div class="empty" data-wait-empty hidden><b>Nothing on the way</b>Orders that are placed, packed, shipped or in transit will show here until they are delivered.</div>
+    </div>
+
+    <div class="panel" data-done-panel>
+      <h2>Delivered <em>Your commission is counted on these orders</em></h2>
+      <div data-done-table>
+        <table>
+          <thead><tr><th>Delivered on</th><th>Order</th><th>Customer</th><th class="n">Order value</th><th class="n">Commission</th></tr></thead>
+          <tbody data-done-rows></tbody>
+        </table>
+      </div>
+      <div class="empty" data-done-empty hidden><b>No delivered orders yet</b>Your commission will appear here as soon as orders placed with your code are delivered.</div>
+    </div>
+    <p class="foot" data-foot></p>
+  </div>
+
+  <script>
+  (function(){
+    var root=document.getElementById('aff-{{ section.id }}');
+    var q=function(s){return root.querySelector(s)};
+    var form=q('[data-form]'),input=q('[data-code]'),btn=form.querySelector('.btn'),label=q('[data-label]'),err=q('[data-err]'),res=q('[data-results]');
+    var data=null;
+    var inr=function(n){return '₹'+Number(n).toLocaleString('en-IN',{minimumFractionDigits:2,maximumFractionDigits:2})};
+    var esc=function(s){var d=document.createElement('div');d.textContent=s==null?'':s;return d.innerHTML};
+    var store={get:function(){try{return localStorage.getItem('perfora_aff_code')||''}catch(e){return ''}},set:function(v){try{localStorage.setItem('perfora_aff_code',v)}catch(e){}}};
+    function pill(o){return '<span class="pill '+esc(o.tone||'')+'">'+esc(o.status)+'</span>'}
+    function setBusy(b){btn.disabled=b;label.innerHTML=b?'<span class="spin"></span> Loading':'View my earnings';res.classList.toggle('skel',b);q('[data-csv]').style.visibility=b?'hidden':''}
+    function show(d){
+      data=d;
+      q('[data-hello]').textContent=d.name?'Hello, '+d.name:'Your earnings';
+      q('[data-chip]').textContent='CODE '+String(d.code).toUpperCase();
+      q('[data-comm]').textContent=inr(d.summary.totalCommission);
+      q('[data-rate]').textContent=d.commissionPercent+'% of order total · delivered orders only';
+      q('[data-delivered]').textContent=d.summary.delivered;
+      q('[data-inprogress]').textContent=d.summary.inProgress;
+      q('[data-sales]').textContent=inr(d.summary.totalSales);
+      var fmt=function(x){return x?new Date(x).toLocaleDateString('en-IN',{day:'numeric',month:'short',year:'numeric'}):'—'};
+      var wait=d.orders.filter(function(o){return !o.delivered}),done=d.orders.filter(function(o){return o.delivered});
+      done.sort(function(a,b){return new Date(b.deliveredAt||b.date)-new Date(a.deliveredAt||a.date)});
+      q('[data-wait-table]').hidden=!wait.length;q('[data-wait-empty]').hidden=!!wait.length;
+      q('[data-done-table]').hidden=!done.length;q('[data-done-empty]').hidden=!!done.length;
+      q('[data-csv]').hidden=!d.orders.length;
+      q('[data-wait-rows]').innerHTML=wait.map(function(o){
+        return '<tr><td data-l="Ordered on">'+fmt(o.date)+'</td><td data-l="Order">'+esc(o.order)+'</td><td data-l="Customer">'+esc(o.customer)+'</td><td data-l="Status">'+pill(o)+'</td><td class="n" data-l="Order value">'+inr(o.amount)+'</td></tr>';
+      }).join('');
+      q('[data-done-rows]').innerHTML=done.map(function(o){
+        return '<tr><td data-l="Delivered on">'+fmt(o.deliveredAt||o.date)+'</td><td data-l="Order">'+esc(o.order)+'</td><td data-l="Customer">'+esc(o.customer)+'</td><td class="n" data-l="Order value">'+inr(o.amount)+'</td><td class="n comm" data-l="Commission">'+inr(o.commission)+'</td></tr>';
+      }).join('');
+      q('[data-foot]').textContent='Commission is '+d.commissionPercent+'% of '+(d.basis||'the order value')+'. Orders that are still on the way are not counted until they are delivered. Cancelled and refunded orders are not counted. '+(root.dataset.note||'');
+    }
+    function lookup(code){
+      code=(code||'').trim();
+      err.hidden=true;
+      if(!code){err.textContent='Please enter your referral code.';err.hidden=false;input.focus();return}
+      res.hidden=false;setBusy(true);
+      ['[data-comm]','[data-delivered]','[data-inprogress]','[data-sales]'].forEach(function(s){q(s).textContent='0000'});
+      q('[data-hello]').textContent='Loading';q('[data-chip]').textContent='';q('[data-rate]').textContent='';
+      fetch(root.dataset.endpoint,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({code:code})})
+      .then(function(r){return r.json().then(function(j){return{ok:r.ok,j:j}})})
+      .then(function(x){
+        setBusy(false);
+        if(!x.ok||x.j.error){res.hidden=true;err.textContent=x.j.error||'Something went wrong. Please try again.';err.hidden=false;return}
+        store.set(code);show(x.j);res.hidden=false;
+        try{history.replaceState(null,'',location.pathname+'?code='+encodeURIComponent(code))}catch(e){}
+        res.scrollIntoView({behavior:window.matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth',block:'start'});
+      })
+      .catch(function(){setBusy(false);res.hidden=true;err.textContent='Could not connect. Please check your internet and try again.';err.hidden=false});
+    }
+    form.addEventListener('submit',function(e){e.preventDefault();lookup(input.value)});
+    q('[data-csv]').addEventListener('click',function(){
+      if(!data)return;
+      var rows=[['Ordered on','Delivered on','Order','Customer','Status','Order value','Commission']].concat(data.orders.map(function(o){return[o.date.slice(0,10),o.deliveredAt?o.deliveredAt.slice(0,10):'',o.order,o.customer,o.status,o.amount,o.delivered?o.commission:'']}));
+      var csv=rows.map(function(r){return r.map(function(c){return '"'+String(c).replace(/"/g,'""')+'"'}).join(',')}).join('\n');
+      var a=document.createElement('a');a.href=URL.createObjectURL(new Blob([csv],{type:'text/csv'}));a.download='perfora-'+data.code+'-earnings.csv';document.body.appendChild(a);a.click();a.remove();
+    });
+    var p=new URLSearchParams(location.search).get('code')||store.get();
+    if(p){input.value=p;if(new URLSearchParams(location.search).get('code'))lookup(p)}
+  })();
+  </script>
+</section>
+{% schema %}
+{
+  "name": "Affiliate dashboard",
+  "settings": [
+    {"type":"text","id":"eyebrow","label":"Small label","default":"Partner program"},
+    {"type":"text","id":"heading","label":"Heading","default":"Your referral earnings"},
+    {"type":"text","id":"subheading","label":"Subheading","default":"Enter your referral code to see the orders placed with it and the commission you have earned."},
+    {"type":"text","id":"history_note","label":"Footnote about history","default":"Showing orders from the last 60 days."},
+    {"type":"url","id":"endpoint","label":"Worker endpoint URL","info":"URL of the deployed Cloudflare Worker"}
+  ],
+  "presets": [{"name":"Affiliate dashboard"}]
+}
+{% endschema %}

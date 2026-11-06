@@ -1,0 +1,268 @@
+{%- comment -%}
+  Keeps the paid "Item Personalization" line item locked to its parent product.
+
+  The engraving is sold as a separate product, and the only thing tying it to
+  the product it belongs to is a shared line-item property:
+
+      parent line    properties['Personalization']   = "NAME"
+      ₹99 line       properties['Personalization']   = "NAME"
+
+  Nothing in Shopify enforces that pairing, so it has to be reconciled in JS
+  after every cart mutation. The old theme did this with
+  checkVariantAndModifyCart(), but it was only wired into the cart *drawer*
+  (assets/theme.js), not the cart *page* (SHTCartForm), so removing a parent
+  from /cart stranded a ₹99 line — and a stranded line renders with the
+  showItemPersonalization class, which un-hides its +/- stepper and lets the
+  shopper buy engravings on their own.
+
+  This snippet replaces that function with a diffing version and hooks it to
+  every cart mutation instead of one call site, so drawer, cart page, PDP and
+  any third-party cart write all converge on the same rule:
+
+      for each parent line carrying a personalization property,
+      there is exactly one ₹99 line with the same property value,
+      and its quantity matches the parent's quantity.
+
+  It diffs before writing, so a cart that is already correct issues no
+  requests at all (the old version deleted and re-added on every change).
+{%- endcomment -%}
+
+{%- assign personalization_variant = all_products['item-personalization'].variants.first -%}
+{%- if personalization_variant.id -%}
+<style>
+  /* An unmatched ₹99 line is transient — the reconciler removes it within a
+     beat. Until then it must not be independently purchasable, so hide the
+     stepper. The remove button stays reachable in case the sync ever fails. */
+  .cart-drawer__product.showItemPersonalization sht-cart-drwr-qty-inp,
+  .cart-item.showItemPersonalization .cart-item__quantity {
+    display: none !important;
+  }
+  .cart-drawer__product.showItemPersonalization sht-cart-drwr-rmv-btn {
+    display: inline-flex !important;
+  }
+</style>
+
+<script>
+  (function () {
+    var VARIANT_ID = {{ personalization_variant.id }};
+    var PROPS = ['Personalization', 'Personalization 2'];
+    // Map keys join a property name to its value. Property names contain
+    // spaces, so join on a control character no shopper can type.
+    var SEP = String.fromCharCode(31);
+
+    var running = false;   // a reconcile pass is in flight
+    var queued = false;    // another pass was requested while one was running
+    var internal = 0;      // depth counter: our own cart writes must not re-trigger
+    var timer = null;
+
+    function cartFetch(url, options) {
+      internal++;
+      return fetch(url, options).finally(function () {
+        internal--;
+      });
+    }
+
+    function post(url, body) {
+      return cartFetch(url, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
+        body: JSON.stringify(body)
+      });
+    }
+
+    function getCart() {
+      return cartFetch('/cart.js', { cache: 'no-store' }).then(function (r) {
+        return r.json();
+      });
+    }
+
+    /* Which personalization property a line carries, if any. */
+    function propOf(properties) {
+      if (!properties) return null;
+      for (var i = 0; i < PROPS.length; i++) {
+        var value = properties[PROPS[i]];
+        if (typeof value === 'string' && value.trim() !== '') {
+          return { name: PROPS[i], value: value };
+        }
+      }
+      return null;
+    }
+
+    /*
+      Compare the cart against the rule and return the minimum set of writes.
+      Personalization lines are addressed by line-item key, not by variant id or
+      line index: several ₹99 lines can coexist (different names), and indexes
+      shift as soon as the first write lands.
+    */
+    function planFor(cart) {
+      var want = {};   // name + SEP + value -> total units required
+      var have = {};   // name + SEP + value -> existing ₹99 lines
+      var strays = []; // ₹99 lines with no personalization property at all
+
+      cart.items.forEach(function (item) {
+        var prop = propOf(item.properties);
+
+        if (item.variant_id === VARIANT_ID) {
+          if (!prop) {
+            strays.push(item);
+            return;
+          }
+          var hk = prop.name + SEP + prop.value;
+          (have[hk] = have[hk] || []).push(item);
+          return;
+        }
+
+        if (!prop) return;
+        var wk = prop.name + SEP + prop.value;
+        want[wk] = (want[wk] || 0) + item.quantity;
+      });
+
+      var changes = [];
+      var adds = [];
+
+      strays.forEach(function (item) {
+        changes.push({ id: item.key, quantity: 0 });
+      });
+
+      Object.keys(have).forEach(function (key) {
+        var desired = want[key] || 0;
+        // Collapse duplicates: the first line absorbs the whole quantity,
+        // any others are dropped. That is what makes a repeated "Add
+        // personalization" click idempotent.
+        have[key].forEach(function (item, i) {
+          var quantity = i === 0 ? desired : 0;
+          if (item.quantity !== quantity) {
+            changes.push({ id: item.key, quantity: quantity });
+          }
+        });
+      });
+
+      Object.keys(want).forEach(function (key) {
+        if (have[key]) return;
+        var cut = key.indexOf(SEP);
+        var properties = {};
+        properties[key.slice(0, cut)] = key.slice(cut + 1);
+        adds.push({ id: VARIANT_ID, quantity: want[key], properties: properties });
+      });
+
+      return { changes: changes, adds: adds };
+    }
+
+    function applySequentially(plan) {
+      var chain = Promise.resolve();
+
+      plan.changes.forEach(function (change) {
+        chain = chain.then(function () {
+          return post('/cart/change.js', change);
+        });
+      });
+
+      if (plan.adds.length) {
+        chain = chain.then(function () {
+          return post('/cart/add.js', { items: plan.adds });
+        });
+      }
+
+      return chain;
+    }
+
+    /* Re-render whatever cart UI is on screen, using the theme's own helpers. */
+    function refreshCartUI() {
+      try {
+        if (typeof cart_update_custom === 'function') {
+          cart_update_custom();
+        } else if (window.SHTHelper && window.SHTHelper.forceUpdateCartStatus) {
+          window.SHTHelper.forceUpdateCartStatus();
+        }
+      } catch (e) {}
+
+      try {
+        if (typeof updateCartCount === 'function') updateCartCount();
+      } catch (e) {}
+
+      document.dispatchEvent(new CustomEvent('personalization:synced'));
+    }
+
+    function reconcile() {
+      if (running) {
+        queued = true;
+        return Promise.resolve();
+      }
+      running = true;
+
+      return getCart()
+        .then(function (cart) {
+          var plan = planFor(cart);
+          if (!plan.changes.length && !plan.adds.length) return false;
+          return applySequentially(plan).then(function () {
+            return true;
+          });
+        })
+        .then(function (changed) {
+          if (changed) refreshCartUI();
+        })
+        .catch(function (error) {
+          console.error('[personalization-sync]', error);
+        })
+        .finally(function () {
+          running = false;
+          if (queued) {
+            queued = false;
+            schedule();
+          }
+        });
+    }
+
+    /* Coalesce the bursts of cart writes a single click can produce. */
+    function schedule() {
+      clearTimeout(timer);
+      timer = setTimeout(reconcile, 150);
+    }
+
+    /*
+      assets/theme.js calls checkVariantAndModifyCart(variantId) from the cart
+      drawer. Point that name at the new reconciler so the drawer path and every
+      other path share one implementation. Re-assert it after DOMContentLoaded
+      because the original definition is an inline script whose position
+      relative to this snippet is not guaranteed.
+    */
+    function install() {
+      window.checkVariantAndModifyCart = function () {
+        schedule();
+      };
+    }
+    install();
+    document.addEventListener('DOMContentLoaded', install);
+    window.addEventListener('load', install);
+
+    /*
+      Reconcile after ANY cart mutation rather than from a handful of call
+      sites — that is the gap that let /cart removals strand a ₹99 line. Our own
+      writes are skipped via the `internal` counter so this cannot loop.
+    */
+    var nativeFetch = window.fetch;
+    window.fetch = function (input, init) {
+      var result = nativeFetch.apply(this, arguments);
+      if (internal > 0) return result;
+
+      var url;
+      try {
+        url = typeof input === 'string' ? input : (input && input.url) || '';
+      } catch (e) {
+        return result;
+      }
+      if (!/\/cart\/(add|change|update|clear)(\.js)?(\?|$)/.test(url)) return result;
+
+      result.then(function (response) {
+        if (response && response.ok) schedule();
+      }).catch(function () {});
+
+      return result;
+    };
+
+    // The cart may already be inconsistent when the page loads (e.g. a stale
+    // session, or a write from a surface that does not use fetch).
+    document.addEventListener('DOMContentLoaded', schedule);
+  })();
+</script>
+{%- endif -%}

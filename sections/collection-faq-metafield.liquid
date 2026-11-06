@@ -1,0 +1,26 @@
+{% render 'faq-block',
+  faq_data: collection.metafields.custom.collection_faq.value,
+  pf_head: section.settings.pf_head,
+  pf_head_opacity: section.settings.pf_head_opacity,
+  pf_rule: section.settings.pf_rule
+%}
+
+{% schema %}
+{
+  "name": "Collection FAQ",
+  "settings": [
+    {
+      "type": "paragraph",
+      "content": "Questions come from the collection's FAQ metafield. Collections without one show nothing. Same design as the product pages."
+    },
+    { "type": "color", "id": "pf_head", "label": "Category heading band", "default": "#a291f6" },
+    {
+      "type": "range", "id": "pf_head_opacity", "label": "Heading band strength",
+      "info": "Lower is paler behind the black text. 30 is the tested default.",
+      "min": 10, "max": 100, "step": 5, "unit": "%", "default": 30
+    },
+    { "type": "color", "id": "pf_rule", "label": "Card border and dividers", "default": "#bbaef8" }
+  ],
+  "presets": [ { "name": "Collection FAQ", "category": "Collection" } ]
+}
+{% endschema %}

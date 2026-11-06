@@ -1,0 +1,415 @@
+{%- liquid
+  assign reveal = section.settings.reveal_on_scroll
+  assign reveal_mode = section.settings.reveal_mode
+  assign text_align = section.settings.content_alignment
+  assign heading_size = section.settings.heading_size
+  if heading_size == 'custom_size'
+    assign heading_size = ''
+  endif
+
+  assign min_height_mobile = section.settings.height_mobile
+  assign min_height_desktop = section.settings.height_desktop
+
+  assign initial_color = section.settings.initial_color
+  assign final_color = section.settings.final_color
+
+  if section.settings.text_color_type == 'color'
+    assign initial_color = section.settings.text_color
+    assign final_color = section.settings.text_color
+  endif
+
+  if section.settings.enable_fullwidth
+    assign max_width = '100%'
+  else
+    assign max_width = section.settings.container_width | append: 'px'
+  endif
+
+  if reveal
+    assign fill_initial = '0%'
+  else
+    assign fill_initial = '100%'
+  endif
+
+  assign is_sticky = false
+  if reveal and reveal_mode == 'fixed'
+    assign is_sticky = true
+    assign sticky_height = '100vh'
+    assign scroll_space = '100vh'
+  endif
+
+  assign height_style = ''
+  unless is_sticky
+    unless min_height_mobile == 'auto'
+      assign height_style = '--mh-xs: ' | append: min_height_mobile | append: ';'
+    endunless
+    if min_height_desktop != 'auto'
+      assign height_style = height_style | append: '--mh-sm: ' | append: min_height_desktop | append: ';'
+    elsif height_style != ''
+      assign height_style = height_style | append: '--mh-sm: auto;'
+    endif
+  endunless
+
+-%}
+
+<style>
+  #animated-heading-{{ section.id }} {
+    --ecx-ah-max-width: {{ max_width }};
+    --ecx-ah-initial-color: {{ initial_color }};
+    --ecx-ah-final-color: {{ final_color }};
+    --ecx-ah-fill-initial: {{ fill_initial }};
+  }
+
+  {% if section.settings.heading_size == 'custom_size' %}
+  #animated-heading-{{ section.id }} .ecx-ah-text {
+    font-size: {{ section.settings.custom_font_size_mobile }}px;
+  }
+  @media screen and (min-width: 750px) {
+    #animated-heading-{{ section.id }} .ecx-ah-text {
+      font-size: {{ section.settings.custom_font_size }}px;
+    }
+  }
+  {% endif %}
+
+  {% if section.settings.enable_text_stroke %}
+  #animated-heading-{{ section.id }} .ecx-ah-text:not(.is-split),
+  #animated-heading-{{ section.id }} .ecx-ah-word {
+    -webkit-text-stroke: {{ section.settings.stroke_width }}px {{ section.settings.stroke_color }};
+    paint-order: stroke fill;
+  }
+  {% endif %}
+
+  /* section height + vertical centering */
+  {% if is_sticky %}
+  .ecx-ah-pin-{{ section.id }} {
+    position: relative;
+    height: calc({{ sticky_height }} + {{ scroll_space }});
+  }
+  #animated-heading-{{ section.id }} {
+    position: sticky;
+    top: 0;
+    min-height: {{ sticky_height }};
+    display: flex;
+    align-items: center;
+  }
+  {% elsif min_height_mobile != 'auto' or min_height_desktop != 'auto' %}
+  #animated-heading-{{ section.id }} {
+    display: flex;
+    align-items: center;
+  }
+  {% endif %}
+</style>
+
+{% if is_sticky %}
+<div class="ecx-ah-pin-{{ section.id }} color-{{ section.settings.color_scheme }}" data-ecx-ah-pin>
+{% endif %}
+
+<ecx-animated-heading
+  id="animated-heading-{{ section.id }}"
+  class="section color-{{ section.settings.color_scheme }} {% render 'animation-loader', section: section %} {{ section.settings.remove_padding_top | replace: 'true', 'section-top-zero' | replace: section.settings.remove_padding_top, '' }} {{ section.settings.remove_padding_bottom | replace: 'true', 'section-bottom-zero' | replace: section.settings.remove_padding_bottom, '' }}{% if is_sticky %} section-top-zero section-bottom-zero{% endif %}"
+  {% if height_style != '' %}style="{{ height_style }}"{% endif %}
+  data-ui-component="Revealing Text Section"
+  data-reveal="{{ reveal }}"
+  data-reveal-mode="{{ reveal_mode }}"
+  role="region"
+  aria-label="{{ section.settings.text | escape }}"
+>
+  <div class="ctnr w-100">
+    <h2 class="ecx-ah-text js-ecx-ah-text {{ heading_size }} {{ text_align }} mb-0 wb-break-word">
+      {{- section.settings.text -}}
+    </h2>
+  </div>
+</ecx-animated-heading>
+
+{% if is_sticky %}
+</div>
+{% endif %}
+
+{% schema %}
+{
+  "name": "t:general.revealing_text",
+  "disabled_on": {
+    "groups": ["header", "footer"]
+  },
+  "settings": [
+    {
+      "type": "header",
+      "content": "t:general.general"
+    },
+    {
+      "type": "color_scheme",
+      "id": "color_scheme",
+      "label": "t:general.color_scheme",
+      "default": "accent-1"
+    },
+    {
+      "type": "header",
+      "content": "t:general.scroll_animation"
+    },
+    {
+      "type": "checkbox",
+      "id": "reveal_on_scroll",
+      "label": "t:general.reveal_on_scroll",
+      "default": true
+    },
+    {
+      "type": "select",
+      "id": "reveal_mode",
+      "label": "t:general.reveal_mode",
+      "default": "natural",
+      "visible_if": "{{ section.settings.reveal_on_scroll == true }}",
+      "options": [
+        {
+          "value": "natural",
+          "label": "t:general.natural"
+        },
+        {
+          "value": "fixed",
+          "label": "t:general.fixed"
+        }
+      ],
+      "info": "t:general.reveal_mode_info"
+    },
+    {
+      "type": "header",
+      "content": "t:general.layout"
+    },
+    {
+      "type": "select",
+      "id": "height_desktop",
+      "label": "t:general.section_height_on_large_screen",
+      "info": "t:general.section_height_info",
+      "default": "70vh",
+      "visible_if": "{{ section.settings.reveal_on_scroll == false or section.settings.reveal_mode == 'natural' }}",
+      "options": [
+        {
+          "value": "auto",
+          "label": "t:general.adapt_to_content"
+        },
+        {
+          "value": "30vh",
+          "label": "t:general.height_30_percent"
+        },
+        {
+          "value": "50vh",
+          "label": "t:general.height_50_percent"
+        },
+        {
+          "value": "70vh",
+          "label": "t:general.height_70_percent"
+        },
+        {
+          "value": "100vh",
+          "label": "t:general.fill_screen_height"
+        }
+      ]
+    },
+    {
+      "type": "select",
+      "id": "height_mobile",
+      "label": "t:general.section_height_on_small_screen",
+      "info": "t:general.section_height_info",
+      "default": "70vh",
+      "visible_if": "{{ section.settings.reveal_on_scroll == false or section.settings.reveal_mode == 'natural' }}",
+      "options": [
+        {
+          "value": "auto",
+          "label": "t:general.adapt_to_content"
+        },
+        {
+          "value": "50vh",
+          "label": "t:general.height_50_percent"
+        },
+        {
+          "value": "70vh",
+          "label": "t:general.height_70_percent"
+        },
+        {
+          "value": "100vh",
+          "label": "t:general.fill_screen_height"
+        }
+      ]
+    },
+    {
+      "type": "select",
+      "id": "content_alignment",
+      "label": "t:general.content_alignment",
+      "default": "ta-center",
+      "options": [
+        {
+          "value": "ta-left",
+          "label": "t:general.left"
+        },
+        {
+          "value": "ta-center",
+          "label": "t:general.center"
+        },
+        {
+          "value": "ta-right",
+          "label": "t:general.right"
+        }
+      ]
+    },
+    {
+      "type": "checkbox",
+      "id": "enable_fullwidth",
+      "label": "t:general.full_width",
+      "default": false
+    },
+    {
+      "type": "range",
+      "id": "container_width",
+      "label": "t:general.content_max_width",
+      "min": 400,
+      "max": 1400,
+      "step": 20,
+      "unit": "px",
+      "default": 1200,
+      "visible_if": "{{ section.settings.enable_fullwidth == false }}"
+    },
+    {
+      "type": "checkbox",
+      "id": "remove_padding_top",
+      "label": "t:general.remove_padding_top",
+      "default": false,
+      "visible_if": "{{ section.settings.height_desktop == 'auto' and section.settings.height_mobile == 'auto' }}"
+    },
+    {
+      "type": "checkbox",
+      "id": "remove_padding_bottom",
+      "label": "t:general.remove_padding_bottom",
+      "default": false,
+      "visible_if": "{{ section.settings.height_desktop == 'auto' and section.settings.height_mobile == 'auto' }}"
+    },
+    {
+      "type": "header",
+      "content": "t:general.text"
+    },
+    {
+      "type": "textarea",
+      "id": "text",
+      "label": "t:general.text",
+      "default": "Behind every great product is a story of passion, craftsmanship, and an unwavering commitment to quality."
+    },
+    {
+      "type": "select",
+      "id": "heading_size",
+      "label": "t:general.heading_size",
+      "default": "h2",
+      "options": [
+        {
+          "value": "h3",
+          "label": "t:general.small"
+        },
+        {
+          "value": "h2",
+          "label": "t:general.regular"
+        },
+        {
+          "value": "headline",
+          "label": "t:general.large"
+        },
+        {
+          "value": "custom_size",
+          "label": "t:general.custom"
+        }
+      ]
+    },
+    {
+      "type": "range",
+      "id": "custom_font_size",
+      "label": "t:general.font_size_desktop",
+      "min": 20,
+      "max": 200,
+      "step": 2,
+      "unit": "px",
+      "default": 80,
+      "visible_if": "{{ section.settings.heading_size == 'custom_size' }}"
+    },
+    {
+      "type": "range",
+      "id": "custom_font_size_mobile",
+      "label": "t:general.font_size_mobile",
+      "min": 16,
+      "max": 120,
+      "step": 2,
+      "unit": "px",
+      "default": 40,
+      "visible_if": "{{ section.settings.heading_size == 'custom_size' }}"
+    },
+    {
+      "type": "header",
+      "content": "t:general.text_color"
+    },
+    {
+      "type": "select",
+      "id": "text_color_type",
+      "label": "t:general.text_color_type",
+      "default": "gradient",
+      "options": [
+        {
+          "value": "color",
+          "label": "t:general.color"
+        },
+        {
+          "value": "gradient",
+          "label": "t:general.gradient"
+        }
+      ]
+    },
+    {
+      "type": "color",
+      "id": "text_color",
+      "label": "t:general.text_color",
+      "default": "#ffffff",
+      "visible_if": "{{ section.settings.text_color_type == 'color' }}"
+    },
+    {
+      "type": "color",
+      "id": "initial_color",
+      "label": "t:general.initial_color",
+      "default": "#DEDEDE",
+      "visible_if": "{{ section.settings.text_color_type == 'gradient' }}"
+    },
+    {
+      "type": "color",
+      "id": "final_color",
+      "label": "t:general.filled_color",
+      "default": "#090C26",
+      "visible_if": "{{ section.settings.text_color_type == 'gradient' }}"
+    },
+    {
+      "type": "header",
+      "content": "t:general.text_stroke"
+    },
+    {
+      "type": "checkbox",
+      "id": "enable_text_stroke",
+      "label": "t:general.enable_text_stroke",
+      "default": false
+    },
+    {
+      "type": "color",
+      "id": "stroke_color",
+      "label": "t:general.stroke_color",
+      "default": "#000000",
+      "visible_if": "{{ section.settings.enable_text_stroke == true }}"
+    },
+    {
+      "type": "range",
+      "id": "stroke_width",
+      "label": "t:general.stroke_width",
+      "min": 0,
+      "max": 2,
+      "step": 0.1,
+      "unit": "px",
+      "default": 0.6,
+      "visible_if": "{{ section.settings.enable_text_stroke == true }}"
+    }
+  ],
+  "presets": [
+    {
+      "name": "t:general.revealing_text"
+    }
+  ]
+}
+{% endschema %}

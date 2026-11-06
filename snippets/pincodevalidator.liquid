@@ -1,0 +1,215 @@
+ <div class="pincodevalidator-wrap">
+     <h3>Check Delivery Timeline</h3>
+    <div class="input-btn-wrap">
+    <input class="field__input pincodeinput" required type="text" id="pincodeInput" placeholder="Enter your Pincode">
+    <button class="btn btn-yellow" onclick="validatePincode()">Check Now</button>
+    <svg width="10" height="10" viewBox="0 0 10 10" fill="none"><path d="M2 5l2 2 4-4" stroke="#3D1F8F" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"></path></svg>
+    </div>
+   
+      <div id="msg-success" style="display:none;">
+      <p class="icon-pay-delivery get-it-delivery"><span>
+        <svg viewBox="0 0 24 25" class="pincode-serviceabilityIcon"><g fill="none" fill-rule="evenodd"><path d="M0 1h24v24H0z"></path><path d="M21.872 12.843l-.68 3.849a1.949 1.949 0 00-.398-.819c-.377-.447-.925-.693-1.549-.693-1.024 0-1.98.669-2.395 1.601l1.159-6.571h1.703c.7 0 1.31.265 1.713.746.415.494.573 1.164.447 1.887m-3.238 5.812c-.297 0-.55-.108-.715-.306-.172-.204-.236-.486-.183-.795.123-.698.816-1.288 1.51-1.288.296 0 .55.108.716.306.17.204.235.486.18.794-.123.699-.814 1.289-1.508 1.289m-11.308 0c-.295 0-.55-.108-.715-.306-.171-.204-.236-.486-.18-.794.122-.699.814-1.289 1.508-1.289.296 0 .55.108.714.306.172.204.237.486.182.794-.123.699-.815 1.289-1.509 1.289m14.932-8.397c-.616-.731-1.518-1.134-2.546-1.134H18.2l.262-1.487A.546.546 0 0017.927 7H6.417a.543.543 0 100 1.086H17.28l-1.557 8.832h-5.8a1.965 1.965 0 00-.438-1.045c-.376-.447-.926-.693-1.548-.693-1.074 0-2.074.734-2.454 1.738h-.356l.143-.811a.543.543 0 10-1.069-.188l-.256 1.447a.546.546 0 00.535.637h.86c.045.389.194.753.438 1.045.375.446.925.693 1.548.693 1.075 0 2.075-.734 2.454-1.738h6.867c.044.389.194.752.439 1.045.375.446.925.693 1.547.693 1.075 0 2.075-.734 2.454-1.738h.52c.264 0 .49-.189.534-.449l.799-4.523c.184-1.043-.058-2.028-.683-2.773" fill="#535766"></path><path d="M9.812 9.667c0-.3-.243-.543-.543-.543H1.543a.544.544 0 000 1.086h7.726c.3 0 .543-.243.543-.543M9.387 12.074c0-.3-.243-.543-.543-.543h-5.82a.543.543 0 100 1.086h5.82c.3 0 .543-.243.543-.543M8.42 13.938H4.502a.543.543 0 100 1.086H8.42a.543.543 0 100-1.086" fill="#535766"></path></g></svg></span>
+        <span class="" id="message"></span></p>
+      <p class="icon-pay-delivery">
+        <svg id="prefix__Layer_1" data-name="Layer 1" viewBox="0 0 24 24" class="pincode-serviceabilityIcon"><defs><mask id="prefix__mask" x="0" y="0" width="24" height="24" maskUnits="userSpaceOnUse"><g id="prefix__b"><path id="prefix__a" class="prefix__cls-1" d="M0 0h24v24H0z"></path></g></mask><mask id="prefix__mask-2" x="5.17" y="2" width="13.59" height="20" maskUnits="userSpaceOnUse"><g id="prefix__d"><path id="prefix__c" class="prefix__cls-1" d="M5.17 2h13.59v20H5.17z"></path></g></mask><style>.prefix__cls-1,.prefix__cls-4{fill:#fff;fill-rule:evenodd}.prefix__cls-4{fill:#535766}</style></defs><g mask="url(#prefix__mask)"><g mask="url(#prefix__mask-2)"><path class="prefix__cls-4" d="M17.59 18v2.47a1.17 1.17 0 010 .32 1.13 1.13 0 01-.32 0h-2.76a4.18 4.18 0 01-4-3.48h1.14a.57.57 0 00.57-.57.58.58 0 00-.57-.58H6.84a1.17 1.17 0 01-.45-.05 1.27 1.27 0 010-.44v-3.63-8.5a.51.51 0 01.09-.35.44.44 0 01.33-.08h6.08a1.1 1.1 0 01.31 0 1.31 1.31 0 010 .33v7.15a.59.59 0 00.58.58.58.58 0 00.57-.59V8.91l2.23 2.74.31.42a2.5 2.5 0 01.74 1.57v4.38m1.17-4.36a3.55 3.55 0 00-1-2.3l-.3-.39-3.17-3.89V3.52c0-1-.48-1.5-1.5-1.5H11C9.64 2 8.19 2 6.78 2a1.54 1.54 0 00-1.17.42 1.59 1.59 0 00-.44 1.18V15.72c0 1.18.46 1.64 1.65 1.64h2.47A5.31 5.31 0 0014.51 22h2.74a1.32 1.32 0 001.5-1.5V18v-4.36"></path></g><path class="prefix__cls-4" d="M14.54 12.57c-.71-.76-1.43-1.51-2.17-2.25a1.72 1.72 0 00-1.78-.46 1.54 1.54 0 00-1 1.3 2 2 0 00.64 1.6l2.08 2.15.53.55a3.93 3.93 0 001.08 4 .58.58 0 00.82.05.57.57 0 000-.81c-1-1.15-1.22-2.06-.75-3.14a.55.55 0 00-.11-.63l-.79-.82c-.7-.71-1.39-1.42-2.07-2.14-.27-.28-.36-.46-.33-.66A.36.36 0 0111 11a.6.6 0 01.6.18c.72.73 1.45 1.49 2.14 2.23l.92 1a.58.58 0 00.82 0 .57.57 0 000-.82l-.91-1m-3.94-3.78a.29.29 0 00.29-.28.27.27 0 00-.09-.21L9.35 6.83a1.17 1.17 0 00.52-.36 1.53 1.53 0 00.32-.62h1a.29.29 0 00.27-.31.28.28 0 00-.27-.27h-.86a2.49 2.49 0 000-.48h.87a.29.29 0 100-.58H8.37a.29.29 0 100 .58H9.7a2.56 2.56 0 010 .48H8.37a.29.29 0 000 .58h1.21a.72.72 0 01-.14.24.8.8 0 01-.7.24.3.3 0 00-.28.17.33.33 0 00.06.33l1.9 1.9a.32.32 0 00.21.08"></path></g></svg><span class="pincode-serviceabilityTitle">Pay on delivery available</span></p>
+      <p class="icon-pay-delivery hasslefree"><svg viewBox="0 0 24 24" class="pincode-serviceabilityIcon"><g fill="#535766"><path d="M15.19 8.606V4.3a.625.625 0 00-.622-.625H6.384V.672a.624.624 0 00-.407-.588.62.62 0 00-.687.178L.367 6.048a.628.628 0 000 .812l4.923 5.778a.626.626 0 00.687.182.624.624 0 00.407-.588V9.228h8.184a.62.62 0 00.621-.622zm-1.244-.625H5.762a.625.625 0 00-.621.625v1.938l-3.484-4.09L5.14 2.362V4.3c0 .344.28.625.621.625h8.184v3.056z"></path><path d="M22.708 13.028L17.785 7.25a.616.616 0 00-.687-.178.624.624 0 00-.407.587v3.003H8.507a.625.625 0 00-.622.625v4.304c0 .343.28.625.622.625h8.184v3.003a.624.624 0 00.621.625.626.626 0 00.473-.219l4.923-5.781a.632.632 0 000-.816zm-4.774 4.497v-1.937a.625.625 0 00-.622-.625H9.13v-3.054h8.183a.625.625 0 00.622-.625V9.347l3.484 4.09-3.484 4.088z"></path></g></svg></span><span class="pincode-serviceabilityTitle">Hassle Free Customer Service</span></p>        
+      </div>
+     <div id="msg-error" style="display:none;">
+        <p class="error-text" ></p>
+      </div>
+ </div>
+<style>  
+    .pincodevalidator-wrap .input-btn-wrap svg{display:none;  position: absolute;
+    right: 85px;
+    top: 12px;
+    width: 16px;
+    height: 16px;}
+    .pincodevalidator-wrap .input-btn-wrap .pincodeinput.success + svg{display:block;  } 
+    .pincodevalidator-wrap .input-btn-wrap svg *{    stroke: #00be00;}
+    svg.pincode-serviceabilityIcon {
+        width: 32px;
+        vertical-align: bottom;
+    }
+    p.icon-pay-delivery {
+        margin: 0;
+    }
+
+    span.pincode-serviceabilityTitle {padding-left: 5px;font-weight: 600;}
+    div#msg-success {
+        margin-top: 14px;
+    }
+.field__input.pincodeinput.success{}
+    span#message {padding-left: 5px;font-size: 14px;font-weight: 600;}  
+    p.error-text {
+        color: red;
+        margin: 0;
+        padding-left: 5px;
+        font-size: 13px;
+    }
+    .pincodevalidator-wrap h3 {
+        font-size: 20px;
+        font-weight: 700;
+        letter-spacing: 0;
+        margin-bottom: 5px;
+    }
+    .pincodevalidator-wrap input::placeholder{
+    opacity:1 !important;
+    }
+    .pincodevalidator-wrap input {
+        outline: 0;
+        background: #cfcfff;
+        color: #000;
+        padding: 7px 10px;
+        border: none;
+        height: auto;
+        width: 175px;
+    }
+
+    .pincodevalidator-wrap h3 span {
+        width: 25px;
+        display: inline-block;
+    }
+    .pincodevalidator-wrap input:focus,.pincodevalidator-wrap input:not(:placeholder-shown), .pincodevalidator-wrap input:-webkit-autofill{
+        outline: 0;
+    }
+    .pincodevalidator-wrap h3 span img {
+        width: 100%;
+        vertical-align: sub;
+    }
+    button.btn.btn-yellow {
+        cursor: pointer;
+        font-size: 18px;
+        background: #000000;
+        color: #ffffff;
+        font-weight: 700;
+        border: 0;
+        padding: 5px 25px;
+        font-family: Spectral,serif;
+    }  
+    .pincodevalidator-wrap input::placeholder{
+        color: #000;
+    }
+    .pincodevalidator-wrap {
+        padding: 15px 0;
+    }
+    @media(max-width:390px){
+    .pincodevalidator-wrap h3 {
+        font-size: 16px;
+    }
+    }
+    
+</style>      
+<script type="text/javascript" defer src="https://cdnjs.cloudflare.com/ajax/libs/jquery/3.6.0/jquery.min.js"></script>      
+<script type="text/javascript">   
+
+function validatePincode() {
+    /* jQuery is deferred; cover a tap that lands before it finishes loading */
+    if (typeof jQuery === 'undefined') { setTimeout(validatePincode, 200); return; }
+    var pincode = $("#pincodeInput").val().trim();
+    var apiUrl = "https://ds.clickpost.in/api/v1/predicted_sla_wms_integration_api/?key=bcbefa6d-b561-4dbf-9eff-2072dd4f5a1f&username=perforacare";
+    var InputData = document.querySelector('#pincodeInput');
+    
+    // --- SKU DETECTION LOGIC ---
+    var sku = "{{ product.selected_or_first_available_variant.sku }}"; 
+    
+    // Check if URL has a variant parameter (e.g., ?variant=44851124273359)
+    var urlParams = new URLSearchParams(window.location.search);
+    var currentVariantId = urlParams.get('variant');
+
+    // If there's a variant in the URL and we have a mapping, update the SKU
+    if (currentVariantId && typeof variantSkuMapping !== 'undefined' && variantSkuMapping[currentVariantId]) {
+        sku = variantSkuMapping[currentVariantId];
+    }
+    // ---------------------------
+
+    var messageElement = document.getElementById("message");
+    var msgSuccess = document.getElementById('msg-success');
+    var msgError = document.getElementById('msg-error');
+    var errorTextElement = msgError.querySelector('.error-text');
+
+    var pincodeRegex = /^[1-9][0-9]{5}$/;
+    
+    if (!pincodeRegex.test(pincode)) {
+        msgSuccess.style.display = 'none';
+        errorTextElement.innerHTML = 'Please enter a valid 6-digit pincode';
+        msgError.style.display = 'block';
+        InputData.classList.remove('success');
+        document.dispatchEvent(new CustomEvent('ga4_pincode_result', { detail: { deliverable: 'False', deliverable_type: 'NA' } }));
+        return;
+    }
+
+    function renderDeliveryDate(slaDays) {
+        var deliveryDate = new Date();
+        deliveryDate.setDate(deliveryDate.getDate() + slaDays);
+        var options = { year: 'numeric', month: 'short', day: 'numeric' };
+        var formattedDeliveryDate = deliveryDate.toLocaleDateString('en-IN', options);
+
+        msgError.style.display = 'none';
+        msgSuccess.style.display = 'block'; 
+        messageElement.innerHTML = 'Get it by ' + formattedDeliveryDate;
+        InputData.classList.add('success');
+        document.dispatchEvent(new CustomEvent('ga4_pincode_result', { detail: { deliverable: 'True', deliverable_type: 'Free' } }));
+    }
+
+    function fallbackEstimate() {
+        var currentHour = new Date().getHours();
+        var estimatedDays = (currentHour < 14) ? 3 : 4;
+        renderDeliveryDate(estimatedDays);
+    }
+
+    $.ajax({
+        url: apiUrl,
+        type: 'POST',
+        timeout: 5000,
+        contentType: 'application/json',
+        data: JSON.stringify([{
+            sku: sku,
+            drop_pincode: pincode,
+            wms_code: 'EasyeCom_v2'
+        }]),
+        dataType: 'json',
+        beforeSend: function() {
+            msgSuccess.style.display = 'none';
+            msgError.style.display = 'none';
+            messageElement.innerHTML = "Checking...";
+        },
+        success: function(response) {
+            if (response && response.meta && response.meta.status === 200 && response.meta.success === true) {
+                var resultData = response.result && response.result[0];
+                if (resultData && resultData.max_sla !== null && !isNaN(parseInt(resultData.max_sla))) {
+                    renderDeliveryDate(parseInt(resultData.max_sla) + 1);
+                } else {
+                    fallbackEstimate();
+                }
+            } else {
+                fallbackEstimate();
+            }
+        },
+        error: function(xhr, status, error) {
+            // Gracefully fallback to estimated timeline when Clickpost API is unreachable
+            fallbackEstimate();
+        }
+    });
+
+    function showServiceError(text) {
+        msgSuccess.style.display = 'none';
+        errorTextElement.innerHTML = text;
+        msgError.style.display = 'block';
+        InputData.classList.remove('success');
+        document.dispatchEvent(new CustomEvent('ga4_pincode_result', { detail: { deliverable: 'False', deliverable_type: 'NA' } }));
+    }
+}
+
+document.addEventListener('DOMContentLoaded', function() {
+    var pinInput = document.getElementById('pincodeInput');
+    if (pinInput) {
+        pinInput.addEventListener('keypress', function(e) {
+            if (e.key === 'Enter') {
+                e.preventDefault();
+                validatePincode();
+            }
+        });
+    }
+});
+
+</script> 

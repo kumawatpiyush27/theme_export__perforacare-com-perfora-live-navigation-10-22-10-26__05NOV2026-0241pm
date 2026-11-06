@@ -1,0 +1,231 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+  "sections": {
+    "main": {
+      "type": "main-page",
+      "disabled": true,
+      "settings": {
+        "color_scheme": "",
+        "show_page_title": false,
+        "remove_padding_top": false,
+        "remove_padding_bottom": false
+      }
+    },
+    "purple_serum_final_iFLQFX": {
+      "type": "purple-serum-final",
+      "disabled": true,
+      "name": "Purple Serum Final",
+      "settings": {
+        "button_bg_color": "#000000",
+        "button_text_color": "#ffffff",
+        "button_hover_bg_color": "#222222",
+        "body_font_size_mobile": 14,
+        "body_font_size_desktop": 14,
+        "heading_font_size_mobile": 18,
+        "heading_font_size_desktop": 18,
+        "hero_image_max_width_mobile": "max-w-full",
+        "hero_image_max_width_desktop": "sm:max-w-full md:max-w-full",
+        "show_sticky_desktop": true,
+        "show_sticky_mobile": true
+      }
+    },
+    "purple_serum_final_1_9Czbk8": {
+      "type": "purple-serum-final-1",
+      "blocks": {
+        "review_card_FgiXGr": {
+          "type": "review_card",
+          "settings": {
+            "card_stars": 5,
+            "card_title": "Purple Magic",
+            "card_text": "I have already seen improvements in my teeth! They are looking bright and white. I love the taste and received a good amount of the product. Would definitely recommend.",
+            "card_author": "Shannon Joy Theron"
+          }
+        },
+        "review_card_7zVq9p": {
+          "type": "review_card",
+          "settings": {
+            "card_stars": 5,
+            "card_title": "Super Product",
+            "card_text": "It gives you best result after one use only.... Best Product for those who are depressed by their yellow teeths and other stains.... Now We all can smile Confidently",
+            "card_author": "Lakshay Kumar"
+          }
+        },
+        "review_card_3haFVJ": {
+          "type": "review_card",
+          "settings": {
+            "card_stars": 5,
+            "card_title": "Nice product",
+            "card_text": "Bahut acha product hai teeth ke peele pan hatakar teeth white banata hai",
+            "card_author": "Monty Pathak"
+          }
+        },
+        "review_card_yq3ai8": {
+          "type": "review_card",
+          "settings": {
+            "card_stars": 5,
+            "card_title": "Amazing product 💯👍😊👌",
+            "card_text": "my teeth became white in 2 minutes Useful product 💯 Everyone should buy this product 😊",
+            "card_author": "Mohammad"
+          }
+        },
+        "review_card_jergFf": {
+          "type": "review_card",
+          "settings": {
+            "card_stars": 5,
+            "card_title": "Visible results",
+            "card_text": "My teeth were becoming yellow but slightly changed to white after using purple magic teeth whitening serum for 10days. Love it🥰",
+            "card_author": "Lily Jain"
+          }
+        },
+        "review_card_7B4ktA": {
+          "type": "review_card",
+          "settings": {
+            "card_stars": 5,
+            "card_title": "Just wow serum",
+            "card_text": "It changed my oral care routine. Visible results. Superb serum",
+            "card_author": "Dipali Darji"
+          }
+        },
+        "review_card_j6PBy6": {
+          "type": "review_card",
+          "settings": {
+            "card_stars": 5,
+            "card_title": "A miraculous serum",
+            "card_text": "It is must buy for teeth whitening. No more yellowness and refreshing feeling and good taste too.",
+            "card_author": "Abhinav Jain"
+          }
+        },
+        "faq_item_am73QU": {
+          "type": "faq_item",
+          "settings": {
+            "faq_question": "How does the purple serum whiten teeth?",
+            "faq_answer": "Purple and yellow cancel each other out. Put purple on your teeth, and it cancels the yellow - so they look white right away."
+          }
+        },
+        "faq_item_PGTUgh": {
+          "type": "faq_item",
+          "settings": {
+            "faq_question": "How long does it take to show results?",
+            "faq_answer": "You'll see it work the first time you use it. Keep using it for 2–8 weeks and your teeth can look up to 4 shades whiter. It's different for everyone."
+          }
+        },
+        "faq_item_mkJEWe": {
+          "type": "faq_item",
+          "settings": {
+            "faq_question": "Are there any side effects?",
+            "faq_answer": "None. The serum is Peroxide Free, Enamel Safe, 100% vegetarian, SLS Free, and doesn't contain any harmful ingredients."
+          }
+        },
+        "faq_item_6j7kVF": {
+          "type": "faq_item",
+          "settings": {
+            "faq_question": "Can it replace normal brushing?",
+            "faq_answer": "No - use it in addition to regular brushing, not instead of it, for the best results."
+          }
+        },
+        "faq_item_eXUUjy": {
+          "type": "faq_item",
+          "settings": {
+            "faq_question": "How much should I use, and how often?",
+            "faq_answer": "2 pumps on your toothbrush, twice a day, in addition to regular brushing."
+          }
+        },
+        "faq_item_fKqf73": {
+          "type": "faq_item",
+          "settings": {
+            "faq_question": "Can children use this?",
+            "faq_answer": "Yes, it's safe for children above the age of 10."
+          }
+        }
+      },
+      "block_order": [
+        "review_card_FgiXGr",
+        "review_card_7zVq9p",
+        "review_card_3haFVJ",
+        "review_card_yq3ai8",
+        "review_card_jergFf",
+        "review_card_7B4ktA",
+        "review_card_j6PBy6",
+        "faq_item_am73QU",
+        "faq_item_PGTUgh",
+        "faq_item_mkJEWe",
+        "faq_item_6j7kVF",
+        "faq_item_eXUUjy",
+        "faq_item_fKqf73"
+      ],
+      "name": "Purple Serum Final1",
+      "settings": {
+        "body_font_size_mobile": 16,
+        "body_font_size_desktop": 18,
+        "hero_image_max_width_mobile": "max-w-full",
+        "hero_image_max_width_desktop": "sm:max-w-full",
+        "hero_heading_before_yellow": "The science behind why your teeth look",
+        "hero_heading_yellow": "yellow",
+        "hero_heading_middle": "- and how",
+        "hero_heading_purple": "purple",
+        "hero_heading_after": "cancels it out instantly",
+        "hero_subtext": "Most whitening products take weeks to show a difference. Purple works differently - it cancels out yellow right away, so your teeth look",
+        "hero_subtext_bold": "better instantly",
+        "hero_cta_text": "See why purple serum works",
+        "hero_cta_link": "",
+        "hero_image_alt": "Instagram comment from riakapoor: I wasn't expecting much honestly, but this actually surprised me. I've been using it before going out and my teeth definitely look a lot brighter.",
+        "myth_heading": "",
+        "myth_image_mobile": "shopify://shop_images/serum_myth-vs-fact-mobile.png",
+        "myth_image_desktop": "shopify://shop_images/serum_myth-vs-fact-desktop.png",
+        "myth_image_alt": "",
+        "myth_caption": "",
+        "myth_caption_bold": "",
+        "myth_caption_after": "",
+        "product_image_mobile": "shopify://shop_images/How-purple-serum-work-mobile.png",
+        "product_image_desktop": "shopify://shop_images/How-purple-serum-work-desktop.png",
+        "product_image_alt": "Why Perfora Purple Magic Serum works - purple color correction, natural enzymes, clinically proven and enamel safe.",
+        "clinical_banner_text": "Clinically proven results",
+        "show_color_wheel": true,
+        "how_heading": "How it works",
+        "how_description": "Yellow and purple are opposite colors. Put purple on yellow, and the yellow",
+        "how_description_bold": "disappears",
+        "how_description_after": ". That's exactly what happens on your teeth.",
+        "color_wheel_alt": "Yellow and purple sit on opposite sides of the color wheel - purple pigment optically cancels yellow stain tones.",
+        "before_after_intro": "Here's what that looks like on real teeth.",
+        "before_after_image": "shopify://shop_images/before-during-after.png",
+        "before_after_alt": "Teeth before application look yellow, during application are coated in purple serum, and after look visibly brighter.",
+        "step1_title": "1. Yellow teeth",
+        "step1_desc": "That's normal staining",
+        "step2_title": "2. Purple serum applied",
+        "step2_desc": "It cancels the yellow",
+        "step3_title": "3. Teeth look whiter",
+        "step3_desc": "You'll see it fast",
+        "how_disclaimer": "*This is a quick fix, not permanent whitening. Purple hides the yellow - it doesn't remove stains for good.",
+        "reviews_heading": "Real people, real reviews",
+        "reviews_rating_score": "4.8 out of 5",
+        "reviews_count": "6,096 reviews",
+        "reviews_star_label": "83% rated it 5 stars",
+        "reviews_cta_text": "See why purple serum works",
+        "reviews_cta_link": "",
+        "faq_heading": "Questions, answered",
+        "show_sticky_bar_desktop": true,
+        "show_sticky_bar_mobile": true,
+        "sticky_product_name": "Purple Magic Serum",
+        "sticky_price": "₹ 887",
+        "sticky_original_price": "₹ 1,098",
+        "sticky_buy_text": "Buy Now",
+        "sticky_buy_link": "shopify://products/purple-magic-whitening-serum",
+        "featured_product": "",
+        "sticky_variant_id": ""
+      }
+    }
+  },
+  "order": [
+    "main",
+    "purple_serum_final_iFLQFX",
+    "purple_serum_final_1_9Czbk8"
+  ]
+}

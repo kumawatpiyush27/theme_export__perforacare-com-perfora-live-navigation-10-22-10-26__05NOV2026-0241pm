@@ -1,0 +1,119 @@
+{%- if section.blocks.size > 0 -%}
+  <style>
+    .anmb.js-anmb-section{--bar:#0d0720;max-height:none !important;overflow:hidden;background:var(--bar) !important;color:#fff !important;position:relative}
+    .anmb.js-anmb-section::before,.anmb.js-anmb-section::after{content:"";position:absolute;top:0;bottom:0;width:36px;z-index:2;pointer-events:none}
+    .anmb.js-anmb-section::before{left:0;background:linear-gradient(90deg,var(--bar),transparent)}
+    .anmb.js-anmb-section::after{right:0;background:linear-gradient(270deg,var(--bar),transparent)}
+    .anmb.js-anmb-section .anmb2{display:flex;width:max-content;padding:9px 0;animation:anmb2Move {{ section.settings.speed }}s linear infinite}
+    .anmb.js-anmb-section:hover .anmb2{animation-play-state:paused}
+    .anmb.js-anmb-section .anmb2-set{display:flex;align-items:center;gap:36px;padding-right:36px;flex:none}
+    .anmb.js-anmb-section .anmb2-chip{display:inline-flex;align-items:center;gap:8px;padding:6px 18px;border-radius:999px;border:1px solid rgba(255,255,255,.25);background:rgba(255,255,255,.06);font-family:Inter,"Inter Fallback",sans-serif;font-size:13.5px !important;line-height:1.3 !important;font-weight:700;letter-spacing:.1px;white-space:nowrap;text-decoration:none !important;color:#fff !important}
+    .anmb.js-anmb-section .anmb2-chip *{font-size:inherit !important;line-height:inherit !important;color:inherit !important}
+    .anmb.js-anmb-section .anmb2-hl{display:inline-flex;align-items:center;color:#c8ff5c !important;font-weight:800}
+    .anmb.js-anmb-section .anmb2-hl *{color:#c8ff5c !important}
+    .anmb.js-anmb-section .anmb2-sep{color:#52f0c5 !important;font-size:12px;opacity:.85}
+    .anmb2-digit{display:inline-block;height:1.3em;overflow:hidden;vertical-align:middle}
+    .anmb2-reel{display:flex;flex-direction:column;animation:anmb2Roll 1.8s cubic-bezier(.16,.9,.2,1) both;animation-delay:calc(var(--i) * 70ms)}
+    .anmb2-reel i{display:block;height:1.3em;font-style:normal}
+    @keyframes anmb2Move{to{transform:translateX(-50%)}}
+    @keyframes anmb2Roll{from{transform:translateY(0)}to{transform:translateY(calc(var(--d) * -1.3em))}}
+    @media (max-width:600px){.anmb.js-anmb-section .anmb2-chip{font-size:12.5px !important;padding:5px 14px}.anmb.js-anmb-section .anmb2-set{gap:26px;padding-right:26px}}
+    @media (prefers-reduced-motion:reduce){.anmb2,.anmb2-reel{animation:none !important}.anmb2-reel{transform:translateY(calc(var(--d) * -1.3em))}}
+  </style>
+  <div class="anmb p-relative zi-3 js-anmb-section" data-ui-component="Announcement Bar Section" role="region" aria-label="{{ 'accessibility.announcement' | t }}">
+    <div class="anmb2">
+      {%- for pass in (1..2) -%}
+        <div class="anmb2-set"{% if pass == 2 %} aria-hidden="true"{% endif %}>
+          {%- for block in section.blocks -%}
+            {%- assign link = block.settings.message_link -%}
+            {%- assign tag = 'span' -%}
+            {%- if link != blank -%}{%- assign tag = 'a' -%}{%- endif -%}
+            <{{ tag }}{% if link != blank %} href="{{ link }}"{% if section.settings.open_external_link and link contains '//' %} target="_blank" rel="noopener"{% endif %}{% if pass == 2 %} tabindex="-1"{% endif %}{% endif %} class="anmb2-chip" {% if pass == 1 %}{{ block.shopify_attributes }}{% endif %}>
+              {%- if block.settings.prefix != blank -%}<span>{{ block.settings.prefix }}</span>{%- endif -%}
+              {%- if block.settings.highlight != blank -%}
+                <span class="anmb2-hl" role="text" aria-label="{{ block.settings.highlight | escape }}">
+                  {%- assign chars = block.settings.highlight | split: '' -%}
+                  {%- assign static_hl = false -%}
+                  {%- if block.settings.highlight contains ' ml' -%}{%- assign static_hl = true -%}{%- endif -%}
+                  {%- for ch in chars -%}
+                    {%- assign is_num = false -%}
+                    {%- if ch == '0' or ch == '1' or ch == '2' or ch == '3' or ch == '4' or ch == '5' or ch == '6' or ch == '7' or ch == '8' or ch == '9' -%}{%- assign is_num = true -%}{%- endif -%}
+                    {%- if is_num and static_hl != true -%}
+                      <span class="anmb2-digit" aria-hidden="true" style="--d:{{ ch }};--i:{{ forloop.index }}"><span class="anmb2-reel">{% for n in (0..9) %}<i>{{ n }}</i>{% endfor %}</span></span>
+                    {%- elsif ch == ' ' -%}<span>&nbsp;</span>
+                    {%- else -%}<span aria-hidden="true">{{ ch }}</span>{%- endif -%}
+                  {%- endfor -%}
+                </span>
+              {%- endif -%}
+              {%- if block.settings.message_text != blank -%}<span>{{ block.settings.message_text }}</span>{%- endif -%}
+            </{{ tag }}>
+            <span class="anmb2-sep" aria-hidden="true">&#10022;</span>
+          {%- endfor -%}
+        </div>
+      {%- endfor -%}
+    </div>
+  </div>
+{%- endif -%}
+{% schema %}
+{
+  "name": "t:general.announcement_bar",
+  "settings": [
+    {
+      "type": "range",
+      "id": "speed",
+      "min": 15,
+      "max": 90,
+      "step": 5,
+      "label": "Scroll duration (higher = slower)",
+      "default": 45,
+      "unit": "s"
+    },
+    {
+      "type": "checkbox",
+      "id": "open_external_link",
+      "label": "t:general.open_external_link_in_new_tab",
+      "default": false
+    }
+  ],
+  "blocks": [
+    {
+      "name": "t:general.message",
+      "type": "message",
+      "limit": 8,
+      "settings": [
+        {
+          "type": "text",
+          "id": "prefix",
+          "label": "Text before highlight (optional)",
+          "info": "e.g. Trusted by"
+        },
+        {
+          "type": "text",
+          "id": "highlight",
+          "label": "Highlighted phrase (lime)",
+          "info": "e.g. 10 Million+ — digits roll like an odometer",
+          "default": "10 Million+"
+        },
+        {
+          "type": "text",
+          "id": "message_text",
+          "label": "Text after highlight",
+          "default": "orders shipped"
+        },
+        {
+          "type": "url",
+          "label": "t:general.link",
+          "id": "message_link"
+        }
+      ]
+    }
+  ],
+  "default": {
+    "blocks": [
+      { "type": "message" },
+      { "type": "message" },
+      { "type": "message" }
+    ]
+  }
+}
+{% endschema %}

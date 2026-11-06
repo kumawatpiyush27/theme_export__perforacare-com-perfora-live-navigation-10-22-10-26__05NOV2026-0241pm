@@ -1,0 +1,139 @@
+{%- comment -%}
+  Purple Magic microsite, lower half: Judge.me social proof for the serum,
+  FAQ accordion, and the floating add-to-cart bar (mobile + desktop).
+  The pack widget in purple-magic-microsite.liquid broadcasts 'pmm:variant';
+  the floating bar mirrors it. Judge.me hydrates via the store-wide app embed.
+{%- endcomment -%}
+
+{%- assign serum = all_products['purple-magic-whitening-serum'] -%}
+
+<style>
+  .pmmx-sec { padding: 48px 20px; }
+  .pmmx-sec__inner { max-width: 1100px; margin: 0 auto; }
+  .pmmx-eyebrow { font-size: 11px; letter-spacing: .22em; color: #6C6069; text-align: center; margin: 0 0 6px; }
+  .pmmx-title { font-size: clamp(26px, 4vw, 38px); text-align: center; margin: 0 0 28px; color: #1c1526; }
+
+  /* FAQ */
+  .pmmx-faq { max-width: 760px; margin: 0 auto; }
+  .pmmx-faq details { border: 1px solid #e4dcf7; border-radius: 14px; margin-bottom: 12px; background: #fff; overflow: hidden; }
+  .pmmx-faq summary { list-style: none; cursor: pointer; padding: 18px 48px 18px 20px; font-weight: 700; color: #1c1526; position: relative; font-size: 16px; }
+  .pmmx-faq summary::-webkit-details-marker { display: none; }
+  .pmmx-faq summary::after { content: '+'; position: absolute; right: 20px; top: 50%; transform: translateY(-50%); font-size: 22px; color: #9372ff; }
+  .pmmx-faq details[open] summary::after { content: '–'; }
+  .pmmx-faq .pmmx-faq__a { padding: 0 20px 18px; color: #4b4356; font-size: 15px; line-height: 1.6; }
+
+  /* floating ATC bar */
+  .pmm-float { position: fixed; left: 0; right: 0; bottom: 0; z-index: 90; background: #ffffff; border-top: 1px solid #e4dcf7; box-shadow: 0 -8px 30px rgba(28,21,38,.12); padding: 10px 16px calc(10px + env(safe-area-inset-bottom)); transform: translateY(110%); opacity: 0; pointer-events: none; transition: transform .35s ease, opacity .35s ease; }
+  .pmm-float.is-on { transform: translateY(0); opacity: 1; pointer-events: auto; }
+  @media (prefers-reduced-motion: reduce) { .pmm-float { transition: none; } }
+  .pmm-float__row { max-width: 1100px; margin: 0 auto; display: flex; align-items: center; gap: 14px; }
+  .pmm-float__info { min-width: 0; flex: 1; }
+  .pmm-float__name { font-weight: 700; color: #1c1526; font-size: 14px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; margin: 0; }
+  .pmm-float__meta { font-size: 12px; color: #6C6069; margin: 2px 0 0; }
+  .pmm-float__meta s { margin-right: 6px; }
+  .pmm-float__meta strong { color: #1c1526; font-size: 14px; }
+  .pmm-float__btn { flex-shrink: 0; background: #2A2028; color: #fff; border: 0; border-radius: 999px; padding: 13px 26px; font-size: 15px; font-weight: 700; cursor: pointer; }
+  .pmm-float__btn:hover { opacity: .88; }
+  @media (max-width: 480px) { .pmm-float__btn { padding: 12px 18px; font-size: 14px; } }
+</style>
+
+{%- if serum -%}
+<div id="pmm-reviews" style="background:#fff; padding: 0 20px;">
+  <div class="pmmx-sec__inner">
+    {%- comment -%}
+      Full server-rendered Judge.me widget captured from the serum PDP —
+      the app block only works on product templates, but the loader.js app
+      embed upgrades this markup (histogram, photos, pagination) on any page.
+    {%- endcomment -%}
+    {% render 'pmm-judgeme-widget' %}
+  </div>
+</div>
+{%- endif -%}
+
+<div class="pmmx-sec" id="pmm-faq" style="background:#F6F2FF;">
+  <div class="pmmx-sec__inner">
+    <p class="pmmx-eyebrow">FAQ</p>
+    <h2 class="pmmx-title">Everything you wanted to know.</h2>
+    <div class="pmmx-faq">
+      <details open>
+        <summary>How does the Purple Serum whiten teeth?</summary>
+        <div class="pmmx-faq__a">It uses corrective colour technology — purple cancels out yellow on the colour wheel. Combined with bromelain and papain enzymes that break down protein-bound stains, your teeth appear visibly whiter from the very first use.</div>
+      </details>
+      <details>
+        <summary>How long does it take to see results?</summary>
+        <div class="pmmx-faq__a">Purple Serum delivers 2x whiter teeth in just 2 weeks with consistent use.</div>
+      </details>
+      <details>
+        <summary>Are there any side effects?</summary>
+        <div class="pmmx-faq__a">None. The serum is peroxide-free, enamel-safe, SLS-free, vegan, and 100% vegetarian. No harsh chemicals, no sensitivity.</div>
+      </details>
+      <details>
+        <summary>What does it taste like?</summary>
+        <div class="pmmx-faq__a">A delicious blend of apple, peach, and mint. Clean ingredients, great flavour.</div>
+      </details>
+      <details>
+        <summary>Can it replace my regular toothpaste?</summary>
+        <div class="pmmx-faq__a">No — use it as an add-on to your regular brushing routine. This is not a replacement. Apply 2 pumps on a soft bristle toothbrush. Brush for 30–60 seconds &amp; rinse!</div>
+      </details>
+      <details>
+        <summary>Can children use it?</summary>
+        <div class="pmmx-faq__a">Yes, the Purple Magic Whitening Serum is safe for children above 12 years of age.</div>
+      </details>
+      <details>
+        <summary>How do I dispense it from the bottle?</summary>
+        <div class="pmmx-faq__a">The serum comes in an airless vacuum bottle. If it's your first use, pump 2–4 times to get it flowing. After that, 2 pumps per use is all you need.</div>
+      </details>
+      <details>
+        <summary>What if it's accidentally swallowed?</summary>
+        <div class="pmmx-faq__a">No harmful effects — the formula uses only safe, non-toxic ingredients. Just rinse thoroughly. It's certified non-toxic and dentist-formulated.</div>
+      </details>
+    </div>
+  </div>
+</div>
+
+{%- if serum and serum.variants.size > 0 -%}
+{%- assign fv = serum.variants.last -%}
+<div class="pmm-float" id="pmm-float" aria-hidden="true">
+  <form method="post" action="/cart/add" class="pmm-float__row">
+    <input type="hidden" name="id" value="{{ fv.id }}" id="pmm-float-id">
+    <input type="hidden" name="quantity" value="1">
+    <div class="pmm-float__info">
+      <p class="pmm-float__name">Purple Magic Whitening Serum</p>
+      <p class="pmm-float__meta">⭐ 4.8 · 6,093 reviews · <span id="pmm-float-price">{%- if fv.compare_at_price > fv.price -%}<s>{{ fv.compare_at_price | money }}</s>{%- endif -%}<strong>{{ fv.price | money }}</strong></span></p>
+    </div>
+    <button type="submit" class="pmm-float__btn">Add to Cart</button>
+  </form>
+</div>
+
+<script>
+  (function () {
+    var bar = document.getElementById('pmm-float');
+    var idInput = document.getElementById('pmm-float-id');
+    var priceEl = document.getElementById('pmm-float-price');
+    if (!bar) return;
+
+    document.addEventListener('pmm:variant', function (e) {
+      idInput.value = e.detail.id;
+      priceEl.innerHTML = (e.detail.compare ? '<s>' + e.detail.compare + '</s>' : '') + '<strong>' + e.detail.price + '</strong>';
+    });
+
+    // Show once the pack widget is above the viewport; hide near the top of the page.
+    var buy = document.getElementById('pmm-buy');
+    function toggleBar() {
+      var show = buy ? buy.getBoundingClientRect().bottom < 0 : window.scrollY > 600;
+      bar.classList.toggle('is-on', show);
+      bar.setAttribute('aria-hidden', show ? 'false' : 'true');
+    }
+    window.addEventListener('scroll', toggleBar, { passive: true });
+    toggleBar();
+  })();
+</script>
+{%- endif -%}
+
+{% schema %}
+{
+  "name": "Purple Magic Extras",
+  "settings": [],
+  "presets": [{ "name": "Purple Magic Extras" }]
+}
+{% endschema %}

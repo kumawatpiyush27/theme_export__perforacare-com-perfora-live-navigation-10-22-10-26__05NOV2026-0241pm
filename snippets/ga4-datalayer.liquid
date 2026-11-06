@@ -1,0 +1,151 @@
+{%- comment -%}
+  Portable GA4 / GTM dataLayer bootstrap.
+  Move checklist:
+    1. assets/ga4-datalayer.js
+    2. snippets/ga4-datalayer.liquid (this file)
+    3. snippets/ga4-item.liquid
+    4. snippets/ga4-checkout.liquid (thank-you / checkout only)
+    5. One include: {% render 'ga4-datalayer' %} in layout/theme.liquid
+    6. Keep data-ga4-* attributes on cards / banners / lists
+{%- endcomment -%}
+
+{%- liquid
+  case request.page_type
+    when 'index'
+      assign ga4_page_type = 'home_page'
+    when 'collection'
+      assign ga4_page_type = 'collection_page'
+    when 'product'
+      assign ga4_page_type = 'product_page'
+    when 'cart'
+      assign ga4_page_type = 'cart_page'
+    when 'search'
+      assign ga4_page_type = 'search_page'
+    when 'blog'
+      assign ga4_page_type = 'blog_page'
+    when 'article'
+      assign ga4_page_type = 'article_page'
+    when 'page'
+      if page.handle contains 'search' or request.path contains 'search' or request.path contains 'searchtap'
+        assign ga4_page_type = 'search_page'
+      else
+        assign ga4_page_type = 'page'
+      endif
+    when 'list-collections'
+      assign ga4_page_type = 'collections_list_page'
+    else
+      assign ga4_page_type = request.page_type | default: 'other' | append: '_page'
+  endcase
+
+  if customer
+    assign ga4_user_status = 'logged_in'
+    assign ga4_user_id = customer.id
+  else
+    assign ga4_user_status = 'guest'
+    assign ga4_user_id = nil
+  endif
+
+  assign ga4_filter = 'NA'
+  assign ga4_sort = 'NA'
+  if collection
+    assign filter_parts = ''
+    for filter in collection.filters
+      assign active_values = ''
+      if filter.type == 'price_range'
+        if filter.min_value.value != null or filter.max_value.value != null
+          assign min_v = filter.min_value.value | default: filter.range_min | money_without_currency | strip
+          assign max_v = filter.max_value.value | default: filter.range_max | money_without_currency | strip
+          assign active_values = min_v | append: '_' | append: max_v
+        endif
+      else
+        for value in filter.active_values
+          if active_values == ''
+            assign active_values = value.label
+          else
+            assign active_values = active_values | append: ',' | append: value.label
+          endif
+        endfor
+      endif
+      if active_values != blank
+        assign part = filter.label | append: '-' | append: active_values
+        if filter_parts == ''
+          assign filter_parts = part
+        else
+          assign filter_parts = filter_parts | append: '|' | append: part
+        endif
+      endif
+    endfor
+    if filter_parts != blank
+      assign ga4_filter = filter_parts
+    endif
+    if collection.sort_by != blank and collection.sort_by != collection.default_sort_by
+      assign ga4_sort = collection.sort_by
+    endif
+  endif
+-%}
+
+<script>
+  window.dataLayer = window.dataLayer || [];
+  window.PerforaGA4 = window.PerforaGA4 || {
+    currency: {{ cart.currency.iso_code | default: shop.currency | json }},
+    page_type: {{ ga4_page_type | json }},
+    user_status: {{ ga4_user_status | json }},
+    user_type: {{ ga4_user_status | json }},
+    user_id_event: {% if ga4_user_id %}{{ ga4_user_id | append: '' | json }}{% else %}undefined{% endif %},
+    shop_name: {{ shop.name | json }},
+    filter_applied: {{ ga4_filter | json }},
+    sort_applied: {{ ga4_sort | json }},
+    {%- comment -%}
+      Used by section_name on collection-page events, the "search_result -
+      <term>" list name, and to recognise every pack-size variant of the PDP
+      product on add_to_cart (ga4-datalayer.js -> isPdpProduct()).
+    {%- endcomment %}
+    collection_title: {% if collection %}{{ collection.title | json }}{% else %}undefined{% endif %},
+    search_term: {% if search.performed %}{{ search.terms | json }}{% else %}undefined{% endif %},
+    product_variant_ids: {% if request.page_type == 'product' and product %}{{ product.variants | map: 'id' | json }}{% else %}[]{% endif %},
+    cart: {
+      item_count: {{ cart.item_count | json }},
+      total_price: {{ cart.total_price | divided_by: 100.0 }},
+      {%- comment -%}
+        GA4 FIX (F-07): skip free-gift lines the milestone rail adds
+        automatically -- they must not appear in view_cart / begin_checkout.
+        GA4 FIX (F-08): list_id / list_name are no longer hardcoded to "cart";
+        ga4-item emits "NA" and ga4-datalayer.js restores the real list
+        attribution captured at view_item_list time.
+      {%- endcomment -%}
+      items: [
+        {%- assign ga4_emitted = 0 -%}
+        {%- for line_item in cart.items -%}
+          {%- liquid
+            assign ga4_is_free = line_item.properties.freeGift
+            unless ga4_is_free
+              assign ga4_is_free = line_item.properties._free_product
+            endunless
+            if line_item.final_price == 0
+              assign ga4_is_free = true
+            endif
+          -%}
+          {%- unless ga4_is_free -%}
+            {%- if ga4_emitted > 0 -%},{%- endif -%}
+            {% render 'ga4-item', line_item: line_item, index: forloop.index0 %}
+            {%- assign ga4_emitted = ga4_emitted | plus: 1 -%}
+          {%- endunless -%}
+        {%- endfor -%}
+      ]
+    }
+    {%- if request.page_type == 'product' and product -%}
+    {%- liquid
+      assign pdp_list_id = 'product_page'
+      assign pdp_list_name = 'Product Page'
+      if collection
+        assign pdp_list_id = collection.handle
+        assign pdp_list_name = collection.title
+      endif
+    -%}
+    ,
+    product: {% render 'ga4-item', product: product, variant: product.selected_or_first_available_variant, quantity: 1, index: 0, list_id: pdp_list_id, list_name: pdp_list_name %}
+    {%- endif -%}
+  };
+</script>
+<script src="{{ 'ga4-datalayer.js' | asset_url }}" defer></script>
+<script src="{{ 'ga4-custom-events.js' | asset_url }}" defer></script>

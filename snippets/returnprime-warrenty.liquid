@@ -1,0 +1,156 @@
+{% if request.path contains 'return_prime' %}
+    <style>
+        .returnprime .customer .order__card .returnable-date {
+            display: none !important;
+        }
+    </style>
+<script>
+let orderDetail = null;
+
+// ---------- WARRANTY DATE CHECKS ----------
+function isWithinCustomWarranty(item) {
+  const createdAt = orderDetail?.order?.[0]?.created_at;
+  if (!createdAt) return false;
+
+  const orderDate = new Date(createdAt);
+  const today = new Date();
+  const diffDays = (today - orderDate) / (1000 * 3600 * 24);
+
+  // Hair_care → 1 year
+  if (item.tags.includes("warranty_One_Year")) {
+    return diffDays < 365;
+  }
+
+  // trim_care → 2 years
+  if (item.tags.includes("warranty_Two_Years")) {
+    return diffDays < 730;
+  }
+
+  return false; // Not a tag-based warranty item
+}
+
+// ---------- ADD WARRANTY BUTTON ----------
+function addWarrantyButton(item) {
+  const currentUrl = new URL(window.location.href);
+  const sid = currentUrl.searchParams.get("sid");
+  let orderDiv = document.querySelector(`[data-item-id="${item.id}"]`);
+  if (!orderDiv) return;
+
+  let cardDiv = orderDiv.querySelector(".card__btn");
+  let orderCardDiv = orderDiv.querySelector(".order__card-wrapper");
+
+  // Hide exchange button if exists
+  let exchangeBtn = orderDiv.querySelector(".exchange__btn");
+  if (exchangeBtn) exchangeBtn.style.display = "none";
+
+  // Create warranty button
+  let anchorElement = document.createElement("a");
+  {% comment %} anchorElement.href = `return?store=${Shopify.shop}&orderId=${orderDetail.order[0].order_id}` + `&itemId=${item.id}&session_id=${sid}&warranty=true`; {% endcomment %}
+  anchorElement.href = `${window.location.origin}/apps/return_prime/exchange?step=1&store=${Shopify.shop}&orderId=${orderDetail.order[0].order_id}&itemId=${item.id}&session_id=${sid}&warranty=true`
+  anchorElement.textContent = "Warranty";
+  anchorElement.style.marginTop = '10px';
+  anchorElement.target = "_self";
+  anchorElement.className = "btn return__btn warranty-btn";
+
+  // Attach button in correct container
+  if (cardDiv) {
+    cardDiv.appendChild(anchorElement);
+  } else if (orderCardDiv) {
+    orderCardDiv.appendChild(anchorElement);
+  }
+}
+
+
+function isWithinOldWarranty(createdAt) {
+  const currentDate = new Date();
+  const givenDate = new Date(createdAt);
+  const timeDifference = currentDate - givenDate;
+  const daysDifference = timeDifference / (1000 * 3600 * 24);
+  return daysDifference > 15; 
+}
+
+// ---------- MAIN WARRANTY CHECK ----------
+function getWarrantyButton() {
+  if (!orderDetail || !orderDetail.orders) return;
+
+  orderDetail.orders.forEach((item) => {
+    const isCustomWarranty = isWithinCustomWarranty(item);
+
+    // NEW RULES for tag-based products
+    if (isCustomWarranty) {
+      addWarrantyButton(item);
+      return;
+    }
+
+    // OLD RULE (only when item does NOT match tag logic)
+     if (isWithinOldWarranty(orderDetail.order[0].created_at)) {
+       let orderDiv = document.querySelector('[data-item-id="' + item.id + '"]');
+       let cardDiv = orderDiv.querySelector('.card__btn');
+       let excBtn = cardDiv?.querySelector('.exchange__btn');
+        if (excBtn) {
+          excBtn.style.display = 'none';
+        }
+    } 
+  });
+}
+
+// ---------- FILTER OTHER OPTIONS ----------
+{% comment %} function hideOtherOption() {
+  const selectFields = document.querySelectorAll(".select__field");
+
+  selectFields.forEach((item) => {
+    const label = item?.querySelector("label div")?.textContent?.trim();
+    if (label === "Reason") {
+      const selectElement = item.querySelector("select");
+      if (!selectElement) return;
+
+      const currentUrl = new URL(window.location.href);
+      const isWarranty = currentUrl.searchParams.get("warranty") === "true";
+
+      const options = selectElement.querySelectorAll("option");
+
+      options.forEach((option) => {
+        if (isWarranty) {
+          if (option.textContent.trim() !== "Warranty Claim") {
+            option.style.display = "none";
+          }
+        } else {
+          if (option.textContent.trim() === "Warranty Claim") {
+            option.style.display = "none";
+          }
+        }
+      });
+      selectElement.selectedIndex = 0;
+    }
+  });
+}
+
+function nextButtonClickHandler(e) {
+  if (e.target.classList.contains("next__btn")) hideOtherOption();
+}
+
+function backButtonClickHandler(e) {
+  if (e.target.classList.contains("back__btn")) hideOtherOption();
+} {% endcomment %}
+
+console.log("Hey there")
+// ---------- EVENT LISTENERS ----------
+if (window.location.pathname.includes("return_prime")) {
+  document.addEventListener("returnprime_orderlist_page", (e) => {
+    orderDetail = e.detail;
+    getWarrantyButton();
+  });
+
+}
+document.addEventListener("click", (e) => {
+  if (
+    e.target.closest(".title__wrapper") ||
+    e.target.tagName === "svg" ||
+    e.target.tagName === "path"
+  ) {
+    setTimeout(() => getWarrantyButton(), 50);
+  }
+});
+console.log('Return prime warrenty')
+</script>
+{% endif %} 

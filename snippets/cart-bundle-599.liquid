@@ -1,0 +1,187 @@
+{%- comment -%}
+  3-for-599 bundle pieces for the cart drawer (snippets/cart-drawer.liquid).
+
+  The Shopify code behind the offer is a ₹0 placeholder; GoKwik applies the
+  real ₹599 at checkout. Left alone, the drawer showed full prices plus a
+  "3in599 (₹0)" tag on every line, which reads like the offer failed. These
+  parts let the drawer show the bundle the way checkout will charge it.
+
+    part: 'head'   card heading above the grouped bundle lines
+    part: 'foot'   bundle price + saving under them ('full' mode only)
+    part: 'nudge'  "add N more" strip with quick-add products; hidden until the
+                   script confirms the offer code is on the cart (with too few
+                   items the code is not applicable, and Liquid can't see it)
+    part: 'assets' styles + script, rendered once outside the re-rendered area
+{%- endcomment -%}
+{%- case part -%}
+
+{%- when 'head' -%}
+  <li class="cb599" aria-label="{{ box }} for {{ price | money_without_trailing_zeros }} bundle">
+    <span class="cb599__tick" aria-hidden="true">
+      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l5 5L20 7"/></svg>
+    </span>
+    <div>
+      <p class="cb599__title">Your {{ box }} for {{ price | money_without_trailing_zeros }} bundle</p>
+      {%- if mode == 'full' -%}
+        <p class="cb599__sub">Unlocked — the bundle price is applied at checkout</p>
+      {%- else -%}
+        <p class="cb599__sub">{{ price | money_without_trailing_zeros }} covers {{ box }} of these items. Your final price is shown at checkout.</p>
+      {%- endif -%}
+    </div>
+  </li>
+
+{%- when 'foot' -%}
+  <li class="cb599-foot">
+    <span>Bundle price</span>
+    <span class="cb599-foot__price">
+      {%- if saving > 0 -%}<s>{{ sum | money_without_trailing_zeros }}</s> {% endif -%}
+      <strong>{{ price | money_without_trailing_zeros }}</strong>
+    </span>
+    {%- if saving > 0 -%}
+      <span class="cb599-foot__save">You save {{ saving | money_without_trailing_zeros }}</span>
+    {%- endif -%}
+  </li>
+
+{%- when 'nudge' -%}
+  {%- liquid
+    assign need = box | minus: units
+    assign in_cart = ','
+    for line in cart.items
+      assign in_cart = in_cart | append: line.variant_id | append: ','
+    endfor
+    assign shown = 0
+  -%}
+  <div class="cb599-nudge" data-cb599-nudge data-code="{{ code | escape }}" hidden>
+    <p class="cb599-nudge__title">
+      Add {{ need }} more to get all {{ box }} for {{ price | money_without_trailing_zeros }}
+    </p>
+    <div class="cb599-nudge__rail">
+      {%- for product in coll.products -%}
+        {%- liquid
+          assign v = product.selected_or_first_available_variant
+          assign token = ',' | append: v.id | append: ','
+          if v == blank or v.available == false or v.price <= 0 or in_cart contains token
+            continue
+          endif
+          assign shown = shown | plus: 1
+          if shown > 8
+            break
+          endif
+        -%}
+        <div class="cb599-nudge__card">
+          <img src="{{ product.featured_image | image_url: width: 160 }}" alt="{{ product.title | escape }}" width="160" height="160" loading="lazy">
+          <p class="cb599-nudge__name">{{ product.title }}</p>
+          <p class="cb599-nudge__price">{{ v.price | money_without_trailing_zeros }}</p>
+          <button type="button" class="cb599-nudge__add" data-cb599-add="{{ v.id }}">Add</button>
+        </div>
+      {%- endfor -%}
+    </div>
+  </div>
+
+{%- when 'assets' -%}
+  <style>
+    .cb599, .cb599-foot, .cart-drawer__product.is-cb599 { --cb-p: #7A3BEA; --cb-p50: #F6F2FF; --cb-p100: #EDE6FF; --cb-line: #3D1F8F; --cb-bw: 0.25px; }
+    .cb599 {
+      display: flex; align-items: center; gap: 10px; list-style: none;
+      margin: 4px 0 0; padding: 11px 14px; border-radius: 12px 12px 0 0;
+      background: var(--cb-p100); color: #1A1622; border: var(--cb-bw) solid var(--cb-line); border-bottom: 0;
+    }
+    .cb599 p { margin: 0; line-height: 1.3; }
+    .cb599__tick { flex: none; width: 22px; height: 22px; border-radius: 50%; background: var(--cb-p); color: #fff; display: inline-flex; align-items: center; justify-content: center; }
+    .cb599__title { font-weight: 700; font-size: 14px; color: #6A2CD1; }
+    .cb599__sub { font-size: 12px; color: #4A4458; }
+    .cart-drawer__product.is-cb599 { background: #FDFCFF; border-left: var(--cb-bw) solid var(--cb-line); border-right: var(--cb-bw) solid var(--cb-line); padding-left: 12px; padding-right: 12px; }
+    .cb599-inbundle { display: inline-block; margin-top: 4px; padding: 2px 8px; border-radius: 999px; background: var(--cb-p100); color: #6A2CD1; font-size: 11px; font-weight: 700; }
+    .cb599-foot {
+      display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 6px 10px; list-style: none;
+      margin: 0 0 12px; padding: 10px 14px; border-radius: 0 0 12px 12px;
+      background: var(--cb-p50); border: var(--cb-bw) solid var(--cb-line); border-top: 1px dashed #D9C9FF;
+      font-size: 14px; color: #1A1622;
+    }
+    .cb599-foot__price s { color: #8A8496; margin-right: 4px; }
+    .cb599-foot__price strong { font-size: 17px; color: var(--cb-p); }
+    .cb599-foot__save { flex-basis: 100%; font-size: 12px; font-weight: 600; color: #157A4A; }
+    .cb599-was { font-size: .8em; font-weight: 400; color: #8A8496; margin-right: 4px; }
+    .cb599-note { margin: -12px 0 12px; font-size: 12px; font-weight: 500; color: #7A3BEA; text-align: right; }
+
+    .cb599-nudge { margin: 4px 0 12px; padding: 12px; border-radius: 12px; background: #F6F2FF; border: 0.25px solid #3D1F8F; }
+    .cb599-nudge[hidden] { display: none; }
+    .cb599-nudge__title { margin: 0 0 10px; font-weight: 700; font-size: 14px; color: #6A2CD1; }
+    .cb599-nudge__rail { display: flex; gap: 8px; overflow-x: auto; scrollbar-width: none; padding-bottom: 2px; }
+    .cb599-nudge__rail::-webkit-scrollbar { display: none; }
+    .cb599-nudge__card { flex: 0 0 104px; display: flex; flex-direction: column; padding: 8px; border-radius: 10px; background: #fff; border: 1px solid #EDE6FF; }
+    .cb599-nudge__card img { width: 100%; height: auto; aspect-ratio: 1; object-fit: contain; }
+    .cb599-nudge__name { margin: 6px 0 0; font-size: 11px; line-height: 1.25; font-weight: 600; color: #1A1622; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+    .cb599-nudge__price { margin: 4px 0 0; font-size: 12px; font-weight: 700; color: #1A1622; }
+    .cb599-nudge__add { margin-top: auto; padding: 6px 0 0; border: 0; background: none; color: #7A3BEA; font: inherit; font-size: 12px; font-weight: 700; cursor: pointer; text-align: left; }
+    .cb599-nudge__add[disabled] { color: #8A8496; cursor: default; }
+  </style>
+  <script>
+  (function () {
+    if (window.__cb599) return;
+    window.__cb599 = true;
+
+    // Show the "add N more" strip only when the offer code is actually on the
+    // cart. With too few items Shopify marks it not applicable and Liquid drops
+    // it, but /cart.js still lists it.
+    function check() {
+      var nudge = document.querySelector('[data-cb599-nudge]');
+      if (!nudge) return;
+      var code = (nudge.dataset.code || '').toLowerCase();
+      fetch('/cart.js', { headers: { Accept: 'application/json' } })
+        .then(function (r) { return r.json(); })
+        .then(function (c) {
+          var on = (c.discount_codes || []).some(function (d) { return (d.code || '').toLowerCase() === code; });
+          var el = document.querySelector('[data-cb599-nudge]');
+          if (el) el.hidden = !on;
+        })
+        .catch(function () {});
+    }
+
+    // Same refresh the Deal of the Day rail uses: the drawer's lines and totals
+    // are Liquid, so re-render it from the server after an add.
+    function reloadDrawer() {
+      return fetch('/?sections=cart-drawer', { headers: { Accept: 'application/json' } })
+        .then(function (r) { return r.json(); })
+        .then(function (json) {
+          var doc = new DOMParser().parseFromString(json['cart-drawer'] || '', 'text/html');
+          var fresh = doc.querySelector('.js-cart-drawer-wrapper');
+          var live = document.querySelector('.cart__drawer .js-cart-drawer-wrapper');
+          if (fresh && live) live.innerHTML = fresh.innerHTML;
+        })
+        .catch(function () {});
+    }
+
+    document.addEventListener('click', function (e) {
+      var btn = e.target.closest('[data-cb599-add]');
+      if (!btn || btn.disabled) return;
+      btn.disabled = true;
+      btn.textContent = 'Adding…';
+      fetch('/cart/add.js', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
+        body: JSON.stringify({ items: [{ id: Number(btn.dataset.cb599Add), quantity: 1 }] })
+      })
+        .then(function (r) { if (!r.ok) throw new Error('add failed'); return r.json(); })
+        .then(function () {
+          document.documentElement.dispatchEvent(new CustomEvent('cart:update', { bubbles: true }));
+          return reloadDrawer();
+        })
+        .then(check)
+        .catch(function () { btn.disabled = false; btn.textContent = 'Add'; });
+    });
+
+    document.addEventListener('cart:update', function () { setTimeout(check, 600); });
+    var drawer = document.querySelector('.cart__drawer');
+    if (drawer && 'MutationObserver' in window) {
+      var pending = false;
+      new MutationObserver(function () {
+        if (pending) return;
+        pending = true;
+        setTimeout(function () { pending = false; check(); }, 150);
+      }).observe(drawer, { childList: true, subtree: true });
+    }
+    check();
+  })();
+  </script>
+{%- endcase -%}

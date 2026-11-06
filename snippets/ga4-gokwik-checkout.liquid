@@ -1,0 +1,363 @@
+{%- comment -%}
+  GA4 GoKwik checkout bridge
+  ──────────────────────────
+  GoKwik checkout runs in a popup iframe (#gokwik-iframe). This snippet turns
+  GoKwik's own signals into the schema's checkout events:
+
+    begin_checkout_ce     when the GoKwik popup opens (cart Checkout or Buy Now)
+    add_shipping_info_ce  for each delivery address used: the default one,
+                          one picked from the saved list, a newly added one --
+                          again every time the shopper changes the address
+    add_payment_info_ce   for each payment method selected (UPI, COD, card,
+                          netbanking, wallet, pay later, ...) -- again every
+                          time the shopper switches method
+    purchase_ce           when GoKwik reports the order as placed
+
+  Same structure as every other ecommerce event: { ecommerce: null } reset,
+  page_type / platform / user_id_event / user_status, and items built by
+  assets/ga4-datalayer.js (SKU item_id, item_category..5, item_list_id /
+  item_list_name carried from view_item_list, item_variant, price, discount,
+  coupon, index, quantity).
+
+  Where the signals come from (verified against GoKwik's gokwik.js /
+  merchant.integration.js, Nov 2026):
+    1. Opening the popup: gokwikSdk.initCheckout() posts
+       { type: "merchantInfo", mid, ... } to this window.
+    2. Checkout steps: the iframe posts { analyticsName, eventName, data } once
+       per analytics integration enabled in the GoKwik dashboard, e.g.
+       analyticsName "datalayer" / "gaNew" -> eventName "add_shipping_info";
+       "shopifyAnalytics" -> "addressAdded", which gokwik.js also re-posts as
+       { type: "gokwik_events", data: { eventname: "Address_Added_GK", ... } }.
+       `data` carries GoKwik's cart, shippingMethod, evt.paymentMethod, coupon.
+    3. Closing the popup: gokwikSdk.emit("modal_closed").
+  If none of GoKwik's analytics integrations is enabled, step messages are
+  not sent at all -- keep the GA4 integration on in the GoKwik dashboard.
+
+  GA4 FIX (GoKwik checkout, 11-2026):
+  - begin_checkout_ce never fired: GoKwik's click handler stops the click on
+    its Checkout / Buy Now buttons before any GA4 listener sees it.
+  - shipping_tier was always "Standard" and payment_type always "GoKwik": the
+    old code read shipping_method / payment_method, GoKwik sends
+    shippingMethod / evt.paymentMethod.
+  - items came from the page's cart even when GoKwik reported its own cart.
+  - messages from any origin were accepted.
+  Client review 06-11-2026:
+  - add_payment_info_ce fired only for UPI: GoKwik reports "upi" by itself when
+    the payment page opens, and the once-per-checkout rule then blocked every
+    other method. Now one event per distinct method.
+  - add_shipping_info_ce did not fire again when the address was changed.
+    Now one event per distinct address.
+
+  purchase_ce: sent once per order (order name remembered in localStorage
+  "perfora_ga4_gk_orders"); snippets/ga4-checkout.liquid on the thank-you
+  page skips orders already sent from here. To switch it off, set
+  window.PerforaGA4.gokwikPurchase = false.
+
+  GoKwik's own dataLayer integration may also push its standard-named events
+  (begin_checkout, add_shipping_info, add_payment_info, purchase,
+  gokwik_checkout_initiated). GTM should only map the _ce events to GA4 tags.
+
+  Include once in layout/theme.liquid after {% render 'ga4-datalayer' %}.
+  Requires assets/ga4-datalayer.js (PerforaGA4.itemsFromCartLines).
+{%- endcomment -%}
+
+<script>
+(function () {
+  'use strict';
+  if (window.__perforaGA4GKBridge) return;
+  window.__perforaGA4GKBridge = true;
+
+  var GK_ORIGIN = /^https:\/\/([a-z0-9-]+\.)*gokwik\.(co|io|in)$/i;
+
+  // GoKwik event names per checkout step (lower-cased). Each GoKwik analytics
+  // integration has its own vocabulary; older guessed names kept as aliases.
+  var STEPS = {
+    begin: ['begin_checkout', 'gokwik_checkout_initiated', 'checkoutstarted', 'started_checkout_gk', 'initiatecheckout', 'modal_opened'],
+    shipping: ['add_shipping_info', 'addressadded', 'address_added_gk', 'address_selected_gk', 'address_complete_gk',
+      'address_filled', 'shipping_info_added', 'address_step_completed'],
+    payment: ['add_payment_info', 'paymentmethod', 'payment_method_selected_gk', 'payment_method_selected', 'payment_info_added'],
+    purchase: ['purchase', 'orderplaced', 'order_placed_gk'],
+    close: ['modal_closed', 'modal_close_hydrogen', 'close_sc']
+  };
+
+  function stepOf(name) {
+    var n = String(name || '').toLowerCase().trim();
+    for (var s in STEPS) {
+      if (STEPS[s].indexOf(n) !== -1) return s;
+    }
+    return null;
+  }
+
+  // begin_checkout_ce: once per checkout attempt.
+  // add_shipping_info_ce / add_payment_info_ce: once per *distinct* address /
+  // payment method, so changing the address or switching UPI -> COD -> Card
+  // reports again (client review 06-11-2026). GoKwik reports one action
+  // through every enabled integration (datalayer, gaNew, shopifyAnalytics)
+  // within milliseconds -- those copies are dropped by the 1.5s window.
+  var DUP_WINDOW_MS = 1500;
+  var session = {};
+  function resetSession() { session = { begin: false, last: {} }; }
+  resetSession();
+
+  function isRepeat(step, key) {
+    var now = Date.now();
+    var prev = session.last[step];
+    if (!key) key = 'unknown-' + now; // no detail in the message: rely on the window only
+    if (prev && (now - prev.at < DUP_WINDOW_MS || prev.key === key)) return true;
+    session.last[step] = { key: key, at: now };
+    return false;
+  }
+
+  // Identity of the delivery address in a GoKwik message. For "addressAdded"
+  // the new address is in evt.userAddress (userAddress can still be the old one).
+  function addressKey(d) {
+    var a = (d.evt && d.evt.userAddress) || d.userAddress || {};
+    return [a.id, a.address, a.address1, a.address2, a.pincode || a.zip, a.city, a.firstname || a.first_name || a.name]
+      .filter(function (v) { return v != null && v !== ''; })
+      .join('|').toLowerCase();
+  }
+
+  function api() { return window.PerforaGA4 || {}; }
+
+  function real(v) {
+    if (v == null) return '';
+    var s = String(v).trim();
+    return (s === '' || s.toUpperCase() === 'NA' || s === 'undefined' || s === 'null') ? '' : s;
+  }
+
+  function money(n) { var v = Number(n); return isNaN(v) ? 0 : Math.round(v * 100) / 100; }
+
+  function platform() {
+    return window.matchMedia('(max-width: 768px)').matches ? 'm-web' : 'd-web';
+  }
+
+  function commonParams() {
+    var cfg = api();
+    var params = {
+      page_type: cfg.page_type || 'other_page',
+      platform: platform(),
+      user_status: cfg.user_status || 'guest'
+    };
+    params.user_id_event = (cfg.user_status === 'logged_in' && cfg.user_id_event != null) ? String(cfg.user_id_event) : undefined;
+    return params;
+  }
+
+  function pushGa4(eventName, ecommerce, overrides) {
+    window.dataLayer = window.dataLayer || [];
+    window.dataLayer.push({ ecommerce: null });
+    var payload = Object.assign({ event: eventName }, commonParams(), overrides || {}, { ecommerce: ecommerce });
+    window.dataLayer.push(payload);
+    if (api().debug) console.log('[GA4-GK]', eventName, payload);
+  }
+
+  function currency() { return api().currency || 'INR'; }
+
+  function itemsValue(items) {
+    return money((items || []).reduce(function (s, it) { return s + money(it.price) * (it.quantity || 1); }, 0));
+  }
+
+  // ── reading GoKwik's payload ────────────────────────────────────────────
+  function couponFrom(d) {
+    var c = d && ((d.commonAnalyticsData && d.commonAnalyticsData.coupon) || d['Coupon Code'] || d.coupon || d.discountCode || d.discount_code);
+    if (Array.isArray(c)) c = c.join(', ');
+    var fromCart = typeof api().currentCoupon === 'function' ? api().currentCoupon() : '';
+    return real(c) || real(fromCart) || 'NA';
+  }
+
+  function shippingTier(d) {
+    return real(d.shippingMethod) || real(d['Shipping Method']) || real(d.shipping_tier) || real(d.shipping_method) ||
+      real(d.ecommerce && d.ecommerce.shipping_tier) || 'Standard';
+  }
+
+  // GoKwik values: upi, cod, CC/DC (cards), netbanking, wallet names,
+  // bnpl-gk, snapmint, simplpayin3, ... -- passed through as sent.
+  function paymentType(d) {
+    return real(d.evt && d.evt.paymentMethod) || real(d.paymentMethod) || real(d['Payment method']) ||
+      real(d['Payment Method']) || real(d.payment_type) || real(d.payment_method) ||
+      real(d.ecommerce && d.ecommerce.payment_type) || 'NA';
+  }
+
+  function cartLines(d) {
+    var c = d && d.cart;
+    if (typeof c === 'string') { try { c = JSON.parse(c); } catch (e) { c = null; } }
+    return c && Array.isArray(c.items) && c.items.length ? c.items : null;
+  }
+
+  // Schema items: GoKwik's cart when it sent one, else the live cart.
+  function itemsFor(d) {
+    var a = api();
+    var lines = cartLines(d);
+    if (lines && typeof a.itemsFromCartLines === 'function') return a.itemsFromCartLines(lines);
+    if (typeof a.freshCartItems === 'function') return a.freshCartItems();
+    var items = ((a.cart && a.cart.items) || []).map(function (it) {
+      var copy = Object.assign({}, it);
+      delete copy.product_id; delete copy.variant_id; delete copy.handle;
+      delete copy.filter_applied; delete copy.sort_applied;
+      return copy;
+    });
+    return Promise.resolve(items);
+  }
+
+  // ── steps ───────────────────────────────────────────────────────────────
+  var lastOpenAt = 0;
+  // isOpen: the popup itself was opened (merchantInfo message) -- always a new
+  // checkout attempt, even if the "closed" signal was missed.
+  function onBegin(d, isOpen) {
+    if (isOpen) {
+      if (Date.now() - lastOpenAt < 5000) return; // double click / re-init
+      lastOpenAt = Date.now();
+      resetSession();
+    }
+    if (session.begin) return;
+    session.begin = true;
+    var a = api();
+    // A non-GoKwik checkout button (ga4-datalayer.js) already sent it.
+    if (a._beginCheckoutAt && Date.now() - a._beginCheckoutAt < 15000) return;
+    itemsFor(d).then(function (items) {
+      if (!items || !items.length) return;
+      pushGa4('begin_checkout_ce', {
+        currency: currency(),
+        value: itemsValue(items),
+        coupon: couponFrom(d),
+        items: items
+      });
+    });
+  }
+
+  // GoKwik sends add_shipping_info for the default address on load, for an
+  // address picked from the saved list and for a newly added address.
+  function onShipping(d) {
+    if (isRepeat('shipping', addressKey(d))) return;
+    itemsFor(d).then(function (items) {
+      if (!items || !items.length) return;
+      pushGa4('add_shipping_info_ce', {
+        currency: currency(),
+        value: itemsValue(items),
+        coupon: couponFrom(d),
+        shipping_tier: shippingTier(d),
+        items: items
+      });
+    });
+  }
+
+  // GoKwik sends add_payment_info for every method the shopper picks -- and
+  // once with "upi" by itself when the payment page opens (UPI is shown by
+  // default). The old once-per-checkout rule let that automatic UPI event
+  // block every later choice, so only UPI was ever reported.
+  function onPayment(d) {
+    var type = paymentType(d);
+    if (isRepeat('payment', type === 'NA' ? '' : type.toLowerCase())) return;
+    itemsFor(d).then(function (items) {
+      if (!items || !items.length) return;
+      pushGa4('add_payment_info_ce', {
+        currency: currency(),
+        value: itemsValue(items),
+        coupon: couponFrom(d),
+        payment_type: paymentType(d),
+        items: items
+      });
+    });
+  }
+
+  // Shared with snippets/ga4-checkout.liquid: keys are order names without
+  // "#", lower-cased ("#PF1234" -> "pf1234").
+  var SENT_ORDERS_KEY = 'perfora_ga4_gk_orders';
+  function orderKey(name) { return String(name || '').replace(/^#/, '').trim().toLowerCase(); }
+
+  function onPurchase(d) {
+    if (api().gokwikPurchase === false) return; // switched off, see header
+    var txn = real(d.orderName) || real(d['Order Name']) || real(d.order_name) || real(d.moid) || real(d.order_id) || real(d.orderId);
+    if (!txn) return;
+    var sent = {};
+    try { sent = JSON.parse(localStorage.getItem(SENT_ORDERS_KEY) || '{}'); } catch (e) {}
+    if (sent[orderKey(txn)]) return;
+    sent[orderKey(txn)] = Date.now();
+    try { localStorage.setItem(SENT_ORDERS_KEY, JSON.stringify(sent)); } catch (e) {}
+    var pay = paymentType(d).toLowerCase();
+    var shipping = money(d.shippingPrice || 0) +
+      ((pay === 'cod' || pay.indexOf('ppcod') !== -1) ? money(d.commonAnalyticsData && d.commonAnalyticsData.codCharges) : 0);
+    itemsFor(d).then(function (items) {
+      pushGa4('purchase_ce', {
+        transaction_id: txn,
+        value: itemsValue(items),
+        tax: money(d.tax || 0),
+        shipping: money(shipping),
+        currency: currency(),
+        coupon: couponFrom(d),
+        items: items
+      }, { page_type: 'thank_you_page' });
+    });
+    resetSession();
+  }
+
+  function handle(name, data) {
+    var step = stepOf(name);
+    if (!step) return;
+    data = data || {};
+    if (step === 'begin') onBegin(data);
+    else if (step === 'shipping') onShipping(data);
+    else if (step === 'payment') onPayment(data);
+    else if (step === 'purchase') onPurchase(data);
+    else if (step === 'close') resetSession();
+  }
+
+  // ── listeners ───────────────────────────────────────────────────────────
+  window.addEventListener('message', function (e) {
+    try {
+      var d = e.data;
+      if (typeof d === 'string') { try { d = JSON.parse(d); } catch (x) { return; } }
+      if (!d || typeof d !== 'object') return;
+      var sameOrigin = e.origin === window.location.origin;
+      var fromGoKwik = GK_ORIGIN.test(e.origin || '');
+      if (!sameOrigin && !fromGoKwik) return;
+
+      if (sameOrigin) {
+        // 1. gokwikSdk.initCheckout(merchantInfo) -> popup opening
+        if (d.type === 'merchantInfo' && d.mid) { onBegin({}, true); return; }
+        // 2. gokwik.js re-post (Shopify analytics integration)
+        if (d.type === 'gokwik_events' && d.data) { handle(d.data.eventname, d.data); return; }
+        return;
+      }
+
+      // 3. analytics message from the GoKwik checkout iframe
+      if (d.analyticsName && d.eventName) { handle(d.eventName, d.data); return; }
+      if (d.type === 'appCallback' && d.response && d.response.name) { handle(d.response.name, d.response); return; }
+      // 4. older / generic shapes
+      handle(d.event || d.eventName || d.name, d.data || d.payload);
+    } catch (err) {}
+  }, false);
+
+  // GoKwik custom DOM event (older SDK)
+  document.addEventListener('gokwikEventOccurred', function (e) {
+    try {
+      var detail = e.detail || {};
+      handle(detail.event || detail.eventName, detail.data || detail.payload);
+    } catch (err) {}
+  }, false);
+
+  // Popup closed -> the next open is a new checkout attempt.
+  function onClose() { resetSession(); }
+  function hookSdk() {
+    var sdk = window.gokwikSdk;
+    if (!sdk || typeof sdk.on !== 'function') return false;
+    var list = (sdk.events && sdk.events.modal_closed) || [];
+    if (list.indexOf(onClose) === -1) sdk.on('modal_closed', onClose);
+    return true;
+  }
+  window.addEventListener('gokwikLoaded', hookSdk);
+  var hookTries = 0;
+  var hookTimer = setInterval(function () {
+    hookTries++;
+    if ((hookSdk() && hookTries > 3) || hookTries > 40) clearInterval(hookTimer);
+  }, 1500);
+
+  // Manual triggers for GTM / QA testing, e.g.
+  //   __perforaGA4GK.firePayment({ evt: { paymentMethod: 'upi' } })
+  window.__perforaGA4GK = {
+    fireBegin: function (d) { onBegin(d || {}); },
+    fireShipping: function (d) { onShipping(typeof d === 'string' ? { shippingMethod: d } : (d || {})); },
+    firePayment: function (d) { onPayment(typeof d === 'string' ? { paymentMethod: d } : (d || {})); },
+    reset: resetSession
+  };
+})();
+</script>

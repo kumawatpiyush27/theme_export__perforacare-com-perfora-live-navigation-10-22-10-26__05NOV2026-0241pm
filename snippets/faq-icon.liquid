@@ -1,0 +1,48 @@
+{%- comment -%}
+  Resolves a FAQ category icon. Uses the one stored against the category when
+  there is one, otherwise matches the category name against the theme's icon set.
+
+    {% render 'faq-icon', name: 'Water Flosser', given: scope.icon_1 %}
+{%- endcomment -%}
+{%- liquid
+  assign chosen = given | append: '' | strip
+  if chosen == '&nbsp' or chosen contains 'nbsp'
+    assign chosen = ''
+  endif
+
+  if chosen == blank
+    assign cdn = 'https://cdn.shopify.com/s/files/1/0587/1036/0271/t/8/assets/'
+    assign probe = name | downcase
+
+    if probe contains 'personali'
+      assign chosen = cdn | append: 'pencil-and-ruler163281339004431.png'
+    elsif probe contains 'how to use' or probe contains 'usage' or probe contains 'routine' or probe contains 'safety' or probe contains 'result'
+      assign chosen = cdn | append: 'instruction169116625126087.png'
+    elsif probe contains 'ingredient'
+      assign chosen = cdn | append: 'Safety_and_sensitivity1770705581483310.png'
+    elsif probe contains 'warranty' or probe contains 'return' or probe contains 'refund' or probe contains 'shipping' or probe contains 'delivery' or probe contains 'order' or probe contains 'cancellation'
+      assign chosen = cdn | append: 'info1733730224618155.webp'
+    elsif probe contains 'whitening' or probe contains 'serum' or probe contains 'colour'
+      assign chosen = cdn | append: 'skincare169116612559284.png'
+    elsif probe contains 'toothpaste'
+      assign chosen = cdn | append: 'toothpaste164256953158625.png'
+    elsif probe contains 'toothbrush' or probe contains 'brush'
+      assign chosen = cdn | append: 'toothbrush164257273169026.png'
+    elsif probe contains 'mouthwash' or probe contains 'rinse'
+      assign chosen = cdn | append: 'mouthwash-(1)163539905994230.png'
+    elsif probe contains 'spray' or probe contains 'breath'
+      assign chosen = cdn | append: 'mouthwash-(2)163540104355432.png'
+    elsif probe contains 'floss'
+      assign chosen = cdn | append: 'clean1733730211188154.webp'
+    elsif probe contains 'gum' or probe contains 'chewing' or probe contains 'lemon' or probe contains 'watermelon'
+      assign chosen = cdn | append: 'lemon-(2)163540210802058.png'
+    elsif probe contains 'tongue' or probe contains 'feature' or probe contains 'technolog'
+      assign chosen = cdn | append: 'Final-Icon-Set_Mouth-Wash-copy-5163056651914027.png'
+    elsif probe contains 'inside' or probe contains 'about' or probe contains 'basic' or probe contains 'combo' or probe contains 'brand' or probe contains 'product'
+      assign chosen = cdn | append: 'Product_Description___Key_Benefits__1_1770705300425194.png'
+    else
+      assign chosen = cdn | append: 'guide163540116994157.png'
+    endif
+  endif
+-%}
+{{- chosen -}}

@@ -1,0 +1,165 @@
+{%- comment -%}
+  Purchase tracking for thank-you / order status page.
+  Paste contents into: Settings → Checkout → Order status page → Additional scripts
+  (or use Shopify Custom Pixel). Theme cannot fire purchase by itself.
+{%- endcomment -%}
+
+{% if first_time_accessed %}
+<script>
+  window.dataLayer = window.dataLayer || [];
+  (function () {
+    {%- comment -%}
+      GoKwik orders: purchase_ce is now sent from the GoKwik popup by
+      snippets/ga4-gokwik-checkout.liquid, which remembers each order name in
+      localStorage "perfora_ga4_gk_orders" (keys without "#", lower-cased).
+      Skip orders already sent there so a purchase is never counted twice.
+    {%- endcomment %}
+    try {
+      var gkSent = JSON.parse(localStorage.getItem('perfora_ga4_gk_orders') || '{}');
+      var gkKey = String({{ checkout.order_name | default: checkout.name | json }} || '').replace(/^#/, '').trim().toLowerCase();
+      if (gkKey && gkSent[gkKey]) return;
+    } catch (e) {}
+    function platform() {
+      return window.matchMedia('(max-width: 768px)').matches ? 'm-web' : 'd-web';
+    }
+    var userId = {% if customer %}{{ customer.id | json }}{% else %}undefined{% endif %};
+    var userStatus = {% if customer %}'logged_in'{% else %}'guest'{% endif %};
+    var items = [
+      {% for line_item in checkout.line_items %}
+        {%- comment -%}
+          GA4 FIX (F-17):
+          - item_category2/3/4/5 now read the same product metafields as
+            snippets/ga4-item.liquid, instead of being hardcoded "NA".
+          - item_list_id / item_list_name now read the hidden line item
+            properties (_ga4_list_id / _ga4_list_name) stamped by
+            stampListProps() in assets/ga4-datalayer.js at add-to-cart time --
+            the only way this order-status page can know which list the
+            product was originally viewed in.
+          - item_variant normalizes "Default Title" / blank to "NA", matching
+            every other event in the funnel.
+          - item_id is forced to a string.
+        {%- endcomment -%}
+        {%- liquid
+          # GA4 FIX (Audit-25-08): mirror the exact category cascade used by
+          # snippets/ga4-item.liquid so purchase reports the same
+          # item_category / 2 / 3 the rest of the funnel reported.
+          #   metafield -> tag "category:X" / "subcategory:X" / "concern:X" -> product.type
+          assign li_tag_cat = ''
+          assign li_tag_sub = ''
+          assign li_tag_con = ''
+          for ga4_tag in line_item.product.tags
+            assign ga4_tag_clean = ga4_tag | strip
+            assign ga4_tag_down = ga4_tag_clean | downcase
+            if ga4_tag_down contains 'subcategory:' or ga4_tag_down contains 'subcat:'
+              assign li_tag_sub = ga4_tag_clean | split: ':' | last | strip
+            elsif ga4_tag_down contains 'concern:'
+              assign li_tag_con = ga4_tag_clean | split: ':' | last | strip
+            elsif ga4_tag_down contains 'category:' or ga4_tag_down contains 'cat:'
+              assign li_tag_cat = ga4_tag_clean | split: ':' | last | strip
+            endif
+          endfor
+          assign li_cat1_val = line_item.product.metafields.custom.item_category.value | default: line_item.product.metafields.custom.item_category
+          if li_cat1_val.first
+            assign li_cat1_val = li_cat1_val | join: ', '
+          endif
+          assign li_cat1 = li_cat1_val | default: li_tag_cat | default: line_item.product.type | default: 'NA' | strip
+          if li_cat1 == blank
+            assign li_cat1 = 'NA'
+          endif
+
+          assign li_cat2_val = line_item.product.metafields.custom.item_category2.value | default: line_item.product.metafields.custom.item_category2
+          if li_cat2_val.first
+            assign li_cat2_val = li_cat2_val | join: ', '
+          endif
+          assign li_cat2 = li_cat2_val | default: li_tag_sub | default: 'NA' | strip
+          if li_cat2 == blank
+            assign li_cat2 = 'NA'
+          endif
+
+          assign li_cat3_val = line_item.product.metafields.custom.item_category3.value | default: line_item.product.metafields.custom.item_category3
+          if li_cat3_val.first
+            assign li_cat3_val = li_cat3_val | join: ', '
+          endif
+          assign li_cat3 = li_cat3_val | default: li_tag_con | default: 'NA' | strip
+          if li_cat3 == blank
+            assign li_cat3 = 'NA'
+          endif
+
+          assign li_cat4_val = line_item.product.metafields.custom.item_category4.value | default: line_item.product.metafields.custom.item_category4
+          if li_cat4_val.first
+            assign li_cat4_val = li_cat4_val | join: ', '
+          endif
+          assign li_cat4 = li_cat4_val | default: 'NA' | strip
+          if li_cat4 == blank
+            assign li_cat4 = 'NA'
+          endif
+
+          assign li_cat5_val = line_item.product.metafields.custom.item_category5.value | default: line_item.product.metafields.custom.item_category5
+          if li_cat5_val.first
+            assign li_cat5_val = li_cat5_val | join: ', '
+          endif
+          assign li_cat5 = li_cat5_val | default: 'NA' | strip
+          if li_cat5 == blank
+            assign li_cat5 = 'NA'
+          endif
+          assign li_variant = line_item.variant.title
+          if li_variant == blank or li_variant == 'Default Title'
+            assign li_variant = 'NA'
+          endif
+          assign li_list_id = line_item.properties['_ga4_list_id'] | default: 'NA'
+          if li_list_id == blank
+            assign li_list_id = 'NA'
+          endif
+          assign li_list_name = line_item.properties['_ga4_list_name'] | default: 'NA'
+          if li_list_name == blank
+            assign li_list_name = 'NA'
+          endif
+        -%}
+      {
+        item_id: {{ line_item.sku | default: line_item.variant_id | append: '' | json }},
+        item_name: {{ line_item.product.title | json }},
+        affiliation: {{ shop.name | json }},
+        coupon: {{ checkout.discount_applications.first.title | default: 'NA' | json }},
+        {%- comment -%}
+          GA4 FIX: line_level_total_discount is the discount for the WHOLE line,
+          but price is per unit -- so a qty-2 line reported double the per-unit
+          discount every other event in the funnel reports. Divide by quantity to
+          match snippets/ga4-item.liquid.
+        {%- endcomment -%}
+        discount: {{ line_item.line_level_total_discount | divided_by: line_item.quantity | divided_by: 100.0 }},
+        item_brand: {{ line_item.vendor | default: shop.name | json }},
+        item_category: {{ li_cat1 | json }},
+        item_category2: {{ li_cat2 | json }},
+        item_category3: {{ li_cat3 | json }},
+        item_category4: {{ li_cat4 | json }},
+        item_category5: {{ li_cat5 | json }},
+        item_list_id: {{ li_list_id | append: '' | json }},
+        item_list_name: {{ li_list_name | json }},
+        item_variant: {{ li_variant | json }},
+        price: {{ line_item.final_price | divided_by: 100.0 }},
+        index: {{ forloop.index0 }},
+        quantity: {{ line_item.quantity }}
+      }{% unless forloop.last %},{% endunless %}
+      {% endfor %}
+    ];
+
+    dataLayer.push({ ecommerce: null });
+    dataLayer.push({
+      event: 'purchase_ce',
+      page_type: 'thank_you_page',
+      platform: platform(),
+      user_id_event: userId,
+      user_status: userStatus,
+      ecommerce: {
+        transaction_id: {{ checkout.order_id | default: checkout.order_number | append: '' | json }},
+        value: {{ checkout.total_price | divided_by: 100.0 }},
+        tax: {{ checkout.tax_price | divided_by: 100.0 }},
+        shipping: {{ checkout.shipping_price | divided_by: 100.0 }},
+        currency: {{ checkout.currency | json }},
+        coupon: {{ checkout.discount_applications.first.title | default: 'NA' | json }},
+        items: items
+      }
+    });
+  })();
+</script>
+{% endif %}

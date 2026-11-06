@@ -1,0 +1,52 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+  "sections": {
+    "breadcrumb": {
+      "type": "breadcrumb",
+      "settings": {
+        "color_scheme": ""
+      }
+    },
+    "custom_html_9wDEbg": {
+      "type": "custom-html",
+      "name": "t:general.custom_html",
+      "settings": {
+        "section_css_class": "Type your own CSS class",
+        "color_scheme": "scheme-0a938294-4f8a-4c4e-973d-a1bcb5f0bae0",
+        "subheading": "Delivery info",
+        "heading": "",
+        "description": "",
+        "html_code": "",
+        "remove_padding_top": false,
+        "remove_padding_bottom": true,
+        "badge_text": "",
+        "badge_color": "color-accent-1",
+        "badge_position": "p-badge--bottom-right",
+        "badge_shape": "badge--star"
+      }
+    },
+    "main": {
+      "type": "main-page",
+      "settings": {
+        "section_css_class": "shipping-page",
+        "color_scheme": "scheme-0a938294-4f8a-4c4e-973d-a1bcb5f0bae0",
+        "show_page_title": true,
+        "remove_padding_top": true,
+        "remove_padding_bottom": false
+      }
+    }
+  },
+  "order": [
+    "breadcrumb",
+    "custom_html_9wDEbg",
+    "main"
+  ]
+}

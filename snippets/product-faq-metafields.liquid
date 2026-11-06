@@ -1,0 +1,195 @@
+
+
+{% assign visibility = product.metafields.airf.visibility %}
+{% if visibility == "true" %}
+<section class="product-faq section section-faq section text-columns section--default section--bordered text-columns--alignment-center in-view" >
+   <div class="text-block text-columns__intro animation__staggered-children-fade-in text-block--center">
+      {% assign heading = product.metafields.airf.heading %}
+      {% if heading == blank or heading == '&nbsp' %}{% assign heading = 'Frequently Asked Questions' %}{% endif %}
+      <h2 class="text-block__heading type-heading-1 ma0" style="max-width: 50rem;">{{ heading }}</h2>
+   </div>
+   <div class="shopify_explorer__content faq faq--tabs">
+      <div class="faq__flex">
+         {% assign scope = product.metafields.airf %}
+         {% assign faq_questi = scope.faq_questi %}
+         {% if faq_questi and faq_questi != blank %}
+         {% for row in faq_questi.rows %}
+         {% assign category_key = 'category_' | append: forloop.index %}
+         {% assign s_head_key = 's_head_' | append: forloop.index %}
+         {% assign icon_key = 'icon_' | append: forloop.index %}
+         {%- liquid
+           assign row_i = forloop.index
+           assign group_title = scope[category_key] | append: '' | strip
+           if group_title == blank or group_title == '&nbsp'
+             assign qk1 = 'question_1_' | append: row_i
+             assign qk2 = 'question_2_' | append: row_i
+             assign qprobe = scope[qk1] | append: ' ' | append: scope[qk2] | downcase
+             if qprobe contains 'warranty' or qprobe contains 'do not like the product'
+               assign group_title = 'Warranty & Returns'
+             elsif qprobe contains 'sugar-free' or qprobe contains 'safe'
+               assign group_title = 'Safety & Ingredients'
+             elsif qprobe contains 'chewing gum' or qprobe contains 'flavor' or qprobe contains 'flavour'
+               assign group_title = 'About Our Chewing Gum'
+             else
+               assign group_title = 'Other Questions'
+             endif
+           endif
+           assign icon_url = scope[icon_key] | append: '' | strip
+           if icon_url == blank or icon_url == '&nbsp' or icon_url contains 'nbsp'
+             assign tprobe = group_title | downcase
+             if tprobe contains 'personali'
+               assign icon_url = 'https://cdn.shopify.com/s/files/1/0587/1036/0271/t/8/assets/pencil-and-ruler163281339004431.png?v=1632813392'
+             elsif tprobe contains 'how to use' or tprobe contains 'usage' or tprobe contains 'routine' or tprobe contains 'how it' or tprobe contains 'how charcoal'
+               assign icon_url = 'https://cdn.shopify.com/s/files/1/0587/1036/0271/t/8/assets/instruction169116625126087.png?v=1691166253'
+             elsif tprobe contains 'ingredient' or tprobe contains 'safety'
+               assign icon_url = 'https://cdn.shopify.com/s/files/1/0587/1036/0271/t/8/assets/Safety_and_sensitivity1770705581483310.png?v=1770705583'
+             elsif tprobe contains 'warranty' or tprobe contains 'return' or tprobe contains 'refund' or tprobe contains 'shipping' or tprobe contains 'cancellation'
+               assign icon_url = 'https://cdn.shopify.com/s/files/1/0587/1036/0271/t/8/assets/info1733730224618155.webp?v=1733730228'
+             elsif tprobe contains 'whitening' or tprobe contains 'serum' or tprobe contains 'colour'
+               assign icon_url = 'https://cdn.shopify.com/s/files/1/0587/1036/0271/t/8/assets/skincare169116612559284.png?v=1691166127'
+             elsif tprobe contains 'toothpaste'
+               assign icon_url = 'https://cdn.shopify.com/s/files/1/0587/1036/0271/t/8/assets/toothpaste164256953158625.png?v=1642569533'
+             elsif tprobe contains 'toothbrush' or tprobe contains 'brush'
+               assign icon_url = 'https://cdn.shopify.com/s/files/1/0587/1036/0271/t/8/assets/toothbrush164257273169026.png?v=1642572733'
+             elsif tprobe contains 'mouthwash' or tprobe contains 'rinse'
+               assign icon_url = 'https://cdn.shopify.com/s/files/1/0587/1036/0271/t/8/assets/mouthwash-(1)163539905994230.png?v=1635399061'
+             elsif tprobe contains 'spray' or tprobe contains 'breath'
+               assign icon_url = 'https://cdn.shopify.com/s/files/1/0587/1036/0271/t/8/assets/mouthwash-(2)163540104355432.png?v=1635401046'
+             elsif tprobe contains 'floss'
+               assign icon_url = 'https://cdn.shopify.com/s/files/1/0587/1036/0271/t/8/assets/clean1733730211188154.webp?v=1733730215'
+             elsif tprobe contains 'gum' or tprobe contains 'chewing' or tprobe contains 'lemon' or tprobe contains 'watermelon'
+               assign icon_url = 'https://cdn.shopify.com/s/files/1/0587/1036/0271/t/8/assets/lemon-(2)163540210802058.png?v=1635402109'
+             elsif tprobe contains 'tongue' or tprobe contains 'feature' or tprobe contains 'technolog'
+               assign icon_url = 'https://cdn.shopify.com/s/files/1/0587/1036/0271/t/8/assets/Final-Icon-Set_Mouth-Wash-copy-5163056651914027.png?v=1630566521'
+             elsif tprobe contains 'combo' or tprobe contains 'brand' or tprobe contains 'product'
+               assign icon_url = 'https://cdn.shopify.com/s/files/1/0587/1036/0271/t/8/assets/Product_Description___Key_Benefits__1_1770705300425194.png?v=1770705302'
+             else
+               assign icon_url = 'https://cdn.shopify.com/s/files/1/0587/1036/0271/t/8/assets/guide163540116994157.png?v=1635401171'
+             endif
+           endif
+         -%}
+         <div class="main-wraper-faq-section" {% if scope[category_key] contains 'How to Use' %} itemscope itemtype="https://schema.org/HowTo" {% endif %}  >
+            <div class="left-section">
+               <div class="heading-with-image">
+                  <div class="faq__controls-title"  {% if scope[category_key] contains 'How to Use' %} itemprop="name" {% endif %} >{{ group_title }}</div>
+                  <img class="faq-icon-image" src="{{ icon_url }}" alt="{{ group_title | escape }}"/>
+               </div>
+               <div class="faq__controls-description">{{ scope[s_head_key] }}</div>
+            </div>
+            <div class="right-section">
+               {% assign count_index = forloop.index %}
+               {% for i in (1..10) %}    
+               {% assign question_name = 'question_' | append: i %}
+               {% assign ans_name = 'answer_' | append: i %}
+               {% assign question_key = question_name | append : '_' | append : count_index %}
+               {% assign ans_kay = ans_name | append : '_' | append : count_index %}
+               {% if scope[question_key] != blank and scope[question_key] != '&nbsp' and scope[ans_kay] != '&nbsp' %}
+               <div class="toggle-faq-wraper" {% if scope[category_key] contains 'How to Use' %} itemprop="step" itemscope itemtype="https://schema.org/HowToStep" {% endif %}  >
+                  <div class="faqList__item-heading">
+                     <div class="faqList__item-title" {% if scope[category_key] contains 'How to Use' %}  itemprop="name" {% endif %} >{{ scope[question_key] }}</div>
+                     <div class="faqList__item-toggler"></div>
+                  </div>
+                  <div class="faqList__item-heading" {% if scope[category_key] contains 'How to Use' %} itemprop="text" {% endif %} >
+                     {{ scope[ans_kay] }}
+                  </div>
+               </div>
+               {% endif %}
+               {% endfor %}
+
+               {% for i in (10..15) %}    
+               {% assign question_name = 'questf_' | append: i %}
+               {% assign ans_name = 'answf_' | append: i %}
+               {% assign question_key = question_name | append : '_' | append : count_index %}
+               {% assign ans_kay = ans_name | append : '_' | append : count_index %}
+               {% if scope[question_key] != blank and scope[question_key] != '&nbsp' and scope[ans_kay] != '&nbsp' %}
+               <div class="toggle-faq-wraper" {% if scope[category_key] contains 'How to Use' %} itemprop="step" itemscope itemtype="https://schema.org/HowToStep" {% endif %}  >
+                  <div class="faqList__item-heading">
+                     <div class="faqList__item-title" {% if scope[category_key] contains 'How to Use' %}  itemprop="name" {% endif %} >{{ scope[question_key] }}</div>
+                     <div class="faqList__item-toggler"></div>
+                  </div>
+                  <div class="faqList__item-heading" {% if scope[category_key] contains 'How to Use' %} itemprop="text" {% endif %} >
+                     {{ scope[ans_kay] }}
+                  </div>
+               </div>
+               {% endif %}
+               {% endfor %}
+
+
+            </div>
+         </div>
+         {% endfor %}
+         {% endif %}
+      </div>
+   </div>
+</section>
+
+<style>
+ 
+@media (min-width: 64em){
+ 
+
+{% assign a_back = product.metafields.airf.a_back %}
+{% if a_back and a_back != '&nbsp' %}
+.faq--tabs .faq__controls-item.is-active,.faq--tabs .faq__tabs{
+background: {{ a_back }} ;
+}
+/* .faq__controls-item {
+    background: aliceblue;
+} */
+{% endif %}  
+  
+{% assign background = product.metafields.airf.background %}
+{% if background and background != '&nbsp' %}
+.section-faq .faq__controls-item{
+background: {{ background }} ;  
+}  
+{% endif %}
+
+{% assign text_color = product.metafields.airf.text_color %}
+{% if text_color and text_color != '&nbsp' %}
+.faqList--tabs .faqList__item-title{
+  color: {{ text_color }}
+}  
+  .section-faq .faq--tabs .faq__controls-description, .section-faq .faqList__item-contentHolder {
+     color: {{ text_color }};
+  }  
+{% endif %}
+ 
+{% assign h_color = product.metafields.airf.h_color %}
+{% if h_color and h_color != '&nbsp' %}    
+.faq--tabs .faq__controls-title{
+    color: {{ h_color }};
+  } 
+{% endif %}  
+  
+}  
+
+{% assign background = product.metafields.airf.background %}
+{% if background and background != '&nbsp' %}
+.faq__tabs{
+background: {{ background }} ;  
+}  
+{% endif %}
+{% assign icon_color = product.metafields.airf.icon_color %}
+{% if icon_color and icon_color != '&nbsp' %}
+  .faqList__item-toggler:before,.faqList__item-toggler:after{
+  background:{{ icon_color }}  
+}  
+</style>
+{% endif %}
+{% endif %}
+<script>
+  document.addEventListener('DOMContentLoaded', function() {
+  // Select all elements with the class "faqList__item-heading"
+  const faqHeadings = document.querySelectorAll('.faqList__item-heading');
+
+  // Add click event listener to each heading
+  faqHeadings.forEach(function(heading) {
+    heading.addEventListener('click', function() {
+      // Toggle the class "active" on the parent element with the class "toggle-faq-wraper"
+      this.closest('.toggle-faq-wraper').classList.toggle('active');
+    });
+  });
+});
+
+</script>

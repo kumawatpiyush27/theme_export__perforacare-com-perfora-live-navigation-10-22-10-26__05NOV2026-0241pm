@@ -1,0 +1,440 @@
+{% comment %}
+  Perfora - Collection Discovery (multi-collection).
+
+  One section instance on the shared collection template, switched on by handle.
+  Two block types, both scoped to a collection handle:
+    tile   - a sub-category tile (label + kind, optional image or link)
+    filter - one group in the filter drawer (concern / ingredients / price /
+             brush_type / product_type)
+
+  The tile kinds are the icon set. Liquid tags each product with every kind it
+  satisfies; the JS filters on them, so a new collection is config only.
+  Brush Type and Product Type filter on those same kinds (t: tokens).
+
+  Price bands run to 3000+ because the range spans a 111 rupee brush to a
+  3299 rupee flosser. Bands with nothing in them hide themselves per
+  collection, so each page shows only the bands it actually has.
+
+  Styles: assets/pf-discovery.css + assets/pf-tiles.css
+  Behaviour: assets/pf-discovery.js
+{% endcomment %}
+
+{%- liquid
+  assign allowed = section.settings.collection_handles | split: ','
+  assign show = false
+  for h in allowed
+    assign hh = h | strip
+    if hh != blank and collection.handle == hh
+      assign show = true
+    endif
+  endfor
+
+  assign tilecount = 0
+  for b in section.blocks
+    if b.type == 'tile' and b.settings.collection == collection.handle
+      assign tilecount = tilecount | plus: 1
+    endif
+  endfor
+-%}
+
+{%- if show and collection.products.size > 0 -%}
+
+{%- capture product_map -%}
+{
+{%- assign first = true -%}
+{%- for product in collection.products -%}
+  {%- liquid
+    assign typestr = product.type | downcase
+    assign titlestr = product.title | downcase
+    assign tagstr = product.tags | join: ' ' | downcase | replace: 'benefits_', 'benefit_'
+    assign collstr = ''
+    for c in product.collections
+      assign collstr = collstr | append: c.handle | append: ' '
+    endfor
+
+    # ---------- traits the kinds are built from ----------
+    # Brush heads are typed "Electric Toothbrush", so the title is the only tell.
+    assign is_head = false
+    if titlestr contains 'brush head'
+      assign is_head = true
+    endif
+
+    assign is_kids = false
+    if typestr contains 'kids range' or titlestr contains 'kids'
+      assign is_kids = true
+    endif
+
+    # Freshener sprays are typed "Mouthwash" but must not land in the
+    # Mouthwash tile - on Bad Breath they are their own shelf.
+    assign is_spray = false
+    if titlestr contains 'freshener spray' or titlestr contains 'mouth spray'
+      assign is_spray = true
+    endif
+
+    # Title first: Purple Magic Whitening Mouthwash is typed "Teeth Whitening".
+    assign is_mw = false
+    if titlestr contains 'mouthwash' or titlestr contains 'rinse'
+      assign is_mw = true
+    elsif typestr contains 'mouthwash'
+      assign is_mw = true
+    endif
+    if is_spray
+      assign is_mw = false
+    endif
+
+    assign is_tp = false
+    if typestr contains 'toothpaste'
+      assign is_tp = true
+    endif
+    if titlestr contains 'toothpaste'
+      assign is_tp = true
+    endif
+    if is_mw
+      assign is_tp = false
+    endif
+
+    assign is_serum = false
+    if titlestr contains 'serum' or titlestr contains 'strip'
+      assign is_serum = true
+    endif
+
+    assign is_combo = false
+    if typestr contains 'combos' or titlestr contains 'combo' or titlestr contains ' kit' or titlestr contains 'buy 2 get' or titlestr contains 'b2g' or titlestr contains 'pack of' or titlestr contains 'travel pack' or titlestr contains 'free tongue'
+      assign is_combo = true
+    endif
+
+    # ---------- kinds ----------
+    assign kk = ''
+
+    if is_tp
+      assign kk = kk | append: '"toothpaste",'
+    endif
+    if is_mw
+      assign kk = kk | append: '"mouthwash",'
+    endif
+    if is_combo
+      assign kk = kk | append: '"combos",'
+    endif
+
+    # Title as well as type: the Zi and Zou kids brushes are typed "Kids Range",
+    # so a type-only test leaves the Kids page's Electric Toothbrush tile empty.
+    if typestr contains 'electric toothbrush' or titlestr contains 'electric toothbrush'
+      unless is_head
+        assign kk = kk | append: '"electric_toothbrush",'
+      endunless
+    endif
+    if typestr contains 'manual toothbrush'
+      assign kk = kk | append: '"manual_toothbrush",'
+    endif
+    if is_head
+      assign kk = kk | append: '"brush_heads",'
+    endif
+    if is_kids
+      assign kk = kk | append: '"kids",'
+    endif
+
+    if is_serum
+      assign kk = kk | append: '"serum_strips",'
+    endif
+    unless is_serum or is_tp or is_mw
+      assign kk = kk | append: '"whitening_other",'
+    endunless
+
+    if typestr contains 'tongue cleaner'
+      assign kk = kk | append: '"tongue_cleaner",'
+    endif
+    if is_spray
+      assign kk = kk | append: '"freshener_spray",'
+    endif
+    if typestr contains 'chewing gum'
+      assign kk = kk | append: '"chewing_gum",'
+    endif
+
+    if collstr contains '6-in-899'
+      assign kk = kk | append: '"pack_899",'
+    else
+      assign kk = kk | append: '"value_packs",'
+    endif
+
+    assign kk = kk | split: ',' | join: ','
+
+    # ---------- filter facets ----------
+    assign cc = ''
+    if tagstr contains 'teeth_whitening' or titlestr contains 'whitening' or titlestr contains 'purple magic' or titlestr contains 'charcoal'
+      assign cc = cc | append: '"whitening",'
+    endif
+    if tagstr contains 'fresh_breath' or tagstr contains 'active_freshness' or titlestr contains 'fresh breath'
+      assign cc = cc | append: '"breath",'
+    endif
+    if tagstr contains 'sensitivity' or titlestr contains 'sensitiv'
+      assign cc = cc | append: '"sens",'
+    endif
+    if tagstr contains 'plaque' or titlestr contains 'plaque' or titlestr contains 'charcoal' or titlestr contains 'probiotic'
+      assign cc = cc | append: '"plaque",'
+    endif
+    assign cc = cc | split: ',' | join: ','
+
+    assign ii = ''
+    assign isnha = false
+    if tagstr contains 'nano_hydroxyapatite'
+      assign isnha = true
+    elsif is_tp
+      if titlestr contains 'super fresh' or titlestr contains 'dream white' or titlestr contains 'awake' or titlestr contains 'unwind' or titlestr contains 'dream relief' or titlestr contains 'charcoal'
+        assign isnha = true
+      endif
+    endif
+    if isnha
+      assign ii = ii | append: '"nha",'
+    endif
+    if titlestr contains 'charcoal' or tagstr contains 'charcoal'
+      assign ii = ii | append: '"char",'
+    endif
+    if titlestr contains 'probiotic'
+      assign ii = ii | append: '"prob",'
+    endif
+    if is_tp
+      assign ii = ii | append: '"sls",'
+    endif
+    assign ii = ii | split: ',' | join: ','
+
+    # PRICE - product.price is in paise
+    assign pb = 'g'
+    if product.price < 25000
+      assign pb = 'a'
+    elsif product.price < 50000
+      assign pb = 'b'
+    elsif product.price < 100000
+      assign pb = 'c'
+    elsif product.price < 200000
+      assign pb = 'd'
+    elsif product.price < 250000
+      assign pb = 'e'
+    elsif product.price < 300000
+      assign pb = 'f'
+    endif
+  -%}
+  {%- unless first %},{% endunless -%}
+  {%- assign first = false -%}
+  "{{ product.handle }}":{"t":[{{ kk }}],"k":[{{ cc }}],"i":[{{ ii }}],"p":"{{ pb }}"}
+{%- endfor -%}
+}
+{%- endcapture -%}
+
+<script type="application/json" id="pf-map">{{ product_map }}</script>
+
+<div class="pf-disc{% if tilecount == 0 %} pf-notiles{% endif %}" data-pf-disc style="--pf-pt:{{ section.settings.padding_top }}px;--pf-pb:{{ section.settings.padding_bottom }}px">
+  <div class="ctnr">
+
+    <div class="pf-head">
+      <button type="button" class="pf-back" data-pf-back hidden>
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg>Back
+      </button>
+      <p class="pf-trail" data-pf-trail></p>
+    </div>
+
+    <div class="pf-row1">
+      <div class="pf-cats" role="group" aria-label="Category">
+        {%- for b in section.blocks -%}
+          {%- if b.type == 'tile' and b.settings.collection == collection.handle -%}
+            {%- if b.settings.link != blank -%}
+              <a class="pf-cat pf-catlink" href="{{ b.settings.link }}" {{ b.shopify_attributes }}>
+            {%- else -%}
+              <button type="button" class="pf-cat" data-pf-cat="{{ b.settings.kind }}"
+                      aria-pressed="false" {{ b.shopify_attributes }}>
+            {%- endif -%}
+                <span class="pf-pic">
+                  {%- if b.settings.image != blank -%}
+                    {{ b.settings.image | image_url: width: 400 | image_tag: loading: 'lazy', alt: b.settings.label, class: 'pf-img' }}
+                  {%- else -%}
+                    <span class="pf-ic">{% render 'pf-icon', name: b.settings.kind %}</span>
+                  {%- endif -%}
+                </span>
+                <b>{{ b.settings.label }}</b>
+            {%- if b.settings.link != blank -%}
+              </a>
+            {%- else -%}
+              </button>
+            {%- endif -%}
+          {%- endif -%}
+        {%- endfor -%}
+      </div>
+
+      <button type="button" class="pf-filter" data-pf-open aria-haspopup="dialog" aria-expanded="false">
+        <svg viewBox="0 0 24 24" aria-hidden="true">
+          <path d="M4 7h10M18 7h2M4 12h4M12 12h8M4 17h9M17 17h3"/>
+          <circle cx="16" cy="7" r="2"/><circle cx="10" cy="12" r="2"/><circle cx="15" cy="17" r="2"/>
+        </svg>
+        <span>Filters</span><i data-pf-badge hidden></i>
+      </button>
+    </div>
+
+    <p class="pf-count" data-pf-count></p>
+    <p class="pf-empty" data-pf-empty hidden>
+      Nothing matches that combination. <button type="button" data-pf-reset>Start over</button>
+    </p>
+  </div>
+
+  <div class="pf-scrim" data-pf-scrim hidden></div>
+  <aside class="pf-drawer" data-pf-drawer role="dialog" aria-modal="true" aria-label="Filters" hidden>
+    <header>
+      <h3>Filters</h3>
+      <button type="button" class="pf-clearlink" data-pf-clearall>Clear all</button>
+      <button type="button" class="pf-x" data-pf-cancel aria-label="Close filters without applying">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>
+      </button>
+    </header>
+    <div class="pf-dbody">
+      <nav class="pf-rail" role="tablist" aria-label="Filter groups">
+        <button type="button" class="pf-railitem" data-pf-tab="s" data-pf-prefix="s" role="tab" aria-selected="true">Sort By<i data-pf-railn></i></button>
+        {%- for b in section.blocks -%}
+          {%- if b.type == 'filter' and b.settings.collection == collection.handle -%}
+            {%- assign g = b.settings.group -%}
+            {%- case g -%}
+              {%- when 'concern' -%}{%- assign glab = 'Concern' -%}{%- assign gpre = 'k' -%}
+              {%- when 'ingredients' -%}{%- assign glab = 'Key Ingredients' -%}{%- assign gpre = 'i' -%}
+              {%- when 'price' -%}{%- assign glab = 'Price' -%}{%- assign gpre = 'p' -%}
+              {%- when 'brush_type' -%}{%- assign glab = 'Brush Type' -%}{%- assign gpre = 't' -%}
+              {%- when 'product_type' -%}{%- assign glab = 'Product Type' -%}{%- assign gpre = 't' -%}
+            {%- endcase -%}
+        <button type="button" class="pf-railitem" data-pf-tab="{{ g }}" data-pf-prefix="{{ gpre }}" role="tab" aria-selected="false" {{ b.shopify_attributes }}>{{ glab }}<i data-pf-railn></i></button>
+          {%- endif -%}
+        {%- endfor -%}
+      </nav>
+
+      <div class="pf-pane">
+        <section class="pf-group" data-pf-panel="s" aria-label="Sort by">
+          <label><input type="radio" name="pf-sort" data-pf-s="manual"><span class="pf-box pf-round" aria-hidden="true"></span><span>Featured</span></label>
+          <label><input type="radio" name="pf-sort" data-pf-s="best-selling"><span class="pf-box pf-round" aria-hidden="true"></span><span>Bestsellers</span></label>
+          <label><input type="radio" name="pf-sort" data-pf-s="price-ascending"><span class="pf-box pf-round" aria-hidden="true"></span><span>Price: Low to High</span></label>
+          <label><input type="radio" name="pf-sort" data-pf-s="price-descending"><span class="pf-box pf-round" aria-hidden="true"></span><span>Price: High to Low</span></label>
+          <label><input type="radio" name="pf-sort" data-pf-s="created-descending"><span class="pf-box pf-round" aria-hidden="true"></span><span>Recently Added</span></label>
+        </section>
+
+        {%- for b in section.blocks -%}
+          {%- if b.type == 'filter' and b.settings.collection == collection.handle -%}
+            {%- assign g = b.settings.group -%}
+        <section class="pf-group" data-pf-panel="{{ g }}" hidden>
+            {%- case g -%}
+              {%- when 'concern' -%}
+            <label><input type="checkbox" data-pf-f="k:whitening"><span class="pf-box" aria-hidden="true"></span><span>Yellow Teeth</span><em data-pf-n></em></label>
+            <label><input type="checkbox" data-pf-f="k:breath"><span class="pf-box" aria-hidden="true"></span><span>Bad Breath</span><em data-pf-n></em></label>
+            <label><input type="checkbox" data-pf-f="k:sens"><span class="pf-box" aria-hidden="true"></span><span>Sensitive Teeth</span><em data-pf-n></em></label>
+            <label><input type="checkbox" data-pf-f="k:plaque"><span class="pf-box" aria-hidden="true"></span><span>Plaque Build-Up</span><em data-pf-n></em></label>
+              {%- when 'ingredients' -%}
+            <label><input type="checkbox" data-pf-f="i:nha"><span class="pf-box" aria-hidden="true"></span><span>Nano-Hydroxyapatite</span><em data-pf-n></em></label>
+            <label><input type="checkbox" data-pf-f="i:char"><span class="pf-box" aria-hidden="true"></span><span>Activated Charcoal</span><em data-pf-n></em></label>
+            <label><input type="checkbox" data-pf-f="i:prob"><span class="pf-box" aria-hidden="true"></span><span>Probiotic</span><em data-pf-n></em></label>
+            <label><input type="checkbox" data-pf-f="i:sls"><span class="pf-box" aria-hidden="true"></span><span>SLS-Free</span><em data-pf-n></em></label>
+              {%- when 'price' -%}
+            <label><input type="checkbox" data-pf-f="p:a"><span class="pf-box" aria-hidden="true"></span><span>Under &#8377;250</span><em data-pf-n></em></label>
+            <label><input type="checkbox" data-pf-f="p:b"><span class="pf-box" aria-hidden="true"></span><span>&#8377;250 &ndash; &#8377;499</span><em data-pf-n></em></label>
+            <label><input type="checkbox" data-pf-f="p:c"><span class="pf-box" aria-hidden="true"></span><span>&#8377;500 &ndash; &#8377;999</span><em data-pf-n></em></label>
+            <label><input type="checkbox" data-pf-f="p:d"><span class="pf-box" aria-hidden="true"></span><span>&#8377;1,000 &ndash; &#8377;1,999</span><em data-pf-n></em></label>
+            <label><input type="checkbox" data-pf-f="p:e"><span class="pf-box" aria-hidden="true"></span><span>&#8377;2,000 &ndash; &#8377;2,499</span><em data-pf-n></em></label>
+            <label><input type="checkbox" data-pf-f="p:f"><span class="pf-box" aria-hidden="true"></span><span>&#8377;2,500 &ndash; &#8377;2,999</span><em data-pf-n></em></label>
+            <label><input type="checkbox" data-pf-f="p:g"><span class="pf-box" aria-hidden="true"></span><span>&#8377;3,000 &amp; above</span><em data-pf-n></em></label>
+              {%- when 'brush_type' -%}
+            <label><input type="checkbox" data-pf-f="t:electric_toothbrush"><span class="pf-box" aria-hidden="true"></span><span>Electric</span><em data-pf-n></em></label>
+            <label><input type="checkbox" data-pf-f="t:manual_toothbrush"><span class="pf-box" aria-hidden="true"></span><span>Manual</span><em data-pf-n></em></label>
+            <label><input type="checkbox" data-pf-f="t:brush_heads"><span class="pf-box" aria-hidden="true"></span><span>Brush Heads</span><em data-pf-n></em></label>
+            <label><input type="checkbox" data-pf-f="t:kids"><span class="pf-box" aria-hidden="true"></span><span>Kids</span><em data-pf-n></em></label>
+              {%- when 'product_type' -%}
+            <label><input type="checkbox" data-pf-f="t:toothpaste"><span class="pf-box" aria-hidden="true"></span><span>Toothpaste</span><em data-pf-n></em></label>
+            <label><input type="checkbox" data-pf-f="t:mouthwash"><span class="pf-box" aria-hidden="true"></span><span>Mouthwash</span><em data-pf-n></em></label>
+            <label><input type="checkbox" data-pf-f="t:freshener_spray"><span class="pf-box" aria-hidden="true"></span><span>Freshener Spray</span><em data-pf-n></em></label>
+            <label><input type="checkbox" data-pf-f="t:tongue_cleaner"><span class="pf-box" aria-hidden="true"></span><span>Tongue Cleaner</span><em data-pf-n></em></label>
+            <label><input type="checkbox" data-pf-f="t:serum_strips"><span class="pf-box" aria-hidden="true"></span><span>Serum &amp; Strips</span><em data-pf-n></em></label>
+            <label><input type="checkbox" data-pf-f="t:combos"><span class="pf-box" aria-hidden="true"></span><span>Combos</span><em data-pf-n></em></label>
+            {%- endcase -%}
+        </section>
+          {%- endif -%}
+        {%- endfor -%}
+      </div>
+    </div>
+    <footer>
+      <button type="button" class="pf-clear" data-pf-cancel>Close</button>
+      <button type="button" class="pf-apply" data-pf-apply><span data-pf-applyn></span></button>
+    </footer>
+  </aside>
+</div>
+
+{{ 'pf-discovery.css' | asset_url | stylesheet_tag }}
+{{ 'pf-tiles.css' | asset_url | stylesheet_tag }}
+<script src="{{ 'pf-discovery.js' | asset_url }}" defer></script>
+
+{%- endif -%}
+
+{% schema %}
+{
+  "name": "Discovery Tiles",
+  "tag": "section",
+  "class": "pf-discovery-section",
+  "settings": [
+    {
+      "type": "paragraph",
+      "content": "Sub-category tiles plus a filter drawer. Add one Tile block per tile and one Filter group block per drawer group, each scoped to a collection handle. Sort By is always present. Tiles, groups and rows with nothing behind them hide themselves, and a collection with no tiles collapses the row. Set the product grid's 'Products per page' to at least the collection's product count."
+    },
+    {
+      "type": "text",
+      "id": "collection_handles",
+      "label": "Show on these collection handles",
+      "info": "Comma separated.",
+      "default": "toothpaste-mouthwash"
+    },
+    { "type": "range", "id": "padding_top", "label": "Padding top", "min": 0, "max": 60, "step": 2, "unit": "px", "default": 8 },
+    { "type": "range", "id": "padding_bottom", "label": "Padding bottom", "min": 0, "max": 60, "step": 2, "unit": "px", "default": 12 }
+  ],
+  "blocks": [
+    {
+      "type": "tile",
+      "name": "Tile",
+      "settings": [
+        { "type": "text", "id": "collection", "label": "Collection handle", "info": "Which collection page this tile appears on." },
+        { "type": "text", "id": "label", "label": "Label", "default": "Toothpaste" },
+        {
+          "type": "select", "id": "kind", "label": "Shows",
+          "options": [
+            { "value": "toothpaste", "label": "Toothpaste" },
+            { "value": "mouthwash", "label": "Mouthwash" },
+            { "value": "combos", "label": "Combos" },
+            { "value": "electric_toothbrush", "label": "Electric Toothbrush" },
+            { "value": "manual_toothbrush", "label": "Manual Toothbrush" },
+            { "value": "brush_heads", "label": "Brush Heads" },
+            { "value": "kids", "label": "Kids" },
+            { "value": "serum_strips", "label": "Serum & Strips" },
+            { "value": "whitening_other", "label": "Others (incl. powder)" },
+            { "value": "tongue_cleaner", "label": "Tongue Cleaner" },
+            { "value": "freshener_spray", "label": "Freshener Spray" },
+            { "value": "chewing_gum", "label": "Chewing Gum" },
+            { "value": "pack_899", "label": "6 in 899" },
+            { "value": "pack_599", "label": "3 in 599" },
+            { "value": "value_packs", "label": "Value Packs" }
+          ],
+          "default": "toothpaste"
+        },
+        { "type": "url", "id": "link", "label": "Link instead of filtering", "info": "Leave blank to narrow the grid in place. Set it for tiles that open another page, e.g. the 3 in 599 builder." },
+        { "type": "image_picker", "id": "image", "label": "Image", "info": "Packshot. Falls back to the line icon for the selected kind." }
+      ]
+    },
+    {
+      "type": "filter",
+      "name": "Filter group",
+      "settings": [
+        { "type": "text", "id": "collection", "label": "Collection handle", "info": "Which collection page this filter group appears on." },
+        {
+          "type": "select", "id": "group", "label": "Group",
+          "options": [
+            { "value": "concern", "label": "Concern" },
+            { "value": "ingredients", "label": "Key Ingredients" },
+            { "value": "price", "label": "Price" },
+            { "value": "brush_type", "label": "Brush Type" },
+            { "value": "product_type", "label": "Product Type" }
+          ],
+          "default": "price"
+        }
+      ]
+    }
+  ],
+  "presets": [ { "name": "Discovery Tiles" } ]
+}
+{% endschema %}

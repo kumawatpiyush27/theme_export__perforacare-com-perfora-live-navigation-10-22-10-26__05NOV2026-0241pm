@@ -1,0 +1,150 @@
+{
+  "sections": {
+    "loyalty": {
+      "type": "perfora-loyalty",
+      "blocks": {
+        "earn_1": {
+          "type": "earn",
+          "settings": {
+            "icon": "signup",
+            "value": "25",
+            "unit": "coins",
+            "title": "Sign up",
+            "subtitle": "Credited instantly"
+          }
+        },
+        "earn_2": {
+          "type": "earn",
+          "settings": {
+            "icon": "order",
+            "value": "10%",
+            "unit": "back",
+            "title": "First order",
+            "subtitle": "Cashback on the order value"
+          }
+        },
+        "earn_3": {
+          "type": "earn",
+          "settings": {
+            "icon": "repeat",
+            "value": "5%",
+            "unit": "back",
+            "title": "Every order",
+            "subtitle": "Credited once delivered"
+          }
+        },
+        "earn_4": {
+          "type": "earn",
+          "settings": {
+            "icon": "refer",
+            "value": "250",
+            "unit": "coins",
+            "title": "Refer a friend",
+            "subtitle": "When their order ships"
+          }
+        },
+        "earn_5": {
+          "type": "earn",
+          "settings": {
+            "icon": "review",
+            "value": "50",
+            "unit": "coins",
+            "title": "Write a review",
+            "subtitle": "Verified purchase, once per product"
+          }
+        },
+        "faq_1": {
+          "type": "faq",
+          "settings": {
+            "question": "What exactly is a Perfora Coin?",
+            "answer": "<p>It's cashback that sits in your account. One coin is worth ₹1, and you can spend coins on any Perfora product at checkout. There's nothing to activate and no membership fee.</p>"
+          }
+        },
+        "faq_2": {
+          "type": "faq",
+          "settings": {
+            "question": "How many coins do I earn on an order?",
+            "answer": "<p>You get 10% of the order value back on your first order, and 5% on every order after that. A ₹1,000 order earns 50 coins, which is ₹50 off next time.</p>"
+          }
+        },
+        "faq_3": {
+          "type": "faq",
+          "settings": {
+            "question": "When do coins land in my wallet?",
+            "answer": "<p>Signup, referral and review coins are credited straight away. Order cashback is credited once your order is delivered.</p>"
+          }
+        },
+        "faq_4": {
+          "type": "faq",
+          "settings": {
+            "question": "Do my coins expire?",
+            "answer": "<p>No. Perfora Coins have no expiry date. Whatever you've earned stays in your wallet until you spend it.</p>"
+          }
+        },
+        "faq_5": {
+          "type": "faq",
+          "settings": {
+            "question": "How do I spend them?",
+            "answer": "<p>Add products to your cart, then apply your coins in the cart or at checkout. Whatever you don't use stays in your wallet.</p>"
+          }
+        },
+        "faq_6": {
+          "type": "faq",
+          "settings": {
+            "question": "Can I use coins and a discount code together?",
+            "answer": "<p>Yes. Apply your discount code first, then your coins come off the discounted total.</p>"
+          }
+        },
+        "faq_7": {
+          "type": "faq",
+          "settings": {
+            "question": "How many coins can I use on one order?",
+            "answer": "<p>Coins can cover <strong>up to 10% of the order value</strong>, so 124 coins on a ₹1,240 order. There's no minimum, and your remaining balance is always kept for future orders.</p>"
+          }
+        },
+        "faq_8": {
+          "type": "faq",
+          "settings": {
+            "question": "What happens if I return an order?",
+            "answer": "<p>Coins you earned on that order are reversed, and any coins you spent on it come back to your wallet.</p>"
+          }
+        },
+        "faq_9": {
+          "type": "faq",
+          "settings": {
+            "question": "How does the referral bonus work?",
+            "answer": "<p>Share your personal link. Your friend gets ₹200 off their first order, and 250 coins are added to your wallet once that order ships. There's no limit on how many people you can refer.</p>"
+          }
+        },
+        "faq_10": {
+          "type": "faq",
+          "settings": {
+            "question": "My balance looks wrong. What do I do?",
+            "answer": "<p>Message us on WhatsApp with your order number and we'll fix it.</p>"
+          }
+        }
+      },
+      "block_order": [
+        "earn_1",
+        "earn_2",
+        "earn_3",
+        "earn_4",
+        "earn_5",
+        "faq_1",
+        "faq_2",
+        "faq_3",
+        "faq_4",
+        "faq_5",
+        "faq_6",
+        "faq_7",
+        "faq_8",
+        "faq_9",
+        "faq_10"
+      ],
+      "settings": {}
+    }
+  },
+  "order": [
+    "loyalty"
+  ]
+}

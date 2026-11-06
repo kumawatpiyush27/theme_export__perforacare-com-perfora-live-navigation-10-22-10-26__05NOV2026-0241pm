@@ -1,0 +1,206 @@
+{%- comment -%}
+  cart-drawer-layers.liquid — makes the cart drawer read as TWO layers:
+  a scrolling cart area, and a fixed checkout bar sitting above it.
+
+  No markup changes and no revamp. The structure was already correct — the
+  footer is position:sticky — but its only separation from the scrolling
+  content was a 1px border at 12% opacity, on a ground (#F6F1FF) almost
+  identical in value to the footer's white. So the layering existed and was
+  simply invisible.
+
+  Three changes, all CSS:
+    1. The checkout bar casts a soft upward shadow, so content visibly passes
+       BEHIND it. This is the cue that tells people the middle scrolls.
+    2. The scroll ground is nudged a step deeper than the footer's white, so
+       the two planes separate by value, not just by a hairline.
+    3. A thin, visible scrollbar on the cart area (desktop; mobile uses
+       overlay scrollbars and ignores it).
+{%- endcomment -%}
+
+<style>
+  /* ---- 2. two distinct grounds -------------------------------------- */
+  /* White ground. The ladder, item rows, unlock hint and deal rail are all
+     transparent - they were never purple themselves, they were showing
+     through this one background. Turning it white removes the entire wash
+     in a single property, without touching any section's own styling. */
+  .cart-drawer__wrapper .drawer__body{
+    background:#FFFFFF;
+  }
+
+  /* ---- PALETTE: one accent per job, everything else neutral ----------
+     Colour now carries meaning instead of decorating every band:
+       green  (#EEF7D6 / #E9F6C9) = something is free or discounted
+       purple (#EDEAFD)           = the reward moment, used ONCE
+       neutral (#F8F7FB)          = supporting/progress bands
+       white                      = the cart itself
+     Sections that lost their tint are separated by hairlines instead. */
+
+  /* Milestone bar: brand lavender. It is the one band above the fold that
+     should feel like Perfora, and it now reads as a distinct section because
+     everything around it is white. */
+  .cart-drawer__wrapper .custom-progressbar{
+    background:#EDEAFD;
+    border-bottom:1px solid rgba(27,19,64,.07);
+  }
+
+  /* nudge band stays quiet neutral so it does not compete with the milestone */
+  .cart-drawer__wrapper .free-gift-product-wrap{
+    background:#F8F7FB;
+    border-top:1px solid rgba(27,19,64,.07);
+    border-bottom:1px solid rgba(27,19,64,.07);
+  }
+
+  /* browse section sits on white, cards defined by a hairline not a tint */
+  .cart-drawer__wrapper section.cdr{
+    background:#FFFFFF;
+    border-top:1px solid rgba(27,19,64,.07);
+  }
+  .cart-drawer__wrapper .cdr__card{
+    border:1px solid rgba(27,19,64,.10);
+  }
+
+  /* header joins the cart plane instead of floating as a third tone */
+  .cart-drawer__wrapper .drawer__header{
+    background:#FFFFFF;
+    border-bottom:1px solid rgba(27,19,64,.07);
+  }
+
+  /* the savings bar carries hard #000 rules inline - too heavy for a clean
+     cart, and inline styles need !important to soften */
+  .cart-drawer__wrapper .cart-total-savings-bar{
+    border-top-color:rgba(27,19,64,.10) !important;
+    border-bottom-color:rgba(27,19,64,.10) !important;
+  }
+
+  /* same for the coupon strip's hard black outline */
+  .cart-drawer__wrapper .pfc-strip__card{
+    border-color:rgba(27,19,64,.16);
+  }
+  .cart-drawer__wrapper .pfc-strip{
+    background:#FFFFFF;
+  }
+
+  /* ---- 1. the checkout bar becomes a raised layer --------------------- */
+  .cart-drawer__wrapper .cart-drawer__footer{
+    /* Stays the theme's own white - no background override here. The grey
+       slab separated the layers but read as system UI against a lavender
+       cart, so the separation is carried by elevation instead. */
+    /* The footer was z-index:auto while body content contains positioned
+       elements (one at z-index:1). Those painted OVER the upward shadow, so
+       the layer separation vanished whenever a reflow put such an element
+       next to the footer. An explicit stacking level fixes it for good. */
+    position:sticky;
+    z-index:5;
+    border-top:1px solid rgba(27,19,64,.22);
+    /* Three stacked shadows: a crisp contact edge, a tight near shadow, and
+       a wide soft one. Layering them reads as real elevation, where a single
+       large blur just looks like grey haze. */
+    box-shadow:0 -1px 0 rgba(27,19,64,.10),
+               0 -3px 8px -3px rgba(27,19,64,.20),
+               0 -16px 30px -12px rgba(27,19,64,.55);
+  }
+
+  /* ---- TOTAL ROW ------------------------------------------------------
+     The amount now lives on the Place Order button, so this row would state
+     the same number twice. HIDDEN rather than deleted: theme.js holds
+     references to .js-cart-total, and removing the node risks a null on every
+     cart update. Hiding is visually identical and carries no such risk. */
+  .cart-drawer__wrapper .js-cart-total{
+    display:none !important;
+  }
+
+  /* ---- PLACE ORDER BUTTON ----------------------------------------------
+     One solid button, not a two-tone split: the amount sits in a panel
+     divided by a hairline, so the whole control keeps full CTA weight. */
+  .cart-drawer__wrapper .js-cart-drawer-submit-btn{
+    padding-left:0;
+    padding-right:0;
+  }
+  /* The theme centres the button's inner span, so it was shrink-to-fit (185px
+     inside a 335px button) and the split layout bunched up in the middle.
+     Force the wrapper full-width so the pay panel can sit at the true edge. */
+  .cart-drawer__wrapper .js-cart-drawer-submit-btn > span{
+    display:block;
+    width:100%;
+  }
+  .cart-drawer__wrapper .pfb{
+    display:flex;
+    align-items:center;
+    width:100%;
+  }
+  /* Pay panel was 22% of the button and flush to the left edge, so the amount
+     read as an afterthought. Given a fixed 32% share and centred inside it,
+     the number sits in its own space instead of in the corner. */
+  .cart-drawer__wrapper .pfb__pay{
+    flex:0 0 32%;
+    display:flex;
+    flex-direction:column;
+    align-items:center;
+    justify-content:center;
+    gap:1px;
+    padding:1px 8px;
+    text-align:center;
+    line-height:1.08;
+    border-right:1px solid rgba(255,255,255,.24);
+  }
+  .cart-drawer__wrapper .pfb__label{
+    font-size:10px;
+    font-weight:600;
+    letter-spacing:.07em;
+    text-transform:uppercase;
+    opacity:.72;
+  }
+  .cart-drawer__wrapper .pfb__amt{
+    font-size:18px;
+    font-weight:700;
+    letter-spacing:-.015em;
+    font-variant-numeric:tabular-nums;
+    white-space:nowrap;
+  }
+  .cart-drawer__wrapper .pfb__cta{
+    flex:1 1 auto;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    gap:8px;
+    font-size:15.5px;
+    font-weight:700;
+  }
+  .cart-drawer__wrapper .pfb__cta svg{flex:none;}
+
+  /* ---- LOYALTY WIDGET: no flash of the vendor's own pills --------------
+     Retainley rebuilds its widget on every cart update and paints its purple
+     + black pills immediately. Our JS hides them by injecting a style into
+     its shadow root, but that only runs on the next poll - so the old bar
+     flashed for up to a second on every change and on every reload.
+     Hiding the HOST in static CSS removes the flash outright.
+     Deliberately NOT display:none: the element stays laid out so the vendor
+     script keeps rendering and refreshing, and our card keeps reading the
+     coin values out of its shadow DOM. */
+  .cart-drawer__wrapper #fc-wallet-cart-widget-19212{
+    position:absolute !important;
+    width:1px;
+    height:1px;
+    margin:0;
+    padding:0;
+    overflow:hidden;
+    opacity:0;
+    pointer-events:none;
+  }
+
+  /* ---- 3. scroll affordance ------------------------------------------ */
+  .cart-drawer__wrapper .drawer__body{
+    scrollbar-width:thin;
+    scrollbar-color:#C4BBF0 transparent;
+  }
+  .cart-drawer__wrapper .drawer__body::-webkit-scrollbar{width:5px;}
+  .cart-drawer__wrapper .drawer__body::-webkit-scrollbar-track{background:transparent;}
+  .cart-drawer__wrapper .drawer__body::-webkit-scrollbar-thumb{
+    background:#C4BBF0;
+    border-radius:3px;
+  }
+
+  @media (prefers-reduced-motion:reduce){
+    .cart-drawer__wrapper .cart-drawer__footer{transition:none;}
+  }
+</style>

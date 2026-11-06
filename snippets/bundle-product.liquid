@@ -1,0 +1,73 @@
+
+
+{% assign bundle_product = product.metafields.custom.bundle_product.value %}
+<div class="bundle-offers">
+  <div class="page-width ctnr">
+    <div class="bundle-grid">
+  
+    {% if bundle_product != blank %}
+      {% for product_bundle_value  in bundle_product %}
+        <div class="product-content-value">
+        {% assign product = product_bundle_value %}
+
+        {% if product != blank %}
+          {% assign variant = product.selected_or_first_available_variant %}
+    
+          <div class="bundle-card">
+
+            <a href="{{ product.url }}" class="bundle-image">
+              <img
+                src="{{ product.featured_image | image_url: width: 200 }}"
+                alt="{{ product.title }}"
+                loading="lazy"
+                width="100"
+                height="100"
+              >
+            </a>
+
+            <div class="bundle-content">
+                <h4>Bundle + Save 25%</h4>
+                <p>{{ product.description }}</p>
+           
+
+              <div class="bundle-price">
+
+                <span class="price">
+                  {{ variant.price | money }}
+                </span>
+
+                {% if variant.compare_at_price > variant.price %}
+                  <span class="compare">
+                    {{ variant.compare_at_price | money }}
+                  </span>
+                {% endif %}
+
+              </div>
+
+            </div>
+
+           <button type="submit" name="add" class="js-product-form-submit-btn product-btn-atc btn {% if product.selected_or_first_available_variant.available == false %} btn-primary {% else %} btn-primary--animate {% endif %} btn-large w-100"
+                            {% if product.selected_or_first_available_variant.available == false %}
+                              disabled
+                              {% assign add_to_cart_btn_lbl = 'products.product.sold_out' | t %}
+                            {% else %}
+                              {% assign add_to_cart_btn_lbl = 'products.product.add_to_cart' | t %}
+                            {% endif %}>
+                            <span class="d-block o-hidden p-relative">
+                              <span class="p-relative d-flex middle-xs center-xs ta-center btn-secondary__content">
+                                  <span class="js-product-form-spinner product-form-spinner p-absolute icon">{% render 'icon-spinner' %}</span>
+                                  <span class="js-product-form-submit-btn-text wb-break-word">{{ add_to_cart_btn_lbl }}</span>
+                              </span>
+                            </span>
+                          </button>
+
+          </div>
+
+        {% endif %}
+        </div>
+      {% endfor %}
+
+        {% endif %}
+    </div>
+  </div>
+</div>

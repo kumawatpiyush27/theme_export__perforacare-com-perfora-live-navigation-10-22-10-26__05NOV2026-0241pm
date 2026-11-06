@@ -1,0 +1,430 @@
+{%- liquid
+  assign section_id = 'sws-' | append: section.id
+  assign section_id_hash = section.id | md5 | truncate: 12, ""
+  assign autoplay_delay_ms = section.settings.autoplay_delay | times: 1000
+-%}
+
+{% if section.blocks.size > 0 %}
+<div class="section color-{{ section.settings.color_scheme }} {{ section.settings.remove_padding_top | replace: 'true', 'section-top-zero' | replace: section.settings.remove_padding_top, '' }} {{ section.settings.remove_padding_bottom | replace: 'true', 'section-bottom-zero' | replace: section.settings.remove_padding_bottom, '' }} {% render 'animation-loader', section: section %}" data-ui-component="Slideshow Image Swiper Section" role="region" aria-labelledby="sectionHeading-{{ section_id_hash }}">
+  <div class="ctnr ta-left">
+    {%- render 'section-header',
+      heading: section.settings.heading,
+      heading_classes: section.settings.heading_size,
+      description: section.settings.description,
+      badge_text: section.settings.badge_text,
+      badge_position: section.settings.badge_position,
+      badge_shape: section.settings.badge_shape,
+      badge_color: section.settings.badge_color,
+      section: section
+    -%}
+  </div>
+  <ecx-slideshow-swiper
+    class="sws-section d-block p-relative o-hidden"
+    id="{{ section_id }}"
+    data-section-id="{{ section.id }}"
+    data-slides-desktop="{{ section.settings.slides_per_view }}"
+    data-slides-mobile="{{ section.settings.slides_per_view_mobile }}"
+    data-space-between="{{ section.settings.space_between_slides }}"
+    data-loop="{{ section.settings.loop_slides }}"
+    data-centered="{{ section.settings.centered_slides }}"
+    data-free-mode="{{ section.settings.free_mode }}"
+    data-autoplay="{{ section.settings.autoplay_slides }}"
+    data-autoplay-delay="{{ autoplay_delay_ms }}"
+    data-show-navigation="{{ section.settings.show_navigation }}"
+    data-show-pagination="{{ section.settings.show_pagination }}"
+    style="--sws-aspect-ratio: {{ section.settings.slide_aspect_ratio | default: '1/1' }};"
+  >
+    <div class="sws-wrapper o-hidden p-relative w-100" id="{{ section_id }}-wrapper">
+    <div class="swiper-container sws-swiper w-100 p-relative o-visible" id="{{ section_id }}-swiper">
+      <div class="swiper-wrapper">
+        {%- for block in section.blocks -%}
+          {%- liquid
+            assign overlay_style = ''
+            if block.settings.enable_overlay_color and block.settings.overlay_color != blank and block.settings.overlay_color.alpha != 0.0
+              assign overlay_style = 'background-color:' | append: block.settings.overlay_color | append: ';'
+            endif
+
+            assign heading_style = ''
+            if block.settings.enable_heading_color and block.settings.heading_color != blank
+              assign heading_style = 'color:' | append: block.settings.heading_color | append: ';'
+            endif
+
+            assign text_style = ''
+            if block.settings.enable_text_color and block.settings.text_color != blank
+              assign text_style = 'color:' | append: block.settings.text_color | append: ';'
+            endif
+          -%}
+          <div class="swiper-slide sws-slide d-flex center-xs middle-xs ta-center p-relative o-hidden" {{ block.shopify_attributes }}>
+            <div class="sws-slide__inner w-100 h-100 p-relative">
+              {%- if block.settings.image != blank -%}
+                {%- liquid
+                  assign img_alt = block.settings.image.alt | default: block.settings.slide_heading | default: 'Slider image'
+                  assign slide_image = block.settings.image | image_url: width: block.settings.image.width | image_tag: widths: '400, 800, 1200, 1600, 2000', alt: img_alt, class: 'w-100 h-100 of-cover d-block', loading: 'lazy', decoding: 'async'
+                -%}
+                {% render 'image', image_item: slide_image, ratio: section.settings.slide_aspect_ratio, image_classes: 'w-100 h-100 of-cover' %}
+              {%- else -%}
+                {%- capture placeholder_img -%}{{ 'detailed-apparel-1' | placeholder_svg_tag: 'placeholder w-100 h-100 of-cover' }}{%- endcapture -%}
+                {% render 'image', image_item: placeholder_img, ratio: section.settings.slide_aspect_ratio, image_classes: 'w-100 h-100 of-cover' %}
+              {%- endif -%}
+
+              <div class="sws-slide__overlay p-absolute top-0 left-0 w-100 h-100 d-flex fd-column center-xs middle-xs ta-center" {% if overlay_style != blank %}style="{{ overlay_style }}"{% endif %}>
+                {%- if block.settings.slide_heading != blank -%}
+                  <h3 class="sws-slide__heading h3" {% if heading_style != blank %}style="{{ heading_style }}"{% endif %}>{{ block.settings.slide_heading | escape }}</h3>
+                {%- endif -%}
+                {%- if block.settings.slide_text != blank -%}
+                  <p class="mb-24" {% if text_style != blank %}style="{{ text_style }}"{% endif %}>{{ block.settings.slide_text | escape }}</p>
+                {%- endif -%}
+                {%- if block.settings.button_text != blank and block.settings.button_link != blank -%}
+                  <a class="btn btn-primary--animate btn-small hide-empty" href="{{- block.settings.button_link | default: '#' -}}">
+                    <span class="d-block o-hidden p-relative">
+                      <span class="btn-primary__content">
+                        {{ block.settings.button_text | escape }}
+                      </span>
+                    </span>
+                  </a>
+                {%- endif -%}
+              </div>
+            </div>
+          </div>
+        {%- endfor -%}
+      </div>
+
+    </div>
+
+    {%- if section.settings.show_pagination -%}
+      <div class="sws-pagination ta-center pt-16" id="{{ section_id }}-pagination"></div>
+    {%- endif -%}
+
+    {%- if section.settings.show_navigation -%}
+      <button type="button" class="sws-nav-btn sws-nav-btn--prev btn btn-primary--animate btn-icon btn-small zi-9" id="{{ section_id }}-prev" aria-label="{{ 'accessibility.previous_slide' | t }}">
+        {% render 'icon-chevron-left' %}
+      </button>
+      <button type="button" class="sws-nav-btn sws-nav-btn--next btn btn-primary--animate btn-icon btn-small zi-9" id="{{ section_id }}-next" aria-label="{{ 'accessibility.next_slide' | t }}">
+        {% render 'icon-chevron-right' %}
+      </button>
+    {%- endif -%}
+    </div>
+  </ecx-slideshow-swiper>
+</div>
+{% endif %}
+
+{% schema %}
+{
+  "name": "t:general.slideshow_image_swiper",
+  "tag": "section",
+  "class": "shopify-section-slideshow-swiper",
+  "max_blocks": 10,
+  "disabled_on": {
+    "groups": ["header", "footer"]
+  },
+  "settings": [
+    {
+      "type": "header",
+      "content": "t:general.general"
+    },
+    {
+      "type": "color_scheme",
+      "id": "color_scheme",
+      "label": "t:general.color_scheme",
+      "default": "scheme-1"
+    },
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "t:general.heading",
+      "default": "Slideshow Image Swiper"
+    },
+    {
+      "type": "select",
+      "id": "heading_size",
+      "label": "t:general.heading_size",
+      "default": "h2",
+      "options": [
+        {
+          "value": "h3",
+          "label": "t:general.small"
+        },
+        {
+          "value": "h2",
+          "label": "t:general.regular"
+        },
+        {
+          "value": "headline",
+          "label": "t:general.large"
+        }
+      ]
+    },
+    {
+      "type": "richtext",
+      "id": "description",
+      "label": "t:general.description"
+    },
+    {
+      "type": "header",
+      "content": "t:general.slider_configuration"
+    },
+    {
+      "type": "range",
+      "id": "slides_per_view",
+      "min": 1,
+      "max": 6,
+      "step": 1,
+      "label": "t:general.slides_per_view_desktop",
+      "default": 3
+    },
+    {
+      "type": "range",
+      "id": "slides_per_view_mobile",
+      "min": 1,
+      "max": 10,
+      "step": 1,
+      "label": "t:general.slides_per_view_mobile",
+      "default": 1
+    },
+    {
+      "type": "range",
+      "id": "space_between_slides",
+      "min": 0,
+      "max": 50,
+      "step": 5,
+      "unit": "px",
+      "label": "t:general.space_between_slides",
+      "default": 20
+    },
+    {
+      "type": "select",
+      "id": "slide_aspect_ratio",
+      "label": "t:general.slide_aspect_ratio",
+      "options": [
+        { "value": "1/1", "label": "t:general.square" },
+        { "value": "3/4", "label": "t:general.portrait_3_4" },
+        { "value": "4/3", "label": "t:general.landscape_4_3" }
+      ],
+      "default": "1/1",
+      "info": "t:general.slide_aspect_ratio_info"
+    },
+    {
+      "type": "checkbox",
+      "id": "loop_slides",
+      "label": "t:general.loop_slides",
+      "default": true
+    },
+    {
+      "type": "checkbox",
+      "id": "centered_slides",
+      "label": "t:general.center_active_slide",
+      "default": true,
+      "info": "t:general.center_active_slide_info"
+    },
+    {
+      "type": "checkbox",
+      "id": "free_mode",
+      "label": "t:general.free_mode",
+      "default": false,
+      "info": "t:general.free_mode_info"
+    },
+    {
+      "type": "checkbox",
+      "id": "autoplay_slides",
+      "label": "t:general.autoplay_slides",
+      "default": false
+    },
+    {
+      "type": "range",
+      "id": "autoplay_delay",
+      "min": 2,
+      "max": 9,
+      "step": 1,
+      "unit": "s",
+      "label": "t:general.autoplay_delay",
+      "default": 5,
+      "visible_if": "{{ section.settings.autoplay_slides == true }}"
+    },
+    {
+      "type": "header",
+      "content": "t:general.controls_navigation"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_pagination",
+      "label": "t:general.show_pagination",
+      "default": true
+    },
+    {
+      "type": "checkbox",
+      "id": "show_navigation",
+      "label": "t:general.show_navigation_arrows",
+      "default": true
+    },
+    {
+      "type": "header",
+      "content": "t:general.layout"
+    },
+    {
+      "type": "checkbox",
+      "id": "remove_padding_top",
+      "label": "t:general.remove_padding_top",
+      "default": false
+    },
+    {
+      "type": "checkbox",
+      "id": "remove_padding_bottom",
+      "label": "t:general.remove_padding_bottom",
+      "default": false
+    },
+    {
+      "type": "header",
+      "content": "t:general.prominent_badge"
+    },
+    {
+      "type": "text",
+      "id": "badge_text",
+      "label": "t:general.text",
+      "info": "t:general.prominent_badge_text_info",
+      "default": "Get ready"
+    },
+    {
+      "type": "select",
+      "id": "badge_color",
+      "label": "t:general.accent_scheme",
+      "default": "color-accent-1",
+      "visible_if": "{{ section.settings.badge_text != blank }}",
+      "options": [
+        {
+          "value": "color-accent-1",
+          "label": "t:general.main"
+        },
+        {
+          "value": "color-accent-2",
+          "label": "t:general.extra"
+        }
+      ]
+    },
+    {
+      "type": "select",
+      "id": "badge_position",
+      "label": "t:general.position",
+      "default": "p-badge--bottom-right",
+      "visible_if": "{{ section.settings.badge_text != blank }}",
+      "options": [
+        {
+          "value": "p-badge--bottom-left",
+          "label": "t:general.left"
+        },
+        {
+          "value": "p-badge--bottom-right",
+          "label": "t:general.right"
+        }
+      ]
+    },
+    {
+      "type": "select",
+      "id": "badge_shape",
+      "label": "t:general.shape",
+      "default": "badge--star",
+      "visible_if": "{{ section.settings.badge_text != blank }}",
+      "options": [
+        {
+          "value": "badge--star",
+          "label": "t:general.star"
+        },
+        {
+          "value": "badge--diamond",
+          "label": "t:general.diamond"
+        },
+        {
+          "value": "badge--asterisk",
+          "label": "t:general.asterisk"
+        }
+      ]
+    }
+  ],
+  "blocks": [
+    {
+      "type": "slide",
+      "name": "t:general.slide",
+      "limit": 10,
+      "settings": [
+        {
+          "type": "image_picker",
+          "id": "image",
+          "label": "t:general.image"
+        },
+        {
+          "type": "checkbox",
+          "id": "enable_overlay_color",
+          "label": "t:general.overlay_color",
+          "default": false
+        },
+        {
+          "type": "color",
+          "id": "overlay_color",
+          "label": "t:general.overlay_color",
+          "default": "#000000",
+          "alpha": true,
+          "visible_if": "{{ block.settings.enable_overlay_color == true }}"
+        },
+        {
+          "type": "text",
+          "id": "slide_heading",
+          "label": "t:general.heading",
+          "default": "Slide Heading"
+        },
+        {
+          "type": "checkbox",
+          "id": "enable_heading_color",
+          "label": "t:general.custom_heading_color",
+          "default": false
+        },
+        {
+          "type": "color",
+          "id": "heading_color",
+          "label": "t:general.color",
+          "default": "#000000",
+          "visible_if": "{{ block.settings.enable_heading_color == true }}"
+        },
+        {
+          "type": "textarea",
+          "id": "slide_text",
+          "label": "t:general.text",
+          "default": "Tell your story"
+        },
+        {
+          "type": "checkbox",
+          "id": "enable_text_color",
+          "label": "t:general.custom_text_color",
+          "default": false
+        },
+        {
+          "type": "color",
+          "id": "text_color",
+          "label": "t:general.color",
+          "default": "#000000",
+          "visible_if": "{{ block.settings.enable_text_color == true }}"
+        },
+        {
+          "type": "text",
+          "id": "button_text",
+          "label": "t:general.button_label",
+          "default": "Learn More"
+        },
+        {
+          "type": "url",
+          "id": "button_link",
+          "label": "t:general.button_link"
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "t:general.slideshow_image_swiper",
+      "blocks": [
+        { "type": "slide" },
+        { "type": "slide" },
+        { "type": "slide" }
+      ]
+    }
+  ]
+}
+{% endschema %}

@@ -1,0 +1,68 @@
+<div class="html_content_block menu__item {{ block.settings.classname }} menu-collection menu__item-megamenu {{ settings.apply_font_weight }}" style="--font-weight-level: {{ settings.font_weight }};">
+  <ecx-menu-header {% unless section.settings.enable_drawer %}data-menu-dropdown-type="Megamenu"{% endunless %}>
+    <details data-level="1">
+      <summary
+        class="menu__link menu__link-lv1 h4 m-zero d-flex between-xs middle-xs"
+        aria-expanded="false"
+        aria-controls="menuHeaderCollection"
+      >
+        {{ block.settings.trigger_menu | escape }}
+        {{ icon_chevron_down }}
+        <svg width="10" height="10" viewBox="0 0 10 10" fill="none" style="opacity: 0.6; transform: none;"><path d="M1.5 3.5L5 7 8.5 3.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"></path></svg>
+      </summary>
+
+      <div class="menu-dropdown mega-menu-wrapper w-100 oy-scroll disable-scrollbars js-mega-menu-wrapper" data-ga4-nav-section="{{ block.settings.trigger_menu | escape }}">
+       <div class="menu-sec1">
+ <div class="menu-sectwo-col">
+        {% if block.settings.left_content != blank %}
+        <div class="left-section-menu">
+          <div class="menu-sec-inner1">
+             {% if block.settings.left_content != blank %}
+                <div class="custom_liquid_content left-liquid-content">
+
+                  {% if block.settings.left_con_link != blank %}
+                    <a href="{{ block.settings.left_con_link }}" data-ga4-nav-link>
+                  {% endif %}
+
+                  {{ block.settings.left_content }}
+
+                  {% if block.settings.left_con_link != blank %}
+                    </a>
+                  {% endif %}
+
+                </div>
+              {% endif %}
+          </div>
+        </div>
+        {% endif %}
+         <div class="right-section">
+          <div class="menu-sec-inner">
+            {% for i in (1..6) %}
+              {% capture custom_liquid %}custom_liquid{{ i }}{% endcapture %}
+              {% capture con_link %}con_link{{ i }}{% endcapture %}
+
+              {% if block.settings[custom_liquid] != blank %}
+                <div class="custom_liquid_inner liquid-content{{ i }}">
+
+                  {% if block.settings[con_link] != blank %}
+                    <a href="{{ block.settings[con_link] }}" data-ga4-nav-link>
+                  {% endif %}
+
+                  {{ block.settings[custom_liquid] }}
+
+                  {% if block.settings[con_link] != blank %}
+                    </a>
+                  {% endif %}
+
+                </div>
+              {% endif %}
+
+            {% endfor %}
+             </div>
+          </div>
+        </div>
+          </div>
+      </div>
+    </details>
+  </ecx-menu-header>
+</div>

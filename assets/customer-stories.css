@@ -1,0 +1,459 @@
+/*==============================
+TESTIMONIAL SECTION
+==============================*/
+
+.testimonial-section{
+    padding:54px 0;
+    background:#fff;
+    overflow:hidden;border-top: 0.91px solid #F0EDFC;
+}
+
+.testimonial-wrapper{
+    display:flex;
+    align-items:flex-start;
+    gap:30px;
+}
+
+
+/*==============================
+LEFT
+==============================*/
+
+.testimonial-left{
+    /* Size to the heading so "Millions of teeth." never overflows under the cards */
+    width:max-content;
+    min-width:300px;
+    padding-left: 42px;
+    padding-right: 12px;
+    flex-shrink:0;
+}
+.testimonial-left .content{
+    max-width:258px; /* keep body copy wrapping as before, so it doesn't widen the column */
+}
+
+.subheading{
+       margin: 0 0 10px;
+    font-size: 10.5px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 2.73px;
+    color: #9b7fd4;
+}
+
+.heading{
+   margin: 0;
+    font-size: 1.08;
+    line-height: 1.1;
+    letter-spacing: -0.02em;
+    color: #1a0a3d;
+    font-weight: 700;    max-width: none; /* the <br> in the heading controls the split */
+}
+.heading em{
+    font-style:italic;
+    color:#6B4FB3;
+    white-space:nowrap; /* keep "Millions of teeth." on one line */
+    display:block; /* own line, so the column's max-content width is the italic line, not the whole sentence */
+}
+
+.content{
+    margin-top:12px;
+    color:#232323;
+    line-height:1.65;
+    font-size:14.5px;    margin-bottom: 20px;
+}
+.testimonial-wrapper .rating-wrapper {
+    border-top: 1px solid #EDE9FB;
+    padding-top: 16px;
+}
+
+
+/*==============================
+RATING
+==============================*/
+
+.rating-wrapper{
+    margin-top:0;
+}
+
+.rating-wrapper .stars{
+    display:flex;
+    align-items:center;
+    gap:10px;
+    color:#F5A623;
+    font-size:18px;
+    margin-bottom:4px;
+}
+
+.rating-wrapper strong{
+    color:#22104d;
+    font-size:15px;
+}
+
+.rating-wrapper p{
+    margin:0;
+      font-size: 11.5px;
+    color: #232323;
+}
+
+/*==============================
+ARROWS
+==============================*/
+
+.testimonial-navigation{
+    display:flex;
+    gap:10px;
+    margin-top:20px;
+}
+
+.slider-prev,
+.slider-next{
+
+    width:44px;
+    height:44px;
+    border-radius:50%;
+    border:1px solid #C4BDE8;
+    background:#fff;
+    cursor:pointer;
+    transition:.35s;
+    font-size:18px;    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.slider-prev:hover,
+.slider-next:hover{
+
+    background:#2d165c;
+    color:#fff;
+}
+
+.slider-prev.disabled,
+.slider-next.disabled{
+
+    opacity:.4;
+    pointer-events:none;
+}
+
+/*==============================
+BOTTOM
+==============================*/
+
+.slider-bottom{
+
+    display:flex;
+    align-items:center;
+    gap:7px;
+    margin-top:20px;
+}
+
+.slider-counter{
+
+    min-width:55px;
+    color:#232323;;font-family: "Inter", "Inter Fallback";
+font-weight: 400;
+font-size: 11.5px;
+line-height: 17.25px;
+letter-spacing: 0.69px;
+
+}
+
+.slider-progress{
+
+    flex:1;
+    height:2px;
+    background:#DDD6F8;
+    position:relative;
+    overflow:hidden;
+}
+
+.progress-fill{
+
+    position:absolute;
+    top:0;
+    left:0;
+    width:0%;
+    height:100%;
+   background: linear-gradient(90deg, #9B7FD4 0%, #3D1F8F 100%);
+    transition:.4s;
+}
+
+/*==============================
+RIGHT
+==============================*/
+
+.testimonial-right{
+
+    flex:1;min-width: 0;
+    padding: 8px 0;
+}
+
+.testimonialSwiper{
+
+    overflow:visible;
+}
+
+.swiper-slide{
+
+    height:auto;
+}
+
+/*==============================
+RESPONSIVE
+==============================*/
+
+@media(max-width:990px){
+
+.testimonial-wrapper{
+
+    flex-direction:column;
+    gap:20px;
+}
+
+.testimonial-left{
+
+    width:100%;
+}
+
+.heading{
+
+    font-size:40px;
+}
+
+}
+
+@media(max-width:767px){
+.testimonial-left{padding-left:0;}
+.testimonial-section{
+
+    padding:30px 0;
+}
+
+.heading{
+        max-width: 100%;
+    font-size:30px;
+}
+
+.content{
+display: none;
+    font-size:15px;
+}
+.rating-wrapper {
+    margin-top: 10px;
+}
+.slider-bottom{
+
+    margin-top:30px;
+}
+.testimonial-navigation{display: none;}
+.testimonial-right {
+    flex: auto;
+    min-width: 0;
+    width: 100%;
+}
+
+
+}
+
+
+/*==================================
+TESTIMONIAL CARD
+==================================*/
+
+.testimonial-card{
+    background:#fff;
+    border-radius:20px;
+    padding:20px 20px 18px;    gap: 12px;
+    height:100%;
+    display:flex;
+    flex-direction:column;
+    transition:.35s ease;
+       box-shadow: rgba(61, 31, 143, 0.07) 0px 2px 16px;    border: 1px solid rgba(196, 189, 232, 0.35);transition: all .2s;
+}
+
+.testimonial-card:hover{
+   box-shadow: rgba(61, 31, 143, 0.12) 0px 20px 48px;border: 1px solid rgba(196, 189, 232, 0.35);     transform: translateY(-5px);
+}
+
+/*==================================
+HEADER
+==================================*/
+
+.testimonial-header{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    gap:15px;
+}
+.star-icons {
+    font-size: 12px;
+    letter-spacing: .1px;
+    line-height: 1;
+}
+.customer{
+    display:flex;
+    align-items:center;
+    gap:11px;
+}
+
+.customer-image{
+    width:46px;
+    height:46px;
+    border-radius:50%;
+    object-fit:cover;    border: 2px solid #EDE9FB;
+    display:block;
+}
+
+.customer h4{
+    margin:0;
+    font-size:13px;    line-height: 1.3;
+    font-weight:600;
+    color:#1A0A3D; font-family:"Inter", "Inter Fallback";
+}
+
+.customer span{
+    display:block;
+     margin-top: 0;
+    font-size: 11px;line-height: 1.3;
+    color: #232323;
+}
+
+/*==================================
+VERIFIED BADGE
+==================================*/
+
+.verified{
+    background:#F0ECFF;
+    color:#6B4FB3;
+    border-radius:30px;
+    padding:3px 8px;
+    font-size:9.5px;
+    font-weight:600;    line-height: 1.45;
+    display: flex;
+    align-items: center;
+    white-space:nowrap;    letter-spacing: 0.02em;
+}
+.verified svg{margin-right:4px;}
+/*==================================
+STARS
+==================================*/
+
+.testimonial-card .stars{
+    color:#F5A623;
+}
+
+/*==================================
+REVIEW
+==================================*/
+
+.review{
+    color:#2D1A5C;
+    line-height:1.5;
+    font-size:13px;
+    flex:1;
+    margin-bottom:24px;
+}
+
+/*==================================
+FOOTER
+==================================*/
+
+.testimonial-footer{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    gap:15px;
+    padding-top:10px;
+    border-top:1px solid #F0ECFF;
+}
+
+.product-tag{
+    display:inline-flex;
+    align-items:center;
+    padding:4px 10px;
+    background:#F0ECFF;
+    border-radius:30px;
+    color:#6B4FB3;
+    font-size:10.5px;letter-spacing: 0.02em;
+    font-weight:600;
+}
+
+.time{
+    color:#C4BDE8;
+    font-size:11px;    font-weight: 400;
+}
+
+/*==================================
+SLIDER SPACING
+==================================*/
+
+.testimonialSwiper .swiper-slide{
+    height:auto;    padding-bottom: 50px;
+}
+
+.testimonialSwiper .swiper-wrapper{
+    align-items:stretch;
+}
+
+/*==================================
+RESPONSIVE
+==================================*/
+
+@media(max-width:991px){
+
+.testimonial-card{
+    padding:22px;
+}
+
+.review{
+    font-size:14px;
+}
+
+}
+@media (min-width:768px) and (max-width: 1260px) {
+.testimonial-wrapper{    gap: 10px;}
+
+}
+
+
+
+@media(max-width:767px){
+    .testimonial-wrapper,
+.testimonialSwiper .swiper-slide{    padding-bottom: 0;}
+.testimonial-card{
+    border-radius:18px;
+    padding:18px;
+}
+
+.customer-image{
+    width:48px;
+    height:48px;
+}
+
+.customer h4{
+    font-size:15px;
+}
+
+.customer span{
+    font-size:12px;
+}
+
+.review{
+    font-size:14px;
+    line-height:1.7;
+}
+
+.product-tag{
+    font-size:12px;
+    padding:6px 12px;
+}
+
+.time{
+    font-size:12px;
+}
+
+.verified{
+    font-size:11px;
+    padding:5px 10px;
+}
+
+}

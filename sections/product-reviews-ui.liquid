@@ -1,0 +1,114 @@
+{% render 'product-reviews-ui',
+  pr_themes: section.settings.pr_themes,
+  pr_themes_title: section.settings.pr_themes_title,
+  pr_themes_hint: section.settings.pr_themes_hint,
+  pr_photos_title: section.settings.pr_photos_title,
+  pr_accent: section.settings.pr_accent,
+  pr_accent_deep: section.settings.pr_accent_deep,
+  pr_gold: section.settings.pr_gold,
+  pr_tint: section.settings.pr_tint,
+  pr_initial: section.settings.pr_initial,
+  pr_step: section.settings.pr_step
+%}
+
+{% schema %}
+{
+  "name": "Product Reviews UI",
+  "settings": [
+    {
+      "type": "paragraph",
+      "content": "Re-presents the Judge.me review widget as a compact, mobile-first feed. Judge.me keeps collecting and moderating reviews exactly as before. If this fails to load, the original widget is shown instead."
+    },
+    {
+      "type": "header",
+      "content": "How many to show"
+    },
+    {
+      "type": "range",
+      "id": "pr_initial",
+      "label": "Reviews shown at first",
+      "info": "Reviews with photos are shown first.",
+      "min": 3,
+      "max": 12,
+      "step": 1,
+      "default": 5
+    },
+    {
+      "type": "range",
+      "id": "pr_step",
+      "label": "Added each time Show more is tapped",
+      "min": 5,
+      "max": 30,
+      "step": 5,
+      "default": 10
+    },
+    {
+      "type": "header",
+      "content": "What buyers mention"
+    },
+    {
+      "type": "textarea",
+      "id": "pr_themes",
+      "label": "Themes and their keywords",
+      "info": "One theme per line as Label: word, word, word. A review is tagged when it contains any of the words. Leave blank to hide this row.",
+      "default": "Easy to use: easy to use, easy, simple, convenient|Cleaning: clean, plaque, fresh, hygiene|Gums and braces: gum, gums, braces, sensitiv, bleeding|Battery: battery, charge, charging, lasts|Value: value, price, worth, money|Delivery: deliver, shipping, courier, received, packaging"
+    },
+    {
+      "type": "text",
+      "id": "pr_themes_title",
+      "label": "Row heading",
+      "default": "What buyers mention"
+    },
+    {
+      "type": "text",
+      "id": "pr_themes_hint",
+      "label": "Row hint",
+      "default": "tap to filter"
+    },
+    {
+      "type": "header",
+      "content": "Photos"
+    },
+    {
+      "type": "text",
+      "id": "pr_photos_title",
+      "label": "Row heading",
+      "default": "Photos from buyers"
+    },
+    {
+      "type": "header",
+      "content": "Colours"
+    },
+    {
+      "type": "color",
+      "id": "pr_accent",
+      "label": "Accent",
+      "default": "#9372FF"
+    },
+    {
+      "type": "color",
+      "id": "pr_accent_deep",
+      "label": "Accent, deep (text and buttons)",
+      "default": "#6B45E8"
+    },
+    {
+      "type": "color",
+      "id": "pr_gold",
+      "label": "Stars",
+      "default": "#E9A23B"
+    },
+    {
+      "type": "color",
+      "id": "pr_tint",
+      "label": "Tint",
+      "default": "#F4F1FF"
+    }
+  ],
+  "presets": [
+    {
+      "name": "Product Reviews UI",
+      "category": "Product"
+    }
+  ]
+}
+{% endschema %}

@@ -1,0 +1,1222 @@
+<!--
+  PERFORA MICROSITE
+  Product: Smart Dental Flosser - Black Gold
+  Generated: 2026-06-23  (graphic-led redesign)
+  Shopify Variant ID: PER2855
+  CTA Cart URL: /cart?items[]=PER2855:1
+  Fonts: Spectral (headings) + Inter (body)
+  Dev notes:
+  - Hero is layered in HTML/CSS. Product cutouts + model shot live in /assets.
+    For Shopify, upload /assets images to the theme/Files and swap the relative
+    src paths for the Shopify CDN URLs.
+  - Embed Instavid widget in the UGC section (#ugc).
+-->
+
+<div class="microsite-flosser-section">
+<style>
+  .microsite-flosser-section {
+    --indigo:#1b0e38; --violet-deep:#2c1657; --violet:#5733a0; --purple:#6e44b8;
+    --lilac:#b9a2e3; --lilac-2:#d8c8f3; --lav-bg:#efe7fb; --lav-50:#f7f2fd;
+    --cream:#fbf8f3; --pink:#f7d9e6; --lime:#cdeb5e; --lime-deep:#bfe04a;
+    --ink:#1b0e38; --ink-2:#372a55; --muted:#6f6490;
+    --cta:#161616; --cta-text:#ffffff; --gold:#e7b13c;
+    --line:rgba(27,14,56,.12); --maxw:1100px; --r:24px;
+
+    font-family:'Inter',system-ui,-apple-system,sans-serif;color:var(--ink-2);background:var(--lav-bg);
+    line-height:1.6;font-size:17px;-webkit-font-smoothing:antialiased;
+  }
+  .microsite-flosser-section *{box-sizing:border-box}
+  .microsite-flosser-section img{display:block;max-width:100%}
+  .microsite-flosser-section h1,
+  .microsite-flosser-section h2,
+  .microsite-flosser-section h3,
+  .microsite-flosser-section h4,
+  .microsite-flosser-section .serif{font-family:'Spectral',Georgia,serif;color:var(--ink);font-weight:600;line-height:1.1}
+  .microsite-flosser-section .wrap{width:100%;max-width:var(--maxw);margin:0 auto;padding:0 24px}
+  .microsite-flosser-section section{padding:84px 0;position:relative;overflow:hidden}
+  .microsite-flosser-section .eyebrow{font-size:12.5px;font-weight:700;letter-spacing:.2em;text-transform:uppercase;color:var(--violet)}
+  .microsite-flosser-section .muted{color:var(--muted)}
+  .microsite-flosser-section .center{text-align:center}
+  .microsite-flosser-section .sec-head{max-width:680px;margin:0 auto 52px}
+  .microsite-flosser-section .sec-head.center{text-align:center}
+  .microsite-flosser-section .sec-head h2{font-size:clamp(30px,4.4vw,46px);margin:14px 0 12px;letter-spacing:-.01em}
+  .microsite-flosser-section .sec-head p{font-size:17px;color:var(--muted)}
+  .microsite-flosser-section .on-dark h2,
+  .microsite-flosser-section .on-dark h3,
+  .microsite-flosser-section .on-dark{color:#fff}
+  .microsite-flosser-section .on-dark .eyebrow{color:var(--lime)}
+  .microsite-flosser-section .on-dark .sec-head p{color:rgba(255,255,255,.78)}
+
+  /* pills + buttons */
+  .microsite-flosser-section .pill{display:inline-flex;align-items:center;gap:.5em;background:var(--lime);color:#23300a;
+    font-weight:700;font-size:12.5px;letter-spacing:.04em;text-transform:uppercase;padding:8px 16px;border-radius:50px}
+  .microsite-flosser-section .pill.soft{background:rgba(255,255,255,.14);color:#fff}
+  .microsite-flosser-section .btn{display:inline-flex;align-items:center;gap:.55em;font-family:'Inter';font-weight:600;font-size:15.5px;
+    border-radius:50px;padding:16px 32px;cursor:pointer;border:0;text-decoration:none;
+    transition:transform .16s ease,box-shadow .2s ease,background .2s}
+  .microsite-flosser-section .btn .arw{transition:transform .2s ease}
+  .microsite-flosser-section .btn:hover .arw{transform:translateX(4px)}
+  .microsite-flosser-section .btn-dark{background:var(--cta);color:#fff}
+  .microsite-flosser-section .btn-dark:hover{transform:translateY(-2px);box-shadow:0 14px 30px rgba(20,8,40,.32)}
+  .microsite-flosser-section .btn-lime{background:var(--lime);color:#23300a}
+  .microsite-flosser-section .btn-lime:hover{transform:translateY(-2px);box-shadow:0 14px 30px rgba(120,150,30,.4)}
+  .microsite-flosser-section .btn-light{background:#fff;color:#161616}
+  .microsite-flosser-section .btn-light:hover{transform:translateY(-2px);box-shadow:0 14px 32px rgba(0,0,0,.28)}
+  .microsite-flosser-section .btn-sm{padding:11px 22px;font-size:14px}
+
+  /* icon system */
+  .microsite-flosser-section .ic{width:24px;height:24px;stroke:currentColor;fill:none;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+  .microsite-flosser-section .ic-fill{fill:currentColor;stroke:none}
+  .microsite-flosser-section .ibadge{width:56px;height:56px;border-radius:16px;display:flex;align-items:center;justify-content:center;flex:0 0 auto}
+  .microsite-flosser-section .ibadge .ic{width:28px;height:28px}
+
+  /* decorative droplet + sparkle motifs */
+  .microsite-flosser-section .drop{position:absolute;color:rgba(255,255,255,.16);pointer-events:none}
+  .microsite-flosser-section .spark{position:absolute;color:rgba(255,255,255,.5);pointer-events:none}
+
+  /* ---------- HEADER ---------- */
+  .microsite-flosser-section #header{display:none}
+  .microsite-flosser-section .hd{height:58px;display:flex;align-items:center;justify-content:space-between}
+  .microsite-flosser-section .logo img{height:23px}
+  .microsite-flosser-section .logo .fb{display:none;font-family:'Spectral';font-weight:700;font-size:21px;letter-spacing:.15em;color:var(--ink)}
+  .microsite-flosser-section .hd-right{display:flex;align-items:center;gap:14px}
+  .microsite-flosser-section .hd-price{font-size:13px;color:var(--muted)}
+  .microsite-flosser-section .hd-price b{color:var(--ink);font-size:15px;font-family:'Spectral'}
+
+  /* ---------- HERO ---------- */
+  .microsite-flosser-section #hero{background:radial-gradient(120% 90% at 82% 10%,#3c2270 0%,rgba(60,34,112,0) 46%),
+    linear-gradient(160deg,#241046 0%,#2c1657 42%,#4b2d8e 100%);padding:56px 0 70px}
+  .microsite-flosser-section .hero-grid{display:grid;grid-template-columns:1.12fr .88fr;gap:30px;align-items:center}
+  .microsite-flosser-section .hero-copy{color:#fff;position:relative;z-index:2}
+  .microsite-flosser-section #hero h1{color:#fff;font-size:clamp(34px,4.4vw,48px);font-weight:600;letter-spacing:-.015em;margin:16px 0 14px}
+  .microsite-flosser-section #hero h1 i{font-style:italic;font-weight:500;color:var(--lilac)}
+  @media(min-width:769px){
+    .microsite-flosser-section #hero h1 i{white-space:nowrap}
+  }
+  .microsite-flosser-section .hero-sub{font-size:18.5px;color:rgba(255,255,255,.82);max-width:440px;margin-bottom:22px}
+  .microsite-flosser-section .hero-price{display:flex;align-items:baseline;gap:11px;margin-bottom:22px}
+  .microsite-flosser-section .hero-price .now{font-family:'Spectral';font-size:30px;font-weight:600;color:#fff}
+  .microsite-flosser-section .hero-price .was{color:rgba(255,255,255,.5);text-decoration:line-through}
+  .microsite-flosser-section .hero-price .off{background:var(--lime);color:#23300a;font-weight:700;font-size:12.5px;padding:5px 11px;border-radius:50px}
+  .microsite-flosser-section .hero-ctas{display:flex;gap:14px;flex-wrap:wrap;align-items:center}
+  .microsite-flosser-section .social-proof{display:flex;align-items:center;gap:16px;margin-top:32px;flex-wrap:wrap}
+  .microsite-flosser-section .avatars{display:flex}
+  .microsite-flosser-section .avatars img{width:40px;height:40px;border-radius:50%;border:2px solid rgba(255,255,255,.92);
+    margin-left:-13px;object-fit:cover;box-shadow:0 4px 12px rgba(0,0,0,.28)}
+  .microsite-flosser-section .avatars img:first-child{margin-left:0}
+  .microsite-flosser-section .sp-stats{display:flex;align-items:center;gap:16px}
+  .microsite-flosser-section .sp-stat b{display:block;color:#fff;font-family:'Spectral';font-size:19px;font-weight:600;line-height:1.05}
+  .microsite-flosser-section .sp-stat span{display:block;color:rgba(255,255,255,.62);font-size:12px;margin-top:2px}
+  .microsite-flosser-section .sp-bar{width:1px;height:32px;background:rgba(255,255,255,.22)}
+
+  .microsite-flosser-section .hero-visual{position:relative;height:520px}
+  .microsite-flosser-section .hero-disc{position:absolute;width:430px;height:430px;border-radius:50%;left:50%;top:50%;
+    transform:translate(-50%,-50%);background:radial-gradient(circle at 38% 32%,#cdbbf0,#9f7fd6);
+    box-shadow:0 30px 80px rgba(20,8,40,.45),inset 0 0 60px rgba(255,255,255,.25)}
+  .microsite-flosser-section .hero-ring{position:absolute;width:486px;height:486px;border-radius:50%;left:50%;top:50%;
+    transform:translate(-50%,-50%);border:2px dashed rgba(255,255,255,.28)}
+  .microsite-flosser-section .hero-model{position:absolute;width:392px;height:392px;border-radius:50%;left:50%;top:50%;
+    transform:translate(-50%,-50%);object-fit:cover;object-position:50% 18%;
+    box-shadow:0 24px 60px rgba(20,8,40,.4)}
+  .microsite-flosser-section .hero-flosser{position:absolute;right:-4px;bottom:0;height:430px;width:auto;z-index:3;
+    filter:drop-shadow(0 30px 36px rgba(12,4,30,.5))}
+  .microsite-flosser-section .hero-cob{position:absolute;left:-6px;top:24px;z-index:4}
+  .microsite-flosser-section .cob{background:#fff;border-radius:18px;padding:12px 16px;box-shadow:0 16px 38px rgba(20,8,40,.3);
+    display:flex;align-items:center;gap:11px}
+  .microsite-flosser-section .cob .n{font-family:'Spectral';font-weight:700;font-size:26px;color:var(--violet);line-height:1}
+  .microsite-flosser-section .cob .l{font-size:12.5px;font-weight:600;color:var(--ink);line-height:1.2}
+  .microsite-flosser-section .cob .l span{color:var(--muted);font-weight:500}
+  .microsite-flosser-section .hero-cob2{position:absolute;right:6px;top:2px;z-index:4}
+  .microsite-flosser-section .pill-float{background:var(--lime);color:#23300a;font-weight:700;font-size:13px;padding:9px 15px;border-radius:50px;
+    box-shadow:0 12px 30px rgba(120,150,30,.45);display:inline-flex;gap:7px;align-items:center}
+
+  /* ---------- BUY / LISTING ---------- */
+  .microsite-flosser-section #buy{background:linear-gradient(162deg,#f3ecfd 0%,#fbf8f3 46%,#efe7fb 100%)}
+  .microsite-flosser-section .buy-head{max-width:680px;margin:0 auto 42px;text-align:center}
+  .microsite-flosser-section .buy-head h2{font-size:clamp(28px,4.4vw,46px);margin:14px 0 10px;letter-spacing:-.01em}
+  .microsite-flosser-section .buy-head h2 i{font-style:italic;color:var(--violet)}
+  .microsite-flosser-section .buy-head p{color:var(--muted);font-size:16.5px}
+  .microsite-flosser-section .buy-grid{display:grid;grid-template-columns:1fr 1fr;gap:40px;align-items:center}
+  .microsite-flosser-section .buy-visual{position:relative;background:#fff;border:1px solid var(--line);border-radius:28px;
+    aspect-ratio:1/1;display:flex;align-items:center;justify-content:center;padding:24px;box-shadow:0 18px 50px rgba(27,14,56,.1)}
+  .microsite-flosser-section .buy-visual img{max-width:100%;max-height:100%;width:auto;height:auto}
+  .microsite-flosser-section .off-badge{position:absolute;top:-12px;right:-8px;background:var(--violet);color:#fff;font-weight:700;font-size:13px;
+    padding:7px 16px;border-radius:50px;box-shadow:0 10px 24px rgba(87,51,160,.4)}
+  .microsite-flosser-section .buy-col{display:flex;flex-direction:column;gap:14px;margin-top:6px}
+  .microsite-flosser-section .buy-price{display:flex;align-items:center;justify-content:space-between;gap:14px;
+    background:#fff;border:2px solid var(--violet);border-radius:18px;padding:18px 20px;box-shadow:0 8px 28px rgba(87,51,160,.14)}
+  .microsite-flosser-section .buy-price .bp-l b{font-family:'Spectral';font-size:17px;color:var(--ink);display:block}
+  .microsite-flosser-section .buy-price .bp-l span{font-size:13.5px;color:var(--muted)}
+  .microsite-flosser-section .buy-price .bp-r{text-align:right}
+  .microsite-flosser-section .buy-price .bp-r b{font-family:'Spectral';font-size:23px;color:var(--ink);display:block;line-height:1.05}
+  .microsite-flosser-section .buy-price .bp-r s{font-size:13px;color:var(--muted)}
+  .microsite-flosser-section .buy-price .bp-r em{font-style:normal;font-size:12.5px;font-weight:600;color:#3f9142;display:block}
+  .microsite-flosser-section .buy-gift{display:flex;align-items:center;gap:11px;background:linear-gradient(90deg,#eef6cf,#f3ecfd);
+    border:1.5px dashed var(--violet);border-radius:14px;padding:12px 15px;color:var(--ink);font-size:14px;line-height:1.3}
+  .microsite-flosser-section .buy-gift b{font-weight:700}
+  .microsite-flosser-section .buy-gift .gift-ic{width:34px;height:34px;border-radius:10px;background:#fff;display:flex;align-items:center;justify-content:center;flex:0 0 auto}
+  .microsite-flosser-section .buy-gift .gift-ic .ic{width:20px;height:20px;color:var(--violet)}
+  .microsite-flosser-section .buy-chips{display:flex;gap:10px}
+  .microsite-flosser-section .chip{flex:1;display:flex;align-items:center;gap:8px;background:#f3ecfd;border:1px solid #e3d8f7;border-radius:12px;
+    padding:11px 13px;font-size:12.5px;font-weight:500;color:var(--violet)}
+  .microsite-flosser-section .chip .ic{width:18px;height:18px;flex:0 0 auto;color:var(--violet)}
+  .microsite-flosser-section .buy-atc{justify-content:center;width:100%;font-size:16px;padding:17px 24px}
+  .microsite-flosser-section .buy-bin{margin-top:6px;display:flex;align-items:center;justify-content:center;width:100%;background:#fff;border:2px solid var(--violet);
+    color:var(--violet);font-family:'Inter';font-weight:600;font-size:15px;padding:14px 24px;border-radius:50px;text-decoration:none;transition:background .2s}
+  .microsite-flosser-section .buy-bin:hover{background:#f5f0ff}
+  .microsite-flosser-section .buy-rating{text-align:center;font-size:13px;color:var(--ink-2);margin-top:4px}
+
+  /* ---------- BENEFIT TILES ---------- */
+  .microsite-flosser-section #features{background:var(--cream)}
+  .microsite-flosser-section .tiles{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+  .microsite-flosser-section .tile{background:#fff;border:1px solid var(--line);border-radius:var(--r);padding:30px;transition:transform .2s,box-shadow .2s}
+  .microsite-flosser-section .tile:hover{transform:translateY(-4px);box-shadow:0 20px 44px rgba(27,14,56,.1)}
+  .microsite-flosser-section .tile:nth-child(3n+1){background:#f3ecfd}
+  .microsite-flosser-section .tile:nth-child(3n+2){background:#fdeef5}
+  .microsite-flosser-section .tile:nth-child(3n){background:#f4f9e6}
+  .microsite-flosser-section .tile .ibadge{background:#fff}
+  .microsite-flosser-section .tile:nth-child(3n+1) .ibadge{color:var(--violet)}
+  .microsite-flosser-section .tile:nth-child(3n+2) .ibadge{color:#c0567e}
+  .microsite-flosser-section .tile:nth-child(3n) .ibadge{color:#7d9416}
+  .microsite-flosser-section .tile h3{font-size:20px;margin:18px 0 8px}
+  .microsite-flosser-section .tile p{font-size:15px;color:var(--muted);line-height:1.55}
+
+  /* ---------- COMPARISON ---------- */
+  .microsite-flosser-section #compare{background:linear-gradient(160deg,#2c1657,#1b0e38)}
+  .microsite-flosser-section .cmp{max-width:860px;margin:42px auto 0;background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.12);
+    border-radius:var(--r);overflow:hidden}
+  .microsite-flosser-section .cmp-head{display:grid;grid-template-columns:1.4fr 1fr 1fr}
+  .microsite-flosser-section .cmp-head>div{padding:20px 18px;text-align:center;font-weight:700}
+  .microsite-flosser-section .cmp-head .h-perfora{background:var(--lime);color:#23300a;font-family:'Spectral';font-size:18px}
+  .microsite-flosser-section .cmp-head .h-string{color:rgba(255,255,255,.65);font-size:15px;align-self:center}
+  .microsite-flosser-section .cmp-row{display:grid;grid-template-columns:1.4fr 1fr 1fr;border-top:1px solid rgba(255,255,255,.1)}
+  .microsite-flosser-section .cmp-row>div{padding:17px 18px;display:flex;align-items:center;justify-content:center;gap:8px}
+  .microsite-flosser-section .cmp-row .feat{justify-content:flex-start;color:#fff;font-weight:500;font-size:15px}
+  .microsite-flosser-section .cmp-row .pf{background:rgba(205,235,94,.1)}
+  .microsite-flosser-section .cmp .yes{color:var(--lime)}
+  .microsite-flosser-section .cmp .no{color:rgba(255,255,255,.35)}
+  .microsite-flosser-section .cmp .yes .ic,
+  .microsite-flosser-section .cmp .no .ic{width:22px;height:22px;stroke-width:2.4}
+  .microsite-flosser-section .cmp-row .sm{font-size:13px;color:rgba(255,255,255,.6)}
+
+  /* ---------- MODES & NOZZLES ---------- */
+  .microsite-flosser-section #modes{background:var(--lav-bg)}
+  .microsite-flosser-section .modes-wrap{display:grid;grid-template-columns:1fr 1fr;gap:40px;align-items:center;margin-top:10px}
+  .microsite-flosser-section .modes-list{display:flex;flex-direction:column;gap:12px}
+  .microsite-flosser-section .mode{display:flex;gap:16px;align-items:center;background:#fff;border:1px solid var(--line);border-radius:16px;padding:15px 18px}
+  .microsite-flosser-section .mode .mi{width:46px;height:46px;border-radius:12px;background:#efe7fb;color:var(--violet);display:flex;align-items:center;justify-content:center;flex:0 0 auto}
+  .microsite-flosser-section .mode .mi .ic{width:22px;height:22px}
+  .microsite-flosser-section .mode b{font-family:'Spectral';font-size:17px;color:var(--ink);display:block}
+  .microsite-flosser-section .mode span{font-size:13.5px;color:var(--muted)}
+  .microsite-flosser-section .modes-visual{position:relative;background:radial-gradient(circle at 50% 40%,#fff,#e7dcf7);border-radius:var(--r);
+    padding:34px;text-align:center;border:1px solid var(--line)}
+  .microsite-flosser-section .modes-visual img{margin:0 auto;max-height:300px;width:auto}
+  .microsite-flosser-section .modes-visual .cap{margin-top:14px;font-weight:600;color:var(--ink);font-size:15px}
+  .microsite-flosser-section .modes-visual .cap span{display:block;color:var(--muted);font-weight:400;font-size:13.5px;margin-top:2px}
+
+  /* ---------- CTA BANNERS ---------- */
+  .microsite-flosser-section .cta-band{background:linear-gradient(135deg,var(--purple),var(--violet-deep));color:#fff;text-align:center;position:relative}
+  .microsite-flosser-section .cta-band h2{color:#fff;font-size:clamp(30px,4.4vw,46px);max-width:760px;margin:0 auto 12px}
+  .microsite-flosser-section .cta-band p{color:rgba(255,255,255,.82);font-size:18px;margin-bottom:30px}
+  .microsite-flosser-section #cta-final{background:linear-gradient(160deg,#241046,#160a2e)}
+  .microsite-flosser-section #cta-final h2 i{font-style:italic;color:var(--lilac)}
+  .microsite-flosser-section .mini-trust{display:flex;justify-content:center;gap:22px;flex-wrap:wrap;margin-top:28px}
+  .microsite-flosser-section .mini-trust span{display:flex;align-items:center;gap:8px;color:rgba(255,255,255,.86);font-size:13.5px;font-weight:500}
+  .microsite-flosser-section .mini-trust .ic{width:18px;height:18px;color:var(--lime)}
+
+  /* ---------- HOW TO USE ---------- */
+  .microsite-flosser-section #how-to-use{background:var(--cream)}
+  .microsite-flosser-section .steps{display:grid;grid-template-columns:repeat(4,1fr);gap:24px;margin-top:44px}
+  .microsite-flosser-section .step{text-align:center;position:relative}
+  .microsite-flosser-section .step .sn{position:absolute;top:10px;left:10px;z-index:2;font-family:'Spectral';font-weight:700;font-size:16px;color:#fff;
+    width:32px;height:32px;border-radius:50%;background:var(--violet);display:flex;align-items:center;justify-content:center;box-shadow:0 6px 16px rgba(27,14,56,.28)}
+  .microsite-flosser-section .step .simg{width:100%;aspect-ratio:1/1;border-radius:20px;overflow:hidden;margin:0 auto 16px;position:relative;
+    background:radial-gradient(circle at 50% 38%,#fff,#e7dcf7);border:1px solid var(--line);display:flex;align-items:center;justify-content:center}
+  .microsite-flosser-section .step .simg img{max-height:80%;max-width:82%;width:auto}
+  .microsite-flosser-section .step .simg.cover img{height:100%;width:100%;max-height:none;max-width:none;object-fit:cover;object-position:50% 26%}
+  .microsite-flosser-section .step h3{font-size:18px;margin-bottom:6px}
+  .microsite-flosser-section .step p{font-size:14px;color:var(--muted)}
+
+  /* ---------- WHAT'S INSIDE (designed banner, full-bleed) ---------- */
+  .microsite-flosser-section #whats-inside{background:var(--lav-bg);padding:0}
+  .microsite-flosser-section .inside-banner{display:block;width:100%;line-height:0}
+  .microsite-flosser-section .inside-banner img{width:100%;height:auto;display:block}
+
+  /* ---------- ROUTINE (full-bleed banner) ---------- */
+  .microsite-flosser-section #routine{background:linear-gradient(90deg,#e4d7f8 0%,#ece3f9 25%,#f2ebfb 50%,#ece0f9 75%,#e3d5f8 100%);padding:80px 0 0;text-align:center}
+  .microsite-flosser-section #routine .sec-head{margin-bottom:34px}
+  .microsite-flosser-section .routine-banner{display:block;width:100%;line-height:0}
+  .microsite-flosser-section .routine-banner img{width:100%;height:auto;display:block}
+  @media(max-width:820px){
+    .microsite-flosser-section #routine{background:linear-gradient(90deg,#f2ebfb 0%,#f7f2fc 25%,#faf6fb 50%,#f7f3fc 75%,#f2ebfa 100%);padding:54px 0 0}
+  }
+
+  /* ---------- EXPERTS / TRUST ---------- */
+  .microsite-flosser-section #experts{background:linear-gradient(160deg,#2c1657,#1b0e38);color:#fff}
+  .microsite-flosser-section .exp{display:grid;grid-template-columns:.95fr 1.05fr;gap:40px;align-items:center}
+  .microsite-flosser-section .exp-visual{position:relative}
+  .microsite-flosser-section .exp-visual img{border-radius:var(--r);width:100%;box-shadow:0 30px 70px rgba(10,4,28,.5)}
+  .microsite-flosser-section .exp-badge{position:absolute;bottom:-18px;left:-14px;background:#fff;border-radius:16px;padding:12px 16px;
+    display:flex;align-items:center;gap:11px;box-shadow:0 18px 40px rgba(10,4,28,.4)}
+  .microsite-flosser-section .exp-badge .ibadge{width:42px;height:42px;border-radius:12px;background:#eef6cf;color:#7d9416}
+  .microsite-flosser-section .exp-badge .ibadge .ic{width:22px;height:22px}
+  .microsite-flosser-section .exp-badge b{font-family:'Spectral';font-size:15px;color:var(--ink);display:block;line-height:1.1}
+  .microsite-flosser-section .exp-badge span{font-size:12px;color:var(--muted)}
+  .microsite-flosser-section .exp-claims{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:24px}
+  .microsite-flosser-section .claim{display:flex;gap:13px;align-items:flex-start}
+  .microsite-flosser-section .claim .ic-circle{width:44px;height:44px;border-radius:50%;background:rgba(255,255,255,.08);
+    border:1px solid rgba(255,255,255,.18);display:flex;align-items:center;justify-content:center;flex:0 0 auto;color:var(--lime)}
+  .microsite-flosser-section .claim .ic-circle .ic{width:22px;height:22px}
+  .microsite-flosser-section .claim b{font-family:'Spectral';color:#fff;font-size:16px;display:block}
+  .microsite-flosser-section .claim span{font-size:13.5px;color:rgba(255,255,255,.7)}
+
+  /* ---------- UGC ---------- */
+  .microsite-flosser-section #ugc{background:var(--cream)}
+  .microsite-flosser-section .ugc-box{margin-top:38px;border:2px dashed var(--lilac);background:var(--lav-50);border-radius:var(--r);
+    min-height:300px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;text-align:center}
+  .microsite-flosser-section .ugc-box .play{width:64px;height:64px;border-radius:50%;background:var(--violet);color:#fff;display:flex;align-items:center;justify-content:center}
+  .microsite-flosser-section .ugc-box .play .ic{width:26px;height:26px;color:#fff;fill:#fff}
+  .microsite-flosser-section .ugc-box .lbl{font-family:'Inter';font-weight:600;letter-spacing:.04em;color:var(--violet)}
+  .microsite-flosser-section .ugc-box .sub{font-size:13.5px;color:var(--muted)}
+
+  /* ---------- REVIEWS ---------- */
+  .microsite-flosser-section #reviews{background:var(--lav-bg)}
+  .microsite-flosser-section .rev-top{text-align:center;margin-bottom:14px}
+  .microsite-flosser-section .rev-score{display:inline-flex;align-items:center;gap:14px;background:#fff;border:1px solid var(--line);
+    border-radius:50px;padding:12px 24px;box-shadow:0 8px 24px rgba(27,14,56,.06)}
+  .microsite-flosser-section .rev-score .big{font-family:'Spectral';font-size:30px;color:var(--ink);font-weight:700;line-height:1}
+  .microsite-flosser-section .rev-score .stars{color:var(--gold);font-size:15px;letter-spacing:1px}
+  .microsite-flosser-section .rev-score .lbl{font-size:13px;color:var(--muted)}
+  .microsite-flosser-section .rev-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:22px;margin-top:40px}
+  .microsite-flosser-section .rev-card{background:#fff;border:1px solid var(--line);border-radius:var(--r);padding:30px}
+  .microsite-flosser-section .rev-card .stars{color:var(--gold);font-size:16px;letter-spacing:2px;margin-bottom:14px}
+  .microsite-flosser-section .rev-text{font-style:italic;font-size:16.5px;color:var(--ink-2);margin-bottom:18px}
+  .microsite-flosser-section .rev-meta{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+  .microsite-flosser-section .rev-name{font-size:14.5px;font-weight:600;color:var(--ink)}
+  .microsite-flosser-section .rev-loc{font-size:13px;color:var(--muted)}
+  .microsite-flosser-section .verified{font-size:11.5px;font-weight:600;color:var(--violet);background:#efe7fb;padding:5px 11px;border-radius:50px;display:inline-flex;gap:5px;align-items:center}
+  .microsite-flosser-section .verified .ic{width:13px;height:13px;stroke-width:2.6}
+
+  /* ---------- FAQ ---------- */
+  .microsite-flosser-section #faq{background:var(--cream)}
+  .microsite-flosser-section .faq-list{max-width:820px;margin:42px auto 0}
+  .microsite-flosser-section .faq-item{border-bottom:1px solid var(--line)}
+  .microsite-flosser-section .faq-q{width:100%;background:none;border:0;cursor:pointer;text-align:left;padding:24px 0;display:flex;
+    align-items:center;justify-content:space-between;gap:20px;font-family:'Inter';font-weight:500;font-size:18px;color:var(--ink)}
+  .microsite-flosser-section .faq-icon{flex:0 0 auto;width:26px;height:26px;position:relative;transition:transform .3s}
+  .microsite-flosser-section .faq-icon::before,
+  .microsite-flosser-section .faq-icon::after{content:'';position:absolute;background:var(--violet);border-radius:2px}
+  .microsite-flosser-section .faq-icon::before{left:50%;top:5px;width:2px;height:16px;transform:translateX(-50%);transition:opacity .3s}
+  .microsite-flosser-section .faq-icon::after{top:50%;left:5px;height:2px;width:16px;transform:translateY(-50%)}
+  .microsite-flosser-section .faq-item.open .faq-icon{transform:rotate(180deg)}
+  .microsite-flosser-section .faq-item.open .faq-icon::before{opacity:0}
+  .microsite-flosser-section .faq-a{max-height:0;overflow:hidden;transition:max-height .38s ease}
+  .microsite-flosser-section .faq-a p{padding:0 0 24px;font-size:16px;color:var(--ink-2);max-width:92%}
+
+  /* ---------- responsive ---------- */
+  @media (max-width:960px){
+    .microsite-flosser-section .modes-wrap,
+    .microsite-flosser-section .exp{grid-template-columns:1fr;gap:28px}
+    .microsite-flosser-section .tiles{grid-template-columns:repeat(2,1fr)}
+  }
+  @media (max-width:768px){
+    .microsite-flosser-section section{padding:60px 0}
+    .microsite-flosser-section .wrap{padding:0 20px}
+    .microsite-flosser-section .sec-head{margin-bottom:38px}
+    .microsite-flosser-section #hero{padding:34px 0 56px}
+    .microsite-flosser-section .hero-grid{display:flex;flex-direction:column;gap:0;align-items:stretch}
+    .microsite-flosser-section .hero-copy{display:contents}
+    .microsite-flosser-section .hero-copy .pill{order:1;align-self:flex-start}
+    .microsite-flosser-section #hero h1{order:2;margin:14px 0 12px}
+    .microsite-flosser-section .hero-sub{order:3;margin-bottom:20px;max-width:none}
+    .microsite-flosser-section .hero-visual{order:4;height:330px;margin:2px 0 24px}
+    .microsite-flosser-section .hero-price{order:5}
+    .microsite-flosser-section .hero-ctas{order:6}
+    .microsite-flosser-section .social-proof{order:7;gap:14px;margin-top:24px}
+    .microsite-flosser-section .hero-disc{width:300px;height:300px}
+    .microsite-flosser-section .hero-ring{width:340px;height:340px}
+    .microsite-flosser-section .hero-model{width:272px;height:272px}
+    .microsite-flosser-section .hero-flosser{display:none}
+    .microsite-flosser-section .hero-cob{left:0;top:8px}
+    .microsite-flosser-section .hero-cob2{right:0;top:44px}
+    .microsite-flosser-section .cob{padding:9px 12px}
+    .microsite-flosser-section .cob .n{font-size:21px}
+    .microsite-flosser-section .pill-float{font-size:11.5px;padding:7px 12px}
+    .microsite-flosser-section .tiles{grid-template-columns:1fr 1fr;gap:14px}
+    .microsite-flosser-section .tile{padding:22px}
+    .microsite-flosser-section .buy-grid{grid-template-columns:1fr;gap:24px}
+    .microsite-flosser-section .buy-visual{padding:22px}
+    .microsite-flosser-section .cmp-head,
+    .microsite-flosser-section .cmp-row{grid-template-columns:1.3fr .85fr .85fr}
+    .microsite-flosser-section .cmp-head>div{padding:14px 8px;font-size:13px}
+    .microsite-flosser-section .cmp-row>div{padding:13px 8px}
+    .microsite-flosser-section .cmp-row .feat{font-size:13.5px}
+    .microsite-flosser-section .steps{grid-template-columns:1fr 1fr;gap:26px 16px}
+    .microsite-flosser-section .exp-claims{grid-template-columns:1fr}
+    .microsite-flosser-section .rev-grid{grid-template-columns:1fr}
+    .microsite-flosser-section .hd-price{display:none}
+  }
+  @media (max-width:430px){
+    .microsite-flosser-section .tiles{grid-template-columns:1fr}
+    .microsite-flosser-section .hero-price .off{font-size:11px}
+  }
+  .microsite-flosser-section .mode .mi .ic{width:22px;height:22px}
+  .microsite-flosser-section .mode b{font-family:'Spectral';font-size:17px;color:var(--ink);display:block}
+  .microsite-flosser-section .mode span{font-size:13.5px;color:var(--muted)}
+  .microsite-flosser-section .modes-visual{position:relative;background:radial-gradient(circle at 50% 40%,#fff,#e7dcf7);border-radius:var(--r);
+    padding:34px;text-align:center;border:1px solid var(--line)}
+  .microsite-flosser-section .modes-visual img{margin:0 auto;max-height:300px;width:auto}
+  .microsite-flosser-section .modes-visual .cap{margin-top:14px;font-weight:600;color:var(--ink);font-size:15px}
+  .microsite-flosser-section .modes-visual .cap span{display:block;color:var(--muted);font-weight:400;font-size:13.5px;margin-top:2px}
+
+  /* ---------- CTA BANNERS ---------- */
+  .microsite-flosser-section .cta-band{background:linear-gradient(135deg,var(--purple),var(--violet-deep));color:#fff;text-align:center;position:relative}
+  .microsite-flosser-section .cta-band h2{color:#fff;font-size:clamp(30px,4.4vw,46px);max-width:760px;margin:0 auto 12px}
+  .microsite-flosser-section .cta-band p{color:rgba(255,255,255,.82);font-size:18px;margin-bottom:30px}
+  .microsite-flosser-section #cta-final{background:linear-gradient(160deg,#241046,#160a2e)}
+  .microsite-flosser-section #cta-final h2 i{font-style:italic;color:var(--lilac)}
+  .microsite-flosser-section .mini-trust{display:flex;justify-content:center;gap:22px;flex-wrap:wrap;margin-top:28px}
+  .microsite-flosser-section .mini-trust span{display:flex;align-items:center;gap:8px;color:rgba(255,255,255,.86);font-size:13.5px;font-weight:500}
+  .microsite-flosser-section .mini-trust .ic{width:18px;height:18px;color:var(--lime)}
+
+  /* ---------- HOW TO USE ---------- */
+  .microsite-flosser-section #how-to-use{background:var(--cream)}
+  .microsite-flosser-section .steps{display:grid;grid-template-columns:repeat(4,1fr);gap:24px;margin-top:44px}
+  .microsite-flosser-section .step{text-align:center;position:relative}
+  .microsite-flosser-section .step .sn{position:absolute;top:10px;left:10px;z-index:2;font-family:'Spectral';font-weight:700;font-size:16px;color:#fff;
+    width:32px;height:32px;border-radius:50%;background:var(--violet);display:flex;align-items:center;justify-content:center;box-shadow:0 6px 16px rgba(27,14,56,.28)}
+  .microsite-flosser-section .step .simg{width:100%;aspect-ratio:1/1;border-radius:20px;overflow:hidden;margin:0 auto 16px;position:relative;
+    background:radial-gradient(circle at 50% 38%,#fff,#e7dcf7);border:1px solid var(--line);display:flex;align-items:center;justify-content:center}
+  .microsite-flosser-section .step .simg img{max-height:80%;max-width:82%;width:auto}
+  .microsite-flosser-section .step .simg.cover img{height:100%;width:100%;max-height:none;max-width:none;object-fit:cover;object-position:50% 26%}
+  .microsite-flosser-section .step h3{font-size:18px;margin-bottom:6px}.microsite-flosser-section .step p{font-size:14px;color:var(--muted)}
+
+  /* ---------- WHAT'S INSIDE (designed banner, full-bleed) ---------- */
+  .microsite-flosser-section #whats-inside{background:var(--lav-bg);padding:0}
+  .microsite-flosser-section .inside-banner{display:block;width:100%;line-height:0}
+  .microsite-flosser-section .inside-banner img{width:100%;height:auto;display:block}
+
+  /* ---------- ROUTINE (full-bleed banner) ---------- */
+  .microsite-flosser-section #routine{background:linear-gradient(90deg,#e4d7f8 0%,#ece3f9 25%,#f2ebfb 50%,#ece0f9 75%,#e3d5f8 100%);padding:80px 0 0;text-align:center}
+  .microsite-flosser-section #routine .sec-head{margin-bottom:34px}
+  .microsite-flosser-section .routine-banner{display:block;width:100%;line-height:0}
+  .microsite-flosser-section .routine-banner img{width:100%;height:auto;display:block}
+  /* Reserve each banner variant's real aspect so lazy-loaded images cannot shift the page. */
+  .microsite-flosser-section .inside-banner img{aspect-ratio:1080/1080}
+  .microsite-flosser-section .routine-banner img{aspect-ratio:1024/1396}
+  @media (min-width:821px){
+    .microsite-flosser-section .inside-banner img{aspect-ratio:1500/844}
+    .microsite-flosser-section .routine-banner img{aspect-ratio:1807/830}
+    /* desktop banner carries its own heading too */
+    .microsite-flosser-section #routine{padding:0}
+    .microsite-flosser-section #routine .wrap{display:none}
+  }
+  @media(max-width:820px){.microsite-flosser-section #routine{background:linear-gradient(90deg,#f2ebfb 0%,#f7f2fc 25%,#faf6fb 50%,#f7f3fc 75%,#f2ebfa 100%);padding:0}
+    /* mobile banner carries its own heading */
+    .microsite-flosser-section #routine .wrap{display:none}}
+
+  /* ---------- EXPERTS / TRUST ---------- */
+  .microsite-flosser-section #experts{background:linear-gradient(160deg,#2c1657,#1b0e38);color:#fff}
+  .microsite-flosser-section .exp{display:grid;grid-template-columns:.95fr 1.05fr;gap:40px;align-items:center}
+  .microsite-flosser-section .exp-visual{position:relative}
+  .microsite-flosser-section .exp-visual img{border-radius:var(--r);width:100%;box-shadow:0 30px 70px rgba(10,4,28,.5)}
+  .microsite-flosser-section .exp-badge{position:absolute;bottom:-18px;left:-14px;background:#fff;border-radius:16px;padding:12px 16px;
+    display:flex;align-items:center;gap:11px;box-shadow:0 18px 40px rgba(10,4,28,.4)}
+  .microsite-flosser-section .exp-badge .ibadge{width:42px;height:42px;border-radius:12px;background:#eef6cf;color:#7d9416}
+  .microsite-flosser-section .exp-badge .ibadge .ic{width:22px;height:22px}
+  .microsite-flosser-section .exp-badge b{font-family:'Spectral';font-size:15px;color:var(--ink);display:block;line-height:1.1}
+  .microsite-flosser-section .exp-badge span{font-size:12px;color:var(--muted)}
+  .microsite-flosser-section .exp-claims{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:24px}
+  .microsite-flosser-section .claim{display:flex;gap:13px;align-items:flex-start}
+  .microsite-flosser-section .claim .ic-circle{width:44px;height:44px;border-radius:50%;background:rgba(255,255,255,.08);
+    border:1px solid rgba(255,255,255,.18);display:flex;align-items:center;justify-content:center;flex:0 0 auto;color:var(--lime)}
+  .microsite-flosser-section .claim .ic-circle .ic{width:22px;height:22px}
+  .microsite-flosser-section .claim b{font-family:'Spectral';color:#fff;font-size:16px;display:block}
+  .microsite-flosser-section .claim span{font-size:13.5px;color:rgba(255,255,255,.7)}
+
+  /* ---------- UGC ---------- */
+  .microsite-flosser-section #ugc{background:var(--cream)}
+  .microsite-flosser-section .ugc-box{margin-top:38px;border:2px dashed var(--lilac);background:var(--lav-50);border-radius:var(--r);
+    min-height:300px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;text-align:center}
+  .microsite-flosser-section .ugc-box .play{width:64px;height:64px;border-radius:50%;background:var(--violet);color:#fff;display:flex;align-items:center;justify-content:center}
+  .microsite-flosser-section .ugc-box .play .ic{width:26px;height:26px;color:#fff;fill:#fff}
+  .microsite-flosser-section .ugc-box .lbl{font-family:'Inter';font-weight:600;letter-spacing:.04em;color:var(--violet)}
+  .microsite-flosser-section .ugc-box .sub{font-size:13.5px;color:var(--muted)}
+
+  /* ---------- REVIEWS ---------- */
+  .microsite-flosser-section #reviews{background:var(--lav-bg)}
+  .microsite-flosser-section .rev-top{text-align:center;margin-bottom:14px}
+  .microsite-flosser-section .rev-score{display:inline-flex;align-items:center;gap:14px;background:#fff;border:1px solid var(--line);
+    border-radius:50px;padding:12px 24px;box-shadow:0 8px 24px rgba(27,14,56,.06)}
+  .microsite-flosser-section .rev-score .big{font-family:'Spectral';font-size:30px;color:var(--ink);font-weight:700;line-height:1}
+  .microsite-flosser-section .rev-score .stars{color:var(--gold);font-size:15px;letter-spacing:1px}
+  .microsite-flosser-section .rev-score .lbl{font-size:13px;color:var(--muted)}
+  .microsite-flosser-section .rev-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:22px;margin-top:40px}
+  .microsite-flosser-section .rev-card{background:#fff;border:1px solid var(--line);border-radius:var(--r);padding:30px}
+  .microsite-flosser-section .rev-card .stars{color:var(--gold);font-size:16px;letter-spacing:2px;margin-bottom:14px}
+  .microsite-flosser-section .rev-text{font-style:italic;font-size:16.5px;color:var(--ink-2);margin-bottom:18px}
+  .microsite-flosser-section .rev-meta{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+  .microsite-flosser-section .rev-name{font-size:14.5px;font-weight:600;color:var(--ink)}.microsite-flosser-section .rev-loc{font-size:13px;color:var(--muted)}
+  .microsite-flosser-section .verified{font-size:11.5px;font-weight:600;color:var(--violet);background:#efe7fb;padding:5px 11px;border-radius:50px;display:inline-flex;gap:5px;align-items:center}
+  .microsite-flosser-section .verified .ic{width:13px;height:13px;stroke-width:2.6}
+
+  /* ---------- FAQ ---------- */
+  .microsite-flosser-section #faq{background:var(--cream)}
+  .microsite-flosser-section .faq-list{max-width:820px;margin:42px auto 0}
+  .microsite-flosser-section .faq-item{border-bottom:1px solid var(--line)}
+  .microsite-flosser-section .faq-q{width:100%;background:none;border:0;cursor:pointer;text-align:left;padding:24px 0;display:flex;
+    align-items:center;justify-content:space-between;gap:20px;font-family:'Inter';font-weight:500;font-size:18px;color:var(--ink)}
+  .microsite-flosser-section .faq-icon{flex:0 0 auto;width:26px;height:26px;position:relative;transition:transform .3s}
+  .microsite-flosser-section .faq-icon::before,.microsite-flosser-section .faq-icon::after{content:'';position:absolute;background:var(--violet);border-radius:2px}
+  .microsite-flosser-section .faq-icon::before{left:50%;top:5px;width:2px;height:16px;transform:translateX(-50%);transition:opacity .3s}
+  .microsite-flosser-section .faq-icon::after{top:50%;left:5px;height:2px;width:16px;transform:translateY(-50%)}
+  .microsite-flosser-section .faq-item.open .faq-icon{transform:rotate(180deg)}.microsite-flosser-section .faq-item.open .faq-icon::before{opacity:0}
+  .microsite-flosser-section .faq-a{max-height:0;overflow:hidden;transition:max-height .38s ease}
+  .microsite-flosser-section .faq-a p{padding:0 0 24px;font-size:16px;color:var(--ink-2);max-width:92%}
+
+  /* ---------- responsive ---------- */
+  @media (max-width:960px){
+    .microsite-flosser-section .modes-wrap,.microsite-flosser-section .exp{grid-template-columns:1fr;gap:28px}
+    .microsite-flosser-section .tiles{grid-template-columns:repeat(2,1fr)}
+  }
+  @media (max-width:768px){
+    .microsite-flosser-section section{padding:60px 0}.microsite-flosser-section .wrap{padding:0 20px}.microsite-flosser-section .sec-head{margin-bottom:38px}
+    .microsite-flosser-section #hero{padding:34px 0 56px}
+    .microsite-flosser-section .hero-grid{display:flex;flex-direction:column;gap:0;align-items:stretch}
+    .microsite-flosser-section .hero-copy{display:contents}
+    .microsite-flosser-section .hero-copy .pill{order:1;align-self:flex-start}
+    .microsite-flosser-section #hero h1{order:2;margin:14px 0 12px}
+    .microsite-flosser-section .hero-sub{order:3;margin-bottom:20px;max-width:none}
+    .microsite-flosser-section .hero-visual{order:4;height:330px;margin:2px 0 24px}
+    .microsite-flosser-section .hero-price{order:5}
+    .microsite-flosser-section .hero-ctas{order:6}
+    .microsite-flosser-section .social-proof{order:7;gap:14px;margin-top:24px}
+    .microsite-flosser-section .hero-disc{width:300px;height:300px}.microsite-flosser-section .hero-ring{width:340px;height:340px}.microsite-flosser-section .hero-model{width:272px;height:272px}
+    .microsite-flosser-section .hero-flosser{display:none}
+    .microsite-flosser-section .hero-cob{left:0;top:8px}.microsite-flosser-section .hero-cob2{right:0;top:44px}
+    .microsite-flosser-section .cob{padding:9px 12px}.microsite-flosser-section .cob .n{font-size:21px}
+    .microsite-flosser-section .pill-float{font-size:11.5px;padding:7px 12px}
+    .microsite-flosser-section .tiles{grid-template-columns:1fr 1fr;gap:14px}.microsite-flosser-section .tile{padding:22px}
+    .microsite-flosser-section .buy-grid{grid-template-columns:1fr;gap:24px}.microsite-flosser-section .buy-visual{padding:22px}
+    .microsite-flosser-section .cmp-head,.microsite-flosser-section .cmp-row{grid-template-columns:1.3fr .85fr .85fr}
+    .microsite-flosser-section .cmp-head>div{padding:14px 8px;font-size:13px}.microsite-flosser-section .cmp-row>div{padding:13px 8px}
+    .microsite-flosser-section .cmp-row .feat{font-size:13.5px}
+    .microsite-flosser-section .steps{grid-template-columns:1fr 1fr;gap:26px 16px}
+    .microsite-flosser-section .exp-claims{grid-template-columns:1fr}
+    .microsite-flosser-section .rev-grid{grid-template-columns:1fr}
+    .microsite-flosser-section .hd-price{display:none}
+  }
+  @media (max-width:430px){
+    .microsite-flosser-section .tiles{grid-template-columns:1fr}
+    .microsite-flosser-section .hero-price .off{font-size:11px}
+  }
+
+  /* TEMP — sections hidden for flow review. Delete this block to restore them. */
+  .microsite-flosser-section #features,
+  .microsite-flosser-section #modes,
+  .microsite-flosser-section #cta-mid{display:none}
+  /* Mobile: reviews as a swipeable carousel (one card + peek of the next) */
+  .microsite-flosser-section .rev-dots{display:none}
+  @media (max-width:820px){
+    .microsite-flosser-section .rev-grid{display:flex;grid-template-columns:none;gap:14px;margin:26px -20px 0;padding:0 20px;
+      overflow-x:auto;scroll-snap-type:x mandatory;scroll-padding:0 20px;-webkit-overflow-scrolling:touch;scrollbar-width:none}
+    .microsite-flosser-section .rev-grid::-webkit-scrollbar{display:none}
+    .microsite-flosser-section .rev-card{flex:0 0 86%;scroll-snap-align:start;padding:22px}
+    .microsite-flosser-section .rev-dots{display:flex;justify-content:center;gap:8px;margin-top:16px}
+    .microsite-flosser-section .rev-dots button{width:8px;height:8px;border-radius:50%;border:0;padding:0;background:#d6c8f0;cursor:pointer;transition:width .2s,background .2s}
+    .microsite-flosser-section .rev-dots button.on{width:22px;border-radius:5px;background:var(--violet)}
+  }
+  /* Sticky add-to-cart: slides up once half the routine banner has scrolled past */
+  .microsite-flosser-section .sticky-atc{position:fixed;left:50%;bottom:16px;z-index:3;width:calc(100% - 32px);max-width:720px;
+    display:flex;align-items:center;gap:14px;background:#fff;border:1px solid #e3d8f7;border-radius:18px;padding:10px 10px 10px 12px;
+    box-shadow:0 12px 34px rgba(27,14,56,.18);transform:translate(-50%,140%);opacity:0;pointer-events:none;transition:transform .35s ease,opacity .35s ease}
+  .microsite-flosser-section .sticky-atc.show{transform:translate(-50%,0);opacity:1;pointer-events:auto}
+  body.o-hidden .microsite-flosser-section .sticky-atc,
+  body:has(.drawer[open],.ecx-dialog[open]) .microsite-flosser-section .sticky-atc{transform:translate(-50%,140%);opacity:0;pointer-events:none}
+  .microsite-flosser-section .sticky-atc img{width:48px;height:48px;border-radius:12px;object-fit:cover;background:#f3ecfd;flex:0 0 auto}
+  .microsite-flosser-section .sa-info{flex:1;min-width:0;text-align:left;line-height:1.25}
+  .microsite-flosser-section .sa-info b{display:block;font-size:14.5px;color:var(--ink);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .microsite-flosser-section .sa-price{font-size:13px;color:var(--muted)}
+  .microsite-flosser-section .sa-price strong{font-family:'Spectral';font-size:16px;color:var(--ink);margin-right:5px}
+  .microsite-flosser-section .sa-price em{font-style:normal;font-weight:700;color:#3f9142;margin-left:5px}
+  .microsite-flosser-section .sticky-atc .btn{padding:13px 22px;font-size:15px;flex:0 0 auto;white-space:nowrap}
+  @media (max-width:767px){
+    .microsite-flosser-section .sticky-atc{bottom:0;width:100%;max-width:none;border-radius:16px 16px 0 0;border-width:1px 0 0;padding:10px 14px calc(10px + env(safe-area-inset-bottom))}
+    .microsite-flosser-section .sticky-atc img{display:none}
+    .microsite-flosser-section .sticky-atc .btn{padding:13px 18px}
+  }
+  /* Hero: price, discount and Add to Cart in one compact bar */
+  .microsite-flosser-section .hero-buy{display:flex;align-items:center;justify-content:space-between;gap:12px;max-width:520px;
+    background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.16);border-radius:50px;padding:8px 8px 8px 22px}
+  .microsite-flosser-section .hero-buy .hero-price{margin:0;align-items:center;gap:9px;min-width:0}
+  .microsite-flosser-section .hero-buy .hero-price .now{font-size:26px;line-height:1}
+  .microsite-flosser-section .hero-buy .hero-ctas{flex:0 0 auto}
+  .microsite-flosser-section .hero-buy .btn{padding:14px 24px}
+  @media (max-width:820px){
+    .microsite-flosser-section .hero-buy{order:5;max-width:none;padding:6px 6px 6px 16px}
+  }
+  @media (max-width:430px){
+    .microsite-flosser-section .hero-buy{gap:8px;padding-left:14px}
+    .microsite-flosser-section .hero-buy .hero-price{gap:6px;flex-wrap:wrap;row-gap:2px}
+    .microsite-flosser-section .hero-buy .hero-price .now{font-size:21px}
+    .microsite-flosser-section .hero-buy .hero-price .was{font-size:12.5px}
+    .microsite-flosser-section .hero-buy .hero-price .off{font-size:10.5px;padding:3px 8px}
+    .microsite-flosser-section .hero-buy .btn{padding:13px 16px;font-size:14.5px}
+    .microsite-flosser-section .hero-buy .btn .arw{display:none}
+  }
+</style>
+
+
+<!-- icon sprite -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <symbol id="i-drop" viewBox="0 0 24 24"><path d="M12 3c0 0-7 7.7-7 12a7 7 0 0 0 14 0c0-4.3-7-12-7-12z"/></symbol>
+    <symbol id="i-check" viewBox="0 0 24 24"><path d="M5 12.8l4 4L19 6.5"/></symbol>
+    <symbol id="i-x" viewBox="0 0 24 24"><path d="M6.5 6.5l11 11M17.5 6.5l-11 11"/></symbol>
+    <symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 3l7 3v5c0 5-3.4 8-7 9-3.6-1-7-4-7-9V6z"/><path d="M9 12l2 2 4-4"/></symbol>
+    <symbol id="i-bolt" viewBox="0 0 24 24"><path d="M13 3L5 13h5l-1 8 9-11h-5z"/></symbol>
+    <symbol id="i-suitcase" viewBox="0 0 24 24"><rect x="4" y="8.5" width="16" height="11" rx="2"/><path d="M9 8.5V6.5h6v2M4 13h16"/></symbol>
+    <symbol id="i-heart" viewBox="0 0 24 24"><path d="M12 20s-7-4.6-7-9.3A3.9 3.9 0 0 1 12 8a3.9 3.9 0 0 1 7 2.7C19 15.4 12 20 12 20z"/></symbol>
+    <symbol id="i-tooth" viewBox="0 0 24 24"><path d="M7.5 4.5C5.6 4.5 4.5 6 4.5 8c0 2.4.7 3.4.9 6 .2 2.3.6 5 1.8 5 1 0 1.1-1.4 1.4-3 .3-1.6.6-2.6 1.4-2.6s1.1 1 1.4 2.6c.3 1.6.4 3 1.4 3 1.2 0 1.6-2.7 1.8-5 .2-2.6.9-3.6.9-6 0-2-1.1-3.5-3-3.5-1.3 0-2 .8-3 .8s-1.7-.8-3-.8z"/></symbol>
+    <symbol id="i-timer" viewBox="0 0 24 24"><circle cx="12" cy="13" r="7.5"/><path d="M12 9.5V13l2.5 1.5M9.5 3.5h5"/></symbol>
+    <symbol id="i-sliders" viewBox="0 0 24 24"><path d="M4 8h11M19 8h1M4 16h5M13 16h7"/><circle cx="16" cy="8" r="2.2"/><circle cx="10" cy="16" r="2.2"/></symbol>
+    <symbol id="i-spray" viewBox="0 0 24 24"><path d="M10 21h4M11 21V11h2v10M11 11l-1-4h4l-1 4"/><path d="M16 5h3M16 8h4M16 11h2" stroke-width="1.4"/></symbol>
+    <symbol id="i-leaf" viewBox="0 0 24 24"><path d="M5 19C4 12 9 5 19 5c0 10-7 15-14 14zM5 19c3-5 6-7 10-8.5"/></symbol>
+    <symbol id="i-expert" viewBox="0 0 24 24"><path d="M6 4v5a4 4 0 0 0 8 0V4M6 4H4.5M6 4h1.5M14 4h-1.5M14 4h1.5"/><path d="M10 17v1a4 4 0 0 0 8 0v-2"/><circle cx="18" cy="15" r="1.8"/></symbol>
+    <symbol id="i-rupee" viewBox="0 0 24 24"><path d="M8 5h8M8 9h8M8 5c0 4 6 3 6 7 0 2-2 3-4 3l4 4"/></symbol>
+    <symbol id="i-spark" viewBox="0 0 24 24"><path d="M12 3l1.7 6.3L20 11l-6.3 1.7L12 19l-1.7-6.3L4 11l6.3-1.7z" class="ic-fill"/></symbol>
+    <symbol id="i-star" viewBox="0 0 24 24"><path d="M12 3l2.6 5.6 6 .7-4.4 4.1 1.2 6-5.4-3-5.4 3 1.2-6L3.4 9.3l6-.7z"/></symbol>
+    <symbol id="i-water" viewBox="0 0 24 24"><path d="M5 13c2-1 3 1 5 0s3 1 5 0 3 1 4 0M5 17c2-1 3 1 5 0s3 1 5 0 3 1 4 0M12 3c0 0-4 4.5-4 7a4 4 0 0 0 8 0c0-2.5-4-7-4-7z"/></symbol>
+    <symbol id="i-clock-fast" viewBox="0 0 24 24"><circle cx="13" cy="13" r="7"/><path d="M13 9.5V13l2.5 1.5M3 9h4M3 13h3"/></symbol>
+    <symbol id="i-play" viewBox="0 0 24 24"><path d="M8 5l11 7-11 7z" class="ic-fill"/></symbol>
+    <symbol id="i-box" viewBox="0 0 24 24"><path d="M12 3l8 4.5v9L12 21l-8-4.5v-9zM4 7.5l8 4.5 8-4.5M12 12v9"/></symbol>
+    <symbol id="i-cable" viewBox="0 0 24 24"><path d="M5 8a3 3 0 0 1 6 0v8a3 3 0 0 0 6 0v-2M17 4v3M14.5 5.5h5"/></symbol>
+    <symbol id="i-doc" viewBox="0 0 24 24"><path d="M7 3h7l4 4v14H7zM14 3v4h4M9.5 12h6M9.5 15.5h6"/></symbol>
+    <symbol id="i-gift" viewBox="0 0 24 24"><rect x="4" y="9" width="16" height="11" rx="1.5"/><path d="M4 13h16M12 9v11"/><path d="M12 9C10.4 9 8 9 8 6.9 8 5.4 9.6 5 12 7c2.4-2 4-1.6 4 -.1C16 9 13.6 9 12 9z"/></symbol>
+  </defs>
+</svg>
+
+<!-- SECTION: HEADER -->
+<header id="header">
+  <div class="wrap hd">
+    <a class="logo" href="https://perforacare.com" aria-label="Perfora">
+      <img src="https://perforacare.com/cdn/shop/files/Logo_2_2000x2000_copy_2.png?v=1697187397&width=400" alt="Perfora"
+           onerror="this.style.display='none';this.nextElementSibling.style.display='inline';">
+      <span class="fb">PERFORA</span>
+    </a>
+    <div class="hd-right">
+      <span class="hd-price">From <b>&#8377;3,299</b></span>
+      <a class="btn btn-dark btn-sm" href="https://perforacare.com/cart?items[]=PER2855:1" target="_blank" rel="noopener noreferrer">Add to Cart</a>
+    </div>
+  </div>
+</header>
+
+<!-- SECTION: HERO -->
+<section id="hero">
+  <span class="drop" style="left:8%;top:18%"><svg class="ic" style="width:34px;height:34px"><use href="#i-drop"/></svg></span>
+  <span class="drop" style="left:46%;bottom:10%"><svg class="ic" style="width:22px;height:22px"><use href="#i-drop"/></svg></span>
+  <div class="wrap">
+    <div class="hero-grid">
+      <div class="hero-copy">
+        <span class="pill"><svg class="ic" style="width:15px;height:15px"><use href="#i-drop"/></svg> Smart Dental Flosser &middot; Black Gold</span>
+        <h1>Floss once a day.<br><i>Less plaque every day.</i></h1>
+        <p class="hero-sub">The easiest way to maintain healthier gums, fresher breath, and a cleaner feeling&mdash;every single day.</p>
+        <div class="hero-buy">
+          <div class="hero-price">
+            <span class="now">&#8377;3,299</span>
+            <span class="was">&#8377;3,999</span>
+            <span class="off">18% OFF</span>
+          </div>
+          <div class="hero-ctas">
+            <a class="btn btn-lime" href="https://perforacare.com/cart?items[]=PER2855:1" target="_blank" rel="noopener noreferrer">Add to Cart <span class="arw">&rarr;</span></a>
+          </div>
+        </div>
+        <!-- PLACEHOLDER avatars — replace /assets/avatars/*.jpg with real customer photos -->
+        <div class="social-proof">
+          <div class="avatars">
+            <img src="{{ 'a1.jpg' | asset_url }}" alt="" loading="lazy" decoding="async"><img src="{{ 'a2.jpg' | asset_url }}" alt="" loading="lazy" decoding="async"><img src="{{ 'a3.jpg' | asset_url }}" alt="" loading="lazy" decoding="async"><img src="{{ 'a4.jpg' | asset_url }}" alt="" loading="lazy" decoding="async"><img src="{{ 'a5.jpg' | asset_url }}" alt="" loading="lazy" decoding="async">
+          </div>
+          <div class="sp-stats">
+            <div class="sp-stat"><b>1,00,000+</b><span>Units Sold</span></div>
+            <span class="sp-bar"></span>
+            <div class="sp-stat"><b>&#9733; 4.7</b><span>543 Reviews</span></div>
+          </div>
+        </div>
+      </div>
+      <div class="hero-visual">
+        <div class="hero-ring"></div>
+        <div class="hero-disc"></div>
+        <img class="hero-model" src="{{ 'model-lifestyle.jpg' | asset_url }}" alt="Woman using the Perfora Smart Dental Flosser">
+        <img class="hero-flosser" src="{{ 'flosser-standing.png' | asset_url }}" alt="Perfora Smart Dental Flosser Black Gold">
+        <div class="hero-cob"><div class="cob"><span class="n">29%</span><span class="l">more effective<br><span>vs. string floss</span></span></div></div>
+        <div class="hero-cob2"><span class="pill-float"><svg class="ic" style="width:15px;height:15px"><use href="#i-spark"/></svg> 5 cleaning modes</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SECTION: BUY (listing / buy-box) -->
+<section id="buy">
+  <div class="wrap">
+    <div class="buy-head">
+      <span class="pill"><svg class="ic" style="width:15px;height:15px"><use href="#i-drop"/></svg> Smart Dental Flosser &middot; Black Gold</span>
+      <h2>The upgrade <i>your oral health deserves.</i></h2>
+    </div>
+    <div class="buy-grid">
+      <div class="buy-visual">
+        <span class="off-badge">18% OFF</span>
+        <img src="{{ 'kit-square.jpg' | asset_url }}" width="1100" height="1100" alt="Perfora Smart Dental Flosser Black Gold — box, flosser, USB-C cable, 5 nozzles and travel pouch" loading="lazy" decoding="async">
+      </div>
+      <div class="buy-col">
+        <div class="buy-price">
+          <div class="bp-l"><b>Smart Dental Flosser</b><span>Black Gold &middot; complete kit</span></div>
+          <div class="bp-r"><b>&#8377;3,299</b><s>&#8377;3,999</s><em>18% OFF</em></div>
+        </div>
+        <div class="buy-gift">
+          <span class="gift-ic"><svg class="ic"><use href="#i-gift"/></svg></span>
+          <span><b>Free oral care kit worth &#8377;351</b> on orders above &#8377;2,999</span>
+        </div>
+        <div class="buy-chips">
+          <div class="chip"><svg class="ic"><use href="#i-rupee"/></svg> Earn 330 Perfora Coins</div>
+          <div class="chip"><svg class="ic"><use href="#i-shield"/></svg> 2-Year Warranty</div>
+        </div>
+        <a class="btn btn-lime buy-atc" href="https://perforacare.com/cart?items[]=PER2855:1" target="_blank" rel="noopener noreferrer">Add to Cart <span class="arw">&rarr;</span></a>
+        <div class="buy-rating">&#9733; 4.7/5 &middot; 543 reviews &middot; IPX7 Waterproof &middot; 2-Year Warranty</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SECTION: ROUTINE (full-bleed banner) -->
+<section id="routine">
+  <div class="wrap">
+    <div class="sec-head center">
+      <h2>Perfect for every routine</h2>
+      <p>Designed for real people and real oral care needs</p>
+    </div>
+  </div>
+  <picture class="routine-banner">
+    <source media="(max-width:820px)" srcset="{{ 'routine-mobile-v2.jpg' | asset_url }}">
+    <img src="{{ 'routine-desktop-v2.jpg' | asset_url }}" alt="Flosser is suitable for every routine — new to flossing, braces & implants, sensitive gums, always travelling, short on time" loading="lazy" decoding="async">
+  </picture>
+</section>
+
+<!-- SECTION: FEATURES -->
+<section id="features">
+  <div class="wrap">
+    <div class="sec-head center">
+      <span class="eyebrow">Why you'll love it</span>
+      <h2>Big-clean engineering, beautifully simple.</h2>
+      <p>Everything a first-timer needs — with enough power for the pros.</p>
+    </div>
+    <div class="tiles">
+      <div class="tile"><span class="ibadge"><svg class="ic"><use href="#i-tooth"/></svg></span><h3>29% More Effective</h3><p>Clears noticeably more plaque between teeth than traditional string floss.</p></div>
+      <div class="tile"><span class="ibadge"><svg class="ic"><use href="#i-heart"/></svg></span><h3>Gentle on Gums</h3><p>A soft-start mode means no more bleeding — kind to sensitive gums from day one.</p></div>
+      <div class="tile"><span class="ibadge"><svg class="ic"><use href="#i-sliders"/></svg></span><h3>5 Cleaning Modes</h3><p>Soft, Normal, Pause, Neo Peo &amp; DIY — plus a 360° rotating nozzle.</p></div>
+      <div class="tile"><span class="ibadge"><svg class="ic"><use href="#i-water"/></svg></span><h3>IPX7 Waterproof</h3><p>Built to get wet. Floss safely in the shower, rinse it clean after.</p></div>
+      <div class="tile"><span class="ibadge"><svg class="ic"><use href="#i-bolt"/></svg></span><h3>30–45 Day Battery</h3><p>USB-C rechargeable — one charge lasts weeks, not days.</p></div>
+      <div class="tile"><span class="ibadge"><svg class="ic"><use href="#i-suitcase"/></svg></span><h3>Travel-Friendly</h3><p>Compact 300ml tank and a travel pouch. Your routine comes with you.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- SECTION: COMPARE -->
+<section id="compare" class="on-dark">
+  <span class="drop" style="left:6%;top:16%"><svg class="ic" style="width:30px;height:30px"><use href="#i-drop"/></svg></span>
+  <div class="wrap">
+    <div class="sec-head center">
+      <span class="eyebrow">Head to head</span>
+      <h2>Water flosser vs. string floss</h2>
+      <p>The same minute, a very different clean.</p>
+    </div>
+    <div class="cmp">
+      <div class="cmp-head">
+        <div class="h-blank"></div>
+        <div class="h-perfora">Smart Flosser</div>
+        <div class="h-string">String floss</div>
+      </div>
+      <div class="cmp-row"><div class="feat">Plaque removed between teeth</div><div class="pf yes"><svg class="ic"><use href="#i-check"/></svg></div><div class="no"><svg class="ic"><use href="#i-x"/></svg></div></div>
+      <div class="cmp-row"><div class="feat">Gentle on sensitive gums</div><div class="pf yes"><svg class="ic"><use href="#i-check"/></svg></div><div class="no"><svg class="ic"><use href="#i-x"/></svg></div></div>
+      <div class="cmp-row"><div class="feat">Reaches braces &amp; implants</div><div class="pf yes"><svg class="ic"><use href="#i-check"/></svg></div><div class="no"><svg class="ic"><use href="#i-x"/></svg></div></div>
+      <div class="cmp-row"><div class="feat">Whole mouth in ~60 seconds</div><div class="pf yes"><svg class="ic"><use href="#i-check"/></svg></div><div class="no"><svg class="ic"><use href="#i-x"/></svg></div></div>
+      <div class="cmp-row"><div class="feat">Adjustable pressure &amp; modes</div><div class="pf"><span class="sm" style="color:#cdeb5e;font-weight:700">5 modes</span></div><div class="no"><svg class="ic"><use href="#i-x"/></svg></div></div>
+      <div class="cmp-row"><div class="feat">Reusable &amp; low-waste</div><div class="pf yes"><svg class="ic"><use href="#i-check"/></svg></div><div class="no"><svg class="ic"><use href="#i-x"/></svg></div></div>
+    </div>
+    <div class="center" style="margin-top:34px"><a class="btn btn-lime" href="https://perforacare.com/cart?items[]=PER2855:1" target="_blank" rel="noopener noreferrer">Make the switch <span class="arw">&rarr;</span></a></div>
+  </div>
+</section>
+
+<!-- SECTION: MODES (modes & nozzles showcase) -->
+<section id="modes">
+  <div class="wrap">
+    <div class="sec-head center">
+      <span class="eyebrow">Made to fit you</span>
+      <h2>5 modes. 5 nozzles. One device.</h2>
+      <p>Dial in the perfect clean — from first-timer soft to deep-clean DIY.</p>
+    </div>
+    <div class="modes-wrap">
+      <div class="modes-list">
+        <div class="mode"><span class="mi"><svg class="ic"><use href="#i-heart"/></svg></span><div><b>Soft</b><span>For beginners &amp; sensitive gums</span></div></div>
+        <div class="mode"><span class="mi"><svg class="ic"><use href="#i-drop"/></svg></span><div><b>Normal</b><span>Everyday fresh, once you've got the hang of it</span></div></div>
+        <div class="mode"><span class="mi"><svg class="ic"><use href="#i-timer"/></svg></span><div><b>Pause</b><span>Stop the flow around tender spots</span></div></div>
+        <div class="mode"><span class="mi"><svg class="ic"><use href="#i-bolt"/></svg></span><div><b>Neo Peo</b><span>7 pressure levels for a pro-grade clean</span></div></div>
+        <div class="mode"><span class="mi"><svg class="ic"><use href="#i-sliders"/></svg></span><div><b>DIY</b><span>Crank the pressure for hard-to-reach areas</span></div></div>
+      </div>
+      <div class="modes-visual">
+        <img src="{{ 'nozzles.png' | asset_url }}" alt="Five interchangeable flosser nozzle tips">
+        <div class="cap">5 specialised nozzles<span>Tongue cleaner, jet tip (×2), periodontal &amp; orthodontic — 360° rotating</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SECTION: CTA-MID -->
+<section id="cta-mid" class="cta-band">
+  <span class="drop" style="left:10%;top:24%"><svg class="ic" style="width:34px;height:34px"><use href="#i-drop"/></svg></span>
+  <span class="drop" style="right:12%;bottom:18%"><svg class="ic" style="width:26px;height:26px"><use href="#i-drop"/></svg></span>
+  <div class="wrap">
+    <span class="pill" style="margin-bottom:16px">Limited-time 18% off</span>
+    <h2>Ready to upgrade your routine?</h2>
+    <p>Join 1,00,000+ Perfora customers flossing smarter every day.</p>
+    <a class="btn btn-lime" href="https://perforacare.com/cart?items[]=PER2855:1" target="_blank" rel="noopener noreferrer">Shop Now <span class="arw">&rarr;</span></a>
+  </div>
+</section>
+
+<!-- SECTION: HOW-TO-USE -->
+<section id="how-to-use">
+  <div class="wrap">
+    <div class="sec-head center">
+      <span class="eyebrow">How to use</span>
+      <h2>Floss in 4 easy steps.</h2>
+      <p>No appointment, no learning curve — just water.</p>
+    </div>
+    <div class="steps">
+      <div class="step"><span class="sn">1</span><span class="simg cover"><img src="{{ 'step1.png' | asset_url }}" alt="Fill the flosser tank with water" loading="lazy" decoding="async"></span><h3>Fill the tank</h3><p>Add water — or a splash of mouthwash — to the 300ml tank.</p></div>
+      <div class="step"><span class="sn">2</span><span class="simg cover"><img src="{{ 'step2.png' | asset_url }}" alt="Attach a nozzle tip" loading="lazy" decoding="async"></span><h3>Pick a nozzle &amp; mode</h3><p>New to it? Start on Soft. Clip on the tip that suits you.</p></div>
+      <div class="step"><span class="sn">3</span><span class="simg cover"><img src="{{ 'model-lifestyle.jpg' | asset_url }}" alt="Glide the flosser along the gumline" loading="lazy" decoding="async"></span><h3>Glide the gumline</h3><p>Lean over the sink and trace each tooth. About 60 seconds.</p></div>
+      <div class="step"><span class="sn">4</span><span class="simg cover"><img src="{{ 'step4.jpg' | asset_url }}" alt="Recharge with USB-C cable" loading="lazy" decoding="async"></span><h3>Rinse &amp; recharge</h3><p>Empty, rinse the nozzle. One USB-C charge lasts 30–45 days.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- SECTION: EXPERTS (dentist / trust-led) -->
+<section id="experts" class="on-dark">
+  <div class="wrap">
+    <div class="exp">
+      <div class="exp-visual">
+        <img src="{{ 'model-lifestyle.jpg' | asset_url }}" alt="A confident, healthy smile with the Perfora Smart Dental Flosser" loading="lazy" decoding="async">
+        <div class="exp-badge"><span class="ibadge"><svg class="ic"><use href="#i-expert"/></svg></span><div><b>Created by experts</b><span>Designed for everyday oral care</span></div></div>
+      </div>
+      <div>
+        <span class="eyebrow">The Perfora difference</span>
+        <h2 style="font-size:clamp(28px,3.6vw,40px);margin:12px 0 6px">Premium care, thoughtfully built.</h2>
+        <p style="color:rgba(255,255,255,.78);font-size:16.5px">Ergonomic, effective and backed by real guarantees — oral care you can trust to show up for your smile.</p>
+        <div class="exp-claims">
+          <div class="claim"><span class="ic-circle"><svg class="ic"><use href="#i-shield"/></svg></span><div><b>2-Year Warranty</b><span>Manufacturing &amp; delivery defects covered</span></div></div>
+          <div class="claim"><span class="ic-circle"><svg class="ic"><use href="#i-sliders"/></svg></span><div><b>5 Cleaning Modes</b><span>Soft, Normal, Pause, Neo Peo &amp; DIY</span></div></div>
+          <div class="claim"><span class="ic-circle"><svg class="ic"><use href="#i-expert"/></svg></span><div><b>Created by Experts</b><span>Engineered for effective flossing</span></div></div>
+          <div class="claim"><span class="ic-circle"><svg class="ic"><use href="#i-leaf"/></svg></span><div><b>RoHS Compliant</b><span>Safe, quality-tested materials</span></div></div>
+        </div>
+        <div style="margin-top:28px"><a class="btn btn-lime" href="https://perforacare.com/cart?items[]=PER2855:1" target="_blank" rel="noopener noreferrer">Add to Cart <span class="arw">&rarr;</span></a></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SECTION: WHATS-INSIDE -->
+<section id="whats-inside">
+  <picture class="inside-banner">
+    <source media="(max-width:820px)" srcset="{{ 'whats-inside-square.jpg' | asset_url }}">
+    <img src="{{ 'whats-inside-wide.jpg' | asset_url }}" alt="What's inside the box — 1 Smart Flosser (Black Gold), 5 colour-coded 360° nozzles, USB-C cable, travel pouch, user manual and a 2-year warranty" loading="lazy" decoding="async">
+  </picture>
+</section>
+
+<!-- SECTION: REVIEWS -->
+<section id="reviews">
+  <div class="wrap">
+    <div class="sec-head center" style="margin-bottom:30px">
+      <span class="eyebrow">Loved across India</span>
+      <h2>What our customers say</h2>
+    </div>
+    <div class="rev-top">
+      <span class="rev-score"><span class="big">4.7</span><span><span class="stars">&#9733;&#9733;&#9733;&#9733;&#9733;</span><br><span class="lbl">Based on 543 reviews</span></span></span>
+    </div>
+    <div class="rev-grid">
+      <div class="rev-card"><div class="stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
+        <p class="rev-text">"Didn't think a water flosser would change much, but my gums stopped bleeding within two weeks. The Soft mode is perfect — I actually look forward to it now."</p>
+        <div class="rev-meta"><div><span class="rev-name">Priya S.</span> <span class="rev-loc">&middot; Mumbai</span></div><span class="verified"><svg class="ic"><use href="#i-check"/></svg> Verified Buyer</span></div></div>
+      <div class="rev-card"><div class="stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
+        <p class="rev-text">"My dentist noticed less plaque at my last cleaning. Takes me under a minute and the battery lasts forever — charged it twice in two months."</p>
+        <div class="rev-meta"><div><span class="rev-name">Rohan M.</span> <span class="rev-loc">&middot; Bengaluru</span></div><span class="verified"><svg class="ic"><use href="#i-check"/></svg> Verified Buyer</span></div></div>
+      <div class="rev-card"><div class="stars">&#9733;&#9733;&#9733;&#9733;&#9734;</div>
+        <p class="rev-text">"Great for travel — compact tank and the IPX7 rating means I just use it in the shower. Wish it shipped with a hard case, but the pouch does the job."</p>
+        <div class="rev-meta"><div><span class="rev-name">Ananya K.</span> <span class="rev-loc">&middot; New Delhi</span></div><span class="verified"><svg class="ic"><use href="#i-check"/></svg> Verified Buyer</span></div></div>
+      <div class="rev-card"><div class="stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
+        <p class="rev-text">"First-time electric flosser user and it couldn't be easier. The Black Gold finish looks premium on the shelf, and the 5 modes are genuinely useful."</p>
+        <div class="rev-meta"><div><span class="rev-name">Kabir R.</span> <span class="rev-loc">&middot; Pune</span></div><span class="verified"><svg class="ic"><use href="#i-check"/></svg> Verified Buyer</span></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- SECTION: FAQ -->
+<section id="faq">
+  <div class="wrap">
+    <div class="sec-head center"><span class="eyebrow">Good to know</span><h2>Frequently asked questions</h2></div>
+    <div class="faq-list">
+      <div class="faq-item"><button class="faq-q">What is the difference between string flossing and water flossing?<span class="faq-icon"></span></button><div class="faq-a"><p>A dental water flosser is an advanced high-tech version of the traditional string dental flosser. The device works automatically by shooting out pressurized water into the dental cavity — effectively targeting the areas between the teeth. This type of floss requires exponentially lesser manual effort and its benefits outrun those of all the various other oral care products. For instance, even with more time spent on the process the traditional strings are much less efficient than the electric devices.</p></div></div>
+      <div class="faq-item"><button class="faq-q">What if I am using the water flosser for the first time?<span class="faq-icon"></span></button><div class="faq-a"><p>If you are using the water flosser for the first time, we recommend using it on the soft mode. The stream of water is set to ensure there is no harm to the gums. You may face bleeding gums initially if you have not taken a dental treatment for a while. A step by step guide on how to use the flosser comes written in our product manual.</p></div></div>
+      <div class="faq-item"><button class="faq-q">Is it necessary to floss with just water? Can I mix something?<span class="faq-icon"></span></button><div class="faq-a"><p>You may mix mouthwash, just use mouthwash or any dentist recommended solution to the water.</p></div></div>
+      <div class="faq-item"><button class="faq-q">How many times do I need to floss?<span class="faq-icon"></span></button><div class="faq-a"><p>We recommend flossing once daily before bed at night. You may also consult your dentist for personalised recommendation on the same.</p></div></div>
+      <div class="faq-item"><button class="faq-q">What is the tank capacity of the Smart Dental Flosser?<span class="faq-icon"></span></button><div class="faq-a"><p>Our Smart Dental Flosser comes with an optimum tank capacity of 300ml which will last you enough water for flossing.</p></div></div>
+      <div class="faq-item"><button class="faq-q">Does the Smart Dental Flosser have different modes for flossing?<span class="faq-icon"></span></button><div class="faq-a"><p>The Smart Dental Flosser has 5 modes for flossing: <b>Soft</b> — for beginners who are just getting started. <b>Normal</b> — for everyday flossing, once you know the drill. <b>Pause</b> — to avoid hurting sensitive areas. <b>Neo Peo</b> — 7 water pressure levels for a pro cleaning experience. <b>DIY</b> — to increase the water pressure for hard-to-reach areas.</p></div></div>
+      <div class="faq-item"><button class="faq-q">How many nozzles do I get with the flosser?<span class="faq-icon"></span></button><div class="faq-a"><p>The flosser comes with 5 specialised nozzles: a tongue cleaner, 2 regular jet tips, a periodontal tip, and an orthodontic tip. Each is designed for a specific oral care need. All nozzles are 360° rotating for ergonomic reach.</p></div></div>
+      <div class="faq-item"><button class="faq-q">Is the flosser rechargeable?<span class="faq-icon"></span></button><div class="faq-a"><p>The Smart Dental Flosser is rechargeable and comes with a C-type charging cable. One charge lasts minimum 30–45 days.</p></div></div>
+      <div class="faq-item"><button class="faq-q">Do I get any warranty on the product?<span class="faq-icon"></span></button><div class="faq-a"><p>All manufacturing and delivery defects are covered under our 24 month warranty.</p></div></div>
+      <div class="faq-item"><button class="faq-q">What happens if I do not like the product?<span class="faq-icon"></span></button><div class="faq-a"><p>We're confident you'll love the product. But if, for any reason, you're not satisfied, you can return it within 15 days to exchange it for another product — or, if you'd rather not exchange, receive a Perfora Gift Card of equivalent value. Products returned due to a defect are eligible for an exchange only. No refunds are issued to the original payment method.</p></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- SECTION: CTA-FINAL -->
+<section id="cta-final" class="cta-band on-dark">
+  <span class="drop" style="left:12%;top:26%"><svg class="ic" style="width:30px;height:30px"><use href="#i-drop"/></svg></span>
+  <span class="drop" style="right:14%;top:30%"><svg class="ic" style="width:22px;height:22px"><use href="#i-drop"/></svg></span>
+  <div class="wrap">
+    <h2>Your best smile <i>starts tonight.</i></h2>
+    <p>Smarter, gentler flossing — delivered to your door.</p>
+    <a class="btn btn-lime" href="https://perforacare.com/cart?items[]=PER2855:1" target="_blank" rel="noopener noreferrer">Add to Cart <span class="arw">&rarr;</span></a>
+    <div class="mini-trust">
+      <span><svg class="ic"><use href="#i-check"/></svg> Free Shipping</span>
+      <span><svg class="ic"><use href="#i-check"/></svg> 2-Year Warranty</span>
+      <span><svg class="ic"><use href="#i-check"/></svg> Freebie worth &#8377;351</span>
+    </div>
+  </div>
+</section>
+
+<!-- STICKY ADD TO CART -->
+<div class="sticky-atc" aria-hidden="true">
+  <img src="{{ 'kit-square.jpg' | asset_url | append: '&width=120' }}" alt="" loading="lazy" decoding="async">
+  <div class="sa-info">
+    <b>Smart Dental Flosser</b>
+    <span class="sa-price"><strong>&#8377;3,299</strong><s>&#8377;3,999</s><em>18% OFF</em></span>
+  </div>
+  <a class="btn btn-lime" href="https://perforacare.com/cart?items[]=PER2855:1" tabindex="-1">Add to Cart</a>
+</div>
+
+<script>
+  var header=document.getElementById('header');
+  if(header) {
+    window.addEventListener('scroll',function(){header.classList.toggle('scrolled',window.scrollY>8);},{passive:true});
+  }
+  document.querySelectorAll('.faq-q').forEach(function(btn){
+    btn.addEventListener('click',function(){
+      var item=btn.parentElement,open=item.classList.contains('open');
+      document.querySelectorAll('.faq-item.open').forEach(function(i){i.classList.remove('open');i.querySelector('.faq-a').style.maxHeight=null;});
+      if(!open){item.classList.add('open');var a=item.querySelector('.faq-a');a.style.maxHeight=a.scrollHeight+'px';}
+    });
+  });
+
+
+  // Mobile reviews carousel: dots track the swiped card; tapping a dot scrolls to it.
+  (function(){
+    var grid=document.querySelector('.microsite-flosser-section .rev-grid');
+    if(!grid) return;
+    var cards=grid.querySelectorAll('.rev-card'), dots=document.createElement('div');
+    dots.className='rev-dots';
+    cards.forEach(function(c,i){
+      var b=document.createElement('button');
+      b.type='button'; b.setAttribute('aria-label','Show review '+(i+1));
+      b.addEventListener('click',function(){ grid.scrollTo({left:c.offsetLeft-grid.offsetLeft-20,behavior:'smooth'}); });
+      dots.appendChild(b);
+    });
+    grid.after(dots);
+    function sync(){
+      var i=Math.round(grid.scrollLeft/(cards[0].offsetWidth+14));
+      dots.querySelectorAll('button').forEach(function(d,k){ d.classList.toggle('on',k===Math.min(i,cards.length-1)); });
+    }
+    grid.addEventListener('scroll',sync,{passive:true}); sync();
+  })();
+
+
+  // Sticky ATC: show as soon as the routine banner scrolls into view (and stay on below it).
+  (function(){
+    var bar=document.querySelector('.microsite-flosser-section .sticky-atc'),
+        banner=document.querySelector('.microsite-flosser-section .routine-banner');
+    if(!bar||!banner) return;
+    var btn=bar.querySelector('a'), ticking=false;
+    function update(){
+      ticking=false;
+      var r=banner.getBoundingClientRect(), on=r.top<window.innerHeight;
+      bar.classList.toggle('show',on);
+      bar.setAttribute('aria-hidden',on?'false':'true');
+      btn.tabIndex=on?0:-1;
+    }
+    window.addEventListener('scroll',function(){ if(!ticking){ ticking=true; requestAnimationFrame(update); } },{passive:true});
+    window.addEventListener('resize',update); update();
+  })();
+
+  // AJAX add to cart for Smart Dental Flosser (Variant ID: 41739121164495)
+  document.querySelectorAll('a[href*="cart?items[]="]').forEach(function(el) {
+    el.removeAttribute('target');
+    el.addEventListener('click', function(e) {
+      e.preventDefault();
+      
+      var originalText = el.innerHTML;
+      el.style.pointerEvents = 'none';
+      el.innerHTML = 'Adding...';
+
+      fetch('/cart/add.js', {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json'
+        },
+        body: JSON.stringify({
+          items: [{
+            id: 41739121164495,
+            quantity: 1
+          }]
+        })
+      })
+      .then(function(response) {
+        if (!response.ok) {
+          throw new Error('Network response was not ok');
+        }
+        return response.json();
+      })
+      .then(function() {
+        // Refresh the theme's cart and open the site's side cart (GoKwik, else theme drawer), not the old /cart page.
+        try { if (typeof window.updateCartCount === 'function') window.updateCartCount(); } catch (e) {}
+        try { if (typeof window.refreshSideCart === 'function') window.refreshSideCart(); } catch (e) {}
+        try { if (window.ECXHelper && window.ECXHelper.forceUpdateCartStatus) window.ECXHelper.forceUpdateCartStatus(); } catch (e) {}
+        document.documentElement.dispatchEvent(new CustomEvent('cart:update', { bubbles: true }));
+        el.innerHTML = originalText;
+        el.style.pointerEvents = '';
+        var tries = 0;
+        (function openCart() {
+          if (typeof window.openGokwikSideCart === 'function') {
+            try { window.openGokwikSideCart(); return; } catch (e) {}
+          }
+          var headerBtn = document.querySelector('.js-header-cart-status-btn');
+          if (headerBtn && window.ecxCartDrawer && typeof window.ecxCartDrawer.openDrawer === 'function') {
+            try { window.ecxCartDrawer.openDrawer(headerBtn); return; } catch (e) {}
+          }
+          if (++tries < 20) { setTimeout(openCart, 100); return; }
+          window.location.href = '/cart';
+        })();
+      })
+      .catch(function(error) {
+        console.error('Error adding to cart:', error);
+        // Fallback to standard permalink in case of error
+        window.location.href = '/cart/41739121164495:1';
+      });
+    });
+  });
+</script>
+
+<!-- GSAP + ScrollTrigger -->
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.12.7/dist/gsap.min.js" defer></script>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.12.7/dist/ScrollTrigger.min.js" defer></script>
+<script>
+// GSAP now loads deferred, so wait for it and bail out safely if it never arrives.
+// Nothing is hidden by CSS, so every element stays visible either way.
+document.addEventListener('DOMContentLoaded', function () {
+if (!window.gsap || !window.ScrollTrigger) return;
+if(!window.matchMedia('(prefers-reduced-motion: reduce)').matches){
+  gsap.registerPlugin(ScrollTrigger);
+
+  /* ─────────────────────────────────────────
+     1. HERO — fires on load (no ScrollTrigger)
+     Total timeline ~1.6s
+  ──────────────────────────────── */
+  var heroTl = gsap.timeline({ defaults:{ ease:'power3.out' } });
+
+  /* copy column — staggered from top */
+  heroTl
+    .fromTo('#hero .pill',     { y:-22, opacity:0 }, { y:0, opacity:1, duration:0.5, ease:'back.out(1.4)' }, 0)
+    .fromTo('#hero h1',        { y:30,  opacity:0 }, { y:0, opacity:1, duration:0.6 }, 0.12)
+    .fromTo('.hero-sub',       { y:22,  opacity:0 }, { y:0, opacity:1, duration:0.55 }, 0.26)
+    .fromTo('.hero-buy',       { y:18,  opacity:0 }, { y:0, opacity:1, duration:0.5 }, 0.36)
+    .fromTo('.social-proof',   { y:14,  opacity:0 }, { y:0, opacity:1, duration:0.5 }, 0.52)
+    /* visual column — overlaps with copy */
+    .fromTo('.hero-disc',      { scale:0.82, opacity:0 }, { scale:1, opacity:1, duration:0.75 }, 0.18)
+    .fromTo('.hero-ring',      { scale:0.88, opacity:0, rotation:-12 }, { scale:1, opacity:1, rotation:0, duration:0.8 }, 0.28)
+    .fromTo('.hero-model',     { scale:0.9,  opacity:0 }, { scale:1, opacity:1, duration:0.75 }, 0.36)
+    /* callout badges — pop in with bounce */
+    .fromTo('.hero-cob',       { x:-28, opacity:0 }, { x:0, opacity:1, duration:0.55, ease:'back.out(1.7)' }, 0.56)
+    .fromTo('.hero-cob2',      { x:28,  opacity:0 }, { x:0, opacity:1, duration:0.55, ease:'back.out(1.7)' }, 0.62);
+
+  /* ─────────────────────────────────────────
+     2. BUY SECTION
+  ───────────────────────────────────────── */
+  gsap.from(['#buy .buy-head .pill','#buy .buy-head h2','#buy .buy-head p'], {
+    y:30, opacity:0, stagger:0.1, duration:0.65, ease:'power3.out',
+    scrollTrigger:{ trigger:'#buy .buy-head', start:'top 80%', once:true }
+  });
+  gsap.from('.buy-visual', {
+    x:-40, opacity:0, duration:0.75, ease:'power3.out',
+    scrollTrigger:{ trigger:'#buy .buy-grid', start:'top 78%', once:true }
+  });
+  gsap.from('.off-badge', {
+    scale:0, opacity:0, duration:0.5, ease:'back.out(2)', delay:0.3,
+    scrollTrigger:{ trigger:'#buy .buy-grid', start:'top 78%', once:true }
+  });
+  gsap.from(['.buy-price','.buy-gift'], {
+    x:40, opacity:0, stagger:0.1, duration:0.65, ease:'power3.out',
+    scrollTrigger:{ trigger:'#buy .buy-col', start:'top 82%', once:true }
+  });
+  gsap.from('.buy-chips .chip', {
+    y:16, opacity:0, stagger:0.08, duration:0.5, ease:'power3.out',
+    scrollTrigger:{ trigger:'.buy-chips', start:'top 85%', once:true }
+  });
+  /* .btn has a CSS transform transition that fights GSAP and could leave buttons parked at the start offset,
+     so animate to an explicit end state and drop the inline transform afterwards. */
+  gsap.fromTo('.buy-atc', { y:16, opacity:0 }, {
+    y:0, opacity:1, stagger:0.1, duration:0.55, ease:'power3.out', clearProps:'transform',
+    scrollTrigger:{ trigger:'.buy-atc', start:'top 88%', once:true }
+  });
+
+  /* ─────────────────────────────────────────
+     3. ROUTINE SECTION
+  ───────────────────────────────────────── */
+  gsap.from(['#routine .eyebrow','#routine h2','#routine p'], {
+    y:24, opacity:0, stagger:0.1, duration:0.65, ease:'power3.out',
+    scrollTrigger:{ trigger:'#routine .sec-head', start:'top 78%', once:true }
+  });
+  gsap.from('.routine-banner img', {
+    scale:1.06, opacity:0, duration:0.9, ease:'power2.out',
+    scrollTrigger:{ trigger:'.routine-banner', start:'top 80%', once:true }
+  });
+
+  /* ─────────────────────────────────────────
+     4. COMPARE SECTION
+  ───────────────────────────────────────── */
+  gsap.from(['#compare .eyebrow','#compare h2','#compare p'], {
+    y:30, opacity:0, stagger:0.1, duration:0.65, ease:'power3.out',
+    scrollTrigger:{ trigger:'#compare .sec-head', start:'top 78%', once:true }
+  });
+  gsap.from('.cmp-head', {
+    y:20, opacity:0, duration:0.6, ease:'power3.out',
+    scrollTrigger:{ trigger:'.cmp', start:'top 80%', once:true }
+  });
+  gsap.from('.cmp-row', {
+    x:-20, opacity:0, stagger:0.08, duration:0.55, ease:'power3.out',
+    scrollTrigger:{ trigger:'.cmp', start:'top 78%', once:true }
+  });
+  gsap.from('.cmp .yes .ic, .cmp .no .ic', {
+    scale:0, opacity:0, stagger:0.05, duration:0.4, ease:'back.out(2)', delay:0.55,
+    scrollTrigger:{ trigger:'.cmp', start:'top 78%', once:true }
+  });
+
+  /* ─────────────────────────────────────────
+     5. HOW TO USE
+  ───────────────────────────────────────── */
+  gsap.from(['#how-to-use .eyebrow','#how-to-use h2'], {
+    y:30, opacity:0, stagger:0.1, duration:0.65, ease:'power3.out',
+    scrollTrigger:{ trigger:'#how-to-use .sec-head', start:'top 78%', once:true }
+  });
+  gsap.from('.step', {
+    y:40, opacity:0, stagger:0.12, duration:0.7, ease:'power3.out',
+    scrollTrigger:{ trigger:'.steps', start:'top 80%', once:true }
+  });
+  gsap.from('.step .sn', {
+    scale:0, opacity:0, stagger:0.12, duration:0.45, ease:'back.out(2)', delay:0.22,
+    scrollTrigger:{ trigger:'.steps', start:'top 80%', once:true }
+  });
+
+  /* ─────────────────────────────────────────
+     6. EXPERTS SECTION
+  ───────────────────────────────────────── */
+  gsap.from('.exp-visual img', {
+    x:-50, opacity:0, duration:0.8, ease:'power3.out',
+    scrollTrigger:{ trigger:'#experts .exp', start:'top 78%', once:true }
+  });
+  gsap.from('.exp-badge', {
+    y:20, scale:0.8, opacity:0, duration:0.55, ease:'back.out(1.7)', delay:0.4,
+    scrollTrigger:{ trigger:'#experts .exp', start:'top 78%', once:true }
+  });
+  gsap.from(['#experts .eyebrow','#experts h2','#experts p'], {
+    x:40, opacity:0, stagger:0.1, duration:0.65, ease:'power3.out',
+    scrollTrigger:{ trigger:'#experts .exp', start:'top 78%', once:true }
+  });
+  gsap.from('.claim', {
+    y:24, opacity:0, stagger:0.1, duration:0.6, ease:'power3.out',
+    scrollTrigger:{ trigger:'.exp-claims', start:'top 82%', once:true }
+  });
+  gsap.from('.claim .ic-circle', {
+    scale:0, opacity:0, stagger:0.1, duration:0.4, ease:'back.out(2)', delay:0.1,
+    scrollTrigger:{ trigger:'.exp-claims', start:'top 82%', once:true }
+  });
+  gsap.fromTo('#experts .btn', { y:16, opacity:0 }, {
+    y:0, opacity:1, duration:0.55, ease:'power3.out', clearProps:'transform',
+    scrollTrigger:{ trigger:'#experts .btn', start:'top 88%', once:true }
+  });
+
+  /* ─────────────────────────────────────────
+     7. WHAT'S INSIDE
+  ───────────────────────────────────────── */
+  gsap.from('#whats-inside .inside-banner', {
+    scale:1.04, opacity:0, duration:0.9, ease:'power2.out',
+    scrollTrigger:{ trigger:'#whats-inside', start:'top 80%', once:true }
+  });
+
+  /* ─────────────────────────────────────────
+     8. REVIEWS
+  ───────────────────────────────────────── */
+  gsap.from('.rev-score', {
+    scale:0.9, opacity:0, duration:0.6, ease:'back.out(1.4)',
+    scrollTrigger:{ trigger:'.rev-top', start:'top 80%', once:true }
+  });
+  /* count-up on the 4.7 score */
+  var scoreEl = document.querySelector('.rev-score .big');
+  if(scoreEl){
+    var scoreObj = { val:0 };
+    gsap.to(scoreObj, {
+      val: 4.7, duration:1.2, ease:'power1.out', snap:{ val:0.1 },
+      onUpdate: function(){ scoreEl.textContent = scoreObj.val.toFixed(1); },
+      scrollTrigger:{ trigger:'.rev-top', start:'top 80%', once:true }
+    });
+  }
+
+  /* ─────────────────────────────────────────
+     9. FAQ
+  ───────────────────────────────────────── */
+  gsap.from(['#faq .eyebrow','#faq h2'], {
+    y:30, opacity:0, stagger:0.1, duration:0.65, ease:'power3.out',
+    scrollTrigger:{ trigger:'#faq .sec-head', start:'top 78%', once:true }
+  });
+  gsap.from('.faq-item', {
+    y:20, opacity:0, stagger:0.06, duration:0.5, ease:'power3.out',
+    scrollTrigger:{ trigger:'.faq-list', start:'top 85%', once:true }
+  });
+
+  /* ─────────────────────────────────────────
+     10. CTA FINAL
+  ───────────────────────────────────────── */
+  gsap.from(['#cta-final h2','#cta-final p'], {
+    y:36, opacity:0, stagger:0.12, duration:0.7, ease:'power3.out',
+    scrollTrigger:{ trigger:'#cta-final', start:'top 78%', once:true }
+  });
+  gsap.fromTo('#cta-final .btn', { scale:0.88, opacity:0 }, {
+    scale:1, opacity:1, duration:0.55, ease:'back.out(1.6)', clearProps:'transform',
+    scrollTrigger:{ trigger:'#cta-final', start:'top 78%', once:true }
+  });
+  gsap.from('.mini-trust span', {
+    y:16, opacity:0, stagger:0.1, duration:0.5, ease:'power3.out',
+    scrollTrigger:{ trigger:'.mini-trust', start:'top 88%', once:true }
+  });
+}
+});
+</script>
+</div>
+
+{% schema %}
+{
+  "name": "Microsite Flosser",
+  "settings": [],
+  "presets": [
+    {
+      "name": "Microsite Flosser"
+    }
+  ]
+}
+{% endschema %}

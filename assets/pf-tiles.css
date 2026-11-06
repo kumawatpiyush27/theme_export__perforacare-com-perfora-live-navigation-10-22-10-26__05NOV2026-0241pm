@@ -1,0 +1,66 @@
+/* Multi-collection tile row. Loaded after pf-discovery.css so it overrides.
+   This file only loads where the Discovery Tiles section renders, so every
+   rule here is automatically scoped to those collection pages and cannot
+   affect any other collection. */
+
+.pf-catlink{text-decoration:none;color:inherit}
+.pf-catlink:hover{opacity:.72}
+/* a tile with nothing behind it on this collection removes itself */
+.pf-cat-empty{display:none !important}
+
+/* ---------- furniture the new nav replaces ----------
+   Hidden rather than deleted from the template, because both of these are
+   template-wide: deleting them would strip them from every collection page
+   on the store, not just the ones with the new navigation. */
+.category-tabs{display:none !important}      /* legacy All Products / Whitening / Brushes / Toothpaste bar */
+.filter-form-container{display:none !important} /* theme's own filter + sort bar */
+
+/* ---------- desktop: icons 30% larger ---------- */
+@media(min-width:621px){
+  .pf-cat{width:158px}
+  .pf-pic{height:114px}
+  .pf-pic .pf-img{max-height:114px}
+  .pf-ic,.pf-ic svg{width:50px;height:50px}
+  .pf-cat b{font-size:13px}
+}
+
+/* ---------- mobile: ~3.5 tiles in view so the row reads as scrollable ----------
+   The width is a fraction of the track, so it lands on 3.5 at any screen size
+   instead of a fixed px guess. */
+@media(max-width:620px){
+  .pf-cats{gap:8px}
+  .pf-cat{width:calc((100% - 20px) / 3.5);min-width:76px;padding:4px 2px 2px}
+  .pf-pic{height:72px}
+  .pf-pic .pf-img{max-height:72px}
+  .pf-cat b{font-size:11px;line-height:1.15}
+}
+
+/* ---------- scrolling shadow ----------
+   The white layers scroll WITH the content (local) and the grey ones stay put
+   (scroll), so a shadow only shows on a side that has more to scroll. */
+.pf-cats{
+  background:
+    linear-gradient(to right, #fff 30%, rgba(255,255,255,0)) left center,
+    linear-gradient(to left, #fff 30%, rgba(255,255,255,0)) right center,
+    radial-gradient(farthest-side at 0 50%, rgba(27,19,64,.16), rgba(27,19,64,0)) left center,
+    radial-gradient(farthest-side at 100% 50%, rgba(27,19,64,.16), rgba(27,19,64,0)) right center;
+  background-repeat:no-repeat;
+  background-size:30px 100%, 30px 100%, 15px 100%, 15px 100%;
+  background-attachment:local, local, scroll, scroll;
+}
+
+/* ---------- a collection with no tiles ----------
+   Collapse the empty track rather than leaving a blank band. */
+.pf-notiles .pf-cats{display:none}
+.pf-notiles .pf-row1{padding-bottom:8px;justify-content:flex-end;gap:0}
+.pf-notiles .pf-head{margin-bottom:2px}
+.pf-notiles .pf-filter{padding:4px 0 4px 8px}
+.pf-notiles .pf-count{margin-top:0}
+
+/* ---------- tighter filter drawer ---------- */
+.pf-drawer header{padding:16px 18px}
+.pf-railitem{padding:13px 14px}
+.pf-pane{padding:6px 16px 16px}
+.pf-group{padding:4px 0 2px}
+.pf-group label{padding:8px 10px;gap:10px}
+.pf-drawer footer{padding:12px 16px}

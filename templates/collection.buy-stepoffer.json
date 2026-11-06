@@ -1,0 +1,462 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+  "sections": {
+    "promo_banner_rnJkag": {
+      "type": "promo-banner",
+      "name": "Promo Banner",
+      "settings": {
+        "classname": "desk-view",
+        "image": "{{ collection.metafields.custom.desktop_banner.value }}",
+        "rating_text": "",
+        "heading": "",
+        "description": "",
+        "button_text": "",
+        "button_link": "",
+        "bg_color": "rgba(0,0,0,0)",
+        "heading_color": "#ffffff",
+        "text_color": "#ffffff",
+        "button_bg": "#000000",
+        "button_text_color": "#ffffff",
+        "border_radius": 20,
+        "padding_top": 40,
+        "padding_bottom": 40
+      }
+    },
+    "image_banner_7MRfUm": {
+      "type": "image-banner",
+      "name": "t:general.image_banner",
+      "settings": {
+        "classname": "mob-view collection-mob-banner",
+        "color_scheme": "",
+        "enable_large_heading": false,
+        "enable_fullwidth_banner": true,
+        "section_overlay_opacity": 0,
+        "section_mask_overlay_color": "#000000",
+        "section_content_overlay_color": "#ffffff",
+        "height_desktop": "adapt_img",
+        "height_mobile": "adapt_img",
+        "remove_padding_top": false,
+        "remove_padding_bottom": true,
+        "enable_parallax_effect": false,
+        "desktop_background_image": "{{ collection.metafields.custom.mobile_banner.value }}",
+        "badge_text": "",
+        "badge_color": "color-accent-1",
+        "badge_position": "p-badge--top-right",
+        "badge_shape": "badge--star",
+        "image_banner_link": ""
+      }
+    },
+    "top_feature_bar_HryKXY": {
+      "type": "top-feature-bar",
+      "blocks": {
+        "feature_F4bmWz": {
+          "type": "feature",
+          "settings": {
+            "icon": "✦",
+            "text": "CLINICALLY TESTED"
+          }
+        },
+        "feature_QJknDA": {
+          "type": "feature",
+          "settings": {
+            "icon": "✦",
+            "text": "PEROXIDE-FREE"
+          }
+        },
+        "feature_e6tCC6": {
+          "type": "feature",
+          "settings": {
+            "icon": "✦",
+            "text": "ENAMEL SAFE"
+          }
+        },
+        "feature_manNTL": {
+          "type": "feature",
+          "settings": {
+            "icon": "✦",
+            "text": "DENTIST FORMULATED"
+          }
+        },
+        "feature_iWEtkw": {
+          "type": "feature",
+          "settings": {
+            "icon": "✦",
+            "text": "AT HOME WHITENING"
+          }
+        },
+        "feature_73PFa6": {
+          "type": "feature",
+          "settings": {
+            "icon": "✦",
+            "text": "VISIBLE RESULTS IN 2 WEEKS"
+          }
+        }
+      },
+      "block_order": [
+        "feature_F4bmWz",
+        "feature_QJknDA",
+        "feature_e6tCC6",
+        "feature_manNTL",
+        "feature_iWEtkw",
+        "feature_73PFa6"
+      ],
+      "name": "Top Feature Bar",
+      "settings": {
+        "bg_color": "#ffffff",
+        "text_color": "#1e1b5d"
+      }
+    },
+    "featured_product_bDbRqc": {
+      "type": "featured-product",
+      "disabled": true,
+      "blocks": {
+        "judge_me_reviews_preview_badge_jXCaaU": {
+          "type": "shopify://apps/judge-me-reviews/blocks/preview_badge/61ccd3b1-a9f2-4160-9fe9-4fec8413e5d8",
+          "settings": {}
+        },
+        "title_DfTdrd": {
+          "type": "title",
+          "settings": {
+            "enable_share": false
+          }
+        },
+        "description_iFEWzD": {
+          "type": "description",
+          "settings": {}
+        },
+        "more_advantage_RHCTUe": {
+          "type": "more_advantage",
+          "settings": {}
+        },
+        "variants_HfcrWf": {
+          "type": "variants",
+          "disabled": true,
+          "settings": {
+            "show_stock_number": true,
+            "variant_picker_type": "button",
+            "enable_variant_swatches": true
+          }
+        },
+        "price_48zJLa": {
+          "type": "price",
+          "settings": {
+            "show_sale_badge": false,
+            "show_tax_and_shipping_policy": false,
+            "show_background": false,
+            "heading_size": "h4",
+            "custom_text_size": 16,
+            "color_product_price": "#000000"
+          }
+        },
+        "purchasing_gizh6d": {
+          "type": "purchasing",
+          "settings": {
+            "show_quantity_selector": "never",
+            "show_dynamic_checkout_buttons": false
+          }
+        }
+      },
+      "block_order": [
+        "judge_me_reviews_preview_badge_jXCaaU",
+        "title_DfTdrd",
+        "description_iFEWzD",
+        "more_advantage_RHCTUe",
+        "variants_HfcrWf",
+        "price_48zJLa",
+        "purchasing_gizh6d"
+      ],
+      "name": "t:general.featured_product",
+      "settings": {
+        "section_css_class": "collection-section2",
+        "color_scheme": "",
+        "subheading": "",
+        "heading": "",
+        "description": "",
+        "product": "purple-magic-whitening-serum",
+        "media_ratio": "1/1",
+        "thumbnails_ratio": "1/1",
+        "show_paginations": false,
+        "enable_thumbnail_mobile": false,
+        "media_background": "",
+        "remove_padding_top": false,
+        "remove_padding_bottom": false,
+        "badge_text": "Your title",
+        "badge_color": "color-accent-1",
+        "badge_position": "p-badge--top-right",
+        "badge_shape": "badge--star"
+      }
+    },
+    "main": {
+      "type": "main-collection-products",
+      "blocks": {
+        "col_tag_pRL7m7": {
+          "type": "col_tag",
+          "settings": {
+            "col_text": "All Products",
+            "col_link": "shopify://collections/all"
+          }
+        },
+        "col_tag_taCwFb": {
+          "type": "col_tag",
+          "settings": {
+            "col_text": "Whitening",
+            "col_link": "shopify://collections/teeth-whitening-products"
+          }
+        },
+        "col_tag_cNnPdC": {
+          "type": "col_tag",
+          "settings": {
+            "col_text": "Brushes",
+            "col_link": "https://perforacare.com/collections/electric-toothbrush"
+          }
+        },
+        "col_tag_dUFUUr": {
+          "type": "col_tag",
+          "settings": {
+            "col_text": "Toothpaste",
+            "col_link": "shopify://collections/toothpaste"
+          }
+        }
+      },
+      "block_order": [
+        "col_tag_pRL7m7",
+        "col_tag_taCwFb",
+        "col_tag_cNnPdC",
+        "col_tag_dUFUUr"
+      ],
+      "settings": {
+        "color_scheme": "",
+        "item_per_page": "12",
+        "products_load_method": "pagination",
+        "style_card": "standard",
+        "items_per_row_on_desktop": "3",
+        "items_per_row_on_mobile": "2",
+        "remove_padding_top": false,
+        "remove_padding_bottom": false,
+        "enable_filtering": true,
+        "expand_all_filter": false,
+        "enable_sort": true,
+        "desktop_filter_and_sort_layout": "horizontal"
+      }
+    },
+    "complete_care_bundles_DFb4DU": {
+      "type": "complete-care-bundles",
+      "blocks": {
+        "bundle_UiLrAj": {
+          "type": "bundle",
+          "settings": {
+            "image": "shopify://shop_images/Charcoal_ToothPaste_100g_Serum_30_ML.jpg",
+            "title": "",
+            "link": "shopify://collections/all"
+          }
+        },
+        "bundle_6EYHmL": {
+          "type": "bundle",
+          "settings": {
+            "image": "shopify://shop_images/Charcoal_Deep_Clean_Kit.jpg",
+            "title": "",
+            "link": "shopify://collections"
+          }
+        }
+      },
+      "block_order": [
+        "bundle_UiLrAj",
+        "bundle_6EYHmL"
+      ],
+      "disabled": true,
+      "name": "Complete Care Bundles",
+      "settings": {
+        "heading": "Complete Care Bundles",
+        "text": "Save up to 30% when you switch your entire routine to Perfora. Designed by experts for maximum efficacy.",
+        "feature_1": "The Complete Whitening System",
+        "feature_2": "Daily Essentials Kit",
+        "button_text": "Explore Bundles",
+        "button_link": ""
+      }
+    },
+    "image_with_text_F8XiTa": {
+      "type": "image-banner",
+      "name": "t:general.image_banner",
+      "settings": {
+        "classname": "combo-banner-section",
+        "color_scheme": "",
+        "enable_large_heading": false,
+        "enable_fullwidth_banner": false,
+        "section_overlay_opacity": 0,
+        "section_mask_overlay_color": "#000000",
+        "section_content_overlay_color": "#ffffff",
+        "height_desktop": "adapt_img",
+        "height_mobile": "adapt_img",
+        "remove_padding_top": true,
+        "remove_padding_bottom": true,
+        "enable_parallax_effect": false,
+        "desktop_background_image": "shopify://shop_images/combo-banner-desktop.webp",
+        "mobile_background_image": "shopify://shop_images/combo-banner-mobile.webp",
+        "badge_text": "",
+        "badge_color": "color-accent-1",
+        "badge_position": "p-badge--top-right",
+        "badge_shape": "badge--star",
+        "image_banner_link": "shopify://collections/value-pack"
+      }
+    },
+    "1784006042450da154": {
+      "type": "apps",
+      "blocks": {
+        "shoppable_video_instagram_reel_app_block_Xry9RQ": {
+          "type": "shopify://apps/shoppable-video-instagram-reel/blocks/app-block/f19e5d4b-198e-478b-9f10-15eb1964910e",
+          "settings": {
+            "carousel_name": "Homepage 1"
+          }
+        }
+      },
+      "block_order": [
+        "shoppable_video_instagram_reel_app_block_Xry9RQ"
+      ],
+      "settings": {
+        "title": "REAL PEOPLE, REAL RESULTS",
+        "color_scheme": "",
+        "enable_content_fullwidth": true,
+        "remove_padding_top": false,
+        "remove_padding_bottom": false
+      }
+    },
+    "customer_stories_GMCbYM": {
+      "type": "customer-stories",
+      "blocks": {
+        "testimonial_8brkre": {
+          "type": "testimonial",
+          "settings": {
+            "image": "shopify://shop_images/image_6.png",
+            "name": "Arjun Sharma",
+            "location": "Mumbai",
+            "review": "Used it for two weeks and the yellow tint on my teeth genuinely faded — noticeable in photos. A little goes a long way, so the bottle lasts much longer than I expected.",
+            "product": "Purple Serum",
+            "star_rating": 4.5,
+            "time": "10 days ago"
+          }
+        },
+        "testimonial_rdVJy6": {
+          "type": "testimonial",
+          "settings": {
+            "name": "Priya Nair",
+            "location": "Delhi",
+            "review": "My teeth feel dentist-clean every morning and the two-minute timer keeps me honest. Battery easily lasts a couple of weeks on one charge, which is perfect for travel.",
+            "product": "Oscillating Toothbrush",
+            "star_rating": 4,
+            "time": "15 days ago"
+          }
+        },
+        "testimonial_Q8XECx": {
+          "type": "testimonial",
+          "settings": {
+            "name": "Rohan Mehta",
+            "location": "Bengaluru",
+            "review": "Swishing for 60 seconds left my teeth looking brighter and my mouth feeling clean without any harsh burning. The purple color is odd at first, but the fresh finish won me over.",
+            "product": "Purple Mouthwash",
+            "star_rating": 5,
+            "time": "2 days ago"
+          }
+        },
+        "testimonial_Nfe3Lp": {
+          "type": "testimonial",
+          "settings": {
+            "name": "Neha Reddy",
+            "location": "Kolkata",
+            "review": "Honestly makes flossing something I actually look forward to now — it's fast and my mouth feels incredibly fresh after. It can splash a bit until you get the angle right, but that's a minor learning curve.",
+            "product": "Dental Flosser",
+            "star_rating": 5,
+            "time": "1 month ago"
+          }
+        },
+        "testimonial_KJRqRz": {
+          "type": "testimonial",
+          "settings": {
+            "name": "Aditya Verma",
+            "location": "Ahmedabad",
+            "review": "These stuck well and didn't slip around while I wore them, unlike other strips I've used. Saw a real difference in brightness after the full course without any sensitivity.",
+            "product": "Purple Strips",
+            "star_rating": 4,
+            "time": "10 days ago"
+          }
+        },
+        "testimonial_WeqzqW": {
+          "type": "testimonial",
+          "settings": {
+            "name": "Kavya Menon",
+            "location": "Pune",
+            "review": "Easy to apply and comfortable enough that I forgot I had them on. My smile lifted a few shades over the treatment, and my teeth never felt sensitive afterward.",
+            "product": "Teeth Whitening Strips",
+            "star_rating": 4.5,
+            "time": "15 days ago"
+          }
+        },
+        "testimonial_gTGmxJ": {
+          "type": "testimonial",
+          "settings": {
+            "name": "Karan Malhotra",
+            "location": "Jaipur",
+            "review": "It lifts surface stains from coffee and tea surprisingly well, leaving my teeth feeling polished. The black paste looks alarming at first but rinses away completely with no mess.",
+            "product": "Charcoal Toothpaste",
+            "star_rating": 4.5,
+            "time": "2 days ago"
+          }
+        },
+        "testimonial_mPxGLG": {
+          "type": "testimonial",
+          "settings": {
+            "name": "Ananya Iyer",
+            "location": "Hyderabad",
+            "review": "Brightens while it cleans — my teeth looked one shade whiter after just a few days of regular brushing. It foams nicely and rinses clean without staining my sink like I feared.",
+            "product": "Purple Toothpaste",
+            "star_rating": 5,
+            "time": "12 days ago"
+          }
+        }
+      },
+      "block_order": [
+        "testimonial_8brkre",
+        "testimonial_rdVJy6",
+        "testimonial_Q8XECx",
+        "testimonial_Nfe3Lp",
+        "testimonial_KJRqRz",
+        "testimonial_WeqzqW",
+        "testimonial_gTGmxJ",
+        "testimonial_mPxGLG"
+      ],
+      "name": "Customer Stories",
+      "settings": {
+        "classname": "trusted-section",
+        "subheading": "REAL CUSTOMER STORIES",
+        "heading": "<p>Trusted by <em>thousands of smiles.</em></p>",
+        "content": "Real people. Real routines. Real visible results.",
+        "rating": "4.8/5",
+        "review_text": "Based on 12,000+ verified reviews"
+      }
+    },
+    "product_faq_metafield_FJ6xrB": {
+      "type": "collection-faq-metafield",
+      "name": "Collection FAQ Metafield",
+      "settings": {}
+    }
+  },
+  "order": [
+    "promo_banner_rnJkag",
+    "image_banner_7MRfUm",
+    "top_feature_bar_HryKXY",
+    "featured_product_bDbRqc",
+    "main",
+    "complete_care_bundles_DFb4DU",
+    "image_with_text_F8XiTa",
+    "1784006042450da154",
+    "customer_stories_GMCbYM",
+    "product_faq_metafield_FJ6xrB"
+  ]
+}

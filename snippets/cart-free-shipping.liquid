@@ -1,0 +1,259 @@
+{%- comment -%}
+  cart-free-shipping.liquid — shipping status, shown directly above the Total
+  row in the cart drawer footer.
+
+  TIERS (prepaid). Edit these four numbers, nothing else:
+      under ₹49        -> ₹199 shipping
+      ₹49 to under ₹500 -> ₹25 shipping
+      ₹500 and above    -> free
+
+  Deliberately NOT the theme's built-in free-shipping bar
+  (snippets/free-shipping-amount.liquid): it is disabled in settings, set to a
+  ₹100 threshold, and renders a progress bar at the TOP of the drawer body
+  where it would duplicate the freebie milestone ladder.
+
+  The pending state shows BOTH what shipping costs right now and how far the
+  free tier is, because "add ₹51 more" only persuades if the shopper can see
+  what they are paying otherwise.
+{%- endcomment -%}
+
+{%- liquid
+  assign pfs_free_from   = 50000
+  assign pfs_mid_from    = 4900
+  assign pfs_rate_low    = 19900
+  assign pfs_rate_mid    = 2500
+
+  assign pfs_total = cart.total_price
+
+  if pfs_total >= pfs_free_from
+    assign pfs_rate = 0
+  elsif pfs_total >= pfs_mid_from
+    assign pfs_rate = pfs_rate_mid
+  else
+    assign pfs_rate = pfs_rate_low
+  endif
+
+  assign pfs_gap = pfs_free_from | minus: pfs_total
+  assign pfs_pct = pfs_total | times: 100 | divided_by: pfs_free_from
+  if pfs_pct > 100
+    assign pfs_pct = 100
+  endif
+-%}
+
+{%- if cart != empty -%}
+  {%- if pfs_rate == 0 -%}
+
+    <div class="pfs pfs--free" data-pfs-total="{{ cart.total_price }}" data-pfs-free-from="{{ pfs_free_from }}">
+      <span class="pfs__badge" aria-hidden="true">
+        <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M4 12.5l5.5 5.5L20 7"/>
+        </svg>
+      </span>
+      <span class="pfs__main">Free shipping unlocked</span>
+      <span class="pfs__save">You save {{ pfs_rate_mid | money_without_trailing_zeros }}</span>
+    </div>
+
+  {%- else -%}
+
+    <div class="pfs pfs--pending" data-pfs-total="{{ cart.total_price }}" data-pfs-free-from="{{ pfs_free_from }}">
+      <div class="pfs__row">
+        <span class="pfs__badge pfs__badge--muted" aria-hidden="true">
+          <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M2.5 7h10.5v9.5H2.5zM13 10.5h3.8l3.7 3.7v2.3H13z"/>
+            <circle cx="6.5" cy="18" r="1.9"/><circle cx="16.8" cy="18" r="1.9"/>
+          </svg>
+        </span>
+        <span class="pfs__main">
+          Add <b>{{ pfs_gap | money_without_trailing_zeros }}</b> for free shipping
+        </span>
+        <span class="pfs__rate">{{ pfs_rate | money_without_trailing_zeros }}</span>
+      </div>
+      <div class="pfs__track" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="{{ pfs_pct }}" aria-label="Progress towards free shipping">
+        <span class="pfs__fill" style="width:{{ pfs_pct }}%"></span>
+      </div>
+    </div>
+
+  {%- endif -%}
+{%- endif -%}
+
+<style>
+  .pfs{
+    font-family:Inter,ui-sans-serif,system-ui,sans-serif;
+    margin:0 0 10px;
+    border-radius:10px;
+  }
+  .pfs b{font-weight:700;}
+
+  .pfs__badge{
+    flex:none;
+    width:18px;height:18px;
+    border-radius:50%;
+    display:flex;align-items:center;justify-content:center;
+    line-height:0;
+  }
+
+  /* ---- unlocked: quiet confirmation, not a celebration ---- */
+  .pfs--free{
+    display:flex;align-items:center;gap:8px;
+    padding:8px 11px;
+    background:#E9F6C9;
+    color:#3F6208;
+  }
+  .pfs--free .pfs__badge{background:#3F6208;color:#E9F6C9;}
+  .pfs--free .pfs__main{font-size:12.5px;font-weight:700;letter-spacing:.005em;}
+  .pfs--free .pfs__save{
+    margin-left:auto;
+    font-size:11px;
+    opacity:.78;
+    white-space:nowrap;
+  }
+
+  /* ---- pending: what it costs now, and how close free is ---- */
+  .pfs--pending{
+    padding:9px 11px 10px;
+    background:#FFFFFF;
+    border:1px solid rgba(27,19,64,.11);
+  }
+  .pfs__row{display:flex;align-items:center;gap:8px;}
+  .pfs--pending .pfs__badge--muted{background:#F1EFF8;color:#5B4BC4;}
+  .pfs--pending .pfs__main{
+    font-size:12.5px;
+    line-height:1.3;
+    color:#221C4E;
+    min-width:0;
+  }
+  .pfs--pending .pfs__rate{
+    margin-left:auto;
+    flex:none;
+    font-size:12px;
+    font-weight:700;
+    color:#514A73;
+    font-variant-numeric:tabular-nums;
+  }
+  .pfs__track{
+    position:relative;
+    height:4px;
+    margin-top:8px;
+    border-radius:999px;
+    background:rgba(27,19,64,.09);
+    overflow:hidden;
+  }
+  .pfs__fill{
+    display:block;
+    height:100%;
+    border-radius:999px;
+    background:linear-gradient(90deg,#8E7FF0,#5B4BC4);
+    transition:width .35s ease;
+  }
+  @media (prefers-reduced-motion:reduce){
+    .pfs__fill{transition:none;}
+  }
+
+  /* ---- free-delivery celebration -----------------------------------
+     Replaces the freebie nudge band for 3s when the cart crosses into
+     free delivery, then hands the band back. */
+  .pfsc{
+    position:relative;
+    overflow:hidden;
+    display:flex;
+    flex-direction:column;
+    align-items:center;
+    justify-content:center;
+    gap:1px;
+    padding:16px 14px;
+    text-align:center;
+    background:linear-gradient(180deg,#DFF3C0 0%,#EDF8DA 55%,#F6FBEC 100%);
+    border-top:1px solid rgba(63,98,8,.14);
+    border-bottom:1px solid rgba(63,98,8,.14);
+    animation:pfsc-in .34s cubic-bezier(.2,.9,.3,1) both;
+  }
+  .pfsc.is-out{animation:pfsc-out .3s ease both;}
+  .pfsc__k{
+    font-family:Inter,ui-sans-serif,system-ui,sans-serif;
+    font-size:12.5px;font-weight:600;color:#5C7A2B;letter-spacing:.01em;
+  }
+  .pfsc__h{
+    font-family:Spectral,Georgia,"Times New Roman",serif;
+    font-size:19px;font-weight:700;color:#3F6208;line-height:1.2;
+  }
+  .pfsc__dot{
+    position:absolute;width:5px;height:5px;border-radius:1px;
+    opacity:0;animation:pfsc-pop .9s ease-out both;
+  }
+  @keyframes pfsc-in{from{opacity:0;transform:translateY(-6px)}to{opacity:1;transform:none}}
+  @keyframes pfsc-out{to{opacity:0;transform:translateY(-4px)}}
+  @keyframes pfsc-pop{
+    0%{opacity:0;transform:translateY(6px) scale(.6) rotate(0)}
+    35%{opacity:1}
+    100%{opacity:0;transform:translateY(-16px) scale(1) rotate(140deg)}
+  }
+  @media (prefers-reduced-motion:reduce){
+    .pfsc,.pfsc.is-out{animation:none;}
+    .pfsc__dot{display:none;}
+  }
+</style>
+
+<script>
+  /* Edge-detects the cart crossing INTO free delivery and celebrates once per
+     crossing. State lives here, outside the DOM, because the drawer footer is
+     replaced wholesale on every cart update. */
+  (function () {
+    if (window.__pfsCelebrate) return;
+
+    var SHOW_MS = 3000;
+    var lastBelow = null;   /* null = not observed yet; first sighting never celebrates */
+
+    function celebrate() {
+      var nudge = document.querySelector('.free-gift-product-wrap');
+      var anchor = nudge || document.querySelector('section.cdr');
+      if (!anchor || !anchor.parentNode) return;
+
+      var prev = document.querySelector('[data-pfs-celebrate]');
+      if (prev) prev.remove();
+
+      var el = document.createElement('div');
+      el.className = 'pfsc';
+      el.setAttribute('data-pfs-celebrate', '');
+      el.innerHTML = '<span class="pfsc__k">Congratulations</span>' +
+                     '<span class="pfsc__h">You got free delivery</span>';
+
+      var colours = ['#7CB518', '#5B4BC4', '#F0B429', '#E8709B', '#3F6208', '#8E7FF0'];
+      for (var i = 0; i < 12; i++) {
+        var d = document.createElement('span');
+        d.className = 'pfsc__dot';
+        d.style.background = colours[i % colours.length];
+        d.style.left = (6 + (i * 7.6)) + '%';
+        d.style.top = (18 + ((i % 4) * 16)) + '%';
+        d.style.animationDelay = (i * 45) + 'ms';
+        el.appendChild(d);
+      }
+
+      anchor.parentNode.insertBefore(el, anchor);
+      if (nudge) nudge.style.display = 'none';
+
+      window.setTimeout(function () {
+        el.classList.add('is-out');
+        window.setTimeout(function () {
+          if (el.parentNode) el.remove();
+          if (nudge && nudge.isConnected) nudge.style.display = '';
+        }, 320);
+      }, SHOW_MS);
+    }
+
+    function check() {
+      var el = document.querySelector('[data-pfs-total]');
+      if (!el) return;
+      var total = parseInt(el.getAttribute('data-pfs-total'), 10);
+      var freeFrom = parseInt(el.getAttribute('data-pfs-free-from'), 10);
+      if (isNaN(total) || isNaN(freeFrom)) return;
+
+      var below = total < freeFrom;
+      if (lastBelow === null) { lastBelow = below; return; }
+      if (lastBelow === true && below === false) celebrate();
+      lastBelow = below;
+    }
+
+    window.setInterval(check, 400);
+    window.__pfsCelebrate = { check: check };
+  })();
+</script>

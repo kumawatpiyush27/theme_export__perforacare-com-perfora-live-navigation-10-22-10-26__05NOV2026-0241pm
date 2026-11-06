@@ -1,0 +1,293 @@
+{{ 'shop-by-concern.css' | asset_url | stylesheet_tag }}
+<link
+    rel="stylesheet"
+    href="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.css"
+>
+
+
+
+<section
+  class="shop-concern-section"
+  id="shop-concern-{{ section.id }}"
+>
+
+  <div class="page-width ctnr">
+
+    <div class="shop-concern-wrapper">
+
+      <!-- LEFT CONTENT -->
+
+      <div class="shop-concern-left">
+
+        {% if section.settings.subheading != blank %}
+          <p class="section-subheading">
+            {{ section.settings.subheading }}
+          </p>
+        {% endif %}
+
+        {% if section.settings.heading != blank %}
+          <h2 class="section-heading">
+            {{ section.settings.heading }}
+          </h2>
+        {% endif %}
+
+         <!-- Desktop -->
+        <div class="shop-concern-select" data-ga4-tab-section="{{ section.settings.heading | default: 'Shop By Concern' | strip_html | escape }}">
+          <select class="shop-concern-btn" data-ga4-tab-select>
+            {% assign option_count = 0 %}
+            {% for block in section.blocks %}
+              {% assign tab_label = block.settings.col_text | strip | downcase %}
+              {% if block.settings.col_text != blank and tab_label != 'shop by concern' %}
+                <option
+                  value="{{ block.settings.collection }}"
+                  data-collection="{{ block.settings.collection }}"
+                  {% if option_count == 0 %}selected{% endif %}
+                >
+                  {{ block.settings.col_text }}
+                </option>
+                {% assign option_count = option_count | plus: 1 %}
+              {% endif %}
+            {% endfor %}
+          </select>
+          <svg width="10" height="6" viewBox="0 0 10 6" fill="none" style="transform:none;">
+            <path d="M1 1l4 4 4-4" stroke="#6B4FB3" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"></path>
+          </svg>
+        </div>
+        <!-- Mobile -->
+        <div class="shop-concern-mobile" data-ga4-hscroll data-ga4-hscroll-name="Shop by Concern" data-ga4-hscroll-total="5" data-ga4-tab-section="{{ section.settings.heading | default: 'Shop By Concern' | strip_html | escape }}">
+          {% assign tab_count = 0 %}
+          {% for block in section.blocks %}
+            {% assign tab_label = block.settings.col_text | strip | downcase %}
+            {% if block.settings.col_text != blank and tab_label != 'shop by concern' %}
+              <div class="collection-tab {% if tab_count == 0 %}active{% endif %}" data-collection="{{ block.settings.collection }}" data-ga4-tab="{{ block.settings.col_text | escape }}">
+                {{ block.settings.col_text }}
+              </div>
+              {% assign tab_count = tab_count | plus: 1 %}
+            {% endif %}
+          {% endfor %}
+        </div>
+
+        <div class="slider-navigation">
+
+          <button class="slider-prev">
+            {% render 'slider-arrow' %}
+          </button>
+
+          <button class="slider-next">
+            {% render 'slider-arrow' %}
+          </button>
+
+        </div>
+
+      </div>
+
+      <!-- RIGHT SLIDER -->
+
+      <div class="shop-concern-right">
+
+      <div class="swiper concernSwiper"
+        data-ga4-hscroll
+        data-ga4-hscroll-name="Shop by Concern"
+        data-ga4-hscroll-total="5">
+        {%- comment -%}
+          GA4 FIX (F-02): the data-ga4-promo* attributes that used to sit on
+          each .swiper-slide made every PRODUCT fire view_promotion /
+          select_promotion. These are product impressions -- they belong to
+          view_item_list / select_item only.
+
+          GA4 FIX (F-03): the wrapper previously read {{ collection.id }}, but
+          `collection` is only assigned inside the block loop below and there is
+          no page collection on the homepage, so both attributes rendered empty
+          and every item reported item_list_id / item_list_name = "NA".
+          Swiper requires slides to be direct children of .swiper-wrapper, so
+          the per-concern list identity is carried on each ITEM instead, via the
+          list_id / list_name / list_index params passed into the card.
+        {%- endcomment -%}
+        {%- assign first_concern_block = section.blocks.first -%}
+        {%- assign first_tab_title = first_concern_block.settings.col_text | default: 'Yellow Teeth' -%}
+        <div class="swiper-wrapper"
+          data-ga4-list
+          data-ga4-list-id="Shop by Concern - {{ first_tab_title }}"
+          data-ga4-list-name="Shop by Concern - {{ first_tab_title }}"
+          data-ga4-sort="NA">
+
+          {% for block in section.blocks %}
+            {%- liquid
+              assign concern_collection = collections[block.settings.collection]
+              assign concern_tab_label = block.settings.col_text | default: concern_collection.title | default: 'NA'
+              assign concern_full_name = 'Shop by Concern - ' | append: concern_tab_label
+              assign concern_list_id = concern_full_name
+              assign concern_list_name = concern_full_name
+            -%}
+
+            {% for product in concern_collection.products %}
+              <div
+                class="swiper-slide"
+                 data-collection="{{ block.settings.collection }}"
+              >
+                <div class="product-card">
+                  {% render 'custom-card-product',
+                    product: product,
+                    show_vendor: false,
+                    show_color_swatch: true,
+                    show_sale_badge: settings.show_sale_badge,
+                    ratio: settings.product_card_image_ratio,
+                    show_second_image: settings.show_second_image,
+                    item_per_row: section.settings.desktop_columns,
+                    card_content_inner: 'standard',
+                    section: section,
+                    list_id: concern_list_id,
+                    list_name: concern_list_name,
+                    list_index: forloop.index0
+                  %}
+                </div>
+              </div>
+            {% endfor %}
+
+          {% endfor %}
+
+        </div>
+        <div class="swiper-pagination"></div>
+      </div>
+
+        <!-- Progress Bar -->
+
+        {% assign first_concern = section.blocks.first %}
+        {% if first_concern != blank %}
+          <div class="shop-concern-viewall">
+            <a href="{{ collections[first_concern.settings.collection].url }}" class="shop-concern-viewall__btn js-concern-viewall" data-ga4-cta="View Collection">
+              View Collection
+            </a>
+          </div>
+        {% endif %}
+
+       <div class="slider-bottom">
+
+            <div class="slider-counter">
+                <span class="current-slide">01</span>
+                <span>/</span>
+                <span class="total-slides">00</span>
+            </div>
+
+            <div class="slider-progress">
+                <div class="progress-fill"></div>
+            </div>
+
+            </div>
+
+      </div>
+
+    </div>
+
+  </div>
+
+</section>
+
+{{ 'shop-by-concern.js' | asset_url | script_tag }}
+
+
+
+
+{% schema %}
+{
+  "name": "Shop by Concern",
+  "tag": "section",
+  "class": "shop-by-concern",
+  "settings": [
+    {
+      "type": "text",
+      "id": "subheading",
+      "label": "Sub Heading",
+      "default": "SHOP BY CONCERN"
+    },
+    {
+      "type": "html",
+      "id": "heading",
+      "label": "Heading"
+    },
+    {
+      "type": "text",
+      "id": "button_text",
+      "label": "Button Text",
+      "default": "Shop by concern"
+    },
+    {
+      "type": "url",
+      "id": "button_link",
+      "label": "Button Link"
+    },
+    {
+        "type":"collection",
+        "id": "collection",
+        "label":"Collection"
+    },
+    {
+      "type": "range",
+      "id": "desktop_columns",
+      "label": "Desktop Slides",
+      "min": 3,
+      "max": 6,
+      "step": 1,
+      "default": 4
+    },
+    {
+      "type": "range",
+      "id": "tablet_columns",
+      "label": "Tablet Slides",
+      "min": 1,
+      "max": 4,
+      "step": 1,
+      "default": 2
+    },
+    {
+      "type": "range",
+      "id": "mobile_columns",
+      "label": "Mobile Slides",
+      "min": 1,
+      "max": 2,
+      "step": 0.2,
+      "default": 1.2
+    },
+     {
+      "type": "select",
+      "id": "card_variant_picker",
+      "label": "Card Variant Picker",
+      "default": "dropdown",
+      "options": [
+        {
+          "value": "dropdown",
+          "label": "Dropdown"
+        },
+        {
+          "value": "pills",
+          "label": "Button"
+        }
+      ]
+    }
+  ],
+  "blocks": [
+    {
+      "type":"col_tab",
+      "name":"Collection Tab",
+      "settings":[
+        {
+          "type":"text",
+          "id":"col_text",
+          "label":"Text"
+        },
+        {
+          "type":"collection",
+          "id":"collection",
+          "label":"Collection"
+        }
+      ]
+    }
+    
+  ],
+  "presets": [
+    {
+      "name": "Shop by Concern",
+    }
+  ]
+}
+{% endschema %}

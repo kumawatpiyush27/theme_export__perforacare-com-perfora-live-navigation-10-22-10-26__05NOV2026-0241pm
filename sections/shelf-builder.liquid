@@ -1,0 +1,30 @@
+{%- comment -%}
+  Build Your Bathroom Shelf — pick any 3 from the "Buy 3 in 599" collection.
+  Product data comes from snippets/shelf-builder-data.liquid, read live.
+{%- endcomment -%}
+{{ 'shelf-builder.css' | asset_url | stylesheet_tag }}
+<div data-shelf-builder>
+  {% render 'shelf-builder-data' %}
+  <div class="sb-root" id="sb-{{ section.id }}">
+    <noscript>
+      <p style="padding:24px;text-align:center">
+        Please enable JavaScript to build your box, or
+        <a href="{{ collections['3-in-599'].url }}">browse the offer</a>.
+      </p>
+    </noscript>
+  </div>
+</div>
+{%- comment -%}
+  async, not defer: a deferred script waits for the whole (very long) page to be
+  parsed and every theme script ahead of it to run, leaving the shelf blank.
+  An async script placed after the markup runs the moment it arrives.
+{%- endcomment -%}
+<script src="{{ 'shelf-builder.js' | asset_url }}" async></script>
+
+{% schema %}
+{
+  "name": "Shelf Builder",
+  "settings": [],
+  "presets": [{ "name": "Shelf Builder" }]
+}
+{% endschema %}

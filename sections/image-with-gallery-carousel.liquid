@@ -1,0 +1,574 @@
+{% comment %}
+  Section Name: Swiper Image & Review Gallery
+{% endcomment %}
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.css" />
+<style>
+  /* Scoped Variables */
+  #shopify-section-{{ section.id }}{
+  padding: 0;
+  }
+  #shopify-section-{{ section.id }} {
+    --bg-color: {{ section.settings.bg_color }};
+    --title-color: {{ section.settings.title_color }};
+    --subtitle-color: {{ section.settings.subtitle_color }};
+    --body-color: {{ section.settings.body_color }};
+    --card-bg: {{ section.settings.card_bg }};
+    --padding-y-desktop: {{ section.settings.padding_y_xl }}px;
+    --padding-y-mobile: {{ section.settings.padding_y_xs }}px;
+    
+    /* Swiper Theme Colors */
+    --swiper-theme-color: {{ section.settings.title_color }};
+  }
+
+  /* Main Wrapper */
+  #shopify-section-{{ section.id }} .main-image-gallery_wrapper {
+    background-color: var(--bg-color);
+    padding-top: var(--padding-y-mobile);
+    padding-bottom: var(--padding-y-mobile);
+    overflow: hidden;
+  }
+
+  @media (min-width: 768px) {
+    #shopify-section-{{ section.id }} .main-image-gallery_wrapper {
+      padding-top: var(--padding-y-desktop);
+      padding-bottom: var(--padding-y-desktop);
+    }
+  }
+
+  /* Layout Width Control */
+  #shopify-section-{{ section.id }} .gallery-container {
+    margin: 0 auto;
+    padding: 0 15px;
+  }
+  
+  #shopify-section-{{ section.id }} .gallery-container.is-boxed {
+    max-width: 1472px; 
+  }
+  
+  #shopify-section-{{ section.id }} .gallery-container.is-full-width {
+    max-width: 100%; 
+    padding: 0 20px;
+  }
+
+  /* Headings */
+  #shopify-section-{{ section.id }} .heading {
+    text-align: center;
+    margin-bottom: 40px;
+  }
+
+  #shopify-section-{{ section.id }} .heading .title h2 {
+    color: var(--title-color);
+
+    margin-bottom: 10px;
+  }
+
+  @media (min-width: 768px) {
+    #shopify-section-{{ section.id }} .heading .title h2 {
+   
+    }
+  }
+
+  #shopify-section-{{ section.id }} .heading .subtitle h3 {
+    color: var(--subtitle-color);
+    font-size: 18px;
+    font-weight: 400;
+  }
+
+  /* Swiper Slide Base */
+  #shopify-section-{{ section.id }} .swiper-slide {
+    height: auto; 
+    border-radius: 10px;
+    overflow: hidden;
+    background-color: var(--card-bg);
+    display: flex;
+    flex-direction: column;
+  }
+
+  /* Image Block Styles */
+  #shopify-section-{{ section.id }} .swiper-slide.type-image {
+    background-color: transparent; 
+  }
+  
+  #shopify-section-{{ section.id }} .swiper-slide.type-image img, 
+  #shopify-section-{{ section.id }} .swiper-slide.type-image svg {
+    width: 100%;
+    height: 100%;
+    display: block;
+    object-fit: cover;
+    border-radius: 10px;
+  }
+
+  #shopify-section-{{ section.id }} .svg-placeholder {
+    background-color: #f4f4f4;
+    width: 100%;
+  }
+
+  /* Review Block Styles */
+  #shopify-section-{{ section.id }} .swiper-slide.type-review {
+    padding: 24px;
+    box-sizing: border-box;
+  }
+
+  #shopify-section-{{ section.id }} .top-slide-content {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    margin-bottom: 16px;
+  }
+
+  #shopify-section-{{ section.id }} .top-slide-content .avatar-img {
+    width: 60px;
+    height: 60px;
+    border-radius: 50%;
+    object-fit: cover;
+  }
+
+  #shopify-section-{{ section.id }} .top-slide-content .avatar-svg {
+    width: 60px;
+    height: 60px;
+    border-radius: 50%;
+  }
+
+  #shopify-section-{{ section.id }} .name {
+    font-weight: 600;
+    color: var(--title-color);
+    font-size: 16px;
+    margin-bottom: 2px;
+  }
+
+  #shopify-section-{{ section.id }} .status {
+    font-size: 14px;
+    color: var(--subtitle-color);
+    margin-bottom: 4px;
+  }
+
+  #shopify-section-{{ section.id }} .rating {
+    display: flex;
+    align-items: center;
+  }
+  
+  #shopify-section-{{ section.id }} .star_span {
+    display: flex;
+    gap: 2px;
+  }
+
+  #shopify-section-{{ section.id }} .review-text {
+    font-size: 15px;
+    line-height: 1.5;
+    color: var(--body-color);
+    margin: 0;
+  }
+
+  /* Custom Swiper Controls */
+  #shopify-section-{{ section.id }} .swiper-controls-wrapper {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 24px;
+    margin-top: 40px;
+  }
+
+  #shopify-section-{{ section.id }} .custom-swiper-button {
+    width: 44px;
+    height: 44px;
+    border-radius: 50%;
+    background-color: var(--title-color);
+    color: var(--bg-color);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    transition: opacity 0.3s ease;
+    z-index: 10;
+  }
+  
+  #shopify-section-{{ section.id }} .custom-swiper-button.swiper-button-disabled {
+    opacity: 0.35;
+    cursor: auto;
+    pointer-events: none;
+  }
+
+  #shopify-section-{{ section.id }} .custom-swiper-button svg {
+    width: 20px;
+    height: 20px;
+    fill: none;
+    stroke: #ffffff;
+    stroke-width: 2;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+  }
+
+  #shopify-section-{{ section.id }} .swiper-pagination-custom {
+    position: relative;
+    width: auto;
+    bottom: 0;
+  }
+  
+  #shopify-section-{{ section.id }} .swiper-pagination-bullet {
+    background: var(--title-color);
+    opacity: 0.3;
+  }
+  
+  #shopify-section-{{ section.id }} .swiper-pagination-bullet-active {
+    opacity: 1;
+  }
+</style>
+
+<div class="main-image-gallery_wrapper outer-padding" data-section-id="{{ section.id }}">
+  <div class="gallery-container {% if section.settings.full_width %}is-full-width{% else %}is-boxed{% endif %}">
+    
+    {%- if section.settings.title != blank or section.settings.subtitle != blank -%}
+      <div class="heading word--break">
+        {%- if section.settings.title != blank -%}
+          <div class="title word--break">
+            <h2>{{ section.settings.title | escape }}</h2>
+          </div>
+        {%- endif -%}
+        
+        {%- if section.settings.subtitle != blank -%}
+          <div class="subtitle word--break">
+            <h3>{{ section.settings.subtitle | escape }}</h3>
+          </div>
+        {%- endif -%}
+      </div>
+    {%- endif -%}
+
+    <div class="swiper swiper-{{ section.id }}">
+      <div class="swiper-wrapper">
+        
+        {%- for block in section.blocks -%}
+          
+          {%- case block.type -%}
+            
+            {%- when 'image' -%}
+              <div class="swiper-slide type-image" {{ block.shopify_attributes }}>
+                {%- if block.settings.image != blank -%}
+                  <img 
+                    src="{{ block.settings.image | img_url: '800x' }}" 
+                    alt="{{ block.settings.image.alt | escape }}" 
+                    loading="lazy"
+                    width="{{ block.settings.image.width }}"
+                    height="{{ block.settings.image.height }}"
+                  >
+                {%- else -%}
+                  {{ 'lifestyle-1' | placeholder_svg_tag: 'imgslide svg-placeholder' }}
+                {%- endif -%}
+              </div>
+
+            {%- when 'review' -%}
+              <div class="swiper-slide type-review" {{ block.shopify_attributes }}>
+                <div class="top-slide-content">
+                  {%- if block.settings.avatar != blank -%}
+                    <img 
+                      src="{{ block.settings.avatar | img_url: '150x150', crop: 'center' }}" 
+                      alt="{{ block.settings.name | escape }}" 
+                      class="avatar-img"
+                      loading="lazy"
+                    >
+                  {%- else -%}
+                    {{ 'image' | placeholder_svg_tag: 'avatar-svg svg-placeholder' }}
+                  {%- endif -%}
+                  
+                  <div>
+                    <div class="name">{{ block.settings.name | escape }}</div>
+                    <div class="status">{{ block.settings.status | escape }}</div>
+                    <div class="rating">
+                      <span class="star_span">
+                        {%- for i in (1..block.settings.rating) -%}
+                          <svg width="16" height="16" viewBox="0 0 22 20" fill="none" xmlns="http://www.w3.org/2000/svg">
+                            <path d="M4.06147 20L5.77199 12.6053L0.0351562 7.63157L7.6141 6.97368L10.5615 0L13.5088 6.97368L21.0878 7.63157L15.3509 12.6053L17.0615 20L10.5615 16.0789L4.06147 20Z" fill="#FF8E00"></path>
+                          </svg>
+                        {%- endfor -%}
+                      </span>
+                    </div>
+                  </div>
+                </div>
+                <p class="review-text">{{ block.settings.review_text }}</p>
+              </div>
+
+          {%- endcase -%}
+
+        {%- endfor -%}
+
+      </div>
+      
+      <div class="swiper-controls-wrapper">
+        {%- if section.settings.enable_navigation -%}
+          <div class="custom-swiper-button swiper-button-prev-{{ section.id }}">
+            <svg viewBox="0 0 24 24"><path d="M15 18l-6-6 6-6"/></svg>
+          </div>
+        {%- endif -%}
+        
+        <div class="swiper-pagination-custom swiper-pagination-{{ section.id }}"></div>
+        
+        {%- if section.settings.enable_navigation -%}
+          <div class="custom-swiper-button swiper-button-next-{{ section.id }}">
+            <svg viewBox="0 0 24 24"><path d="M9 18l6-6-6-6"/></svg>
+          </div>
+        {%- endif -%}
+      </div>
+
+    </div>
+
+  </div>
+</div>
+
+<script>
+  document.addEventListener('DOMContentLoaded', function() {
+    
+    const initSwiper = () => {
+      if (typeof Swiper === 'undefined') {
+        setTimeout(initSwiper, 100);
+        return;
+      }
+
+      let autoplayConfig = false;
+      {% if section.settings.auto_scroll %}
+        autoplayConfig = {
+          delay: {{ section.settings.scroll_speed }} * 1000,
+          disableOnInteraction: false,
+        };
+      {% endif %}
+
+      const swiper = new Swiper('.swiper-{{ section.id }}', {
+        slidesPerView: {{ section.settings.mobile_per_view }}, 
+        spaceBetween: 24,
+        loop: {{ section.settings.enable_loop }},
+        autoplay: autoplayConfig,
+        
+        {% if section.settings.enable_navigation %}
+        navigation: {
+          nextEl: '.swiper-button-next-{{ section.id }}',
+          prevEl: '.swiper-button-prev-{{ section.id }}',
+        },
+        {% endif %}
+        
+        pagination: {
+          el: '.swiper-pagination-{{ section.id }}',
+          clickable: true,
+        },
+        
+        breakpoints: {
+          768: {
+            slidesPerView: {{ section.settings.tablet_per_view }}, 
+            spaceBetween: 24,
+          },
+          1024: {
+            slidesPerView: {{ section.settings.desktop_per_view }}, 
+            spaceBetween: 24,
+          }
+        }
+      });
+    };
+
+    initSwiper();
+  });
+</script>
+
+{% schema %}
+{
+  "name": "Swiper Image & Review",
+  "tag": "section",
+  "class": "section image_slider yas_gallery main-image-gallery",
+  "settings": [
+    {
+      "type": "checkbox",
+      "id": "full_width",
+      "label": "Make section full width",
+      "default": false
+    },
+    {
+      "type": "text",
+      "id": "title",
+      "label": "Heading",
+      "default": "What people are saying"
+    },
+    {
+      "type": "text",
+      "id": "subtitle",
+      "label": "Subheading",
+      "default": "Real stories from people who made the switch."
+    },
+    {
+      "type": "header",
+      "content": "Carousel Layout Settings"
+    },
+    {
+      "type": "range",
+      "id": "desktop_per_view",
+      "min": 1,
+      "max": 8,
+      "step": 0.1,
+      "label": "Slides per view (Desktop)",
+      "default": 3.5
+    },
+    {
+      "type": "range",
+      "id": "tablet_per_view",
+      "min": 1,
+      "max": 5,
+      "step": 0.1,
+      "label": "Slides per view (Tablet)",
+      "default": 2.2
+    },
+    {
+      "type": "range",
+      "id": "mobile_per_view",
+      "min": 1,
+      "max": 4,
+      "step": 0.1,
+      "label": "Slides per view (Mobile)",
+      "default": 1.2
+    },
+    {
+      "type": "checkbox",
+      "id": "enable_loop",
+      "label": "Enable Infinite Loop",
+      "default": true
+    },
+    {
+      "type": "checkbox",
+      "id": "enable_navigation",
+      "label": "Show Navigation Arrows",
+      "default": true
+    },
+    {
+      "type": "checkbox",
+      "id": "auto_scroll",
+      "label": "Enable Auto Scroll",
+      "default": false
+    },
+    {
+      "type": "range",
+      "id": "scroll_speed",
+      "min": 2,
+      "max": 10,
+      "step": 1,
+      "unit": "sec",
+      "label": "Auto Scroll Speed",
+      "default": 3
+    },
+    {
+      "type": "header",
+      "content": "Colors"
+    },
+    {
+      "type": "color",
+      "id": "bg_color",
+      "label": "Section Background",
+      "default": "transparent"
+    },
+    {
+      "type": "color",
+      "id": "card_bg",
+      "label": "Card Background (Reviews)",
+      "default": "#f4f4f4"
+    },
+    {
+      "type": "color",
+      "id": "title_color",
+      "label": "Heading & Controls Color",
+      "default": "#000000"
+    },
+    {
+      "type": "color",
+      "id": "subtitle_color",
+      "label": "Subheading & Status Color",
+      "default": "#666666"
+    },
+    {
+      "type": "color",
+      "id": "body_color",
+      "label": "Text Color",
+      "default": "#000000"
+    },
+    {
+      "type": "header",
+      "content": "Spacing"
+    },
+    {
+      "type": "range",
+      "id": "padding_y_xl",
+      "min": 0,
+      "max": 150,
+      "step": 5,
+      "unit": "px",
+      "label": "Desktop Top & Bottom Padding",
+      "default": 100
+    },
+    {
+      "type": "range",
+      "id": "padding_y_xs",
+      "min": 0,
+      "max": 100,
+      "step": 5,
+      "unit": "px",
+      "label": "Mobile Top & Bottom Padding",
+      "default": 40
+    }
+  ],
+  "blocks": [
+    {
+      "type": "image",
+      "name": "Slide Image",
+      "settings": [
+        {
+          "type": "image_picker",
+          "id": "image",
+          "label": "Image"
+        }
+      ]
+    },
+    {
+      "type": "review",
+      "name": "Review Card",
+      "settings": [
+        {
+          "type": "image_picker",
+          "id": "avatar",
+          "label": "Profile Image"
+        },
+        {
+          "type": "text",
+          "id": "name",
+          "label": "Name",
+          "default": "Leslie Alexander"
+        },
+        {
+          "type": "text",
+          "id": "status",
+          "label": "Status/Subtitle",
+          "default": "Verified Customer"
+        },
+        {
+          "type": "range",
+          "id": "rating",
+          "min": 1,
+          "max": 5,
+          "step": 1,
+          "label": "Star Rating",
+          "default": 5
+        },
+        {
+          "type": "textarea",
+          "id": "review_text",
+          "label": "Review Text",
+          "default": "Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua."
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Swiper Image & Review",
+      "blocks": [
+        { "type": "image" },
+        { "type": "review" },
+        { "type": "image" },
+        { "type": "review" },
+        { "type": "image" }
+      ]
+    }
+  ]
+}
+{% endschema %}

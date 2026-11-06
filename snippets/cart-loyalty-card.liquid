@@ -1,0 +1,231 @@
+{%- comment -%}
+  cart-loyalty-card.liquid — Perfora Coins block, sits directly above the Total
+  row in the cart drawer.
+
+  WHY THIS EXISTS RATHER THAN RESTYLING THE VENDOR WIDGET
+  The loyalty numbers come from Retainley, which renders its own markup inside
+  an open shadow root on #fc-wallet-cart-widget-19212. That markup cannot be
+  reshaped into this layout from outside, so instead:
+
+    * Retainley stays mounted and untouched — its cart-update API calls
+      (fc_retainley_widget_update_strip_amount) keep firing exactly as before.
+    * Only its VISUAL output is hidden, via a stylesheet appended to its shadow
+      root. Nothing is removed from the DOM.
+    * This card reads the live numbers back out of that shadow root and renders
+      them in Perfora's own design.
+
+  Never rename or remove #fc-wallet-cart-widget-19212, and never touch the
+  window.fc_retainley_* functions — those are the API contract.
+
+  The card is hidden until a real earn value is available, so a shopper never
+  sees an empty or zeroed loyalty box.
+{%- endcomment -%}
+
+<div class="pfl-card" data-pfl-card hidden>
+  <div class="pfl-top">
+    <span class="pfl-art" aria-hidden="true">
+      <img src="{{ 'perfora-coins.png' | asset_url }}"
+           alt="" width="130" height="135" decoding="async">
+      {%- comment -%} Not lazy: the drawer starts hidden, so a lazy image never
+           gets an intersection event when the drawer is revealed. {%- endcomment -%}
+    </span>
+
+    <div class="pfl-earn">
+      <p class="pfl-kicker">A little extra for you!</p>
+      <p class="pfl-lead">You&rsquo;ll earn</p>
+      <p class="pfl-amount" data-pfl-earn>&nbsp;</p>
+    </div>
+
+    <span class="pfl-rule" aria-hidden="true"></span>
+
+    <div class="pfl-balance">
+      <p class="pfl-bal-label">Your current balance</p>
+      <p class="pfl-bal-amount" data-pfl-balance hidden>&nbsp;</p>
+      <a class="pfl-bal-login" data-pfl-guest href="{{ routes.account_login_url }}" hidden>Log in to see balance</a>
+    </div>
+  </div>
+
+  <div class="pfl-facts">
+    <span class="pfl-fact">
+      <svg width="15" height="15" viewBox="0 0 20 20" fill="none" aria-hidden="true">
+        <ellipse cx="10" cy="7" rx="7" ry="2.6" fill="#7C6BE8"/>
+        <path d="M3 7v3c0 1.4 3.1 2.6 7 2.6s7-1.2 7-2.6V7" stroke="#7C6BE8" stroke-width="1.6" fill="none"/>
+        <path d="M3 11v3c0 1.4 3.1 2.6 7 2.6s7-1.2 7-2.6v-3" stroke="#7C6BE8" stroke-width="1.6" fill="none"/>
+      </svg>
+      <span>1 Perfora Coin = &#8377;1</span>
+    </span>
+
+    <span class="pfl-fact-rule" aria-hidden="true"></span>
+
+    <span class="pfl-fact">
+      <svg width="15" height="15" viewBox="0 0 20 20" fill="none" aria-hidden="true">
+        <path d="M10.6 2.5H16a1.5 1.5 0 0 1 1.5 1.5v5.4a1.5 1.5 0 0 1-.44 1.06l-6.1 6.1a1.5 1.5 0 0 1-2.12 0L3.44 11.1a1.5 1.5 0 0 1 0-2.12l6.1-6.1a1.5 1.5 0 0 1 1.06-.44z" stroke="#7C6BE8" stroke-width="1.6" fill="none"/>
+        <circle cx="13.6" cy="6.4" r="1.5" fill="#7C6BE8"/>
+      </svg>
+      <span>Get 10% off up to &#8377;100 with coins</span>
+    </span>
+  </div>
+</div>
+
+<style>
+  .pfl-card{
+    --pfl-bg:#EDEAFD;
+    --pfl-ink:#221C4E;
+    --pfl-muted:#4A4372;
+    --pfl-accent:#5B4BC4;
+    --pfl-rule:#CFC9F2;
+    background:var(--pfl-bg);
+    border-radius:12px;
+    padding:10px;
+    /* Lives in the scrolling body now (below Deal of the Day), not the sticky
+       footer, so it needs its own side inset - the footer used to supply it. */
+    margin:4px 12px 14px;
+  }
+  .pfl-card[hidden]{display:none !important;}
+
+  /* The real drawer is ~375px wide, far narrower than the mockup was drawn at,
+     so every column is sized down here and scaled back up on roomier screens. */
+  .pfl-top{display:flex;align-items:center;gap:8px;}
+  .pfl-art{flex:none;display:flex;line-height:0;}
+  .pfl-art img{width:48px;height:auto;display:block;}
+
+  .pfl-earn{flex:1 1 auto;min-width:0;}
+  .pfl-card p{margin:0;}
+  .pfl-kicker{
+    font-family:Inter,ui-sans-serif,system-ui,sans-serif;
+    font-size:11.5px;font-weight:700;line-height:1.2;color:var(--pfl-accent);
+  }
+  .pfl-lead{
+    font-family:Spectral,Georgia,"Times New Roman",serif;
+    font-size:13px;line-height:1.2;color:var(--pfl-ink);margin-top:1px;
+  }
+  .pfl-amount{
+    font-family:Spectral,Georgia,"Times New Roman",serif;
+    /* Sized to keep "₹114 Perfora Coins" on ONE line in a 375px drawer -
+       the second line was costing ~20px of drawer height. */
+    font-size:15px;font-weight:700;line-height:1.2;color:var(--pfl-ink);
+    letter-spacing:-.015em;white-space:nowrap;
+  }
+
+  .pfl-rule{flex:none;width:1px;align-self:stretch;margin:2px 2px;background:var(--pfl-rule);}
+
+  .pfl-balance{flex:none;width:88px;}
+  .pfl-bal-label{
+    font-family:Inter,ui-sans-serif,system-ui,sans-serif;
+    font-size:10.5px;line-height:1.2;color:var(--pfl-muted);
+  }
+  .pfl-bal-amount{
+    font-family:Spectral,Georgia,"Times New Roman",serif;
+    font-size:19px;font-weight:700;line-height:1.1;color:var(--pfl-accent);margin-top:1px;
+  }
+  .pfl-bal-amount[hidden]{display:none !important;}
+  .pfl-bal-login{
+    display:inline-block;margin-top:2px;
+    font-family:Inter,ui-sans-serif,system-ui,sans-serif;
+    font-size:11px;font-weight:600;line-height:1.2;
+    color:var(--pfl-accent);text-decoration:underline;
+  }
+  .pfl-bal-login[hidden]{display:none !important;}
+
+  .pfl-facts{
+    display:flex;align-items:center;gap:8px;
+    margin-top:8px;padding:6px 9px;
+    background:#fff;border-radius:9px;
+  }
+  .pfl-fact{
+    flex:1 1 0;min-width:0;
+    display:flex;align-items:center;gap:6px;
+    font-family:Inter,ui-sans-serif,system-ui,sans-serif;
+    font-size:11px;line-height:1.25;color:var(--pfl-ink);
+  }
+  .pfl-fact svg{flex:none;}
+  .pfl-fact-rule{flex:none;width:1px;align-self:stretch;background:var(--pfl-rule);}
+
+  /* Roomier drawers (large phones, tablet, desktop) get the mockup's proportions. */
+  @media (min-width:400px){
+    .pfl-top{gap:11px;}
+    .pfl-art img{width:58px;}
+    .pfl-kicker{font-size:12px;}
+    .pfl-lead{font-size:14px;}
+    .pfl-amount{font-size:17px;}
+    .pfl-balance{width:104px;}
+    .pfl-bal-label{font-size:11px;}
+    .pfl-bal-amount{font-size:21px;}
+    .pfl-fact{font-size:11.5px;}
+  }
+</style>
+
+<script>
+  /* Document-level singleton: the drawer footer is replaced wholesale on every
+     cart update, so per-element binding would be lost. Same pattern as the
+     coupon strip. */
+  (function () {
+    if (window.__pflLoyalty) { window.__pflLoyalty.sync(); return; }
+
+    var POLL_MS = 300;   /* was 800 - the card is hidden until this fires, so a long poll left a visible gap after every cart update */
+
+    function toNumber(text) {
+      if (!text) return null;
+      var m = String(text).replace(/,/g, '').match(/(\d+(?:\.\d+)?)/);
+      return m ? Math.round(parseFloat(m[1])) : null;
+    }
+
+    function vendorShadow() {
+      var target = document.querySelector('[class*="fc-wallet-cart-widget"][class*="-target"]');
+      return target && target.shadowRoot ? target.shadowRoot : null;
+    }
+
+    function sync() {
+      var cards = document.querySelectorAll('[data-pfl-card]');
+      if (!cards.length) return;
+
+      var sr = vendorShadow();
+      if (!sr) return;
+
+      /* Hide the vendor's own layout but leave it mounted and updating. */
+      if (!sr.querySelector('style[data-pfl-hide]')) {
+        var st = document.createElement('style');
+        st.setAttribute('data-pfl-hide', '');
+        st.textContent = '.wallet-container{display:none !important;}';
+        sr.appendChild(st);
+      }
+
+      var earnEl = sr.querySelector('.wallet-strip strong');
+      var earn = toNumber(earnEl && earnEl.textContent);
+
+      /* .wallet-balance only exists for a signed-in shopper. theme.liquid may
+         already have rewritten its text, so parse a number out of whatever form. */
+      var balEl = sr.querySelector('.wallet-balance');
+      var balance = balEl ? toNumber(balEl.textContent) : null;
+
+      for (var i = 0; i < cards.length; i++) {
+        var card = cards[i];
+
+        if (earn === null) { card.hidden = true; continue; }
+        card.hidden = false;
+
+        var amt = card.querySelector('[data-pfl-earn]');
+        if (amt) {
+          var next = '₹' + earn + ' Perfora Coins';
+          if (amt.textContent !== next) amt.textContent = next;
+        }
+
+        var balNode = card.querySelector('[data-pfl-balance]');
+        var guestNode = card.querySelector('[data-pfl-guest]');
+        if (balance !== null) {
+          if (balNode) { balNode.textContent = '₹' + balance; balNode.hidden = false; }
+          if (guestNode) guestNode.hidden = true;
+        } else {
+          if (balNode) balNode.hidden = true;
+          if (guestNode) guestNode.hidden = false;
+        }
+      }
+    }
+
+    window.setInterval(function () {
+      if (document.querySelector('[data-pfl-card]')) sync();
+    }, POLL_MS);
+
+    window.__pflLoyalty = { sync: sync };
+  })();
+</script>

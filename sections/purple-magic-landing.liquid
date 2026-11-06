@@ -1,0 +1,251 @@
+<style>
+  .purple-la-page-section {
+    max-width: 1136px;
+    margin: 40px auto;
+    padding: 0 20px;
+  }
+
+  .purple-la-page-hero {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 40px;
+    margin-bottom: 40px;
+  }
+
+  .purple-la-page-col { flex: 1; min-width: 320px; }
+
+  .purple-la-page-img-wrapper img {
+    width: 100%;
+    height: auto;
+    display: block;
+    border-radius: 4px;
+  }
+
+  .purple-la-page-content { text-align: center; }
+
+  .purple-la-page-title {
+    font-size: 32px;
+    line-height: 1.2;
+    color: #000;
+    margin-bottom: 20px;
+    font-weight: bold;
+  }
+
+  .purple-la-page-title span { color: #5c439a; }
+
+  .purple-la-page-desc {
+    font-size: 16px;
+    line-height: 18px;
+    color: #444;
+    margin-bottom: 25px;
+  }
+
+  .purple-la-page-btn {
+    display: inline-block;
+    background: #3d344d;
+    color: #fff;
+    padding: 10px 50px;
+    text-decoration: none;
+    border-radius: 10px;
+    font-weight: 600;
+    margin-bottom: 15px;
+  }
+
+  .purple-la-page-reviews {
+    font-size: 16px;
+    color: #666;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 5px;
+  }
+ .purple-la-page-reviews span + span {
+    color: #007e40;
+    font-weight: bold;
+}
+  .purple-la-page-stars { color: #ffbc00; }
+
+  /* Feature Rows */
+  .purple-la-page-feature-row {
+    display: flex;
+    align-items: center;
+    gap: 50px;
+    margin-top: 30px;
+    padding-top: 15px;
+  }
+
+  .purple-la-page-feature-row.reverse { flex-direction: row-reverse; }
+
+  .purple-la-page-feature-text { flex: 1; }
+
+  .purple-la-page-feature-title {
+    color: #5c439a;
+    font-size: 20px;
+    font-weight: bold;
+    border-bottom: 1px solid #ccc;
+    padding-bottom: 10px;
+    margin-bottom: 20px;
+  }
+
+  .purple-la-page-feature-body p {
+    font-size: 16px;
+    line-height: 1.5;
+    margin-bottom: 15px;
+  }
+.purple-la-page-feature-highlight { 
+  font-weight: bold; 
+}
+.purple-la-page-feature-img { 
+  flex: 1; 
+  max-width: 450px; 
+}
+.featured-product-details .js-inventory-tracking{
+display:none;
+}
+.featured-product-details .product__form {
+    margin-top: 10px;
+}
+.featured-product-details {
+    margin-top: 30px;
+}
+.purple-la-page-bootom-image {
+    padding: 40px 10px 0 10px;
+    margin: 0 auto;
+    text-align: center;
+}
+@media (min-width: 769px) {
+.featured-product-details .product__form {
+    width: 75%;
+}
+
+.featured-product-details .product-slideshow__slider {
+    position: absolute;
+    left: 90px;
+}
+}
+@media (max-width: 768px) {
+     .purple-la-page-reviews {
+    font-size: 14px;
+    gap: 3px;
+}
+.purple-la-page-hero, .purple-la-page-feature-row, .purple-la-page-feature-row.reverse {
+      flex-direction: column;
+      text-align: center;
+}
+.purple-la-page-title { 
+  font-size: 16px;
+        line-height: 20px;
+}
+.purple-la-page-feature-title { 
+  text-align: left; 
+}
+  }
+@media (max-width: 560px) {
+.purple-la-page-section {
+    margin: 10px auto;
+}
+.purple-la-page-hero{
+    gap: 20px;
+    margin-bottom: 20px;
+}
+.purple-la-page-feature-row {
+    gap: 20px;
+    margin-top: 10px;
+    padding-top: 10px;
+}
+featured-product-details .product__info h2 a {
+    margin-top: 10px;
+    font-size: 18px !important;
+    line-height: 22px !important;
+}
+
+}
+
+</style>
+
+<div class="purple-la-page-section">
+  <div class="purple-la-page-hero">
+    <div class="purple-la-page-col">
+      <div class="purple-la-page-img-wrapper">
+        {% if section.settings.hero_image %}
+          <img src="{{ section.settings.hero_image | img_url: '800x' }}" alt="Product Image">
+        {% endif %}
+      </div>
+    </div>
+    <div class="purple-la-page-col purple-la-page-content">
+      <h1 class="purple-la-page-title">
+        {{ section.settings.title_text }}
+      </h1>
+      <div class="purple-la-page-desc">
+        {{ section.settings.description }}
+      </div>
+      <a href="{{ section.settings.btn_link }}" class="purple-la-page-btn">{{ section.settings.btn_text }}</a>
+      <div class="purple-la-page-reviews">
+        <span class="purple-la-page-stars">★★★★★</span>
+        {{ section.settings.review_text }}
+      </div>
+    </div>
+  </div>
+
+  {% for block in section.blocks %}
+    <div class="purple-la-page-feature-row {% if block.settings.reverse_row %}reverse{% endif %}">
+      <div class="purple-la-page-feature-text">
+        <h2 class="purple-la-page-feature-title">{{ block.settings.feature_title }}</h2>
+        <div class="purple-la-page-feature-body">
+          {{ block.settings.feature_content }}
+          <p>
+          {% if block.settings.feature_bold_text != blank %}
+          <span class="purple-la-page-feature-highlight">{{ block.settings.feature_bold_text }}</span><br>
+          {% endif %}
+          {{ block.settings.feature_result }}
+          </p>
+        </div>
+      </div>
+      <div class="purple-la-page-feature-img">
+        <img src="{{ block.settings.feature_image | img_url: '600x' }}" alt="Color Theory Diagram" style="width:100%;">
+      </div>
+    </div>
+  {% endfor %}
+
+   {% if section.settings.bottom_image %}
+    <div class="purple-la-page-bootom-image">
+   <a href="{% if section.settings.bottom_image_url != blank %}{{ section.settings.bottom_image_url }}{% else %}#{% endif %}">
+   <img src="{{ section.settings.bottom_image | img_url: 'master' }}" alt="Say goodbye to yellow teeth">
+    </a> 
+  </div>
+         
+        {% endif %}
+  
+</div>
+
+{% schema %}
+{
+  "name": "Purple Magic Landing",
+  "settings": [
+    { "type": "image_picker", "id": "hero_image", "label": "Hero Image" },
+    { "type": "html", "id": "title_text", "label": "Title Text", "default": "Purple Magic Serum Is a Game-Changer" },
+    { "type": "richtext", "id": "description", "label": "Description" },
+    { "type": "text", "id": "btn_text", "label": "Button Text", "default": "Buy Now" },
+    { "type": "url", "id": "btn_link", "label": "Button Link" },
+    { "type": "html", "id": "review_text", "label": "Review Bar Text", "default": "4.8 stars - 80K+ reviews - 1M+ members" },
+    { "type": "image_picker", "id": "bottom_image", "label": "Bottom Image" },
+    { "type": "url", "id": "bottom_image_url", "label": "Url/Link" }
+  ],
+  "blocks": [
+    {
+      "type": "feature",
+      "name": "Feature Row",
+      "settings": [
+        { "type": "text", "id": "feature_title", "label": "Feature Heading", "default": "Neutralizes Yellow Tones Instantly" },
+        { "type": "richtext", "id": "feature_content", "label": "Content" },
+        { "type": "text", "id": "feature_bold_text", "label": "Bold Text" },
+        { "type": "text", "id": "feature_result", "label": "Result Text", "default": "Visibly whiter teeth in just 30 seconds!" },
+        { "type": "image_picker", "id": "feature_image", "label": "Feature Image" },
+        { "type": "checkbox", "id": "reverse_row", "label": "Image on Left", "default": false }
+      ]
+    }
+  ],
+  "presets": [{ "name": "Purple Magic Landing" }]
+}
+{% endschema %}

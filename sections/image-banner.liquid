@@ -1,0 +1,868 @@
+{%- liquid
+
+  # GA4 FIX (F-10): promotion_name / creative_slot / creative_name are now
+  # editor-configurable so this reusable section can be told apart when it is
+  # placed more than once on a page (homepage AND collection page).
+  assign ga4_promotion_name = section.settings.ga4_promotion_name | default: 'image_banner'
+  assign ga4_creative_slot = section.settings.ga4_creative_slot | default: '1-1'
+  assign content_block = section.blocks | where: 'type', 'content' | first
+  # creative_name = name of the featured banner; ga4-datalayer.js derives one
+  # from the banner (heading / image alt / link) when this is still "NA".
+  assign ga4_creative_name = section.settings.ga4_creative_name | default: content_block.settings.heading | default: section.settings.desktop_background_image.alt | default: section.settings.mobile_background_image.alt | strip_html | strip | default: 'NA'
+  # Extra banners (slider): creative_slot <row>-<slide no.>, e.g. 1-2, 1-3.
+  assign ga4_slot_row = ga4_creative_slot | split: '-' | first | default: '1'
+  assign extra_banners = section.blocks | where: 'type', 'extra_banner'
+  assign multi_id = section.id | md5 | truncate: 10, ''
+  assign multi_slider = false
+  if section.settings.multi_layout != 'stacked' and extra_banners.size > 0
+    assign multi_slider = true
+  endif
+
+  assign loading = "lazy"
+  assign decoding ="async"
+  assign fetchpriority = "auto"
+
+  assign animation_one_cls = 'js-animate anm anm-fadeInUp'
+  assign animation_two_cls = 'js-animate anm'
+
+  if section.index == 1
+    assign loading = "eager"
+    assign fetchpriority = "high"
+
+    assign animation_one_cls = ''
+    assign animation_two_cls = ''
+  endif
+
+  assign min_height_mobile = section.settings.height_mobile
+  assign min_height_desktop = section.settings.height_desktop
+
+  if min_height_desktop == "adapt_img"
+    if section.settings.desktop_background_image == blank
+      assign min_height_desktop = "400px"
+    else
+      assign min_height_desktop = 1 | divided_by: section.settings.desktop_background_image.aspect_ratio | times: 100 | append: 'vw'
+    endif
+  endif
+
+  if min_height_mobile == "adapt_img"
+    if section.settings.mobile_background_image != blank
+      assign min_height_mobile = 1 | divided_by: section.settings.mobile_background_image.aspect_ratio | times: 100 | append: 'vw'
+    else
+      assign min_height_mobile = 1 | divided_by: section.settings.desktop_background_image.aspect_ratio | times: 100 | append: 'vw'
+    endif
+  endif
+
+  assign content_align = content_block.settings.content_position
+  if content_align contains 'ta-center'
+    assign content_align_class = ' clm ta-center m-auto p-zero'
+    assign description_class = ' m-sides'
+    assign margin_auto = 'm-auto'
+  elsif content_align contains 'ta-left'
+    assign content_align_class = ' clm p-zero'
+  else
+    assign description_class = ' '
+  endif
+
+  if min_height_desktop == "30"
+    assign s_header_style = 'd-flex-md middle-md'
+    assign content_align_class = 'ta-left-md'
+    assign margin_auto = ''
+    if content_align contains 'ta-center'
+      assign description_class = 'm-sides-xs'
+    endif
+    assign content_position = 'content_position--special'
+  endif
+
+  unless section.settings.section_mask_overlay_color.alpha == 0.0 or section.settings.section_mask_overlay_color == blank
+    assign overlay_color =  '--color-page-bg-rgb:' | append: section.settings.section_mask_overlay_color.red | append: ',' | append: section.settings.section_mask_overlay_color.green | append: ',' | append: section.settings.section_mask_overlay_color.blue
+  endunless
+  unless section.settings.section_content_overlay_color.alpha == 0.0 or section.settings.section_content_overlay_color == blank
+    assign content_color =  'color:' | append: section.settings.section_content_overlay_color
+  endunless
+  assign fullwidth_banner_class = 'ctnr-banner'
+  assign padding_banner_class = ''
+  if section.settings.enable_fullwidth_banner == true
+    assign fullwidth_banner_class = 'w-100'
+  endif
+  if section.settings.enable_fullwidth_banner == false
+    assign padding_banner_class = 'banner-wrapper'
+  endif
+  assign banner_link = 'd-block'
+  if content_block.settings.primary_button_label != blank and content_block.settings.primary_button_link != blank
+    assign banner_link = 'd-none-important'
+  endif
+  if content_block.settings.secondary_button_label != blank and content_block.settings.secondary_button_link != blank
+    assign banner_link = 'd-none-important'
+  endif
+-%}
+
+{%- if extra_banners.size > 0 -%}
+<div id="ibm-{{ multi_id }}" class="ibm ibm--{% if multi_slider %}slider{% else %}stacked{% endif %}" data-ibm data-autoplay="{% if multi_slider and section.settings.multi_autoplay %}true{% else %}false{% endif %}" data-interval="{{ section.settings.multi_seconds | default: 5 | times: 1000 }}"{% if multi_slider %} role="region" aria-roledescription="carousel" aria-label="Banners"{% endif %}>
+  <div class="ibm__track" data-ibm-track>
+    <div class="ibm__slide ibm__slide--main" data-ibm-slide>
+{%- endif -%}
+<div class=" {{ section.settings.classname}} p-relative color-{{- section.settings.color_scheme }} {% render 'animation-loader', section: section %} content--special section {{ section.settings.remove_padding_top | replace: 'true', 'section-top-zero' | replace: section.settings.remove_padding_top, '' }} {{ section.settings.remove_padding_bottom | replace: 'true', 'section-bottom-zero' | replace: section.settings.remove_padding_bottom, '' }}" data-ui-component="Image Banner Section" role="region" aria-labelledby="sectionHeading-{{ section.id | md5 | truncate: 12, "" }}">
+  <div class="p-relative {{ fullwidth_banner_class }} {{ padding_banner_class }}"
+    data-ga4-promo
+    data-ga4-promo-id="{{ section.id }}"
+    data-ga4-promo-name="{{ ga4_promotion_name }}"
+    data-ga4-creative-slot="{{ ga4_creative_slot }}"
+    data-ga4-creative-name="{{ ga4_creative_name | escape }}"
+  >
+    {%- if section.settings.image_banner_link != blank -%}
+      <a href="{{- section.settings.image_banner_link -}}" class="{{ banner_link }} p-absolute top-0 right-0 bottom-0 left-0 zi-2" aria-label="{{- content_block.settings.heading |  escape -}}"></a>
+    {%- endif -%}
+    <div class="p-absolute h-100 w-100 left-0 top-0 {{ padding_banner_class }}"{% if section.settings.enable_parallax_effect %} style="view-timeline: --ecx-banner-parallax block"{% endif %}>
+      <div class="ecx-mask p-relative w-100 h-100 o-hidden" style="--overlay: {{ section.settings.section_overlay_opacity }}; {{ overlay_color }}">
+        <div class="d-block w-100 h-100 js-animate anm anm-zoomOut media-wrapper" {% if section.settings.enable_parallax_effect %}data-ecx-parallax="true"{% endif %}>
+          {% render 'picture', settings: section.settings, loading: loading, fetchpriority: fetchpriority, decoding: decoding %}
+        </div>
+      </div>
+    </div>
+    <div class="ctnr zi-1 w-100 h-100 p-relative d-flex fd-column banner-padding {{ content_align }} {{ content_position }}" {{section.settings.mobile_background_image.aspect_ratio}} style="--mh-xs: {{- min_height_mobile -}};--h-xs_: {{- height_mobile -}};--mh-sm: {{- min_height_desktop -}};--h-sm_: {{- height_desktop -}}; {{ content_color }}">
+      {% assign heading_style = section.settings.enable_large_heading | default: '' | replace: 'true', 'headline' %}
+      {% capture higlighted_text %}
+        <div class="subheading-wrap ">
+          {% if content_block.settings.subheading != blank %}
+            <div class="s-header__sub subheading1 hide-empty d-inline-block tt-up {{ settings.subheading_style }} {{ animation_one_cls }}" style="--duration: .6s;">{{- content_block.settings.subheading | escape -}}</div>
+          {% endif %}
+          {% if content_block.settings.subheading2 != blank %}
+            <div class="s-header__sub hide-empty subheading2 d-inline-block tt-up {{ settings.subheading_style }} {{ animation_one_cls }}" style="--duration: .6s;">{{- content_block.settings.subheading2 | escape -}}</div>
+          {% endif %}
+          {% if content_block.settings.subheading3 != blank %}
+            <div class="s-header__sub hide-empty subheading3 d-inline-block tt-up {{ settings.subheading_style }} {{ animation_one_cls }}" style="--duration: .6s;">{{- content_block.settings.subheading3 | escape -}}</div>
+          {% endif %}
+          {% if content_block.settings.subheading4 != blank %}
+            <div class="s-header__sub hide-empty subheading4 d-inline-block tt-up {{ settings.subheading_style }} {{ animation_one_cls }}" style="--duration: .6s;">{{- content_block.settings.subheading4 | escape -}}</div>
+          {% endif %}
+          {% if content_block.settings.subheading5 != blank %}
+            <div class="s-header__sub hide-empty subheading5 d-inline-block tt-up {{ settings.subheading_style }} {{ animation_one_cls }}" style="--duration: .6s;">{{- content_block.settings.subheading5 | escape -}}</div>
+          {% endif %}
+          {% if content_block.settings.subheading6 != blank %}
+            <div class="s-header__sub hide-empty subheading6 d-inline-block tt-up {{ settings.subheading_style }} {{ animation_one_cls }}" style="--duration: .6s;">{{- content_block.settings.subheading6 | escape -}}</div>
+          {% endif %}
+          </div>
+      {% endcapture %}
+      {%- unless content_block.settings.subheading == blank and content_block.settings.heading == blank and content_block.settings.description == blank -%}
+        <div class="s-header pb-0 mah-100 w-100 {{ s_header_style }}">
+          {% if section.settings.badge_text != blank %}
+            <ecx-shape-parallax class="d-block p-relative p-badge-wrap" data-enable-parallax-scrolling="{{ settings.enable_parallax_scrolling_prominent_badge }}" data-content-transform="rotate(-4deg) translate(-50%, -50%)">
+              <div class="js-shape-parallax-shape {{ section.settings.badge_position }} p-absolute zi-2 o-hidden">
+                <div class="js-shape-parallax-rotation p-badge {{ section.settings.badge_shape }} {{ section.settings.badge_color }}">
+                  <span class="js-shape-parallax-content p-badge__content h6 ta-center p-absolute center-middle">{{ section.settings.badge_text }}</span>
+                </div>
+              </div>
+            </ecx-shape-parallax>
+          {% endif %}
+          <div class="s-header__content {{ content_align_class }} mah-100 o-hidden1 wb-break-word" {% if content_align contains 'ta-' %}style="--w-md:8"{% endif %}>
+            {% if content_block.settings.show_higlighte_below == false %}
+            {{ higlighted_text }}
+            {% endif %}
+            <h2 id="sectionHeading-{{ section.id | md5 | truncate: 12, "" }}" class="s-header__title {{ margin_auto }} mb-12 wb-break-word hide-empty {{ heading_style }} {{ animation_one_cls }}" style="--duration: .6s; --delay: .3s">{{- content_block.settings.heading | escape -}}</h2>
+            <div class="s-header-content mah-100 o-hidden1 hide-empty {{ animation_two_cls }}" style="--duration: .6s; --delay: .6s">
+              {% if content_block.settings.description -%}
+                <div class="s-header__desc text-block hide-empty {{ description_class }}">{{- content_block.settings.description -}}</div>
+              {%- endif %}
+                <div class="s-header__buttons d-inline-flex gap-12 gap-md-16 fw-wrap hide-empty {% if content_align contains 'ta-center' %}center-xs{% endif %}">
+                  {%- capture s_buttons -%}
+                    {%- if content_block.settings.primary_button_label != blank -%}
+                      <a class="btn btn-large btn-primary--animate" href="{{- content_block.settings.primary_button_link | default: '#' -}}" data-ga4-cta="{{ content_block.settings.primary_button_label | escape }}">
+                        <span class="d-flex middle-xs gap-8 o-hidden p-relative">
+                          <span class="btn-primary__content">
+                          {{- content_block.settings.primary_button_label -}}
+                        </span>
+                         <svg xmlns="http://www.w3.org/2000/svg" width="13" height="13" viewBox="0 0 13 13" fill="none">
+<g clip-path="url(#clip0_2113_4460)">
+<path d="M2 6.5H11M8 3L11.5 6.5L8 10" stroke="#1A0A3D" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+</g>
+<defs>
+<clipPath id="clip0_2113_4460">
+<rect width="13" height="13" fill="white"/>
+</clipPath>
+</defs>
+</svg>
+                        </span>
+                      </a>
+                    {%- endif -%}
+                    {%- if content_block.settings.secondary_button_label != blank -%}
+                      <a class="btn btn-large btn-secondary--animate" href="{{- content_block.settings.secondary_button_link | default: '#' -}}" data-ga4-cta="{{ content_block.settings.secondary_button_label | escape }}">
+                        <span class="d-block o-hidden p-relative">
+                          <span class="btn-secondary__content">
+                            {{- content_block.settings.secondary_button_label -}}
+                          </span>
+                        </span>
+                      </a>
+                    {%- endif -%}
+                  {%- endcapture -%}
+                  {{- s_buttons -}}
+                </div>
+            </div>
+            {% if content_block.settings.show_higlighte_below == true %}
+            {{ higlighted_text }}
+            {% endif %}
+          </div>
+          <div class="s-header-buttons d-inline-flex gap-12 gap-md-16 fw-wrap hide-empty end-md {% if min_height_desktop != "30" %}d-none-important{% endif %}" style="--w-md:4">
+            {{- s_buttons -}} 
+           
+          </div>
+        </div>
+      {%- endunless -%}
+    </div>
+  </div>
+</div>
+
+{%- if extra_banners.size > 0 -%}
+    </div>
+    {%- for block in extra_banners -%}
+      {%- liquid
+        assign x_desktop = block.settings.image
+        assign x_mobile = block.settings.mobile_image | default: block.settings.image
+        assign x_alt = block.settings.alt | default: x_desktop.alt | escape
+      -%}
+      {%- capture x_inner -%}
+        {%- if x_desktop != blank -%}
+          <picture>
+            <source media="(max-width: 749px)" srcset="{{ x_mobile | image_url: width: 750 }} 750w, {{ x_mobile | image_url: width: 1100 }} 1100w" sizes="100vw">
+            <img src="{{ x_desktop | image_url: width: 1600 }}" srcset="{{ x_desktop | image_url: width: 800 }} 800w, {{ x_desktop | image_url: width: 1200 }} 1200w, {{ x_desktop | image_url: width: 1600 }} 1600w, {{ x_desktop | image_url: width: 2200 }} 2200w" sizes="100vw" width="{{ x_desktop.width }}" height="{{ x_desktop.height }}" alt="{{ x_alt }}" loading="lazy" decoding="async" class="ibm__img">
+          </picture>
+        {%- else -%}
+          {{ 'hero-apparel-1' | placeholder_svg_tag: 'ibm__img ibm__placeholder' }}
+        {%- endif -%}
+      {%- endcapture -%}
+      {%- comment -%}
+        GA4 (Remaining changes 11-2026): each extra banner is its own promotion
+        (view_promotion_ce / select_promotion_ce). creative_name: the block's
+        "GA4 creative name", else its alt text; if both are empty or a file name,
+        ga4-datalayer.js uses the banner's link target (e.g. the product name).
+      {%- endcomment -%}
+      {%- liquid
+        assign ga4_slide_no = forloop.index | plus: 1
+        assign ga4_x_name = block.settings.ga4_creative_name | default: block.settings.alt | default: x_desktop.alt | strip_html | strip
+      -%}
+      <div class="ibm__slide" data-ibm-slide {{ block.shopify_attributes }}
+        data-ga4-promo
+        data-ga4-promo-id="{{ section.id }}_slide_{{ ga4_slide_no }}"
+        data-ga4-promo-name="{{ ga4_promotion_name }}"
+        data-ga4-creative-slot="{{ ga4_slot_row }}-{{ ga4_slide_no }}"
+        data-ga4-creative-name="{{ ga4_x_name | escape }}">
+        {%- if block.settings.link != blank -%}
+          <a href="{{ block.settings.link }}" class="ibm__link"{% if block.settings.open_new_tab %} target="_blank" rel="noopener"{% endif %}>{{ x_inner }}</a>
+        {%- else -%}
+          {{ x_inner }}
+        {%- endif -%}
+      </div>
+    {%- endfor -%}
+  </div>
+  {%- if multi_slider and section.settings.multi_arrows -%}
+    <button type="button" class="ibm__arrow ibm__arrow--prev" data-ibm-prev aria-label="Previous banner"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="15 18 9 12 15 6"></polyline></svg></button>
+    <button type="button" class="ibm__arrow ibm__arrow--next" data-ibm-next aria-label="Next banner"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="9 18 15 12 9 6"></polyline></svg></button>
+  {%- endif -%}
+  {%- if multi_slider and section.settings.multi_dots -%}
+    <div class="ibm__dots" data-ibm-dots>
+      <button type="button" class="ibm__dot is-active" data-ibm-dot="0" aria-label="Go to banner 1" aria-current="true"></button>
+      {%- for block in extra_banners -%}
+        <button type="button" class="ibm__dot" data-ibm-dot="{{ forloop.index }}" aria-label="Go to banner {{ forloop.index | plus: 1 }}"></button>
+      {%- endfor -%}
+    </div>
+  {%- endif -%}
+</div>
+<style>
+  #ibm-{{ multi_id }} { position: relative; width: 100%; }
+  #ibm-{{ multi_id }} .ibm__img { display: block; width: 100%; height: 100%; object-fit: cover; }
+  #ibm-{{ multi_id }} .ibm__link { display: block; height: 100%; }
+  #ibm-{{ multi_id }} .ibm__placeholder { background: #f1f1f1; }
+  #ibm-{{ multi_id }}.ibm--stacked .ibm__track { display: flex; flex-direction: column; }
+  #ibm-{{ multi_id }}.ibm--slider .ibm__track { display: flex; overflow-x: auto; scroll-snap-type: x mandatory; scroll-behavior: smooth; -webkit-overflow-scrolling: touch; scrollbar-width: none; }
+  #ibm-{{ multi_id }}.ibm--slider .ibm__track::-webkit-scrollbar { display: none; }
+  #ibm-{{ multi_id }}.ibm--slider .ibm__slide { flex: 0 0 100%; min-width: 0; scroll-snap-align: start; }
+  /* slider: the main banner sets the height; extra banners fill it (cover) so nothing jumps */
+  #ibm-{{ multi_id }}.ibm--slider .ibm__slide:not(.ibm__slide--main) { position: relative; overflow: hidden; }
+  #ibm-{{ multi_id }}.ibm--slider .ibm__slide:not(.ibm__slide--main) picture,
+  #ibm-{{ multi_id }}.ibm--slider .ibm__slide:not(.ibm__slide--main) .ibm__link { position: absolute; inset: 0; display: block; }
+  #ibm-{{ multi_id }}.ibm--slider .ibm__slide:not(.ibm__slide--main) .ibm__img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+  #ibm-{{ multi_id }} .ibm__arrow { position: absolute; top: 50%; transform: translateY(-50%); width: 40px; height: 40px; border-radius: 50%; display: flex; align-items: center; justify-content: center; background: rgba(255,255,255,.92); color: #111; border: 0; cursor: pointer; box-shadow: 0 2px 8px rgba(0,0,0,.18); z-index: 3; padding: 0; }
+  #ibm-{{ multi_id }} .ibm__arrow--prev { left: 12px; }
+  #ibm-{{ multi_id }} .ibm__arrow--next { right: 12px; }
+  #ibm-{{ multi_id }} .ibm__dots { position: absolute; left: 0; right: 0; bottom: 12px; display: flex; justify-content: center; gap: 8px; z-index: 3; }
+  /* the arrows sit above the banner's full-size link so they can be clicked; keep them out of the way of any open drawer */
+  body:has(ecx-cart-drwr[open]) #ibm-{{ multi_id }} .ibm__arrow, body:has(ecx-cart-drwr[open]) #ibm-{{ multi_id }} .ibm__dots,
+  body:has(ecx-drwr[open]) #ibm-{{ multi_id }} .ibm__arrow, body:has(ecx-drwr[open]) #ibm-{{ multi_id }} .ibm__dots { visibility: hidden; }
+  #ibm-{{ multi_id }} .ibm__dot { width: 8px; height: 8px; border-radius: 8px; padding: 0; border: 0; cursor: pointer; background: rgba(255,255,255,.65); box-shadow: 0 0 0 1px rgba(0,0,0,.15); }
+  #ibm-{{ multi_id }} .ibm__dot.is-active { background: #fff; width: 22px; }
+  @media (max-width: 749px) { #ibm-{{ multi_id }} .ibm__arrow { display: none; } }
+  @media (prefers-reduced-motion: reduce) { #ibm-{{ multi_id }}.ibm--slider .ibm__track { scroll-behavior: auto; } }
+</style>
+{%- if multi_slider -%}
+<script>
+  (function () {
+    var root = document.getElementById('ibm-{{ multi_id }}');
+    if (!root || root.dataset.ibmReady) return;
+    root.dataset.ibmReady = '1';
+    var track = root.querySelector('[data-ibm-track]');
+    var slides = root.querySelectorAll('[data-ibm-slide]');
+    var dots = root.querySelectorAll('[data-ibm-dot]');
+    var prev = root.querySelector('[data-ibm-prev]');
+    var next = root.querySelector('[data-ibm-next]');
+    var count = slides.length, current = 0, timer = null, raf = null;
+    var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    function sw() { return track.clientWidth || 1; }
+    function setActive(i) {
+      current = i;
+      dots.forEach(function (d, n) {
+        var on = n === i; d.classList.toggle('is-active', on);
+        if (on) d.setAttribute('aria-current', 'true'); else d.removeAttribute('aria-current');
+      });
+    }
+    // Seamless forward loop: a clone of banner 1 sits after the last banner, so 3 -> 1 keeps sliding
+    // forward (same motion as 1 -> 2) and then silently jumps back to the real banner 1.
+    var cloneEl = null, snapTimer = null, idleTimer = null, backing = false;
+    function ensureClone() {
+      if (cloneEl) return cloneEl;
+      cloneEl = slides[0].cloneNode(true);
+      cloneEl.removeAttribute('data-ibm-slide');
+      cloneEl.setAttribute('aria-hidden', 'true');
+      cloneEl.classList.add('ibm__slide--clone');
+      Array.prototype.forEach.call(cloneEl.querySelectorAll('[id]'), function (el) { el.removeAttribute('id'); });
+      Array.prototype.forEach.call(cloneEl.querySelectorAll('a,button,input,select,textarea'), function (el) { el.setAttribute('tabindex', '-1'); });
+      track.appendChild(cloneEl);
+      return cloneEl;
+    }
+    function jumpTo(left) {
+      track.style.scrollSnapType = 'none'; track.style.scrollBehavior = 'auto';
+      track.scrollLeft = left;
+      requestAnimationFrame(function () { track.style.scrollSnapType = ''; track.style.scrollBehavior = ''; });
+    }
+    function goTo(i) {
+      var wrapFwd = count > 1 && i >= count, wrapBack = count > 1 && i < 0;
+      if (i < 0) i = count - 1; if (i >= count) i = 0;
+      if (wrapFwd) ensureClone();
+      if (wrapBack) { ensureClone(); jumpTo(count * sw()); }
+      track.scrollTo({ left: (wrapFwd ? count : i) * sw(), behavior: reduce ? 'auto' : 'smooth' });
+      setActive(i);
+      // make sure we landed (a smooth scroll can get cancelled); the jump off the clone is done on scroll-idle below
+      clearTimeout(snapTimer);
+      if (wrapBack) backing = true;
+      snapTimer = setTimeout(function () {
+        backing = false;
+        if (current === i && !wrapFwd && Math.abs(track.scrollLeft - i * sw()) > 2) track.scrollTo({ left: i * sw(), behavior: 'auto' });
+      }, reduce ? 60 : 1000);
+    }
+    track.addEventListener('scroll', function () {
+      if (raf) return;
+      raf = requestAnimationFrame(function () {
+        raf = null;
+        var i = Math.round(track.scrollLeft / sw());
+        if (i !== current && i >= 0 && i < count) setActive(i);
+      });
+      // scroll finished on the clone of banner 1 -> silently hop to the real banner 1 (also loops swipes on touch)
+      clearTimeout(idleTimer);
+      idleTimer = setTimeout(function () {
+        if (cloneEl && !backing && track.scrollLeft >= count * sw() - 2) { jumpTo(0); setActive(0); }
+      }, 140);
+    }, { passive: true });
+    if (prev) prev.addEventListener('click', function () { goTo(current - 1); restart(); });
+    if (next) next.addEventListener('click', function () { goTo(current + 1); restart(); });
+    dots.forEach(function (d) { d.addEventListener('click', function () { goTo(parseInt(d.dataset.ibmDot, 10)); restart(); }); });
+    function stop() { if (timer) { clearInterval(timer); timer = null; } }
+    function start() {
+      if (root.dataset.autoplay !== 'true' || reduce) return;
+      stop(); timer = setInterval(function () { goTo(current + 1); }, parseInt(root.dataset.interval, 10) || 5000);
+    }
+    function restart() { stop(); start(); }
+    root.addEventListener('mouseenter', stop); root.addEventListener('mouseleave', start);
+    root.addEventListener('focusin', stop); root.addEventListener('focusout', start);
+    root.addEventListener('touchstart', stop, { passive: true }); root.addEventListener('touchend', start, { passive: true });
+    document.addEventListener('visibilitychange', function () { document.hidden ? stop() : start(); });
+    window.addEventListener('resize', function () { track.scrollTo({ left: current * sw(), behavior: 'auto' }); });
+    document.addEventListener('shopify:block:select', function (e) {
+      if (!root.contains(e.target)) return;
+      var idx = Array.prototype.indexOf.call(slides, e.target);
+      if (idx > -1) { stop(); goTo(idx); }
+    });
+    start();
+  })();
+</script>
+{%- endif -%}
+{%- endif -%}
+
+{% schema %}
+{
+  "name": "t:general.image_banner",
+  "disabled_on": {
+    "groups": [
+      "header",
+      "footer"
+    ]
+  },
+  "settings": [
+    {
+      "type": "header",
+      "content": "GA4 Tracking"
+    },
+    {
+      "type": "text",
+      "id": "ga4_promotion_name",
+      "label": "GA4: promotion_name",
+      "info": "e.g. hero_banner, middle_banner, bottom_banner. Falls back to \"image_banner\" if left blank."
+    },
+    {
+      "type": "text",
+      "id": "ga4_creative_slot",
+      "label": "GA4: creative_slot",
+      "info": "e.g. 1-1, 1-2. Must be unique per banner on the page."
+    },
+    {
+      "type": "text",
+      "id": "ga4_creative_name",
+      "label": "GA4: creative_name",
+      "info": "e.g. \"Which toothbrush is perfect for you?\". Falls back to the heading if left blank."
+    },
+    {
+      "type": "text",
+      "id": "classname",
+      "label": "Unique ClassName"
+    },
+    {
+      "type": "header",
+      "content": "t:general.general"
+    },
+    {
+      "type": "color_scheme",
+      "id": "color_scheme",
+      "label": "t:general.color_scheme",
+      "default": "scheme-1"
+    },
+    {
+      "type": "checkbox",
+      "id": "enable_large_heading",
+      "label": "t:general.enable_large_heading",
+      "info": "t:general.enable_large_heading_info",
+      "default": false
+    },
+    {
+      "type": "checkbox",
+      "id": "enable_fullwidth_banner",
+      "label": "t:general.enable_fullwidth_banner",
+      "default": true
+    },
+    {
+      "type": "range",
+      "unit": "%",
+      "max": 90,
+      "min": 0,
+      "step": 1,
+      "default": 30,
+      "id": "section_overlay_opacity",
+      "label": "t:general.mask_overlay_opacity"
+    },
+    {
+      "type": "color",
+      "id": "section_mask_overlay_color",
+      "label": "t:general.mask_overlay",
+      "info": "t:general.banner_mask_overlay_info",
+      "default": "#000000"
+    },
+    {
+      "type": "color",
+      "id": "section_content_overlay_color",
+      "label": "t:general.content_overlay",
+      "info": "t:general.banner_content_overlay_info",
+      "default": "#FFFFFF"
+    },
+    {
+      "type": "header",
+      "content": "t:general.layout"
+    },
+    {
+      "type": "select",
+      "label": "t:general.section_height_on_large_screen",
+      "info": "t:general.section_height_info",
+      "id": "height_desktop",
+      "options": [
+        {
+          "value": "auto",
+          "label": "t:general.adapt_to_content"
+        },
+        {
+          "value": "30vh",
+          "label": "t:general.height_30_percent"
+        },
+        {
+          "value": "50vh",
+          "label": "t:general.height_50_percent"
+        },
+        {
+          "value": "70vh",
+          "label": "t:general.height_70_percent"
+        },
+        {
+          "value": "100vh",
+          "label": "t:general.fill_screen_height"
+        },
+        {
+          "value": "adapt_img",
+          "label": "t:general.adapt_to_image"
+        }
+      ],
+      "default": "70vh"
+    },
+    {
+      "type": "select",
+      "label": "t:general.section_height_on_small_screen",
+      "info": "t:general.section_height_info",
+      "id": "height_mobile",
+      "options": [
+        {
+          "value": "auto",
+          "label": "t:general.adapt_to_content"
+        },
+        {
+          "value": "50vh",
+          "label": "t:general.height_50_percent"
+        },
+        {
+          "value": "70vh",
+          "label": "t:general.height_70_percent"
+        },
+        {
+          "value": "100vh",
+          "label": "t:general.fill_screen_height"
+        },
+        {
+          "value": "adapt_img",
+          "label": "t:general.adapt_to_image"
+        }
+      ],
+      "default": "70vh"
+    },
+    {
+      "type": "checkbox",
+      "id": "remove_padding_top",
+      "label": "t:general.remove_padding_top",
+      "default": true
+    },
+    {
+      "type": "checkbox",
+      "id": "remove_padding_bottom",
+      "label": "t:general.remove_padding_bottom",
+      "default": true
+    },
+    {
+      "type": "header",
+      "content": "t:general.image"
+    },
+    {
+      "type": "checkbox",
+      "id": "enable_parallax_effect",
+      "label": "t:general.enable_parallax_effect",
+      "default": false
+    },
+    {
+      "type": "image_picker",
+      "label": "t:general.background_image",
+      "id": "desktop_background_image",
+      "info": "t:general.desktop_image_recommend_info"
+    },
+    {
+      "type": "image_picker",
+      "label": "t:general.mobile_background_image",
+      "id": "mobile_background_image",
+      "info": "t:general.mobile_image_recommend_info"
+    },
+    {
+      "type": "header",
+      "content": "t:general.prominent_badge"
+    },
+    {
+      "type": "text",
+      "id": "badge_text",
+      "label": "t:general.text",
+      "info": "t:general.prominent_badge_text_info"
+    },
+    {
+      "type": "select",
+      "id": "badge_color",
+      "label": "t:general.accent_scheme",
+      "default": "color-accent-1",
+      "visible_if": "{{ section.settings.badge_text != blank }}",
+      "options": [
+        {
+          "value": "color-accent-1",
+          "label": "t:general.main"
+        },
+        {
+          "value": "color-accent-2",
+          "label": "t:general.extra"
+        }
+      ]
+    },
+    {
+      "type": "select",
+      "id": "badge_position",
+      "label": "t:general.position",
+      "default": "p-badge--top-right",
+      "visible_if": "{{ section.settings.badge_text != blank }}",
+      "options": [
+        {
+          "value": "p-badge--top-left",
+          "label": "t:general.left"
+        },
+        {
+          "value": "p-badge--top-right",
+          "label": "t:general.right"
+        }
+      ]
+    },
+    {
+      "type": "select",
+      "id": "badge_shape",
+      "label": "t:general.shape",
+      "default": "badge--star",
+      "visible_if": "{{ section.settings.badge_text != blank }}",
+      "options": [
+        {
+          "value": "badge--star",
+          "label": "t:general.star"
+        },
+        {
+          "value": "badge--diamond",
+          "label": "t:general.diamond"
+        },
+        {
+          "value": "badge--asterisk",
+          "label": "t:general.asterisk"
+        }
+      ]
+    },
+    {
+      "type": "header",
+      "content": "t:general.link"
+    },
+    {
+      "type": "url",
+      "id": "image_banner_link",
+      "label": "t:general.link",
+      "info": "t:general.banner_link_info"
+    },
+    {
+      "type": "header",
+      "content": "Multiple banners"
+    },
+    {
+      "type": "paragraph",
+      "content": "Add more banners with \"Add block\" > \"Extra banner\". With no extra banners this section looks exactly as before."
+    },
+    {
+      "type": "select",
+      "id": "multi_layout",
+      "label": "Multiple banners layout",
+      "options": [
+        {
+          "value": "slider",
+          "label": "Slider (swipe / arrows)"
+        },
+        {
+          "value": "stacked",
+          "label": "Stacked (one under the other)"
+        }
+      ],
+      "default": "slider"
+    },
+    {
+      "type": "checkbox",
+      "id": "multi_autoplay",
+      "label": "Autoplay slider",
+      "default": true
+    },
+    {
+      "type": "range",
+      "id": "multi_seconds",
+      "label": "Change banner every",
+      "min": 3,
+      "max": 10,
+      "step": 1,
+      "unit": "s",
+      "default": 5
+    },
+    {
+      "type": "checkbox",
+      "id": "multi_arrows",
+      "label": "Show arrows (desktop)",
+      "default": true
+    },
+    {
+      "type": "checkbox",
+      "id": "multi_dots",
+      "label": "Show dots",
+      "default": true
+    }
+  ],
+  "blocks": [
+    {
+      "type": "content",
+      "name": "t:general.content",
+      "limit": 1,
+      "settings": [
+        {
+          "type": "select",
+          "label": "t:general.content_position",
+          "id": "content_position",
+          "options": [
+            {
+              "value": "center-xs middle-xs ta-center",
+              "label": "t:general.center"
+            },
+            {
+              "value": "center-xs top-xs ta-left",
+              "label": "t:general.left_center"
+            },
+            {
+              "value": "end-xs top-xs ta-left",
+              "label": "t:general.left_bottom"
+            }
+          ],
+          "default": "center-xs middle-xs ta-center"
+        },
+        {
+          "type": "header",
+          "content": "t:general.text"
+        },
+        {
+          "type": "checkbox",
+          "id": "show_higlighte_below",
+          "label": "Show Highlighted Below Heading",
+          "default": false
+        },
+        {
+          "type": "text",
+          "label": "t:general.subheading",
+          "id": "subheading",
+          "default": "Highlight text [1]"
+        },
+        {
+          "type": "text",
+          "label": "Highlight Text [2]",
+          "id": "subheading2",
+          "default": "Highlight text [2]"
+        },
+        {
+          "type": "text",
+          "label": "Highlight Text [3]",
+          "id": "subheading3",
+          "default": "Highlight text [3]"
+        },
+        {
+          "type": "text",
+          "label": "Highlight Text [4]",
+          "id": "subheading4",
+          "default": "Highlight text [4]"
+        },
+        {
+          "type": "text",
+          "label": "Highlight Text [5]",
+          "id": "subheading5",
+          "default": "Highlight text [5]"
+        },
+        {
+          "type": "text",
+          "label": "Highlight Text [6]",
+          "id": "subheading6",
+          "default": "Highlight text [6]"
+        },
+        {
+          "type": "text",
+          "label": "t:general.heading",
+          "id": "heading",
+          "default": "Image banner"
+        },
+        {
+          "type": "richtext",
+          "label": "t:general.description",
+          "id": "description",
+          "default": "<p>Use this text to share brand information with your customers. Introduce a new product, share an announcement or welcome customers.</p>"
+        },
+        {
+          "type": "header",
+          "content": "t:general.buttons"
+        },
+        {
+          "type": "text",
+          "id": "primary_button_label",
+          "label": "t:general.primary_button_label",
+          "info": "t:general.hide_if_empty_info",
+          "default": "Button label"
+        },
+        {
+          "type": "url",
+          "id": "primary_button_link",
+          "label": "t:general.primary_button_link",
+          "visible_if": "{{ block.settings.primary_button_label != blank }}"
+        },
+        {
+          "type": "text",
+          "id": "secondary_button_label",
+          "label": "t:general.secondary_button_label",
+          "info": "t:general.hide_if_empty_info",
+          "default": "Button label"
+        },
+        {
+          "type": "url",
+          "id": "secondary_button_link",
+          "label": "t:general.secondary_button_link",
+          "visible_if": "{{ block.settings.secondary_button_label != blank }}"
+        }
+      ]
+    },
+    {
+      "type": "extra_banner",
+      "name": "Extra banner",
+      "limit": 11,
+      "settings": [
+        {
+          "type": "image_picker",
+          "id": "image",
+          "label": "Desktop image"
+        },
+        {
+          "type": "image_picker",
+          "id": "mobile_image",
+          "label": "Mobile image (optional)",
+          "info": "If empty, the desktop image is used on mobile. Use the same aspect ratio as the main banner for a smooth slider."
+        },
+        {
+          "type": "url",
+          "id": "link",
+          "label": "Link"
+        },
+        {
+          "type": "checkbox",
+          "id": "open_new_tab",
+          "label": "Open link in new tab",
+          "default": false
+        },
+        {
+          "type": "text",
+          "id": "alt",
+          "label": "Alt text"
+        },
+        {
+          "type": "text",
+          "id": "ga4_creative_name",
+          "label": "GA4 creative name",
+          "info": "creative_name sent with view_promotion_ce / select_promotion_ce for this banner. If empty, the alt text is used, then the banner's link target."
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "t:general.image_banner",
+      "blocks": [
+        {
+          "type": "content"
+        }
+      ]
+    }
+  ]
+}
+{% endschema %}

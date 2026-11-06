@@ -1,0 +1,110 @@
+{% schema %}
+{
+  "name": "Blog Image Banner",
+  "tag": "section",
+  "class": "blog-image-banner-section",
+  "settings": [
+    {
+      "type": "text",
+      "id": "banner_heading",
+      "label": "Banner Heading",
+      "default": "Your Blog Title Here"
+    },
+    {
+      "type": "image_picker",
+      "id": "desktop_image",
+      "label": "Desktop Image"
+    },
+    {
+      "type": "image_picker",
+      "id": "mobile_image",
+      "label": "Mobile Image"
+    }
+  ],
+  "presets": [
+    {
+      "name": "Blog Image Banner",
+      "category": "Custom"
+    }
+  ]
+}
+{% endschema %}
+
+<section class="blog-image-banner">
+  {% assign desktop_img = section.settings.desktop_image | image_url: width: 1920 %}
+  {% assign mobile_img = section.settings.mobile_image | image_url: width: 768 %}
+
+  <style>
+    .blog-image-banner {
+      position: relative;
+      width: 100%;
+    }
+
+    .blog-image-banner img {
+      width: 100%;
+      height: auto;
+      display: block;
+    }
+
+    .blog-image-banner .banner-text {
+      position: absolute;
+      top: 50%;
+      left: 0;
+      transform: translateY(-50%);
+      color: white;
+      z-index: 2;
+      width: 100%;
+    }
+
+    .blog-image-banner .cntr {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 0 20px;
+    }
+
+   .blog-image-banner h1 {
+    font-size: 40px;
+    font-weight: bold;
+    width: 50%;
+    color: #000;
+}
+
+    .blog-image-banner .desktop-image {
+      display: block;
+    }
+
+    .blog-image-banner .mobile-image {
+      display: none;
+    }
+
+    @media (max-width: 767px) {
+      .blog-image-banner .desktop-image {
+        display: none;
+      }
+      .blog-image-banner .mobile-image {
+        display: block;
+      }
+
+      .blog-image-banner h1 {
+       font-size: 24px;
+       width: 60%; 
+      }
+    }
+  </style>
+
+  <div class="banner-images">
+    {% if desktop_img %}
+      <img src="{{ desktop_img }}" alt="Blog banner" class="desktop-image">
+    {% endif %}
+    {% if mobile_img %}
+      <img src="{{ mobile_img }}" alt="Blog banner mobile" class="mobile-image">
+    {% endif %}
+  </div>
+{% if section.settings.banner_heading != blank %}
+  <div class="banner-text">
+    <div class="cntr">
+      <h1>{{ section.settings.banner_heading }}</h1>
+    </div>
+  </div>
+{% endif %}
+</section>

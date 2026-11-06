@@ -1,0 +1,684 @@
+
+<style>
+@keyframes glow {
+  0% {
+    box-shadow: 0 0 3px #9594da, 0 0 6px #9594da, 0 0 9px #9594da;
+  }
+  50% {
+    box-shadow: 0 0 6px #9594da, 0 0 12px #9594da, 0 0 18px #9594da;
+  }
+  100% {
+    box-shadow: 0 0 3px #9594da, 0 0 6px #9594da, 0 0 9px #9594da;
+  }
+}
+.custom-progressbar.progress-container-wrap svg path {
+    fill: #9594da;
+}
+.icon-container.glowing-effect .icon-box {
+  animation: glow 1.5s infinite alternate;
+  border: 2px solid #9594da; /* Reduce border thickness */
+  border-radius: 50%; /* Add rounded edges for a smoother glow effect */
+}
+
+
+.icon-container.glowing-effect .svg-icon {
+  /*
+  filter: brightness(0) saturate(100%) invert(47%) sepia(70%) saturate(5000%) hue-rotate(2deg) brightness(105%) contrast(95%);
+  */
+  filter: brightness(0) saturate(100%) invert(51%) sepia(41%) saturate(4482%) hue-rotate(202deg) brightness(91%) contrast(91%);
+}  
+.hide-progress-bar .progress-container-wrap,
+.hide-special-progress-bar .special-progressbar-container {
+    display: none !important;
+}
+.special-progressbar-container,
+.special-progressbar-container-1 {
+    display: none !important; 
+}
+.show-special-progressbar-container .special-progressbar-container,
+.show-special-progressbar-container-1 .special-progressbar-container-1 {
+    display: block !important;
+}
+.custom-progressbar .top-message .metafield-rich_text_field p{display: block;
+    line-height: 1.5;
+    font-size: 13px;}
+    .custom-progressbar .top-message .metafield-rich_text_field p br{display:none;}
+.progress-container-wrap {
+    text-align: center;
+    padding-bottom: 20px;    margin-bottom: 14px;
+    padding-top: 6px;
+   
+}
+.js-cart-total {
+    margin-bottom: 15px;
+}
+.progress-circles {
+    display: flex;
+    justify-content: space-between;
+    width: 100%;
+    position: relative;
+    z-index: 2;
+}
+.icon-container {
+    display: flex;
+    flex-direction: column;
+    align-items: end;
+    justify-content: center;
+    transition: 0.4s ease;
+    text-align: center;
+}
+.icon-container span img {
+    width: 40px;
+    height: auto;
+}
+.icon-container.active {
+    opacity: 1;
+}
+.icon-box {
+    width: 24px;
+    height: 24px;
+    border-radius: 8px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-bottom: 5px;
+    transition: 0.4s ease;
+    z-index: 3;
+    background-color: #fff;
+    position: relative;
+    box-shadow: 0 1px 2px #1018280d;
+}
+.checkmark-icon {
+    position: absolute;
+    top: -8px;
+    right: -5px;
+    z-index: 4;
+    width: 10px;
+    height: 10px;
+}
+.icon-container.active .icon-box {
+    border: 1px solid #8f8edf;
+    background-color: #fff2f1;
+}
+.icon-container.inactive .icon-box {
+    border: 1px solid var(--Gray-200, #eaecf0);
+}
+.icon-box img {
+    width: 16px;
+    height: 16px;
+}
+.svg-icon {
+    width: 40px;
+    height: auto;
+    transition: 0.3s ease;
+}
+.icon-container.active .svg-icon {
+    /*filter: brightness(0) saturate(100%) invert(51%) sepia(100%) saturate(3413%) hue-rotate(3deg) brightness(95%) contrast(101%);*/
+     filter: brightness(0) saturate(100%) invert(51%) sepia(41%) saturate(4482%) hue-rotate(202deg) brightness(91%) contrast(91%);
+}
+.icon-container.inactive .svg-icon {
+    filter: brightness(0) saturate(100%) invert(85%) sepia(0%) saturate(0%) hue-rotate(50deg) brightness(93%) contrast(102%);
+}
+.icon-container span p {
+    margin-top: 10px;
+    font-size: 12px;
+    color: #333;
+    text-align: center;
+}
+.progress-container-wrap .progress-container:before {
+    content: "";
+    position: absolute;
+    top: 26%;
+    left: 0;
+    transform: translateY(-50%);
+    height: 2px;
+    width: 100%;
+    z-index: -1;
+    background: #c3c3c7;
+}
+.progress-container-wrap .progress-container {
+    display: flex;
+    justify-content: space-between;
+    position: relative;
+    max-width: 100%;
+    width: auto;
+    margin: 0 120px 0 0;
+    z-index: 1;
+}
+.progress-container.special-progress-container {
+    margin: 0 95px 0 0;
+}
+.progress-container-wrap .progress {
+    background: #8787E9;
+    position: absolute;
+    top: 24%;
+    left: 0;
+    height: 2px;
+    width: 0%;
+    z-index: 1;
+    transition: 0.4s ease;
+}
+.progress-container-wrap .circle {
+    background: orange;
+    color: #999;
+    border-radius: 50%;
+    height: 14px;
+    width: 14px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border: 2px solid #ffa500;
+    transition: 0.4s ease;
+}
+.progress-container-wrap .circle span {
+    margin-top: 60px;
+    width: 100px !important;
+    position: absolute;
+    line-height: 1;
+}
+.progress-container-wrap .circle.active {
+    border-color: green;
+    background: green;
+}
+.progress-container-wrap .btn {
+    background-color: #00000;
+    color: #00000;
+    cursor: pointer;
+    font-family: inherit;
+    border: 0;
+    border-radius: 6px;
+    padding: 8px 30px;
+    margin: 5px;
+    font-size: 14px;
+}
+.progress-container-wrap .btn:active {
+    transform: scale(0.98);
+}
+.icon-message {
+    width: 100px;
+    margin: 2px -38px 0;
+    padding: 0;
+    color: var(--Gray-700, #344054);
+    text-align: center;
+    font-family: Poppins;
+    font-size: 10px;
+    font-style: normal;
+    font-weight: 600;
+    line-height: 12px;
+}
+.progress-container-wrap .btn:focus {
+    outline: 0;
+}
+.progress-container-wrap .circle span img {
+    width: 40px;
+    height: auto;
+}
+.progress-container-wrap .btn:disabled {
+    background-color: #00000;
+    cursor: not-allowed;
+}
+.top-message {
+    text-align: center;
+    margin-bottom: 14px;
+    color: var(--Neutrals-1, #141416);
+    font-family: Poppins;
+    font-size: 10px;
+    font-style: normal;
+    font-weight: 500;
+    line-height: 24px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 5px;
+}
+.bottom_msg {
+    color: #000000;
+    text-align: center;
+    font-family: Poppins;
+    font-size: 10px;
+    font-style: normal;
+    font-weight: 400;
+    line-height: 12px;
+}
+
+/* ------------------------------------------------------------------
+   Gift ladder: clearer locked / next / unlocked states.
+
+   State is carried by the icon itself and by the colour of the labels
+   that were already there — no extra text line, because the drawer has
+   no vertical room to spare and the messages sit on negative margins.
+
+   Icons are inline SVG now, so they take `color` instead of CSS filters
+   and nothing is fetched from a third-party CDN.
+   ------------------------------------------------------------------ */
+.progress-container-wrap .icon-container .svg-icon {
+  filter: none !important;
+  width: 15px !important;
+  height: 15px !important;
+}
+.progress-container-wrap .icon-box {
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  position: relative;
+  transition: background-color .25s ease, border-color .25s ease, color .25s ease;
+}
+
+/* locked — dashed, muted, with a small padlock */
+.progress-container-wrap .icon-container.inactive .icon-box {
+  background: #fff;
+  border: 1.5px dashed #d9d3f5;
+  color: #b3abd4;
+}
+.progress-container-wrap .icon-container.inactive .icon-message { color: #9c94b8; }
+.progress-container-wrap .icon-container.inactive .icon-box::after {
+  content: "";
+  position: absolute;
+  top: -5px; right: -5px;
+  width: 12px; height: 12px;
+  border-radius: 50%;
+  background: #b3abd4 url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='3' stroke-linecap='round'%3E%3Crect x='5' y='11' width='14' height='10' rx='2'/%3E%3Cpath d='M8 11V7a4 4 0 0 1 8 0v4'/%3E%3C/svg%3E") center/8px 8px no-repeat;
+}
+
+/* next up — the one worth chasing */
+.progress-container-wrap .icon-container.inactive.glowing-effect .icon-box {
+  background: #f4f1ff;
+  border: 2px solid #9372ff;
+  color: #6b45e8;
+}
+.progress-container-wrap .icon-container.inactive.glowing-effect .icon-box::after { display: none; }
+.progress-container-wrap .icon-container.inactive.glowing-effect .icon-message { color: #2a2340; font-weight: 600; }
+
+/* unlocked — filled and earned, keeps the existing green tick */
+.progress-container-wrap .icon-container.active .icon-box {
+  background: #6b45e8;
+  border: 2px solid #6b45e8;
+  color: #fff;
+}
+.progress-container-wrap .icon-container.active .icon-message { color: #079455; font-weight: 600; }
+.progress-container-wrap .icon-container.active .checkmark-icon { top: -6px; right: -6px; }
+
+@media (prefers-reduced-motion: reduce) {
+  .progress-container-wrap .icon-container.glowing-effect .icon-box { animation: none !important; }
+  .progress-container-wrap .icon-box { transition: none; }
+}
+
+/* The circles row carries an inline height:50px but its in-flow labels need
+   more — they were bleeding past the section background. Let it grow, and pin
+   the connector/fill lines to the icon-box centre (14px) since the old
+   percentage tops assumed the clamped height. */
+.progress-container-wrap .progress-circles{
+  height:auto !important;
+  min-height:50px;
+}
+.progress-container-wrap.custom-progressbar{
+  padding-bottom:8px;
+}
+.progress-container-wrap .progress-container:before{
+  top:14px;
+}
+.progress-container-wrap .progress{
+  top:14px;
+  transform:translateY(-50%);
+}
+</style>
+{% assign milestone_one = settings.milestone_one | plus: 0 %}
+{% assign milestone_two = settings.milestone_two | plus: 0 %}
+{% assign milestone_three = settings.milestone_three | plus: 0 %}
+{% assign milestone_four = settings.milestone_four | plus: 0 %}
+
+{% assign first_text = settings.price_list_one %}
+{% assign two_text = settings.price_list_two %}
+{% assign three_text = settings.price_list_three %}
+{% assign four_text = settings.price_list_four %}
+
+{%- comment -%}
+  Calculate total quantity excluding free items
+{%- endcomment -%}
+{% assign total_qty = 0 %}
+{% for item in cart.items %}
+  {% unless item.properties["_free_product"] %}
+    {% assign total_qty = total_qty | plus: item.quantity %}
+  {% endunless %}
+{% endfor %}
+
+{%- comment -%}
+  Initialize morecount and unlocktext
+{%- endcomment -%}
+{% assign morecount = 0 %}
+{% assign active_slab_1 = false %}
+{% assign active_slab_2 = false %}
+{% assign active_slab_3 = false %}
+{% assign active_slab_4 = false %}
+{% assign unlocktext = '' %}
+{% assign defaultwidth = '11' %}
+{% assign unlockgifttest = '' %}
+
+{%- comment -%}
+  Determine applicable milestone and calculate how many more items are needed
+{%- endcomment -%}
+
+{%  if milestone_four > 0 %}
+{% if settings.cart_drawer_motivation_type == 'total' %}
+ {% assign total_price = cart.total_price | divided_by: 100.0 %} 
+{% if total_price < milestone_one %}
+  {% assign morecount = milestone_one | minus: total_price %}
+  {% assign unlocktext = first_text %}
+  {% assign active_slab_1 = false %}
+  {% assign active_slab_2 = false %}
+  {% assign active_slab_3 = false %}
+  {% assign active_slab_4 = false %}
+  {% assign unlockgifttest = settings.text_bottom_one %}
+{% elsif total_price < milestone_two %}
+  {% assign morecount = milestone_two | minus: total_price %}
+  {% assign active_slab_1 = true %}
+  {% assign defaultwidth = '25' %}
+  {% assign active_slab_2 = false %}
+  {% assign active_slab_3 = false %}
+  {% assign active_slab_4 = false %}
+  {% assign unlocktext = two_text %}
+  {% assign unlockgifttest = settings.text_bottom_two %}
+{% elsif total_price < milestone_three %}
+  {% assign morecount = milestone_three | minus: total_price %}
+  {% assign unlocktext = three_text %}
+  {% assign active_slab_1 = true %}
+  {% assign defaultwidth = '50' %}
+  {% assign active_slab_2 = true %}
+  {% assign active_slab_3 = false %}
+  {% assign active_slab_4 = false %}
+  {% assign unlockgifttest = settings.text_bottom_three %}
+{% elsif total_price < milestone_four %}
+  {% assign morecount = milestone_four | minus: total_price %}
+  {% assign unlocktext = three_text %}
+  {% assign active_slab_1 = true %}
+  {% assign defaultwidth = '75' %}
+  {% assign active_slab_2 = true %}
+  {% assign active_slab_3 = true %}
+  {% assign active_slab_4 = false %}
+  {% assign unlockgifttest = settings.text_bottom_four %}  
+{% else %}
+  {% assign morecount = 0 %}
+  {% assign defaultwidth = '100' %}
+  {% assign active_slab_1 = true %}
+  {% assign active_slab_2 = true %}
+  {% assign active_slab_3 = true %}
+   {% assign active_slab_4 = true %}
+  {% assign unlocktext = 'Offer Unlocked' %}
+  {% assign unlockgifttest = 'Offer Unlocked' %}  
+{% endif %}  
+{% else %}  
+{% if total_qty < milestone_one %}
+  {% assign morecount = milestone_one | minus: total_qty %}
+  {% assign unlocktext = first_text %}
+  {% assign active_slab_1 = false %}
+  {% assign active_slab_2 = false %}
+  {% assign active_slab_3 = false %}
+   {% assign active_slab_4 = false %}
+{% elsif total_qty < milestone_two %}
+  {% assign morecount = milestone_two | minus: total_qty %}
+  {% assign active_slab_1 = true %}
+  {% assign defaultwidth = '25' %}
+  {% assign active_slab_2 = false %}
+  {% assign active_slab_3 = false %}
+  {% assign active_slab_4 = false %}
+  {% assign unlocktext = two_text %}
+{% elsif total_qty < milestone_three %}
+  {% assign morecount = milestone_three | minus: total_qty %}
+  {% assign unlocktext = three_text %}
+  {% assign active_slab_1 = true %}
+  {% assign defaultwidth = '50' %}
+  {% assign active_slab_2 = true %}
+  {% assign active_slab_3 = false %}
+  {% assign active_slab_4 = false %}
+{% elsif total_qty < milestone_four %}
+  {% assign morecount = milestone_four | minus: total_qty %}
+  {% assign unlocktext = three_text %}
+  {% assign active_slab_1 = true %}
+  {% assign defaultwidth = '75' %}
+  {% assign active_slab_2 = true %}
+  {% assign active_slab_3 = true %}
+  {% assign active_slab_4 = false %}  
+{% else %}
+  {% assign morecount = 0 %}
+  {% assign defaultwidth = '100' %}
+  {% assign active_slab_1 = true %}
+  {% assign active_slab_2 = true %}
+  {% assign active_slab_3 = true %}
+  {% assign active_slab_4 = true %}
+  {% assign unlocktext = 'Offer Unlocked' %}
+{% endif %}
+{% endif %}  
+{%  comment %} close code milestone 4 case {%  endcomment %}
+{% else %}
+  {% comment %} milestone till 3 not 4 active {% endcomment %}
+   {%  if milestone_three > 0 %}
+{% if settings.cart_drawer_motivation_type == 'total' %}
+ {% assign total_price = cart.total_price | divided_by: 100.0 %} 
+{% if total_price < milestone_one %}
+  {% assign morecount = milestone_one | minus: total_price %}
+  {% assign unlocktext = first_text %}
+  {% assign active_slab_1 = false %}
+  {% assign active_slab_2 = false %}
+  {% assign active_slab_3 = false %}
+  {% assign unlockgifttest = settings.text_bottom_one %}
+{% elsif total_price < milestone_two %}
+  {% assign morecount = milestone_two | minus: total_price %}
+  {% assign active_slab_1 = true %}
+  {% assign defaultwidth = '33' %}
+  {% assign active_slab_2 = false %}
+  {% assign active_slab_3 = false %}
+  {% assign unlocktext = two_text %}
+  {% assign unlockgifttest = settings.text_bottom_two %}
+{% elsif total_price < milestone_three %}
+  {% assign morecount = milestone_three | minus: total_price %}
+  {% assign unlocktext = three_text %}
+  {% assign active_slab_1 = true %}
+  {% assign defaultwidth = '66' %}
+  {% assign active_slab_2 = true %}
+  {% assign active_slab_3 = false %}
+  {% assign unlockgifttest = settings.text_bottom_three %}
+{% else %}
+  {% assign morecount = 0 %}
+  {% assign defaultwidth = '100' %}
+  {% assign active_slab_1 = true %}
+  {% assign active_slab_2 = true %}
+  {% assign active_slab_3 = true %}
+  {% assign unlocktext = 'Offer Unlocked' %}
+  {% assign unlockgifttest = 'Offer Unlocked' %}  
+{% endif %}  
+{% else %}  
+{% if total_qty < milestone_one %}
+  {% assign morecount = milestone_one | minus: total_qty %}
+  {% assign unlocktext = first_text %}
+  {% assign active_slab_1 = false %}
+  {% assign active_slab_2 = false %}
+  {% assign active_slab_3 = false %}
+{% elsif total_qty < milestone_two %}
+  {% assign morecount = milestone_two | minus: total_qty %}
+  {% assign active_slab_1 = true %}
+  {% assign defaultwidth = '33' %}
+  {% assign active_slab_2 = false %}
+  {% assign active_slab_3 = false %}
+  {% assign unlocktext = two_text %}
+{% elsif total_qty < milestone_three %}
+  {% assign morecount = milestone_three | minus: total_qty %}
+  {% assign unlocktext = three_text %}
+  {% assign active_slab_1 = true %}
+  {% assign defaultwidth = '66' %}
+  {% assign active_slab_2 = true %}
+  {% assign active_slab_3 = false %}
+{% else %}
+  {% assign morecount = 0 %}
+  {% assign defaultwidth = '100' %}
+  {% assign active_slab_1 = true %}
+  {% assign active_slab_2 = true %}
+  {% assign active_slab_3 = true %}
+  {% assign unlocktext = 'Offer Unlocked' %}
+{% endif %}
+{% endif %}  
+{% else %}
+  {% if settings.cart_drawer_motivation_type == 'total' %}
+ {% assign total_price = cart.total_price | divided_by: 100.0 %} 
+{% if total_price < milestone_one %}
+  {% assign morecount = milestone_one | minus: total_price %}
+  {% assign unlocktext = first_text %}
+  {% assign active_slab_1 = false %}
+  {% assign active_slab_2 = false %}
+  {% assign unlockgifttest = settings.text_bottom_one %}
+{% elsif total_price < milestone_two %}
+  {% assign morecount = milestone_two | minus: total_price %}
+  {% assign active_slab_1 = true %}
+  {% assign defaultwidth = '50' %}
+  {% assign active_slab_2 = false %}
+  {% assign unlocktext = two_text %}
+  {% assign unlockgifttest = settings.text_bottom_two %}
+{% else %}
+  {% assign morecount = 0 %}
+  {% assign defaultwidth = '100' %}
+  {% assign active_slab_1 = true %}
+  {% assign active_slab_2 = true %}
+  {% assign unlocktext = 'Offer Unlocked' %}
+  {% assign unlockgifttest = 'Offer Unlocked' %}  
+{% endif %}  
+{% else %}  
+{% if total_qty < milestone_one %}
+  {% assign morecount = milestone_one | minus: total_qty %}
+  {% assign unlocktext = first_text %}
+  {% assign active_slab_1 = false %}
+  {% assign active_slab_2 = false %}
+{% elsif total_qty < milestone_two %}
+  {% assign morecount = milestone_two | minus: total_qty %}
+  {% assign active_slab_1 = true %}
+  {% assign defaultwidth = '50' %}
+  {% assign active_slab_2 = false %}
+  {% assign active_slab_3 = false %}
+  {% assign unlocktext = two_text %}
+{% else %}
+  {% assign morecount = 0 %}
+  {% assign defaultwidth = '100' %}
+  {% assign active_slab_1 = true %}
+  {% assign active_slab_2 = true %}
+  {% assign unlocktext = 'Offer Unlocked' %}
+{% endif %}
+{% endif %}  
+
+{% endif %} 
+{% endif %}  
+<div class="custom-progressbar progress-container-wrap">
+<div class="top-message">
+ <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 14 14" fill="none">
+  <path d="M7.58268 1.75008L8.59429 4.38025C8.75879 4.80797 8.84105 5.02183 8.96896 5.20171C9.08232 5.36115 9.22162 5.50044 9.38105 5.61381C9.56094 5.74172 9.77479 5.82397 10.2025 5.98848L12.8327 7.00008L10.2025 8.01168C9.7748 8.17619 9.56094 8.25844 9.38105 8.38635C9.22162 8.49972 9.08232 8.63902 8.96896 8.79845C8.84105 8.97834 8.75879 9.19219 8.59429 9.61991L7.58268 12.2501L6.57108 9.61991C6.40657 9.19219 6.32432 8.97834 6.19641 8.79845C6.08304 8.63902 5.94375 8.49972 5.78432 8.38635C5.60443 8.25844 5.39057 8.17619 4.96285 8.01169L2.33268 7.00008L4.96285 5.98848C5.39057 5.82397 5.60443 5.74172 5.78432 5.61381C5.94375 5.50044 6.08304 5.36115 6.19641 5.20171C6.32432 5.02183 6.40657 4.80797 6.57108 4.38025L7.58268 1.75008Z" fill="#FF8D6D"></path>
+ </svg>
+  {% if morecount != 0 %}
+    {% if settings.cart_drawer_motivation_type == 'total' %}
+ <div class="metafield-rich_text_field"><p>Add products worth ₹{{ morecount | ceil }} more to unlock {{ unlockgifttest }} </p></div>
+    {% else %}
+ <div class="metafield-rich_text_field"><p>Add {{ morecount }} products to unlock {{ unlocktext }} </p></div>     
+    {% endif %}  
+  {% else %}  
+  <div class="metafield-rich_text_field"><p>{{ unlocktext }}</p></div> 
+  {% endif %}
+</div>
+<div class="progress-container" style="margin:0 40px 0 0;">
+<div class="progress" id="progress" style="width: {{ defaultwidth }}%;"></div>
+        <div class="progress-circles" style="width: 100%; display: flex; justify-content: space-between; height:50px">
+          <div class="active">
+            <span><p></p></span>
+          </div>
+          <div>
+              <div class="icon-container {% if active_slab_1 %} active {% else %} inactive glowing-effect {% endif %} ">
+                <div class="icon-box">
+                  <svg class="svg-icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="9" width="18" height="12" rx="2"/><path d="M3 13.5h18M12 9v12"/><path d="M12 9C10.5 6 9 4.5 7.5 5.2 6 6 6.8 9 12 9z"/><path d="M12 9c1.5-3 3-4.5 4.5-3.8 1.5.8.7 3.8-4.5 3.8z"/></svg>
+                  {% if active_slab_1 %}
+                  <div class="checkmark-icon">
+                      <svg xmlns="http://www.w3.org/2000/svg" width="13" height="13" viewBox="0 0 10 10" fill="none">
+                        <rect x="1" y="1" width="8" height="8" rx="4" fill="#079455"></rect>
+                        <rect x="1" y="1" width="8" height="8" rx="4" stroke="#079455" stroke-width="2"></rect>
+                        <path fill-rule="evenodd" clip-rule="evenodd" d="M7.12415 3.07919L4.14082 5.95836L3.34915 5.11253C3.20332 4.97503 2.97415 4.96669 2.80749 5.08336C2.64499 5.20419 2.59915 5.41669 2.69915 5.58753L3.63665 7.11253C3.72832 7.25419 3.88665 7.34169 4.06582 7.34169C4.23665 7.34169 4.39915 7.25419 4.49082 7.11253C4.64082 6.91669 7.50332 3.50419 7.50332 3.50419C7.87832 3.12086 7.42415 2.78336 7.12415 3.07503V3.07919Z" fill="white"></path>
+                      </svg>
+                    </div>
+                  {% endif %}
+               </div>
+              </div>
+              <div class="icon-message">
+                <div class="metafield-rich_text_field"><p><strong>{{ first_text }}</strong></p></div>
+              </div>
+              <div class="icon-message bottom_msg" style="margin-top:5px;">
+                <div class="metafield-rich_text_field"><p>{{ settings.text_bottom_one }}</p></div>
+              </div>
+            </div>
+          <div>
+              <div class="icon-container {% if active_slab_2 %} active {% elsif active_slab_1 %} inactive glowing-effect {% else %} inactive {% endif %}">
+                <div class="icon-box">
+                  <svg class="svg-icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="9" width="18" height="12" rx="2"/><path d="M3 13.5h18M12 9v12"/><path d="M12 9C10.5 6 9 4.5 7.5 5.2 6 6 6.8 9 12 9z"/><path d="M12 9c1.5-3 3-4.5 4.5-3.8 1.5.8.7 3.8-4.5 3.8z"/></svg>
+                {% if active_slab_2 %}
+                  <div class="checkmark-icon">
+                      <svg xmlns="http://www.w3.org/2000/svg" width="13" height="13" viewBox="0 0 10 10" fill="none">
+                        <rect x="1" y="1" width="8" height="8" rx="4" fill="#079455"></rect>
+                        <rect x="1" y="1" width="8" height="8" rx="4" stroke="#079455" stroke-width="2"></rect>
+                        <path fill-rule="evenodd" clip-rule="evenodd" d="M7.12415 3.07919L4.14082 5.95836L3.34915 5.11253C3.20332 4.97503 2.97415 4.96669 2.80749 5.08336C2.64499 5.20419 2.59915 5.41669 2.69915 5.58753L3.63665 7.11253C3.72832 7.25419 3.88665 7.34169 4.06582 7.34169C4.23665 7.34169 4.39915 7.25419 4.49082 7.11253C4.64082 6.91669 7.50332 3.50419 7.50332 3.50419C7.87832 3.12086 7.42415 2.78336 7.12415 3.07503V3.07919Z" fill="white"></path>
+                      </svg>
+                    </div>
+                  {% endif %}
+                </div>
+              </div>
+              <div class="icon-message">
+                <div class="metafield-rich_text_field"><p><strong>{{ two_text }}</strong></p></div>
+              </div>
+              <div class="icon-message bottom_msg" style="margin-top:5px;">
+                <div class="metafield-rich_text_field"><p>{{ settings.text_bottom_two }}<br>
+              </p></div>
+              </div>
+            </div>
+             {%  if milestone_three > 0 %}
+          <div>
+              <div class="icon-container {% if active_slab_3 %} active {% elsif active_slab_2 %} inactive glowing-effect {% else %} inactive {% endif %}">
+                <div class="icon-box">
+                  <svg class="svg-icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="9" width="18" height="12" rx="2"/><path d="M3 13.5h18M12 9v12"/><path d="M12 9C10.5 6 9 4.5 7.5 5.2 6 6 6.8 9 12 9z"/><path d="M12 9c1.5-3 3-4.5 4.5-3.8 1.5.8.7 3.8-4.5 3.8z"/></svg>
+              {% if active_slab_3 %}
+                  <div class="checkmark-icon">
+                      <svg xmlns="http://www.w3.org/2000/svg" width="13" height="13" viewBox="0 0 10 10" fill="none">
+                        <rect x="1" y="1" width="8" height="8" rx="4" fill="#079455"></rect>
+                        <rect x="1" y="1" width="8" height="8" rx="4" stroke="#079455" stroke-width="2"></rect>
+                        <path fill-rule="evenodd" clip-rule="evenodd" d="M7.12415 3.07919L4.14082 5.95836L3.34915 5.11253C3.20332 4.97503 2.97415 4.96669 2.80749 5.08336C2.64499 5.20419 2.59915 5.41669 2.69915 5.58753L3.63665 7.11253C3.72832 7.25419 3.88665 7.34169 4.06582 7.34169C4.23665 7.34169 4.39915 7.25419 4.49082 7.11253C4.64082 6.91669 7.50332 3.50419 7.50332 3.50419C7.87832 3.12086 7.42415 2.78336 7.12415 3.07503V3.07919Z" fill="white"></path>
+                      </svg>
+                    </div>
+                  {% endif %}
+                </div>
+              </div>
+              <div class="icon-message">
+                <div class="metafield-rich_text_field"><p><strong>{{ three_text }}</strong></p></div>
+              </div>
+              <div class="icon-message bottom_msg" style="margin-top:5px;">
+              <div class="metafield-rich_text_field"><p>{{ settings.text_bottom_three }}<br></p></div>
+              </div>
+            </div>
+          {% endif %}
+            {%  if milestone_four > 0 %}
+            <div>
+              <div class="icon-container {% if active_slab_4 %} active {% elsif active_slab_3 %} inactive glowing-effect {% else %} inactive {% endif %}">
+                <div class="icon-box">
+                  <svg class="svg-icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="9" width="18" height="12" rx="2"/><path d="M3 13.5h18M12 9v12"/><path d="M12 9C10.5 6 9 4.5 7.5 5.2 6 6 6.8 9 12 9z"/><path d="M12 9c1.5-3 3-4.5 4.5-3.8 1.5.8.7 3.8-4.5 3.8z"/></svg>
+              {% if active_slab_4 %}
+                  <div class="checkmark-icon">
+                      <svg xmlns="http://www.w3.org/2000/svg" width="13" height="13" viewBox="0 0 10 10" fill="none">
+                        <rect x="1" y="1" width="8" height="8" rx="4" fill="#079455"></rect>
+                        <rect x="1" y="1" width="8" height="8" rx="4" stroke="#079455" stroke-width="2"></rect>
+                        <path fill-rule="evenodd" clip-rule="evenodd" d="M7.12415 3.07919L4.14082 5.95836L3.34915 5.11253C3.20332 4.97503 2.97415 4.96669 2.80749 5.08336C2.64499 5.20419 2.59915 5.41669 2.69915 5.58753L3.63665 7.11253C3.72832 7.25419 3.88665 7.34169 4.06582 7.34169C4.23665 7.34169 4.39915 7.25419 4.49082 7.11253C4.64082 6.91669 7.50332 3.50419 7.50332 3.50419C7.87832 3.12086 7.42415 2.78336 7.12415 3.07503V3.07919Z" fill="white"></path>
+                      </svg>
+                    </div>
+                  {% endif %}
+                </div>
+              </div>
+              <div class="icon-message">
+                <div class="metafield-rich_text_field"><p><strong>{{ four_text }}</strong></p></div>
+              </div>
+              <div class="icon-message bottom_msg" style="margin-top:5px;">
+              <div class="metafield-rich_text_field"><p>{{ settings.text_bottom_four }}<br></p></div>
+              </div>
+            </div>
+          {% endif %}
+        </div>
+</div>
+</div>
+<!--  .custom-progressbar --->

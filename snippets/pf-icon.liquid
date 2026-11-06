@@ -1,0 +1,135 @@
+{% comment %}
+  Perfora - tile icons. One per `kind` in the Discovery Tiles section.
+  24x24, stroke-based on currentColor so the active tile tints the whole mark.
+  Solid shapes carry class="fill". These are the fallback: a tile with an
+  image set never reaches here, and all 23 live tiles currently use images.
+{% endcomment %}
+{%- case name -%}
+
+  {%- when 'toothpaste' -%}
+    <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+      <path d="M9.3 3.1h5.4l-.5 2.3H9.8z"/>
+      <path d="M8.5 5.4h7v10.9a1.8 1.8 0 0 1-1.8 1.8h-3.4a1.8 1.8 0 0 1-1.8-1.8z"/>
+      <path d="M10.6 18.1h2.8v2.2a.7.7 0 0 1-.7.7h-1.4a.7.7 0 0 1-.7-.7z"/>
+      <path d="M10.4 9.1h3.2M10.4 11.9h3.2"/>
+    </svg>
+
+  {%- when 'mouthwash' -%}
+    <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+      <path d="M10.1 2.4h3.8v2.1h-3.8z"/>
+      <path d="M9.4 4.5h5.2c1.2 1.5 1.8 2.9 1.8 4.5v8.3a2 2 0 0 1-2 2H9.6a2 2 0 0 1-2-2V9c0-1.6.6-3 1.8-4.5z"/>
+      <path d="M7.6 11.2h8.8"/>
+    </svg>
+
+  {%- when 'combos' -%}
+    <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+      <path d="M3.5 4.5h4.6l-.4 2.1H3.9z"/>
+      <path d="M2.8 6.6h6v9.8a1.6 1.6 0 0 1-1.6 1.6H4.4a1.6 1.6 0 0 1-1.6-1.6z"/>
+      <path d="M16.6 4.4h2.6v1.8h-2.6z"/>
+      <path d="M16 6.2h3.8c1.1 1.4 1.6 2.6 1.6 4.1v7.3a1.9 1.9 0 0 1-1.9 1.9h-3.2a1.9 1.9 0 0 1-1.9-1.9v-7.3c0-1.5.5-2.7 1.6-4.1z"/>
+      <path d="M14.4 12.4h7"/>
+    </svg>
+
+  {%- when 'electric_toothbrush' -%}
+    <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+      <path d="M9.6 2.6h4.8v3.1H9.6z"/>
+      <path d="M9.6 5.7h4.8v3.6H9.6z"/>
+      <path d="M10 9.3h4v9.9a2 2 0 0 1-2 2 2 2 0 0 1-2-2z"/>
+      <path d="M10.3 3.4h3.4M10.3 4.6h3.4"/>
+      <circle cx="12" cy="12.6" r="1.1"/>
+    </svg>
+
+  {%- when 'manual_toothbrush' -%}
+    <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+      <path d="M8.8 2.8h6.4v3.4H8.8z"/>
+      <path d="M9.6 3.1v-.9M11.2 3.1v-.9M12.8 3.1v-.9M14.4 3.1v-.9"/>
+      <path d="M10.4 6.2h3.2v13a1.6 1.6 0 0 1-3.2 0z"/>
+    </svg>
+
+  {%- when 'brush_heads' -%}
+    <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+      <path d="M8.4 4.4h7.2v4.2H8.4z"/>
+      <path d="M9.4 4.7V3.3M11 4.7V3.3M13 4.7V3.3M14.6 4.7V3.3"/>
+      <path d="M10.2 8.6h3.6v7.8a1.8 1.8 0 0 1-3.6 0z"/>
+      <path d="M10.2 17.8h3.6v1.9h-3.6z"/>
+    </svg>
+
+  {%- when 'kids' -%}
+    <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+      <path d="M9.2 4.6h5.6v3H9.2z"/>
+      <path d="M10 4.9V3.7M11.6 4.9V3.7M13.2 4.9V3.7"/>
+      <path d="M10.5 7.6h3v6.2a1.5 1.5 0 0 1-3 0z"/>
+      <circle cx="12" cy="18.4" r="2.8"/>
+      <path class="fill" d="M10.9 17.6a.5.5 0 1 1 0 .1zM12.9 17.6a.5.5 0 1 1 0 .1z"/>
+      <path d="M10.9 19.4a1.6 1.6 0 0 0 2.2 0"/>
+    </svg>
+
+  {%- when 'serum_strips' -%}
+    <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+      <path d="M5.6 2.9h3.4v2h-3.4z"/>
+      <path d="M6.2 4.9h2.2v5.6a1.1 1.1 0 0 1-2.2 0z"/>
+      <path d="M7.3 10.5v3.2"/>
+      <path d="M13.2 13.4c2.6-1.6 5.6-1.6 7.4.4-1.3 2.3-4.2 3.2-7 2-1.9-.8-2.3-1.6-.4-2.4z"/>
+      <path d="M12.4 18.4c2.6-1.6 5.6-1.6 7.4.4"/>
+    </svg>
+
+  {%- when 'whitening_other' -%}
+    <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+      <path d="M8.2 3.4h7.6v2.4H8.2z"/>
+      <path d="M7.4 5.8h9.2v12.4a2.2 2.2 0 0 1-2.2 2.2H9.6a2.2 2.2 0 0 1-2.2-2.2z"/>
+      <path d="M10.2 10.4h3.6M10.2 13.4h3.6"/>
+    </svg>
+
+  {%- when 'tongue_cleaner' -%}
+    <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+      <path d="M6.4 3.6v6.2a5.6 5.6 0 0 0 11.2 0V3.6"/>
+      <path d="M6.4 3.6h2.2v6.2a3.4 3.4 0 0 0 6.8 0V3.6h2.2"/>
+      <path d="M9.4 15.2v5.2M14.6 15.2v5.2"/>
+    </svg>
+
+  {%- when 'freshener_spray' -%}
+    <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+      <path d="M9 6.4h6v13.2a1.8 1.8 0 0 1-1.8 1.8h-2.4A1.8 1.8 0 0 1 9 19.6z"/>
+      <path d="M10.4 4.2h3.2v2.2h-3.2z"/>
+      <path d="M13.6 5.3h2.6"/>
+      <path class="fill" d="M18 3.8a.6.6 0 1 1 0 .1zM20 5.3a.6.6 0 1 1 0 .1zM18.2 7.1a.6.6 0 1 1 0 .1z"/>
+      <path d="M10.6 10.2h2.8"/>
+    </svg>
+
+  {%- when 'chewing_gum' -%}
+    <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+      <path d="M4.6 7.4h14.8v9.2H4.6z"/>
+      <path d="M9.5 7.4v9.2M14.4 7.4v9.2"/>
+      <circle cx="7" cy="12" r="1.4"/>
+      <circle cx="12" cy="12" r="1.4"/>
+      <circle cx="17" cy="12" r="1.4"/>
+    </svg>
+
+  {%- when 'pack_899' -%}
+    <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+      <path d="M3.4 7.6h17.2v11.6a1.4 1.4 0 0 1-1.4 1.4H4.8a1.4 1.4 0 0 1-1.4-1.4z"/>
+      <path d="M3.4 7.6 6 3.8h12l2.6 3.8"/>
+      <path d="M12 3.8v16.8"/>
+      <path d="M7.4 11.6h2.2M14.4 11.6h2.2M7.4 15.4h2.2M14.4 15.4h2.2"/>
+    </svg>
+
+  {%- when 'pack_599' -%}
+    <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+      <path d="M3.6 8.2h16.8v11a1.4 1.4 0 0 1-1.4 1.4H5a1.4 1.4 0 0 1-1.4-1.4z"/>
+      <path d="M3.6 8.2 6.2 4.4h11.6l2.6 3.8"/>
+      <path d="M8.6 12.2h6.8M12 8.8v6.8"/>
+    </svg>
+
+  {%- when 'value_packs' -%}
+    <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+      <path d="M3.4 7.8h17.2v11.4a1.4 1.4 0 0 1-1.4 1.4H4.8a1.4 1.4 0 0 1-1.4-1.4z"/>
+      <path d="M3.4 7.8 6 4h12l2.6 3.8"/>
+      <path d="M9.4 11.6h5.2"/>
+    </svg>
+
+  {%- else -%}
+    <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+      <rect x="4.4" y="4.4" width="15.2" height="15.2" rx="2.6"/>
+    </svg>
+
+{%- endcase -%}

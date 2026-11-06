@@ -1,0 +1,199 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+  "sections": {
+    "main": {
+      "type": "main-page",
+      "disabled": true,
+      "settings": {
+        "color_scheme": "",
+        "show_page_title": false,
+        "remove_padding_top": false,
+        "remove_padding_bottom": false
+      }
+    },
+    "etb_listicle": {
+      "type": "Purple-Serum-Final2",
+      "blocks": {
+        "review_0": {
+          "type": "review_card",
+          "settings": {
+            "card_stars": 5,
+            "card_title": "A surprisingly good buy",
+            "card_text": "I got this oscillating electric toothbrush with a 360° rotating head about a week ago… From the first use, it felt like a serious upgrade. The rotating head really gets into those tricky corners, and my teeth feel noticeably cleaner after every brush. It's gentle but thorough.",
+            "card_author": "Akshay Sachan"
+          }
+        },
+        "review_1": {
+          "type": "review_card",
+          "settings": {
+            "card_stars": 5,
+            "card_title": "My change of electric toothbrush",
+            "card_text": "I was in the habit of using an electric toothbrush. After trying all, now I am into brushing my teeth with this model with happy 😁",
+            "card_author": "S.M."
+          }
+        },
+        "review_2": {
+          "type": "review_card",
+          "settings": {
+            "card_stars": 5,
+            "card_title": "Very nice",
+            "card_text": "Very nice product.",
+            "card_author": "Rishabh Jain"
+          }
+        },
+        "review_3": {
+          "type": "review_card",
+          "settings": {
+            "card_stars": 5,
+            "card_title": "Good product",
+            "card_text": "I'd like to share my experience with one of my best purchases from Perfora.",
+            "card_author": "Om Sonwane"
+          }
+        },
+        "faq_0": {
+          "type": "faq_item",
+          "settings": {
+            "faq_question": "Why should I switch from a manual to an electric toothbrush?",
+            "faq_answer": "Dentists recommend oscillating toothbrushes for superior teeth and gum cleaning compared to manual brushes. With timed usage, it ensures a consistent brushing experience. Achieving an oscillation speed of 8800 RPM surpasses the rate possible with manual brushing."
+          }
+        },
+        "faq_1": {
+          "type": "faq_item",
+          "settings": {
+            "faq_question": "What is the battery life of the electric toothbrush?",
+            "faq_answer": "This is a rechargeable toothbrush and in an ideal scenario (where a user is brushing twice a day), it would last for approximately 21 days, if not more. It charges through USB-C and comes with a USB-C charging cable in the box."
+          }
+        },
+        "faq_2": {
+          "type": "faq_item",
+          "settings": {
+            "faq_question": "Can I use this electric toothbrush during a shower?",
+            "faq_answer": "Definitely. Our electric toothbrush is IPX7 waterproof which makes it your ideal companion in the shower."
+          }
+        },
+        "faq_3": {
+          "type": "faq_item",
+          "settings": {
+            "faq_question": "Does this toothbrush have a built-in timer?",
+            "faq_answer": "Yes! With its in-built 2-minute timer and 30-second reminders to change brushing areas, the Perfora rechargeable toothbrush promotes the correct tooth brushing habits recommended by dentists worldwide."
+          }
+        },
+        "faq_4": {
+          "type": "faq_item",
+          "settings": {
+            "faq_question": "Does this toothbrush have a warranty?",
+            "faq_answer": "Of course. All manufacturing and delivery defects are covered under a 24 month warranty."
+          }
+        },
+        "faq_5": {
+          "type": "faq_item",
+          "settings": {
+            "faq_question": "What happens if I do not like the product?",
+            "faq_answer": "We're confident you'll love the product. But if, for any reason, you're not satisfied, you can return it within 15 days to exchange it for another product, or get a Perfora Gift Card of equivalent value."
+          }
+        }
+      },
+      "block_order": [
+        "review_0",
+        "review_1",
+        "review_2",
+        "review_3",
+        "faq_0",
+        "faq_1",
+        "faq_2",
+        "faq_3",
+        "faq_4",
+        "faq_5"
+      ],
+      "name": "Oscillating Toothbrush Listicle",
+      "settings": {
+        "button_bg_color": "#000000",
+        "button_text_color": "#ffffff",
+        "body_font_size_mobile": 14,
+        "body_font_size_desktop": 18,
+        "hero_image_max_width_mobile": "max-w-full",
+        "hero_heading_before_yellow": "Brushing properly but teeth feeling still",
+        "hero_heading_yellow": "not clean?",
+        "hero_heading_middle": "The problem lies in",
+        "hero_heading_purple": "your toothbrush",
+        "hero_heading_after": ".",
+        "hero_subtext": "A regular toothbrush doesn't do a good job of cleaning your teeth because it lacks science.",
+        "hero_subtext_bold": "Smart toothbrushes are the solution",
+        "hero_cta_text": "Know more about oscillating electric toothbrush",
+        "hero_cta_link": "#listicle-banner-1",
+        "hero_image_mobile": "shopify://shop_images/review.png",
+        "hero_image_desktop": "shopify://shop_images/review.png",
+        "hero_image_desktop_max_px": 650,
+        "hero_image_alt": "WhatsApp message from Anshika to Team Perfora: she used to struggle with plaque buildup around her back teeth, but since switching to the oscillating electric toothbrush her teeth feel noticeably cleaner and the sticky feeling is gone.",
+        "myth_heading": "",
+        "myth_image_mobile": "shopify://shop_images/myth_fact.png",
+        "myth_image_desktop": "shopify://shop_images/myth_fact.png",
+        "myth_image_alt": "Myth vs Facts. Myth: an electric toothbrush cleans like a regular toothbrush, risks a short circuit, and has hard bristles. Facts: 20x more cleaning power than a manual toothbrush, clinically proven to remove more plaque, and super soft bristles.",
+        "banner_1_mobile": "shopify://shop_images/why_etb.png",
+        "banner_1_desktop": "shopify://shop_images/why_etb.png",
+        "banner_1_link": "",
+        "banner_1_alt": "Why the Oscillating Toothbrush works: removes more plaque than manual brushing, supports healthier gums by reducing plaque along the gumline, delivers consistent cleaning results every time, and is enamel safe with reduced brushing pressure.",
+        "banner_2_mobile": "shopify://shop_images/1_aadae63f-cf3f-4254-854a-58710b0fae14.png",
+        "banner_2_desktop": "shopify://shop_images/1_aadae63f-cf3f-4254-854a-58710b0fae14.png",
+        "banner_2_link": "",
+        "banner_2_alt": "What is plaque? A sticky film of bacteria that coats your teeth, formed when bacteria mix with food particles and saliva - bacteria feed on sugars, acids attack tooth enamel, and the biofilm produces harmful acids.",
+        "banner_3_mobile": "shopify://shop_images/2_2eaecdea-0a11-4860-ad5a-5962f09da94f.png",
+        "banner_3_desktop": "shopify://shop_images/2_2eaecdea-0a11-4860-ad5a-5962f09da94f.png",
+        "banner_3_link": "",
+        "banner_3_alt": "Side by side: no plaque removal with regular brushing versus removing tough plaque with smart brushing and consistent usage.",
+        "banner_4_mobile": "shopify://shop_images/3_4462f1ff-ab19-4d76-80d0-19fcc2fc55ac.png",
+        "banner_4_desktop": "shopify://shop_images/3_4462f1ff-ab19-4d76-80d0-19fcc2fc55ac.png",
+        "banner_4_link": "",
+        "banner_4_alt": "How does it work? The 360 degree rotating head oscillates at 8800 rpm to remove plaque from hard-to-reach areas, a 2 minute smart timer balances brushing across all four mouth zones, and a USB-C rechargeable battery delivers hassle free daily performance.",
+        "myth_caption": "",
+        "myth_caption_bold": "",
+        "myth_caption_after": "",
+        "product_image_mobile": "shopify://shop_images/4_e0a8f83c-052a-4d54-9e6d-4c944db0df36.png",
+        "product_image_desktop": "shopify://shop_images/4_e0a8f83c-052a-4d54-9e6d-4c944db0df36.png",
+        "product_image_alt": "Oscillating Toothbrush versus Regular Toothbrush: built-in timer, 30 second quad tech, 360 degree tooth cleaning and dentist recommended - all yes for the oscillating toothbrush, all no for a regular toothbrush.",
+        "clinical_banner_text": "",
+        "show_color_wheel": false,
+        "how_heading": "",
+        "how_description": "",
+        "how_description_bold": "",
+        "how_description_after": "",
+        "color_wheel_alt": "Yellow and purple sit on opposite sides of the color wheel - purple pigment optically cancels yellow stain tones.",
+        "before_after_intro": "",
+        "before_after_alt": "Teeth before application look yellow, during application are coated in purple serum, and after look visibly brighter.",
+        "step1_title": "",
+        "step1_desc": "",
+        "step2_title": "",
+        "step2_desc": "",
+        "step3_title": "",
+        "step3_desc": "",
+        "how_disclaimer": "",
+        "reviews_heading": "Real people, real reviews",
+        "reviews_rating_score": "4.7 out of 5",
+        "reviews_count": "256 reviews",
+        "reviews_star_label": "73% rated it 5 stars",
+        "reviews_cta_text": "Shop Oscillating Toothbrush",
+        "reviews_cta_link": "https://perforacare.com/products/oscillating-toothbrush-rechargeable",
+        "faq_heading": "Questions, answered",
+        "sticky_product_name": "Oscillating Toothbrush",
+        "sticky_price": "₹ 1799",
+        "sticky_original_price": "₹ 1899",
+        "sticky_buy_text": "Buy Now",
+        "sticky_buy_link": "https://perforacare.com/products/oscillating-toothbrush-rechargeable",
+        "featured_product": "oscillating-toothbrush-rechargeable",
+        "sticky_variant_id": ""
+      }
+    }
+  },
+  "order": [
+    "main",
+    "etb_listicle"
+  ]
+}

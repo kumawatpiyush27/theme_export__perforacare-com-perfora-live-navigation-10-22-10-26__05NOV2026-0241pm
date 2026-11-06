@@ -1,0 +1,250 @@
+{%- liquid
+  assign section_id = section.id | md5 | truncate: 12, ''
+
+  if section.settings.desktop_direction == 'fd-column-md'
+    assign vertical_layout = 'vertical_layout'
+    assign desktop_direction_vertical = section.settings.desktop_direction | append: ' ' | append: section.settings.desktop_alignment_vertical | append: ' ' | append: section.settings.desktop_position_vertical
+  endif
+  if section.settings.desktop_direction == 'fd-row-md'
+    assign vertical_layout = section.settings.enable_vertical_on_mobile | replace: true, 'vertical_layout'
+    assign desktop_direction_horizontal = section.settings.desktop_direction | append: ' ' | append: section.settings.desktop_alignment | append: ' ' | append: section.settings.desktop_position
+  endif
+-%}
+
+<ecx-age-verification
+  id="age-verification-{{ section_id }}"
+  class="age-verification zi-6 {{ desktop_direction_vertical }} {{ desktop_direction_horizontal }}"
+  data-section="{{ section.id }}"
+  data-storage-key="{{ shop.name | handleize }}-age-verified"
+  data-remember-days="{{ section.settings.remember_days }}"
+  data-deny-url="{{ section.settings.deny_redirect_url }}"
+  data-ui-component="Age Verification"
+  role="dialog"
+  aria-modal="true"
+  aria-labelledby="sectionHeading-{{ section_id }}"
+  tabindex="-1">
+
+  <div class="age-verification-overlay"></div>
+
+  <div class="popup-container age-verification__dialog color-{{ section.settings.color_scheme }} scrollbar" style=" --width-md: {{ section.settings.width }}%;">
+    <div class="age-verification__content d-flex {{ vertical_layout }} {{ section.settings.desktop_direction }}" style="gap: {{ section.settings.desktop_gap }}px;">
+      {% content_for 'blocks' %}
+    </div>
+  </div>
+
+</ecx-age-verification>
+
+{% schema %}
+{
+  "name": "t:general.age_verification",
+  "limit": 1,
+  "enabled_on": {
+    "groups": ["custom.overlay"]
+  },
+  "settings": [
+    {
+      "type": "header",
+      "content": "t:general.general"
+    },
+    {
+      "type": "paragraph",
+      "content": "t:general.age_verification_info"
+    },
+    {
+      "type": "color_scheme",
+      "id": "color_scheme",
+      "label": "t:general.color_scheme",
+      "default": "scheme-1"
+    },
+    {
+      "type": "header",
+      "content": "t:general.layout"
+    },
+    {
+      "type": "select",
+      "id": "desktop_direction",
+      "label": "t:general.direction",
+      "options": [
+        { "value": "fd-column-md", "label": "t:general.vertical" },
+        { "value": "fd-row-md", "label": "t:general.horizontal" }
+      ],
+      "default": "fd-column-md"
+    },
+    {
+      "type": "checkbox",
+      "id": "enable_vertical_on_mobile",
+      "label": "t:general.vertical_on_mobile",
+      "default": true,
+      "visible_if": "{{ section.settings.desktop_direction == 'fd-row-md' }}"
+    },
+    {
+      "type": "select",
+      "id": "desktop_alignment",
+      "label": "t:general.alignment",
+      "options": [
+        { "value": "start-xs", "label": "t:general.left" },
+        { "value": "center-xs", "label": "t:general.center" },
+        { "value": "end-xs", "label": "t:general.right" }
+      ],
+      "default": "start-xs",
+      "visible_if": "{{ section.settings.desktop_direction == 'fd-row-md' }}"
+    },
+    {
+      "type": "select",
+      "id": "desktop_alignment_vertical",
+      "label": "t:general.alignment",
+      "options": [
+        { "value": "top-md", "label": "t:general.left" },
+        { "value": "middle-md", "label": "t:general.center" },
+        { "value": "bottom-md", "label": "t:general.right" }
+      ],
+      "default": "middle-md",
+      "visible_if": "{{ section.settings.desktop_direction == 'fd-column-md' }}"
+    },
+    {
+      "type": "select",
+      "id": "desktop_position",
+      "label": "t:general.position",
+      "options": [
+        { "value": "middle-xs", "label": "t:general.middle" },
+        { "value": "bottom-xs", "label": "t:general.bottom" }
+      ],
+      "default": "middle-xs",
+      "visible_if": "{{ section.settings.desktop_direction == 'fd-row-md' }}"
+    },
+    {
+      "type": "select",
+      "id": "desktop_position_vertical",
+      "label": "t:general.position",
+      "options": [
+        { "value": "center-md middle-xs", "label": "t:general.middle" },
+        { "value": "end-md bottom-xs", "label": "t:general.bottom" }
+      ],
+      "default": "center-md middle-xs",
+      "visible_if": "{{ section.settings.desktop_direction == 'fd-column-md' }}"
+    },
+    {
+      "type": "range",
+      "id": "desktop_gap",
+      "label": "t:general.gap",
+      "min": 0,
+      "max": 100,
+      "step": 1,
+      "unit": "px",
+      "default": 12
+    },
+    {
+      "type": "header",
+      "content": "t:general.size"
+    },
+    {
+      "type": "range",
+      "id": "width",
+      "label": "t:general.width",
+      "min": 10,
+      "max": 100,
+      "step": 1,
+      "unit": "%",
+      "default": 40
+    },
+    {
+      "type": "header",
+      "content": "t:general.behavior"
+    },
+    {
+      "type": "range",
+      "id": "remember_days",
+      "label": "t:general.age_verification_remember_days",
+      "info": "t:general.age_verification_remember_days_info",
+      "min": 1,
+      "max": 365,
+      "step": 4,
+      "unit": "t:general.days",
+      "default": 29
+    },
+    {
+      "type": "url",
+      "id": "deny_redirect_url",
+      "label": "t:general.age_verification_deny_redirect",
+      "info": "t:general.age_verification_deny_redirect_info"
+    },
+  ],
+  "blocks": [
+    {
+      "type": "@theme"
+    },
+    {
+      "type": "@app"
+    }
+  ],
+  "presets": [
+    {
+      "name": "t:general.age_verification",
+      "blocks": {
+        "group_1": {
+          "type": "group",
+          "settings": {
+            "inherit_color_scheme": true,
+            "color_scheme": "scheme-1",
+            "desktop_direction": "fd-column-md",
+            "content_alignment_desktop_vertical": "ta-center-md middle-md",
+            "content_position_desktop_vertical": "center-md",
+            "content_alignment_desktop_horizontal": "ta-center-md center-md",
+            "content_position_desktop_horizontal": "middle-md",
+            "gap_desktop": 16,
+            "mobile_direction": "fd-column",
+            "content_alignment_mobile_vertical": "ta-center middle-xs",
+            "content_position_mobile_vertical": "center-xs",
+            "content_alignment_mobile_horizontal": "ta-center center-xs",
+            "content_position_mobile_horizontal": "top-xs",
+            "gap_mobile": 12,
+            "width": "100%",
+            "custom_width": 0,
+            "mobile_width": "100%",
+            "mobile_custom_width": 0,
+            "height": "100%",
+            "custom_height": 0,
+            "padding_top": 24,
+            "padding_bottom": 24,
+            "padding_left": 24,
+            "padding_right": 24,
+            "link": ""
+          },
+          "blocks": {
+            "subheading": {
+              "type": "subheading",
+              "settings": { "subheading": "18+ Only" },
+              "blocks": {}
+            },
+            "heading": {
+              "type": "heading",
+              "settings": { "heading": "Age verification", "heading_size": "1" },
+              "blocks": {}
+            },
+            "description": {
+              "type": "description",
+              "settings": { "description": "<p>You must be 18 years of age or older to view this site. If you are under 18 - you must leave.</p>" },
+              "blocks": {}
+            },
+            "actions": {
+              "type": "age-verification-actions",
+              "settings": {
+                "approve_label": "Continue",
+                "decline_label": "Leave"
+              },
+              "blocks": {}
+            },
+            "policy": {
+              "type": "description",
+              "settings": { "description": "<p>By clicking “Continue” you verify that you are 18 years of age or older.</p>" },
+              "blocks": {}
+            }
+          },
+          "block_order": ["subheading", "heading", "description", "actions", "policy"]
+        }
+      },
+      "block_order": ["group_1"]
+    }
+  ]
+}
+{% endschema %}

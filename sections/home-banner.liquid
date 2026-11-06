@@ -1,0 +1,274 @@
+{%- comment -%}
+  GA4 FIX (F-10): promotion_name / creative_slot / creative_name are now
+  editor-configurable. Every other value hardcoded "home_banner" and "1-1",
+  which collided with whichever other banner also used those defaults.
+{%- endcomment -%}
+{%- liquid
+  assign ga4_promotion_name = section.settings.ga4_promotion_name | default: 'home_banner'
+  assign ga4_creative_slot = section.settings.ga4_creative_slot | default: '1-1'
+  assign ga4_creative_name = section.settings.ga4_creative_name | default: section.settings.heading | default: section.settings.image.alt | strip_html | strip | default: 'NA'
+-%}
+<section
+  class="home-banner"
+  style="background: {{ section.settings.bg_color }};"
+>
+  <div class="page-width">
+    <div class="home-banner__content"
+      data-ga4-promo
+      data-ga4-promo-id="{{ section.id }}"
+      data-ga4-promo-name="{{ ga4_promotion_name }}"
+      data-ga4-creative-slot="{{ ga4_creative_slot }}"
+      data-ga4-creative-name="{{ ga4_creative_name | escape }}"
+    >
+
+      {% if section.settings.heading != blank %}
+        <h2>{{ section.settings.heading }}</h2>
+      {% endif %}
+
+      {% if section.settings.banner_link != blank %}
+        <a href="{{ section.settings.banner_link }}" class="home-banner__link">
+      {% endif %}
+      <div class="home-banner__image-box">
+        {% assign mob_image = section.settings.mobimage | default: section.settings.image  %}
+        {% if section.settings.image != blank %}
+          {{
+            section.settings.image
+            | image_url: width: 1400
+            | image_tag:
+            loading: 'lazy',
+            class: 'home-banner__image desk-banner'
+          }}
+        {% endif %}
+        {% if mob_image != blank %}
+          {{
+            mob_image
+            | image_url: width: 1400
+            | image_tag:
+            loading: 'lazy',
+            class: 'home-banner__image mob-banner'
+          }}
+        {% endif %}
+      </div>
+      {% if section.settings.banner_link != blank %}
+        </a>
+      {% endif %}
+
+      {% if section.settings.button_text != blank %}
+        <a href="{{ section.settings.button_link }}" class="home-banner__btn">
+          {{ section.settings.button_text }}
+        </a>
+      {% endif %}
+
+    </div>
+  </div>
+</section>
+
+<script>
+  (function () {
+    var section = document.getElementById('shopify-section-{{ section.id }}');
+    if (!section) return;
+    var imgs = section.querySelectorAll('img[loading="lazy"]');
+    if (!imgs.length) return;
+    var load = function () {
+      imgs.forEach(function (img) {
+        img.loading = 'eager';
+        img.decoding = 'sync';
+      });
+    };
+    if (!('IntersectionObserver' in window)) { load(); return; }
+    // Start fetching the banner (GIF) as soon as the previous section enters the viewport
+    var target = section.previousElementSibling || section;
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (entry) {
+        if (entry.isIntersecting) {
+          load();
+          io.disconnect();
+        }
+      });
+    }, { rootMargin: '50% 0px' });
+    io.observe(target);
+  })();
+</script>
+
+<style>
+    .home-banner{
+        padding:0;
+    }
+
+    .home-banner .page-width{
+        max-width:100%;
+        margin:0;
+        padding:0;
+    }
+
+    .home-banner__content{
+        text-align:center;
+    }
+
+    .home-banner__content h2{
+        color:#fff;
+        font-size:44px;
+        font-weight:500;
+        margin-bottom:35px;
+        line-height:1.2;
+    }
+
+    .home-banner__image-box{
+        margin:0 auto;
+        display:flex;
+        justify-content:center;
+        align-items:center;
+    }
+
+    .home-banner__link{
+        display:block;
+    }
+
+    .home-banner__image{
+        width:100%;
+        max-width:100%;
+        display:block;
+    }
+
+    .home-banner__btn{
+        display:inline-flex;
+        align-items:center;
+        justify-content:center;
+        min-width:180px;
+        height:52px;
+        background:#fff;
+        color:#4F38A8;
+        text-decoration:none;
+        font-size:16px;
+        font-weight:600;
+        border-radius:50px;
+        transition:.3s;
+    }
+
+    .home-banner__btn:hover{
+        opacity:.88;
+    }
+
+    @media(max-width:991px){
+
+    .home-banner{
+        padding:0;
+    }
+
+    .home-banner__content h2{
+        font-size:42px;
+    }
+
+    .home-banner__image-box{
+        padding:0;
+        border-radius:0;
+    }
+
+    }
+
+    @media(max-width:767px){
+
+    .home-banner{
+        padding:0;
+    }
+
+    .home-banner__content h2{
+        font-size:30px;
+        margin-bottom:25px;
+    }
+
+    .home-banner__image-box{
+    }
+
+    .home-banner__btn{
+        min-width:150px;
+        height:48px;
+        font-size:14px;
+    }
+    .section-home-banner .home-banner__content h2 {
+        font-size: 36px;}
+    }
+
+    @media (max-width: 767px) {
+    .section-home-banner .home-banner__content h2{        font-size: 28px;
+            margin-bottom: 20px;}
+    }
+
+
+</style>
+
+{% schema %}
+{
+  "name": "Home Banner",
+  "tag": "section",
+  "class": "section-home-banner",
+  "settings": [
+    {
+      "type": "header",
+      "content": "GA4 Tracking"
+    },
+    {
+      "type": "text",
+      "id": "ga4_promotion_name",
+      "label": "GA4: promotion_name",
+      "info": "e.g. hero_banner, middle_banner, bottom_banner. Falls back to \"home_banner\" if left blank."
+    },
+    {
+      "type": "text",
+      "id": "ga4_creative_slot",
+      "label": "GA4: creative_slot",
+      "info": "e.g. 1-1, 1-2. Must be unique per banner on the page."
+    },
+    {
+      "type": "text",
+      "id": "ga4_creative_name",
+      "label": "GA4: creative_name",
+      "info": "Falls back to the heading if left blank."
+    },
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "Heading",
+      "default": "Your Perfect Brush is Here!"
+    },
+    {
+      "type": "image_picker",
+      "id": "image",
+      "label": "Desktop Banner Image"
+    },
+     {
+      "type": "image_picker",
+      "id": "mobimage",
+      "label": "Mobile Banner Image"
+    },
+    {
+      "type": "url",
+      "id": "banner_link",
+      "label": "Banner Link",
+      "info": "Makes the whole banner image clickable"
+    },
+    {
+      "type": "text",
+      "id": "button_text",
+      "label": "Button Text",
+      "default": "Shop Now"
+    },
+    {
+      "type": "url",
+      "id": "button_link",
+      "label": "Button Link"
+    },
+    {
+      "type": "color",
+      "id": "bg_color",
+      "label": "Background Color",
+      "default": "#5B4598"
+    }
+  ],
+  "presets": [
+    {
+      "name": "Home Banner"
+    }
+  ]
+}
+{% endschema %}

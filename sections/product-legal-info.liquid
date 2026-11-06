@@ -1,0 +1,93 @@
+{% render 'product-legal-info',
+  label_prefix: section.settings.label_prefix,
+  marketed_by_name: section.settings.marketed_by_name,
+  marketed_by_address: section.settings.marketed_by_address,
+  consumer_care: section.settings.consumer_care,
+  importer_details: section.settings.importer_details,
+  bar_background: section.settings.bar_background,
+  bar_text: section.settings.bar_text,
+  panel_background: section.settings.panel_background,
+  require_mfr: section.settings.require_mfr
+%}
+
+{% schema %}
+{
+  "name": "Product Legal Info",
+  "settings": [
+    {
+      "type": "header",
+      "content": "Same for every product"
+    },
+    {
+      "type": "text",
+      "id": "marketed_by_name",
+      "label": "Marketed by - name",
+      "default": "Perfora - Oral Care"
+    },
+    {
+      "type": "textarea",
+      "id": "marketed_by_address",
+      "label": "Marketed by - address",
+      "default": "Chipper Consumer Private Limited\nSecond Floor, ALT.F Co Work, MPD Tower, Golf Course Rd, Sector 43, Gurugram, Haryana 122009"
+    },
+    {
+      "type": "textarea",
+      "id": "consumer_care",
+      "label": "Consumer care details",
+      "default": "Perfora Care\n+91-9999289288 (10am-6pm, Monday to Saturday)\nhello@perforacare.com\nGurugram, Haryana"
+    },
+    {
+      "type": "textarea",
+      "id": "importer_details",
+      "label": "Importer name and address",
+      "info": "Shown only on products ticked as imported.",
+      "default": "Chipper Consumer Private Limited\nSecond Floor, ALT.F Co Work, MPD Tower, Golf Course Rd, Sector 43, Gurugram, Haryana 122009"
+    },
+    {
+      "type": "header",
+      "content": "Strip"
+    },
+    {
+      "type": "text",
+      "id": "label_prefix",
+      "label": "Fallback label",
+      "info": "Used with the product name when a product has no Bottom Heading set.",
+      "default": "Know more about"
+    },
+    {
+      "type": "color",
+      "id": "bar_background",
+      "label": "Strip background",
+      "default": "#9372FF"
+    },
+    {
+      "type": "color",
+      "id": "bar_text",
+      "label": "Strip text",
+      "default": "#FFFFFF"
+    },
+    {
+      "type": "color",
+      "id": "panel_background",
+      "label": "Panel background",
+      "default": "#F6F3FF"
+    },
+    {
+      "type": "header",
+      "content": "Visibility"
+    },
+    {
+      "type": "checkbox",
+      "id": "require_mfr",
+      "label": "Hide on products with no manufacturer data yet",
+      "default": false
+    }
+  ],
+  "presets": [
+    {
+      "name": "Product Legal Info",
+      "category": "Product"
+    }
+  ]
+}
+{% endschema %}

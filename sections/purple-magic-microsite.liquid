@@ -1,0 +1,213 @@
+{%- comment -%}
+  Purple Magic Serum microsite — stacked full-width banners,
+  desktop/mobile art swap at 768px. CTAs link to the serum PDP.
+{%- endcomment -%}
+
+<style>
+  .pmm-wrap { background: #fff; }
+  .pmm-banner { display: block; width: 100%; max-width: 1440px; margin: 0 auto; line-height: 0; }
+  .pmm-banner img { width: 100%; height: auto; display: block; }
+  .pmm-banner picture { display: block; line-height: 0; }
+  /* Hero serves one variant via <picture>; the two artworks have different
+     aspect ratios, so pin each explicitly to reserve the same space as before. */
+  .pmm-banner--hero img { aspect-ratio: 1080 / 771; }
+  @media (min-width: 768px) { .pmm-banner--hero img { aspect-ratio: 1600 / 799; } }
+  .pmm-banner img.pmm-mobile { display: none; }
+  @media (max-width: 767px) {
+    .pmm-banner img.pmm-desktop { display: none; }
+    .pmm-banner img.pmm-mobile { display: block; }
+  }
+  /* Portrait-format creatives (ingredients / how-to / promise are 800px wide
+     natively) — never stretch past natural size on desktop; center on white. */
+  @media (min-width: 768px) {
+    .pmm-banner--narrow { background: #fff; }
+    .pmm-banner--narrow img.pmm-desktop { max-width: 800px; margin: 0 auto; }
+  }
+
+  /* buy widget */
+  .pmm-buy { padding: 48px 20px; background: #F6F2FF; }
+  .pmm-buy__inner { max-width: 560px; margin: 0 auto; text-align: center; font-family: inherit; }
+  .pmm-buy__eyebrow { font-size: 11px; letter-spacing: .22em; color: #6C6069; margin: 0 0 6px; }
+  .pmm-buy__title { font-size: clamp(26px, 4vw, 38px); margin: 0 0 22px; color: #1c1526; }
+  .pmm-buy__options { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+  @media (max-width: 480px) { .pmm-buy__options { grid-template-columns: 1fr; } }
+  .pmm-pack { position: relative; display: block; border: 2px solid #d9cff5; border-radius: 16px; background: #fff; padding: 26px 16px 18px; cursor: pointer; text-align: center; transition: border-color .15s, box-shadow .15s; }
+  .pmm-pack:has(input:checked) { border-color: #9372ff; box-shadow: 0 6px 24px rgba(147,114,255,.25); }
+  .pmm-pack input { position: absolute; opacity: 0; pointer-events: none; }
+  .pmm-pack__flag { position: absolute; top: -12px; left: 50%; transform: translateX(-50%); background: #9372ff; color: #fff; font-size: 11px; font-weight: 700; padding: 3px 12px; border-radius: 999px; white-space: nowrap; }
+  .pmm-pack__flag--alt { background: #2A2028; }
+  .pmm-pack__name { display: block; font-weight: 700; color: #1c1526; margin-bottom: 6px; }
+  .pmm-pack__price strong { font-size: 22px; color: #1c1526; }
+  .pmm-pack__price s { color: #8b8494; margin-left: 8px; font-size: 14px; }
+  .pmm-pack__price em { display: inline-block; font-style: normal; background: #EDE7FF; color: #6b46c1; font-size: 11px; font-weight: 700; border-radius: 6px; padding: 2px 6px; margin-left: 8px; }
+  .pmm-buy__perks { list-style: none; margin: 18px 0 20px; padding: 0; font-size: 14px; color: #4b4356; line-height: 1.9; }
+  .pmm-buy__form { display: grid; gap: 10px; }
+  .pmm-btn { display: block; width: 100%; border: 0; border-radius: 999px; padding: 15px 20px; font-size: 16px; font-weight: 700; cursor: pointer; text-decoration: none; text-align: center; line-height: 1.2; }
+  .pmm-btn--dark { background: #2A2028; color: #fff; }
+  .pmm-btn--light { background: #9372ff; color: #fff; }
+  .pmm-btn:hover { opacity: .88; }
+  .pmm-buy__trust { margin-top: 14px; font-size: 13px; color: #6C6069; }
+</style>
+
+{%- assign pdp = section.settings.cta_link | default: '/products/purple-magic-whitening-serum' -%}
+
+<div class="pmm-wrap">
+  <a class="pmm-banner pmm-banner--hero" href="{{ pdp }}">
+    <picture>
+      <source media="(min-width: 768px)" srcset="{{ 'pmm-d-hero.jpg' | asset_url }}">
+      <img src="{{ 'pmm-m-hero.jpg' | asset_url }}" alt="Yellow to white teeth, instantly — Perfora Purple Magic Whitening Serum. Shop now." width="1080" height="771" loading="eager" fetchpriority="high">
+    </picture>
+  </a>
+
+  {%- assign serum = all_products['purple-magic-whitening-serum'] -%}
+  {%- if serum and serum.variants.size > 0 -%}
+  <div class="pmm-buy" id="pmm-buy">
+    <div class="pmm-buy__inner">
+      <p class="pmm-buy__eyebrow">PURPLE MAGIC WHITENING SERUM</p>
+      <h2 class="pmm-buy__title">Pick your pack</h2>
+      <div class="pmm-buy__options" role="radiogroup" aria-label="Pack options">
+        {%- for variant in serum.variants -%}
+        <label class="pmm-pack{% if forloop.last %} pmm-pack--best{% endif %}">
+          <input type="radio" name="pmm-variant" value="{{ variant.id }}"
+            data-price="{{ variant.price | money }}"
+            {% if variant.compare_at_price > variant.price %}data-compare="{{ variant.compare_at_price | money }}"{% endif %}
+            {% if forloop.last %}checked{% endif %}>
+          {%- if forloop.last -%}
+            <span class="pmm-pack__flag">✦ Best Value</span>
+          {%- else -%}
+            <span class="pmm-pack__flag pmm-pack__flag--alt">Most Popular</span>
+          {%- endif -%}
+          <span class="pmm-pack__name">{{ variant.title }}</span>
+          <span class="pmm-pack__price">
+            <strong>{{ variant.price | money }}</strong>
+            {%- if variant.compare_at_price > variant.price -%}
+              <s>{{ variant.compare_at_price | money }}</s>
+              {%- assign off = variant.compare_at_price | minus: variant.price | times: 100 | divided_by: variant.compare_at_price -%}
+              <em>{{ off }}% OFF</em>
+            {%- endif -%}
+          </span>
+        </label>
+        {%- endfor -%}
+      </div>
+      <ul class="pmm-buy__perks">
+        <li>🎁 Free toothpaste on orders above ₹960</li>
+        <li>💳 Extra 5% off on prepaid orders</li>
+      </ul>
+      <form method="post" action="/cart/add" class="pmm-buy__form" id="pmm-atc-form">
+        <input type="hidden" name="id" value="{{ serum.variants.last.id }}" id="pmm-atc-id">
+        <input type="hidden" name="quantity" value="1">
+        <button type="submit" class="pmm-btn pmm-btn--dark">Add to Cart →</button>
+        <a href="/cart/{{ serum.variants.last.id }}:1" class="pmm-btn pmm-btn--light" id="pmm-buy-now">Buy It Now</a>
+      </form>
+      <p class="pmm-buy__trust">⭐ 4.8/5 · 6,093 reviews · Peroxide-Free · Daily Safe</p>
+    </div>
+  </div>
+  {%- endif -%}
+  <div class="pmm-banner">
+    <img class="pmm-desktop" src="{{ 'pmm-d-colour.jpg' | asset_url }}" alt="Purple cancels yellow stains — colour-correction science." width="1440" height="800" loading="lazy">
+    <img class="pmm-mobile" src="{{ 'pmm-m-colour.jpg' | asset_url }}" alt="Purple cancels yellow stains — colour-correction science." width="750" height="900" loading="lazy">
+  </div>
+  <div class="pmm-banner">
+    <img class="pmm-desktop" src="{{ 'pmm-d-transform.jpg' | asset_url }}" alt="Visible results in just one use — before, applied, after." width="1520" height="600" loading="lazy">
+    <img class="pmm-mobile" src="{{ 'pmm-m-transform.jpg' | asset_url }}" alt="Visible results in just one use — before, applied, after." width="750" height="1000" loading="lazy">
+  </div>
+  <div class="pmm-banner">
+    <img class="pmm-desktop" src="{{ 'pmm-d-ingredients.jpg' | asset_url }}" alt="More than just the purple colour — formulated with active ingredients." width="1600" height="900" loading="lazy">
+    <img class="pmm-mobile" src="{{ 'pmm-m-ingredients.jpg' | asset_url }}" alt="More than just the purple colour — formulated with active ingredients." width="750" height="900" loading="lazy">
+  </div>
+  <div class="pmm-banner">
+    <img class="pmm-desktop" src="{{ 'pmm-d-howto.jpg' | asset_url }}" alt="Super easy to use — instantly whiter teeth in 60 seconds." width="1600" height="889" loading="lazy">
+    <img class="pmm-mobile" src="{{ 'pmm-m-howto.jpg' | asset_url }}" alt="Super easy to use — instantly whiter teeth in 60 seconds." width="750" height="1000" loading="lazy">
+  </div>
+  <a class="pmm-banner" href="{{ pdp }}">
+    <img class="pmm-desktop" src="{{ 'pmm-d-promise.jpg' | asset_url }}" alt="Instant but temporary results — loved by 1 million+ people. Shop now." width="1600" height="900" loading="lazy">
+    <img class="pmm-mobile" src="{{ 'pmm-m-promise.jpg' | asset_url }}" alt="Instant but temporary results — loved by 1 million+ people. Shop now." width="750" height="1080" loading="lazy">
+  </a>
+
+  {%- comment -%} Heading for the Instavid carousel section that follows in the template {%- endcomment -%}
+  <div style="padding: 48px 20px 0; text-align: center; background: #fff;">
+    <p style="font-size: 11px; letter-spacing: .22em; color: #6C6069; margin: 0 0 6px;">VIDEO REVIEWS</p>
+    <h2 style="font-size: clamp(26px, 4vw, 38px); margin: 0; color: #1c1526;">Real people. Real results.</h2>
+  </div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js" defer></script>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js" defer></script>
+<script>
+  // Light scroll-in animations. Skipped entirely for reduced-motion users,
+  // and every element stays visible if GSAP fails to load (no opacity:0 in CSS).
+  window.addEventListener('load', function () {
+    if (!window.gsap || !window.ScrollTrigger) return;
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    gsap.registerPlugin(ScrollTrigger);
+
+    var rise = { y: 28, opacity: 0, duration: 0.7, ease: 'power2.out' };
+
+    // banners drift up as they enter
+    document.querySelectorAll('.pmm-banner').forEach(function (el, i) {
+      if (i === 0) return; // hero stays put — it's the first paint
+      gsap.from(el, Object.assign({}, rise, {
+        scrollTrigger: { trigger: el, start: 'top 88%', once: true }
+      }));
+    });
+
+    // buy widget: heading first, then the two pack cards, then the buttons
+    var buy = document.getElementById('pmm-buy');
+    if (buy) {
+      gsap.from('#pmm-buy .pmm-buy__eyebrow, #pmm-buy .pmm-buy__title', Object.assign({}, rise, {
+        stagger: 0.08,
+        scrollTrigger: { trigger: buy, start: 'top 82%', once: true }
+      }));
+      gsap.from('#pmm-buy .pmm-pack', {
+        y: 22, opacity: 0, duration: 0.55, ease: 'power2.out', stagger: 0.12,
+        scrollTrigger: { trigger: buy, start: 'top 78%', once: true }
+      });
+      gsap.from('#pmm-buy .pmm-buy__perks, #pmm-buy .pmm-buy__form, #pmm-buy .pmm-buy__trust', {
+        y: 16, opacity: 0, duration: 0.5, ease: 'power2.out', stagger: 0.08,
+        scrollTrigger: { trigger: buy, start: 'top 70%', once: true }
+      });
+    }
+
+    // section headings across the page (video reviews, social proof, FAQ)
+    document.querySelectorAll('.pmmx-eyebrow, .pmmx-title').forEach(function (el) {
+      gsap.from(el, { y: 18, opacity: 0, duration: 0.55, ease: 'power2.out',
+        scrollTrigger: { trigger: el, start: 'top 90%', once: true } });
+    });
+
+    // FAQ items stagger in as the list enters
+    var faqItems = document.querySelectorAll('.pmmx-faq details');
+    if (faqItems.length) {
+      gsap.from(faqItems, { y: 18, opacity: 0, duration: 0.45, ease: 'power2.out', stagger: 0.07,
+        scrollTrigger: { trigger: '.pmmx-faq', start: 'top 85%', once: true } });
+    }
+  });
+</script>
+<script>
+  (function () {
+    var form = document.getElementById('pmm-atc-form');
+    if (!form) return;
+    var idInput = document.getElementById('pmm-atc-id');
+    var buyNow = document.getElementById('pmm-buy-now');
+    document.querySelectorAll('input[name="pmm-variant"]').forEach(function (r) {
+      r.addEventListener('change', function () {
+        idInput.value = r.value;
+        buyNow.setAttribute('href', '/cart/' + r.value + ':1');
+        document.dispatchEvent(new CustomEvent('pmm:variant', { detail: { id: r.value, price: r.dataset.price, compare: r.dataset.compare || '' } }));
+      });
+    });
+  })();
+</script>
+
+{% schema %}
+{
+  "name": "Purple Magic Microsite",
+  "settings": [
+    {
+      "type": "url",
+      "id": "cta_link",
+      "label": "CTA link (hero & footer banners)"
+    }
+  ],
+  "presets": [{ "name": "Purple Magic Microsite" }]
+}
+{% endschema %}

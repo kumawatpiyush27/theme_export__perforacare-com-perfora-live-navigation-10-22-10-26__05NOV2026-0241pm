@@ -1,0 +1,75 @@
+<div class="st-search-box hidden-mobile">
+  <input type="search" autocomplete="off" placeholder="Search" name="q" id="st-search" class="st-search-input">
+</div>
+<div class="header__icon st-search-icon-wrapper hidden-desktop">
+  <a class="site-nav__link site-nav__link--icon st-search-icon st-autocomplete-open-btn">
+    <svg xmlns="http://www.w3.org/2000/svg" width="25px" height="25px" viewBox="0 0 24 24" fill="none">
+      <path d="M16.6725 16.6412L21 21M19 11C19 15.4183 15.4183 19 11 19C6.58172 19 3 15.4183 3 11C3 6.58172 6.58172 3 11 3C15.4183 3 19 6.58172 19 11Z" stroke="#000000" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+    </svg>
+  </a>
+</div>
+
+<style>
+  .st-search-box .st-search-input:focus-visible {
+    outline: none;
+  }
+  a.st-search-icon.st-autocomplete-open-btn {
+    display: flex;
+  }
+  .header__icons.header__icon--search {
+    position: relative;
+  }
+  .st-search-box.hidden-mobile {
+    position: absolute;
+    right: 0;
+    display: flex;
+    align-items: center;
+    margin-right: 10px;
+    min-width: 220px;
+  }
+  .st-search-box .st-search-input {
+    font-family: Inter, "Inter Fallback", sans-serif;
+    font-weight: 400;
+    font-style: normal;
+    color: #3d3557;
+    transition: border-color .2s ease-in-out;
+    font-size: 14px;
+    padding: 8px 16px 8px 42px;
+    width: 100%;
+    height: 42px;
+    min-height: 42px;
+    margin-bottom: 0;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16px' height='16px' viewBox='0 0 24 24' fill='none'%3E%3Cpath d='M16.6725 16.6412L21 21M19 11C19 15.4183 15.4183 19 11 19C6.58172 19 3 15.4183 3 11C3 6.58172 6.58172 3 11 3C15.4183 3 19 6.58172 19 11Z' stroke='%23a094c0' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+    background-position-y: center;
+    background-position-x: 16px;
+    background-repeat: no-repeat;
+    background-size: 16px;
+    background-color: #f7f5ff;
+    border-radius: 21px;
+    box-shadow: none;
+    border: 1px solid #e2dcf5;
+  }
+  .st-search-box .st-search-input::placeholder {
+    color: #a094c0;
+    opacity: 1;
+  }
+  .st-search-box .st-search-input:focus {
+    border-color: #c9bfe8;
+  }
+    @media only screen and (min-width:769px) {
+    .hidden-desktop {
+      display: none !important;
+    }
+    }
+    @media only screen and (max-width:768px) {
+    .hidden-mobile {
+      display: none !important;
+    }
+    }
+    @media only screen and (min-width: 801px) and  (max-width: 1025px)  {
+      .st-search-box.hidden-mobile {
+        bottom: -20px;
+      }
+    }
+  
+</style>

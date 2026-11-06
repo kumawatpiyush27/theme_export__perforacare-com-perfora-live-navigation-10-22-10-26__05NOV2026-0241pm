@@ -1,0 +1,241 @@
+{%- comment -%}
+  Coupon / offers section — "Active Offers" ticket cards
+  Redesigned to match the "Super Fresh listicle" theme (perfora-offerbox).
+  Data source: settings.coupon_offers
+    Offers are separated by ';' (falls back to ',' for legacy values, so
+    headings may contain commas e.g. "₹1,199"), each pipe-separated:
+        heading | code | label | pill
+    - code  : the coupon code, or the literal AUTO APPLIED for auto-applied offers
+    - label : optional. When present it replaces the "CODE: xxx" top bar.
+    - pill  : optional. Condition badge under the body, e.g. PREPAID ONLY.
+{%- endcomment -%}
+
+{%- comment -%}
+  The three current offers live here because the theme setting still holds the
+  old (comma-separated) value. To take control back from the theme editor,
+  set Theme settings > coupon_offers to a ';'-separated value in the format
+  above — any value containing ';' overrides this default.
+{%- endcomment -%}
+{% assign default_offers = 'Save <span>₹50</span> on orders above ₹899|FLAT50|FLAT ₹50 OFF|PREPAID ONLY;Save <span>₹100</span> on orders above ₹1,299|FLAT100|FLAT ₹100 OFF|PREPAID ONLY;5% off up to <span>₹50</span> on all prepaid orders|AUTO APPLIED|5% OFF;Freebies worth <span>₹351</span> on orders above ₹1,099|AUTO APPLIED|FREEBIES' %}
+
+{% assign raw_offers = settings.coupon_offers | strip %}
+{% unless raw_offers contains ';' %}
+  {% assign raw_offers = default_offers %}
+{% endunless %}
+{% assign offers = raw_offers | split: ';' %}
+
+{% if offers.size > 0 %}
+<div class="perfora_offersArea">
+  <h3>Active Offers</h3>
+  <div class="perfora_offersGrid">
+    {% for offer in offers %}
+      {% assign item = offer | split: "|" %}
+      {% assign heading = item[0] | strip %}
+      {% assign code = item[1] | strip %}
+      {% assign label = item[2] | strip %}
+      {% assign pill = item[3] | strip %}
+      {% if heading != blank %}
+        {% assign is_auto = false %}
+        {% if code == 'AUTO APPLIED' %}{% assign is_auto = true %}{% endif %}
+        <div class="perfora_offerBox">
+          {% if label != blank %}
+            <div class="perfora_offerCode"><strong>{{ label }}</strong></div>
+          {% else %}
+            <div class="perfora_offerCode">CODE: <strong>{{ code | default: '—' }}</strong></div>
+          {% endif %}
+          <div class="perfora_offerTitle">
+            <div class="offer-pdp-bg-right absolute">
+              <svg xmlns="http://www.w3.org/2000/svg" width="32" height="27" viewBox="0 0 32 27" fill="none"> <g clip-path="url(#clip0_33_1081)"> <path d="M25.6308 4.13865C25.946 3.85372 25.9429 3.39447 25.624 3.11287C25.3051 2.83128 24.791 2.83397 24.4758 3.11889L11.4852 14.8614C11.17 15.1463 11.173 15.6055 11.492 15.8871C11.8109 16.1687 12.325 16.166 12.6402 15.8811L25.6308 4.13865Z" fill="inherit" fill-opacity="0.2"></path> <path fill-rule="evenodd" clip-rule="evenodd" d="M15.7975 2.90343C14.234 2.90343 12.9828 4.04672 12.9828 5.43906C12.9828 6.83141 14.234 7.9747 15.7975 7.9747C17.3609 7.9747 18.6121 6.83141 18.6121 5.43906C18.6121 4.04672 17.3609 2.90343 15.7975 2.90343ZM14.6067 5.43906C14.6067 4.83181 15.1488 4.35411 15.7975 4.35411C16.4462 4.35411 16.9883 4.83181 16.9883 5.43906C16.9883 6.04632 16.4462 6.52402 15.7975 6.52402C15.1488 6.52402 14.6067 6.04632 14.6067 5.43906Z" fill="inherit" fill-opacity="0.2"></path> <path fill-rule="evenodd" clip-rule="evenodd" d="M21.3185 11.0253C19.7551 11.0253 18.5039 12.1686 18.5039 13.5609C18.5039 14.9533 19.7551 16.0966 21.3185 16.0966C22.8819 16.0966 24.1331 14.9533 24.1331 13.5609C24.1331 12.1686 22.8819 11.0253 21.3185 11.0253ZM20.1277 13.5609C20.1277 12.9537 20.6698 12.476 21.3185 12.476C21.9672 12.476 22.5093 12.9537 22.5093 13.5609C22.5093 14.1682 21.9672 14.6459 21.3185 14.6459C20.6698 14.6459 20.1277 14.1682 20.1277 13.5609Z" fill="inherit" fill-opacity="0.2"></path> <path fill-rule="evenodd" clip-rule="evenodd" d="M13.9765 -8C10.1064 -8 6.75852 -5.63043 6.22219 -2.04167C2.40181 -1.53507 0 1.63462 0 5.24766C0 6.16224 0.0808589 7.01359 0.363301 7.81735C0.54618 8.33777 0.805277 8.81527 1.15123 9.26661C0.169733 10.6163 0 12.2433 0 13.7523C0 17.3654 2.40184 20.5351 6.22222 21.0417C6.75854 24.6304 10.1064 27 13.9765 27C15.692 27 17.1529 26.6539 18.4337 25.7597C19.7201 26.678 21.1721 27 22.9075 27C26.7776 27 30.1254 24.6305 30.6618 21.0418C34.4794 20.5375 37 17.3904 37 13.7523C37 12.1257 36.5739 10.7112 35.6132 9.49999C36.5739 8.28877 37 6.87427 37 5.24766C37 1.60959 34.4794 -1.53756 30.6618 -2.04177C30.1253 -5.63061 26.7765 -8 22.9066 -8C21.8615 -8 20.8992 -7.88859 20.0015 -7.57105C19.4354 -7.37084 18.9193 -7.09731 18.4379 -6.74631C17.1628 -7.66752 15.7261 -8 13.9765 -8ZM8.46708 -1.02181C8.46708 -3.79399 10.8357 -5.81931 13.9765 -5.81931C15.6471 -5.81931 16.6523 -5.46634 17.5993 -4.52499C17.8191 -4.30645 18.1252 -4.18299 18.4451 -4.1838C18.7651 -4.18462 19.0705 -4.30964 19.2891 -4.52929C19.7912 -5.0339 20.2812 -5.34006 20.8184 -5.53006C21.3681 -5.72451 22.0296 -5.81931 22.9066 -5.81931C26.0476 -5.81931 28.4169 -3.79381 28.4169 -1.02181C28.4169 -0.419628 28.9362 0.0685358 29.5768 0.0685358C32.5258 0.0685358 34.6802 2.29518 34.6802 5.24766C34.6802 6.74138 34.229 7.82409 33.2621 8.72602C33.0426 8.93074 32.9192 9.20935 32.9192 9.49999C32.9192 9.79063 33.0426 10.0692 33.2621 10.274C34.229 11.1759 34.6802 12.2586 34.6802 13.7523C34.6802 16.7048 32.5258 18.9315 29.5768 18.9315C28.9362 18.9315 28.4169 19.4196 28.4169 20.0218C28.4169 22.794 26.0483 24.8193 22.9075 24.8193C21.2418 24.8193 20.2197 24.4738 19.2799 23.5529C19.0629 23.3402 18.7636 23.2192 18.4501 23.2173C18.1366 23.2155 17.8357 23.333 17.6159 23.5432C16.67 24.4474 15.5997 24.8193 13.9765 24.8193C10.8357 24.8193 8.46711 22.794 8.46711 20.0218C8.46711 19.4196 7.94782 18.9315 7.30724 18.9315C4.38569 18.9315 2.31975 16.7333 2.31975 13.7523C2.31975 12.0345 2.58344 10.8546 3.47345 10.0442C3.69617 9.84146 3.82324 9.5633 3.82632 9.27185C3.8294 8.9804 3.70821 8.69993 3.48983 8.49303C3.0053 8.03401 2.73128 7.60375 2.56598 7.13334C2.39414 6.64433 2.31975 6.05557 2.31975 5.24766C2.31975 2.26666 4.38567 0.0685358 7.30721 0.0685358C7.94779 0.0685358 8.46708 -0.419628 8.46708 -1.02181Z" fill="inherit" fill-opacity="0.2"></path> </g> <defs> <clipPath id="clip0_33_1081"> <rect width="32" height="27" fill="inherit"></rect> </clipPath> </defs> </svg>
+            </div>
+            <div class="offer-pdp-bg-left absolute">
+              <svg xmlns="http://www.w3.org/2000/svg" width="43" height="45" viewBox="0 0 43 45" fill="none"> <g clip-path="url(#clip0_33_1066)"> <path d="M28.558 15.6068C28.9584 15.2405 28.9546 14.65 28.5494 14.288C28.1443 13.9259 27.4913 13.9294 27.0909 14.2957L10.5893 29.3932C10.1889 29.7595 10.1928 30.35 10.5979 30.712C11.003 31.0741 11.656 31.0706 12.0564 30.7043L28.558 15.6068Z" fill="inherit" fill-opacity="0.2"></path> <path fill-rule="evenodd" clip-rule="evenodd" d="M16.0671 14.0187C14.0811 14.0187 12.4917 15.4886 12.4917 17.2788C12.4917 19.069 14.0811 20.5389 16.0671 20.5389C18.053 20.5389 19.6424 19.069 19.6424 17.2788C19.6424 15.4886 18.053 14.0187 16.0671 14.0187ZM14.5544 17.2788C14.5544 16.498 15.243 15.8839 16.0671 15.8839C16.8911 15.8839 17.5797 16.498 17.5797 17.2788C17.5797 18.0596 16.8911 18.6737 16.0671 18.6737C15.243 18.6737 14.5544 18.0596 14.5544 17.2788Z" fill="inherit" fill-opacity="0.2"></path> <path fill-rule="evenodd" clip-rule="evenodd" d="M23.0802 24.4611C21.0943 24.4611 19.5049 25.931 19.5049 27.7212C19.5049 29.5114 21.0943 30.9813 23.0802 30.9813C25.0662 30.9813 26.6556 29.5114 26.6556 27.7212C26.6556 25.931 25.0662 24.4611 23.0802 24.4611ZM21.5676 27.7212C21.5676 26.9405 22.2562 26.3263 23.0802 26.3263C23.9043 26.3263 24.5929 26.9405 24.5929 27.7212C24.5929 28.502 23.9043 29.1161 23.0802 29.1161C22.2562 29.1161 21.5676 28.502 21.5676 27.7212Z" fill="inherit" fill-opacity="0.2"></path> <path fill-rule="evenodd" clip-rule="evenodd" d="M13.7539 0C8.83784 0 4.58515 3.04658 3.90386 7.66071C-0.949056 8.31206 -4 12.3874 -4 17.0327C-4 18.2086 -3.89729 19.3032 -3.53851 20.3366C-3.3062 21.0057 -2.97708 21.6196 -2.53762 22.1999C-3.78439 23.9352 -4 26.0271 -4 27.9673C-4 32.6126 -0.949017 36.6879 3.9039 37.3393C4.58518 41.9534 8.83783 45 13.7539 45C15.933 45 17.7888 44.5551 19.4158 43.4053C21.0498 44.586 22.8943 45 25.0987 45C30.0148 45 34.2674 41.9535 34.9488 37.3394C39.7981 36.6911 43 32.6448 43 27.9673C43 25.8759 42.4587 24.0573 41.2383 22.5C42.4587 20.9427 43 19.1241 43 17.0327C43 12.3552 39.7981 8.30886 34.9488 7.66058C34.2672 3.04636 30.0134 0 25.0976 0C23.77 0 22.5476 0.143239 21.4073 0.551501C20.6882 0.808922 20.0326 1.1606 19.4212 1.61189C17.8014 0.427469 15.9764 0 13.7539 0ZM6.75549 8.97196C6.75549 5.40773 9.7643 2.80374 13.7539 2.80374C15.8761 2.80374 17.153 3.25757 18.3558 4.46787C18.6351 4.74884 19.0239 4.90758 19.4303 4.90654C19.8367 4.90549 20.2247 4.74475 20.5023 4.46234C21.1401 3.81356 21.7626 3.41992 22.445 3.17564C23.1433 2.92563 23.9835 2.80374 25.0976 2.80374C29.0875 2.80374 32.0972 5.40796 32.0972 8.97196C32.0972 9.74619 32.7568 10.3738 33.5705 10.3738C37.3165 10.3738 40.0533 13.2367 40.0533 17.0327C40.0533 18.9532 39.4801 20.3453 38.2518 21.5049C37.9731 21.7681 37.8163 22.1263 37.8163 22.5C37.8163 22.8737 37.9731 23.2319 38.2518 23.4951C39.4801 24.6547 40.0533 26.0468 40.0533 27.9673C40.0533 31.7633 37.3165 34.6262 33.5705 34.6262C32.7568 34.6262 32.0972 35.2538 32.0972 36.028C32.0972 39.5923 29.0884 42.1963 25.0987 42.1963C22.9828 42.1963 21.6845 41.7521 20.4907 40.568C20.2151 40.2945 19.8348 40.1389 19.4366 40.1366C19.0384 40.1342 18.6562 40.2853 18.377 40.5555C17.1754 41.7181 15.8158 42.1963 13.7539 42.1963C9.76431 42.1963 6.75552 39.5923 6.75552 36.028C6.75552 35.2538 6.09588 34.6262 5.28217 34.6262C1.57101 34.6262 -1.05329 31.8 -1.05329 27.9673C-1.05329 25.7586 -0.718334 24.2416 0.412227 23.1997C0.695132 22.939 0.856555 22.5814 0.860462 22.2067C0.864369 21.8319 0.710435 21.4713 0.433022 21.2053C-0.182456 20.6152 -0.530534 20.062 -0.74051 19.4572C-0.958793 18.8284 -1.05329 18.0714 -1.05329 17.0327C-1.05329 13.2 1.57099 10.3738 5.28213 10.3738C6.09584 10.3738 6.75549 9.74619 6.75549 8.97196Z" fill="inherit" fill-opacity="0.2"></path> </g> <defs> <clipPath id="clip0_33_1066"> <rect width="43" height="45" fill="inherit"></rect> </clipPath> </defs> </svg>
+            </div>
+            <div class="perfora_offerinnerContent">{{ heading }}
+              {% if pill != blank %}<span class="perfora_offerPill">{{ pill }}</span>{% endif %}
+            </div>
+          </div>
+          {% if is_auto %}
+            <div class="perfora_offerCTA perfora_offerCTA--auto">
+              <div class="pdp-offer-left-round-corner"></div>
+              <div class="pdp-offer-right-round-corner"></div>
+              <span class="copy-icon-wrap">
+                <span class="offer-copy-code-text">Auto&nbsp;Applied</span>
+              </span>
+            </div>
+          {% else %}
+            <button class="perfora_offerCTA perfora_offerCTA--code" type="button" data-code="{{ code }}" data-cta="{{ code }}">
+              <div class="pdp-offer-left-round-corner"></div>
+              <div class="pdp-offer-right-round-corner"></div>
+              <span class="copy-icon-wrap">
+                <span class="copy-icon-offer">
+                  <svg xmlns="http://www.w3.org/2000/svg" width="16" height="17" viewBox="0 0 16 17" fill="inherit"><path d="M10.653 2.31838C10.653 1.97696 10.3925 1.7002 10.0712 1.7002H3.57934C2.92797 1.7002 2.40039 2.25347 2.40039 2.93656V10.9648C2.40039 11.3107 2.66431 11.5911 2.98986 11.5911C3.31542 11.5911 3.57934 11.3107 3.57934 10.9648V2.93656H10.0712C10.3925 2.93656 10.653 2.65979 10.653 2.31838ZM12.4214 4.17292H5.93723C5.28586 4.17292 4.75829 4.7262 4.75829 5.40929V14.0638C4.75829 14.7469 5.28586 15.3002 5.93723 15.3002H12.4214C13.0728 15.3002 13.6004 14.7469 13.6004 14.0638V5.40929C13.6004 4.7262 13.0728 4.17292 12.4214 4.17292ZM12.4214 14.0638H5.93723V5.40929H12.4214V14.0638Z" fill="inherit"></path></svg>
+                </span>
+                <span class="offer-copy-code-text">{{ code }}</span>
+              </span>
+            </button>
+          {% endif %}
+        </div>
+      {% endif %}
+    {% endfor %}
+  </div>
+</div>
+
+<style>
+  .perfora_offersArea{
+    --perfora_offerradius:10px;
+    --perfora_offerborder:#000000;
+    --perfora_offerbg:#cfcfff;
+    --perfora_offerctafontsize:12px;
+    --perfora_offerfontsize:14px;
+    --perfora_offerdetailscolor:rgb(14,13,28);
+    margin:20px 0;
+  }
+  .perfora_offersGrid{
+    line-height:1.25;
+    font-size:var(--perfora_offerfontsize);
+    width:100%;
+    display:flex;
+    flex-wrap:nowrap;
+    gap:15px;
+    overflow-x:auto;
+    -webkit-overflow-scrolling:touch;
+    scroll-snap-type:x mandatory;
+    padding-bottom:10px;
+  }
+  .perfora_offersArea>h3{
+    font-size:22px;
+    margin:12px 0;
+    font-weight:700;
+  }
+  .perfora_offerCode{
+    background:#9594da;
+    padding:5px 8px;
+    color:#ffffff;
+    border-top-left-radius:10px;
+    border-top-right-radius:10px;
+  }
+  .perfora_offerBox{
+    border:1px solid var(--perfora_offerborder);
+    background-color:var(--perfora_offerbg);
+    position:relative;
+    padding:0;
+    border-radius:var(--perfora_offerradius);
+    text-align:center;
+    color:var(--perfora_offerdetailscolor);
+    flex:1 1 27%;
+    display:flex;
+    flex-direction:column;
+    min-width:162px;
+    max-width:162px;
+    scroll-snap-align:start;
+  }
+  .perfora_offerTitle{
+    padding:15px;
+    border-bottom:1px dashed var(--perfora_offerdetailscolor);
+    flex:1;
+    display:flex;
+    align-items:flex-start;
+    position:relative;
+  }
+  .perfora_offerinnerContent{position:relative;z-index:1;}
+  .perfora_offerinnerContent span,
+  .perfora_offerinnerContent b,
+  .perfora_offerinnerContent strong{font-weight:700;}
+  .offer-pdp-bg-left svg,
+  .offer-pdp-bg-right.absolute svg{fill:#9594da;}
+  .offer-pdp-bg-left{left:6px;bottom:2px;}
+  .offer-pdp-bg-right{right:10px;top:8px;opacity:0.5;}
+  .offer-pdp-bg-right,.offer-pdp-bg-left{position:absolute;}
+  .pdp-offer-left-round-corner,.pdp-offer-right-round-corner{
+    width:10px;
+    height:20px;
+    border-radius:9998px;
+    border:1px solid #000;
+    background:#fff;
+    position:absolute;
+  }
+  .pdp-offer-left-round-corner{
+    left:-1px;
+    top:-10px;
+    border-radius:0 50px 50px 0;
+    border-left:0;
+  }
+  .pdp-offer-right-round-corner{
+    right:-1px;
+    top:-10px;
+    border-right:0;
+    border-radius:50px 0 0 50px;
+  }
+  .perfora_offerTitle strong{font-size:17px;}
+  .perfora_offerCTA{
+    background-color:#fff;
+    color:#000;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    border:1px transparent;
+    border-bottom-right-radius:10px;
+    border-bottom-left-radius:10px;
+    cursor:pointer;
+    line-height:1;
+    padding:10px;
+    height:auto;
+    width:100%;
+    font-size:var(--perfora_offerctafontsize);
+    text-transform:uppercase;
+    position:relative;
+  }
+  .perfora_offerCTA--auto{cursor:default;}
+  .perfora_offerCTA--code{font-weight:700;letter-spacing:0.03em;}
+  .perfora_offerinnerContent .perfora_offerPill{
+    display:inline-block;
+    margin-top:8px;
+    background:#26215c;
+    color:#ffffff;
+    font-size:10.5px;
+    font-weight:400;
+    letter-spacing:0.04em;
+    line-height:1.4;
+    padding:2px 8px;
+    border-radius:9998px;
+    white-space:nowrap;
+  }
+  .perfora_offerCTA .copy-icon-wrap{display:inline-flex;align-items:center;gap:6px;}
+  .perfora_offerCTA .copy-icon-offer{display:inline-flex;}
+  .perfora_offerCTA .copy-icon-offer svg{fill:#000;}
+  .perfora_offerCTA.copied{color:#1F9D55;}
+  .perfora_offerCTA.copied .copy-icon-offer svg{fill:#1F9D55;}
+
+  @media (max-width:768px){
+    .perfora_offersArea{margin:10px 0;}
+    .perfora_offersArea>h3{text-align:center;}
+  }
+  @media (max-width:400px){
+    .perfora_offerBox{max-width:45%;min-width:41%;}
+  }
+</style>
+
+<script>
+  (function () {
+    document.querySelectorAll('.perfora_offerCTA[data-code]').forEach(function (button) {
+      if (button.dataset.copyInit === 'true') return;
+      button.dataset.copyInit = 'true';
+      button.addEventListener('click', function (e) {
+        e.stopImmediatePropagation();
+        var code = button.getAttribute('data-code');
+        var original = button.getAttribute('data-cta') || 'Copy Code';
+        var textSpan = button.querySelector('.offer-copy-code-text');
+        try { navigator.clipboard.writeText(code); } catch (_) {}
+        if (textSpan) {
+          textSpan.textContent = 'Copied';
+          button.classList.add('copied');
+          setTimeout(function () {
+            textSpan.textContent = original;
+            button.classList.remove('copied');
+          }, 2000);
+        }
+      }, true);
+    });
+  })();
+</script>
+{% endif %}

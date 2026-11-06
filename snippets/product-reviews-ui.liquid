@@ -1,0 +1,630 @@
+{%- comment -%}
+  Product reviews UI — a mobile-first presentation layer over the Judge.me widget.
+
+  How it works
+    Judge.me still renders its widget into the page, so review text stays in the
+    server response for crawlers and nothing changes about collection, moderation
+    or review emails. This snippet reads that markup, re-renders it as a compact
+    feed, and pulls further pages straight from Judge.me's public widget endpoint.
+
+  If anything fails — no widget, no network, a markup change at Judge.me — the
+  original widget is left visible and untouched. Nothing here is load-bearing.
+
+  Settings come from sections/product-reviews-ui.liquid.
+{%- endcomment -%}
+
+{%- if product -%}
+<div
+  class="pr"
+  data-pr
+  data-product-id="{{ product.id }}"
+  data-shop="{{ shop.permanent_domain }}"
+  data-themes="{{ pr_themes | escape }}"
+  data-per-page="30"
+  data-initial="{{ pr_initial | default: 5 }}"
+  data-step="{{ pr_step | default: 10 }}"
+  hidden
+>
+  <div class="pr__head">
+    <h2 class="pr__headtitle">Customer Reviews</h2>
+
+    <div class="pr__summary">
+      <div class="pr__score">
+        <span class="pr__stars pr__stars--lg" data-pr-stars></span>
+        <p class="pr__avgline"><span class="pr__avg" data-pr-avg>&nbsp;</span> out of 5</p>
+        <p class="pr__count" data-pr-total></p>
+      </div>
+
+      <div class="pr__rows" data-pr-rows></div>
+    </div>
+  </div>
+
+  <div class="pr__band" data-pr-themes-band hidden>
+    <div class="pr__bandhead">
+      <h3>{{ pr_themes_title | default: 'What buyers mention' }}</h3>
+      <span>{{ pr_themes_hint | default: 'tap to filter' }}</span>
+    </div>
+    <div class="pr__chips" data-pr-themes></div>
+  </div>
+
+  <div class="pr__band" data-pr-photos-band hidden>
+    <div class="pr__bandhead">
+      <h3>{{ pr_photos_title | default: 'Photos from buyers' }}</h3>
+      <span data-pr-photos-count></span>
+    </div>
+    <div class="pr__shots" data-pr-photos></div>
+  </div>
+
+  <div class="pr__bar">
+    <span class="pr__barcount" data-pr-shown></span>
+    <button type="button" class="pr__clear" data-pr-clear hidden>Clear</button>
+    <span class="pr__sp"></span>
+    <label class="pr__sronly" for="pr-sort-{{ section.id }}">Sort reviews</label>
+    <select class="pr__sort" id="pr-sort-{{ section.id }}" data-pr-sort>
+      <option value="helpful">Most helpful</option>
+      <option value="recent">Newest</option>
+      <option value="photos">With photos</option>
+      <option value="low">Lowest rated</option>
+    </select>
+  </div>
+
+  <ul class="pr__feed" data-pr-feed></ul>
+
+  <p class="pr__none" data-pr-none hidden>No reviews match that yet.</p>
+
+  <div class="pr__loadwrap">
+    <button type="button" class="pr__load" data-pr-load hidden>Show more reviews</button>
+  </div>
+</div>
+
+<style>
+  .pr {
+    --pr-accent: {{ pr_accent | default: '#9372FF' }};
+    --pr-accent-deep: {{ pr_accent_deep | default: '#6B45E8' }};
+    --pr-gold: {{ pr_gold | default: '#E9A23B' }};
+    --pr-bad: #C2453C;
+    --pr-ink: #1A1626;
+    --pr-muted: #6B6480;
+    --pr-faint: #948DA8;
+    --pr-line: #E8E4F2;
+    --pr-hair: #EFECF8;
+    --pr-tint: {{ pr_tint | default: '#F4F1FF' }};
+    --pr-ground: #FFFFFF;
+    max-width: 1100px;
+    margin: 0 auto;
+    color: var(--pr-ink);
+  }
+  .pr[hidden] { display: none; }
+  .pr *, .pr *::before, .pr *::after { box-sizing: border-box; }
+
+  .pr__sronly {
+    position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px;
+    overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0;
+  }
+
+  /* ---------- verdict */
+  .pr__head { padding: 14px 16px 12px; }
+  .pr__headtitle { font-size: 24px; line-height: 1.2; margin: 0 0 14px; text-align: center; }
+
+  /* Mobile: heading, then score, then the 5 rows - stacked and centred. */
+  .pr__summary { display: grid; gap: 18px; }
+  .pr__score { display: flex; flex-direction: column; align-items: center; gap: 5px; text-align: center; }
+  .pr__avgline { margin: 0; font-size: 15px; }
+  .pr__avg { font-weight: 700; font-variant-numeric: tabular-nums; }
+  .pr__stars { display: inline-flex; gap: 1px; }
+  .pr__stars svg { width: 14px; height: 14px; display: block; }
+  .pr__stars--lg { gap: 3px; }
+  .pr__stars--lg svg { width: 23px; height: 23px; }
+  .pr__on { fill: var(--pr-gold); }
+  .pr__off { fill: var(--pr-line); }
+  .pr__count { font-size: 13px; color: var(--pr-muted); margin: 0; }
+
+  /* One row per star level, always all five so the shape of the
+     distribution is readable even when a level has no reviews. Each row
+     stays a filter button, exactly as the old key chips were. */
+  .pr__rows { display: grid; gap: 7px; }
+  .pr__row2 {
+    font: inherit; background: none; border: 0; padding: 2px 0; color: inherit;
+    cursor: pointer; width: 100%; text-align: left;
+    display: grid; grid-template-columns: auto minmax(0, 1fr) auto;
+    align-items: center; gap: 12px;
+  }
+  .pr__row2[disabled] { cursor: default; }
+  .pr__rowstars { display: inline-flex; gap: 1px; }
+  .pr__rowstars svg { width: 15px; height: 15px; display: block; }
+  .pr__track { height: 14px; border-radius: 3px; background: var(--pr-hair); overflow: hidden; }
+  .pr__track i { display: block; height: 100%; background: var(--pr-accent); border-radius: 3px; }
+  .pr__rowcount { font-size: 13px; color: var(--pr-muted); min-width: 3ch; text-align: right; font-variant-numeric: tabular-nums; }
+  .pr__row2[aria-pressed="true"] .pr__rowcount { color: var(--pr-accent-deep); font-weight: 700; }
+
+  /* ---------- bands */
+  .pr__bandhead {
+    display: flex; align-items: baseline; justify-content: space-between;
+    gap: 10px; margin: 13px 0 8px; padding: 0 16px;
+  }
+  /* Title case in Spectral. The .04em tracking existed only to make the
+     old all-caps legible, so it goes with it. */
+  .pr__bandhead h3 {
+    font-size: 15px; margin: 0; font-weight: 700;
+    letter-spacing: normal; text-transform: capitalize;
+    font-family: var(--font-heading-family);
+  }
+  .pr__bandhead span { font-size: 12px; color: var(--pr-faint); }
+
+  .pr__chips, .pr__shots { display: flex; gap: 8px; overflow-x: auto; padding: 2px 16px 4px; -webkit-overflow-scrolling: touch; scrollbar-width: none; }
+  .pr__chips::-webkit-scrollbar, .pr__shots::-webkit-scrollbar { display: none; }
+
+  .pr__chip {
+    flex: 0 0 auto; font: inherit; font-size: 13.5px; cursor: pointer;
+    border: 1px solid var(--pr-line); background: var(--pr-ground); color: var(--pr-ink);
+    border-radius: 999px; padding: 9px 14px; min-height: 40px;
+    display: inline-flex; align-items: center; gap: 7px; white-space: nowrap;
+  }
+  .pr__chip b { font-variant-numeric: tabular-nums; color: var(--pr-muted); }
+  .pr__chip[aria-pressed="true"] { background: var(--pr-accent-deep); border-color: var(--pr-accent-deep); color: #fff; }
+  .pr__chip[aria-pressed="true"] b { color: rgba(255,255,255,.75); }
+
+  .pr__shots a { flex: 0 0 auto; width: 74px; height: 74px; border-radius: 8px; overflow: hidden; border: 1px solid var(--pr-line); display: block; }
+  .pr__shots img { width: 100%; height: 100%; object-fit: cover; display: block; }
+
+  /* ---------- sticky bar */
+  .pr__bar {
+    position: sticky; top: 0; z-index: 3; background: var(--pr-ground);
+    border-bottom: 1px solid var(--pr-line); padding: 9px 16px;
+    display: flex; align-items: center; gap: 10px; font-size: 13px; margin-top: 10px;
+  }
+  .pr__barcount { color: var(--pr-muted); font-variant-numeric: tabular-nums; }
+  .pr__sp { flex: 1 1 auto; }
+  .pr__clear { font: inherit; font-size: 12.5px; font-weight: 650; border: 0; background: none; color: var(--pr-accent-deep); cursor: pointer; min-height: 34px; }
+  .pr__sort { font: inherit; font-size: 13px; padding: 7px 8px; min-height: 38px; border: 1px solid var(--pr-line); border-radius: 8px; background: var(--pr-ground); color: var(--pr-ink); }
+
+  /* ---------- feed */
+  .pr__feed { list-style: none; margin: 0; padding: 0; }
+  .pr__row { padding: 13px 16px; border-bottom: 1px solid var(--pr-hair); display: grid; gap: 5px; }
+  .pr__rowtop { display: flex; align-items: center; gap: 8px; }
+  .pr__who { font-size: 13.5px; font-weight: 650; }
+  .pr__tick { width: 13px; height: 13px; fill: var(--pr-accent-deep); flex: 0 0 auto; }
+  .pr__when { margin-left: auto; font-size: 12px; color: var(--pr-faint); font-variant-numeric: tabular-nums; }
+  .pr__title { margin: 0; font-size: 12px; font-weight: 700; text-align: left; }
+  .pr__body { margin: 0; font-size: 14.5px; line-height: 1.55; }
+  .pr__body.is-clamped { display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; }
+  .pr__more { font: inherit; font-size: 12.5px; font-weight: 650; border: 0; background: none; color: var(--pr-accent-deep); cursor: pointer; justify-self: start; min-height: 32px; padding: 0; }
+  .pr__pics { display: flex; gap: 6px; flex-wrap: wrap; }
+  .pr__pics a { width: 54px; height: 54px; border-radius: 6px; overflow: hidden; border: 1px solid var(--pr-line); display: block; }
+  .pr__pics img { width: 100%; height: 100%; object-fit: cover; display: block; }
+  .pr__variant { font-size: 11.5px; color: var(--pr-faint); }
+
+  .pr__none { padding: 24px 16px; color: var(--pr-muted); font-size: 14px; }
+  .pr__loadwrap { padding: 16px; }
+  .pr__load {
+    width: 100%; font: inherit; font-size: 14.5px; font-weight: 650; cursor: pointer;
+    min-height: 48px; border-radius: 12px; border: 1px solid var(--pr-accent-deep);
+    background: var(--pr-ground); color: var(--pr-accent-deep);
+  }
+  .pr__load[disabled] { opacity: .5; cursor: default; }
+
+  .pr :focus-visible { outline: 2px solid var(--pr-accent-deep); outline-offset: 2px; border-radius: 4px; }
+
+  /* ---------- desktop: same parts, two columns */
+  @media screen and (min-width: 900px) {
+    .pr__head, .pr__bandhead, .pr__chips, .pr__shots, .pr__bar, .pr__row, .pr__loadwrap, .pr__none { padding-left: 0; padding-right: 0; }
+    .pr__headtitle { font-size: 30px; margin-bottom: 22px; }
+    .pr__summary { grid-template-columns: minmax(200px, 300px) minmax(0, 1fr); align-items: center; gap: 44px; }
+    .pr__score { border-right: 1px solid var(--pr-line); padding-right: 44px; }
+    .pr__stars--lg svg { width: 26px; height: 26px; }
+    .pr__avgline { font-size: 17px; }
+    .pr__rows { gap: 9px; }
+    .pr__feed { display: grid; grid-template-columns: 1fr 1fr; column-gap: 32px; }
+    .pr__row { border-bottom: 1px solid var(--pr-hair); }
+    .pr__body { max-width: 60ch; }
+  }
+
+  /* When our UI is live, collapse the Judge.me widget's own presentation but
+     leave its markup in the document for crawlers and as a fallback. */
+  .pr-enhanced .jdgm-rev-widg { position: absolute !important; width: 1px !important; height: 1px !important; overflow: hidden !important; clip: rect(0 0 0 0) !important; white-space: nowrap !important; }
+
+  @media (prefers-reduced-motion: reduce) { .pr * { transition: none !important; animation: none !important; } }
+</style>
+
+<script>
+(function () {
+  var root = document.querySelector('[data-pr]');
+  if (!root) return;
+
+  var SEG = { 5: 'var(--pr-accent-deep)', 4: 'var(--pr-accent)', 3: '#C9B8FF', 2: 'var(--pr-gold)', 1: 'var(--pr-bad)' };
+  var perPage = parseInt(root.dataset.perPage, 10) || 30;
+  var initialCount = parseInt(root.dataset.initial, 10) || 5;
+  var stepCount = parseInt(root.dataset.step, 10) || 10;
+  var shownLimit = initialCount;
+  var productId = root.dataset.productId;
+  var shop = root.dataset.shop;
+
+  var reviews = [], total = 0, page = 1, starF = null, themeF = null, sortBy = 'helpful', exhausted = false;
+
+  // Judge.me publishes the true average and star breakdown for the whole review
+  // set in its summary block. Prefer those over anything computed from the
+  // handful of reviews we have loaded, so the header is never a sample.
+  var stats = { avg: null, dist: null };
+  var statTries = 0, statTimer = null;
+
+  var themeDefs = (root.dataset.themes || '').split('|').map(function (chunk) {
+    var bits = chunk.split(':');
+    if (bits.length < 2) return null;
+    var words = bits[1].split(',').map(function (w) { return w.trim().toLowerCase(); }).filter(Boolean);
+    return words.length ? { label: bits[0].trim(), words: words } : null;
+  }).filter(Boolean);
+
+  function $(sel, el) { return (el || root).querySelector(sel); }
+  function esc(s) { var d = document.createElement('div'); d.textContent = s == null ? '' : s; return d.innerHTML; }
+
+  function starsHTML(n) {
+    var out = '';
+    for (var i = 1; i <= 5; i++) {
+      out += '<svg viewBox="0 0 20 20" aria-hidden="true"><path class="' + (i <= n ? 'pr__on' : 'pr__off') +
+        '" d="M10 1l2.6 5.6 6.1.8-4.5 4.2 1.2 6-5.4-3-5.4 3 1.2-6L1.3 7.4l6.1-.8z"/></svg>';
+    }
+    return out;
+  }
+
+  /* ---------------------------------------------- parse Judge.me markup */
+  function parseNode(node) {
+    var body = node.querySelector('.jdgm-rev__body');
+    var text = body ? body.textContent.trim() : '';
+    var pics = [];
+    node.querySelectorAll('.jdgm-rev__pic-img, .jdgm-rev__pics img').forEach(function (img) {
+      var src = img.getAttribute('data-src') || img.getAttribute('src');
+      if (src) pics.push(src);
+    });
+    var authorEl = node.querySelector('.jdgm-rev__author');
+    var titleEl = node.querySelector('.jdgm-rev__title');
+    // Judge.me puts the date on the timestamp element, not on the review node.
+    // `datetime` is already ISO; `data-content` ("2025-04-20 09:37:42 UTC") is
+    // the fallback and is normalised below.
+    var tsEl = node.querySelector('.jdgm-rev__timestamp');
+    var stamp = tsEl ? (tsEl.getAttribute('datetime') || tsEl.getAttribute('data-content') || '') : '';
+
+    // Judge.me removes data-score once its own script has initialised a review,
+    // so fall back to counting the filled stars it rendered.
+    var score = parseInt(node.getAttribute('data-score'), 10);
+    if (!score) {
+      var on = node.querySelectorAll('.jdgm-star.jdgm--on').length;
+      var half = node.querySelectorAll('.jdgm-star.jdgm--half').length;
+      score = Math.round(on + half * 0.5);
+    }
+
+    return {
+      id: node.getAttribute('data-review-id') || Math.random().toString(36).slice(2),
+      score: score || 0,
+      verified: node.getAttribute('data-verified-buyer') === 'true',
+      author: authorEl ? authorEl.textContent.trim() : 'Anonymous',
+      title: titleEl ? titleEl.textContent.trim() : '',
+      body: text,
+      variant: node.getAttribute('data-product-title') || '',
+      up: parseInt(node.getAttribute('data-thumb-up-count'), 10) || 0,
+      when: stamp ? new Date(stamp.replace(' UTC', 'Z').replace(' ', 'T')) : null,
+      pics: pics
+    };
+  }
+
+  function absorb(nodes) {
+    var seen = {};
+    reviews.forEach(function (r) { seen[r.id] = 1; });
+    Array.prototype.forEach.call(nodes, function (n) {
+      var r = parseNode(n);
+      if (!seen[r.id]) { seen[r.id] = 1; reviews.push(r); }
+    });
+  }
+
+  /* ---------------------------------------------- themes */
+  function themeOf(r) {
+    var hay = (r.title + ' ' + r.body).toLowerCase();
+    var hits = [];
+    themeDefs.forEach(function (t) {
+      for (var i = 0; i < t.words.length; i++) {
+        if (hay.indexOf(t.words[i]) > -1) { hits.push(t.label); return; }
+      }
+    });
+    return hits;
+  }
+
+  function renderThemes() {
+    if (!themeDefs.length) return;
+    var counts = {};
+    reviews.forEach(function (r) {
+      themeOf(r).forEach(function (l) { counts[l] = (counts[l] || 0) + 1; });
+    });
+    var live = themeDefs.filter(function (t) { return counts[t.label]; });
+    if (!live.length) return;
+    var band = $('[data-pr-themes-band]');
+    var wrap = $('[data-pr-themes]');
+    wrap.innerHTML = live.map(function (t) {
+      return '<button type="button" class="pr__chip" data-theme="' + esc(t.label) + '" aria-pressed="' +
+        (themeF === t.label) + '">' + esc(t.label) + ' <b>' + counts[t.label] + '</b></button>';
+    }).join('');
+    band.hidden = false;
+  }
+
+  /* ---------------------------------------------- header */
+  // Judge.me fills its summary block a moment after the reviews themselves, so
+  // read it on every render rather than once at boot.
+  function readStats() {
+    var widget = document.querySelector('.jdgm-rev-widg');
+    if (!widget) return;
+
+    if (stats.avg === null) {
+      var avgEl = widget.querySelector('.jdgm-rev-widg__summary-average');
+      if (avgEl) {
+        var a = parseFloat(avgEl.textContent);
+        if (!isNaN(a)) stats.avg = a;
+      }
+    }
+
+    if (!stats.dist) {
+      var rows = widget.querySelectorAll('.jdgm-histogram__row');
+      if (rows.length) {
+        var d = { 1: 0, 2: 0, 3: 0, 4: 0, 5: 0 }, any = false;
+        Array.prototype.forEach.call(rows, function (row) {
+          var rating = parseInt(row.getAttribute('data-rating'), 10);
+          var freq = parseInt(row.getAttribute('data-frequency'), 10);
+          if (isNaN(freq)) {
+            var f = row.querySelector('.jdgm-histogram__frequency');
+            freq = f ? parseInt(f.textContent.replace(/,/g, ''), 10) : NaN;
+          }
+          if (d[rating] !== undefined && !isNaN(freq)) { d[rating] = freq; any = true; }
+        });
+        if (any) stats.dist = d;
+      }
+    }
+
+    // Judge.me can take a few seconds to paint its summary. Keep checking for a
+    // bounded window, then settle for the loaded sample.
+    if ((stats.avg === null || !stats.dist) && statTries < 24 && !statTimer) {
+      statTimer = setTimeout(function () {
+        statTimer = null;
+        statTries++;
+        renderHead();
+      }, 500);
+    }
+  }
+
+  function renderHead() {
+    readStats();
+    var dist = { 1: 0, 2: 0, 3: 0, 4: 0, 5: 0 }, sum = 0;
+    reviews.forEach(function (r) { if (dist[r.score] !== undefined) { dist[r.score]++; sum += r.score; } });
+    var avg = sum / (reviews.length || 1);
+
+    // Whole-catalogue figures win over the loaded sample when we have them.
+    if (stats.dist) dist = stats.dist;
+    if (stats.avg) avg = stats.avg;
+
+    $('[data-pr-avg]').textContent = avg.toFixed(1);
+    $('[data-pr-stars]').innerHTML = starsHTML(Math.round(avg));
+    $('[data-pr-total]').textContent = 'Based on ' +
+      (total || reviews.length).toLocaleString() + ' verified reviews';
+
+    var scale = 0;
+    [5, 4, 3, 2, 1].forEach(function (s) { scale += dist[s]; });
+    scale = scale || 1;
+
+    // All five levels always render, including empty ones, so the bars read
+    // as a distribution rather than a list of whichever levels happen to exist.
+    $('[data-pr-rows]').innerHTML = [5, 4, 3, 2, 1].map(function (s) {
+      var n = dist[s] || 0;
+      var pct = (n / scale) * 100;
+      return '<button type="button" class="pr__row2" data-star="' + s +
+        '" aria-pressed="' + (starF === String(s)) + '"' + (n ? '' : ' disabled') +
+        ' aria-label="' + s + ' star, ' + n + ' review' + (n === 1 ? '' : 's') + '">' +
+          '<span class="pr__rowstars" aria-hidden="true">' + starsHTML(s) + '</span>' +
+          '<span class="pr__track"><i style="width:' + pct.toFixed(1) + '%"></i></span>' +
+          '<span class="pr__rowcount">' + n.toLocaleString() + '</span>' +
+        '</button>';
+    }).join('');
+  }
+
+  /* ---------------------------------------------- photos */
+  function renderPhotos() {
+    var shots = [];
+    reviews.forEach(function (r) { r.pics.forEach(function (p) { shots.push(p); }); });
+    if (!shots.length) return;
+    $('[data-pr-photos]').innerHTML = shots.slice(0, 12).map(function (src) {
+      return '<a href="' + esc(src) + '" target="_blank" rel="noopener"><img src="' + esc(src) +
+        '" alt="Photo from a customer review" loading="lazy" /></a>';
+    }).join('');
+    $('[data-pr-photos-count]').textContent = shots.length + ' so far';
+    $('[data-pr-photos-band]').hidden = false;
+  }
+
+  /* ---------------------------------------------- feed */
+  function visible() {
+    return reviews.filter(function (r) {
+      if (starF && String(r.score) !== starF) return false;
+      if (themeF && themeOf(r).indexOf(themeF) < 0) return false;
+      return true;
+    });
+  }
+
+  function sorted(list) {
+    var l = list.slice();
+    if (sortBy === 'recent') l.sort(function (a, b) { return (b.when || 0) - (a.when || 0); });
+    else if (sortBy === 'low') l.sort(function (a, b) { return a.score - b.score; });
+    else if (sortBy === 'photos') l.sort(function (a, b) { return b.pics.length - a.pics.length; });
+    else l.sort(function (a, b) {
+      // A review with a photo is the most useful thing we can lead with.
+      return ((b.pics.length ? 1 : 0) - (a.pics.length ? 1 : 0)) ||
+        (b.up - a.up) || (b.body.length - a.body.length);
+    });
+    return l;
+  }
+
+  function renderFeed() {
+    var list = sorted(visible());
+    var slice = list.slice(0, shownLimit);
+    var feed = $('[data-pr-feed]');
+
+    feed.innerHTML = slice.map(function (r) {
+      var long = r.body.length > 180;
+      var pics = r.pics.length
+        ? '<div class="pr__pics">' + r.pics.map(function (p) {
+            return '<a href="' + esc(p) + '" target="_blank" rel="noopener"><img src="' + esc(p) +
+              '" alt="Photo from ' + esc(r.author) + '" loading="lazy" /></a>';
+          }).join('') + '</div>'
+        : '';
+      // Most reviews here are a single sentence, and Judge.me titles usually
+      // repeat it. Only show a title when the body genuinely says more.
+      var t = (r.title || '').toLowerCase().replace(/[.!?]+$/, '').trim();
+      var b = r.body.toLowerCase().replace(/[.!?]+$/, '').trim();
+      var titleAdds = t && b.indexOf(t) !== 0 && b !== t && r.body.length > 80;
+      var title = titleAdds ? '<p class="pr__title">' + esc(r.title) + '</p>' : '';
+      return '<li class="pr__row">' +
+        '<div class="pr__rowtop">' +
+          '<span class="pr__stars" aria-label="' + r.score + ' out of 5">' + starsHTML(r.score) + '</span>' +
+          '<span class="pr__who">' + esc(r.author) + '</span>' +
+          (r.verified ? '<svg class="pr__tick" viewBox="0 0 20 20" aria-label="Verified buyer"><path d="M10 0a10 10 0 100 20 10 10 0 000-20zm4.7 7.1l-5.4 6a1 1 0 01-1.5 0L5.3 10.6l1.4-1.3 1.9 2.1 4.7-5.2z"/></svg>' : '') +
+          '<span class="pr__when">' + (r.when ? r.when.toLocaleDateString(undefined, { day: 'numeric', month: 'short', year: 'numeric' }) : '') + '</span>' +
+        '</div>' +
+        title +
+        '<p class="pr__body' + (long ? ' is-clamped' : '') + '">' + esc(r.body) + '</p>' +
+        (long ? '<button type="button" class="pr__more">Read more</button>' : '') +
+        pics +
+      '</li>';
+    }).join('');
+
+    var bits = [];
+    if (starF) bits.push(starF + ' star');
+    if (themeF) bits.push(themeF.toLowerCase());
+    $('[data-pr-shown]').textContent = bits.length
+      ? list.length + ' matching ' + bits.join(' · ')
+      : (total || reviews.length).toLocaleString() + ' reviews';
+    $('[data-pr-clear]').hidden = !bits.length;
+    $('[data-pr-none]').hidden = list.length !== 0;
+
+    // The button reveals more of what is already loaded, and only goes back to
+    // Judge.me once the reader has run past everything we hold.
+    var load = $('[data-pr-load]');
+    var hiddenHere = list.length - slice.length;
+    var moreOnServer = !exhausted && reviews.length < total;
+    load.hidden = hiddenHere <= 0 && !moreOnServer;
+    load.disabled = false;
+    load.textContent = (hiddenHere > 0 && !moreOnServer)
+      ? 'Show ' + Math.min(stepCount, hiddenHere) + ' more reviews'
+      : 'Show more reviews';
+  }
+
+  function renderAll() { renderHead(); renderThemes(); renderPhotos(); renderFeed(); }
+
+  /* ---------------------------------------------- fetching */
+  function fetchPage(p) {
+    var url = 'https://cdn.judge.me/reviews/reviews_for_widget?url=' + encodeURIComponent(shop) +
+      '&shop_domain=' + encodeURIComponent(shop) + '&platform=shopify&page=' + p +
+      '&per_page=' + perPage + '&product_id=' + encodeURIComponent(productId);
+    return fetch(url, { credentials: 'omit' })
+      .then(function (res) { if (!res.ok) throw new Error('bad status'); return res.json(); })
+      .then(function (data) {
+        if (typeof data.total_count === 'number') total = data.total_count;
+        var host = document.createElement('div');
+        host.innerHTML = data.html || '';
+        var nodes = host.querySelectorAll('.jdgm-rev');
+        if (!nodes.length) exhausted = true;
+        absorb(nodes);
+        return nodes.length;
+      });
+  }
+
+  // Fetch the next page when the reader is getting close to the end of what we
+  // hold, so the next tap is instant. Silent: failures just stop the top-ups.
+  var fetching = false;
+  function topUp() {
+    if (fetching || exhausted || reviews.length >= total) return;
+    if (reviews.length - shownLimit > stepCount) return;
+    fetching = true;
+    fetchPage(++page)
+      .then(function () { fetching = false; renderAll(); })
+      .catch(function () { fetching = false; exhausted = true; renderFeed(); });
+  }
+
+  /* ---------------------------------------------- events */
+  root.addEventListener('click', function (e) {
+    var starBtn = e.target.closest('[data-star]');
+    if (starBtn) {
+      starF = starF === starBtn.dataset.star ? null : starBtn.dataset.star;
+      shownLimit = initialCount;
+      renderHead(); renderFeed(); return;
+    }
+    var chip = e.target.closest('[data-theme]');
+    if (chip) {
+      themeF = themeF === chip.dataset.theme ? null : chip.dataset.theme;
+      shownLimit = initialCount;
+      renderThemes(); renderFeed(); return;
+    }
+    if (e.target.closest('[data-pr-clear]')) {
+      starF = null; themeF = null; shownLimit = initialCount; renderAll(); return;
+    }
+    var more = e.target.closest('.pr__more');
+    if (more) {
+      var p = more.previousElementSibling;
+      var clamped = p.classList.toggle('is-clamped');
+      more.textContent = clamped ? 'Read more' : 'Show less';
+      return;
+    }
+    var load = e.target.closest('[data-pr-load]');
+    if (load) {
+      // Always reveal what we already hold straight away — never make someone
+      // wait on the network to see reviews that are sitting in memory.
+      shownLimit += stepCount;
+      renderFeed();
+      topUp();
+    }
+  });
+
+  root.addEventListener('change', function (e) {
+    if (e.target.closest('[data-pr-sort]')) { sortBy = e.target.value; shownLimit = initialCount; renderFeed(); }
+  });
+
+  /* ---------------------------------------------- boot */
+  function boot() {
+    var widget = document.querySelector('.jdgm-rev-widg');
+    if (!widget) return false;
+    var nodes = widget.querySelectorAll('.jdgm-rev');
+    if (!nodes.length) return false;
+
+    absorb(nodes);
+
+    var totalEl = widget.querySelector('.jdgm-rev-widg__summary-text');
+    if (totalEl) {
+      var m = totalEl.textContent.replace(/,/g, '').match(/(\d+)/);
+      if (m) total = parseInt(m[1], 10);
+    }
+
+    root.hidden = false;
+    document.documentElement.classList.add('pr-enhanced');
+    renderAll();
+
+    // Judge.me's summary block lands slightly after its reviews. Re-render a
+    // couple of times so the true average and breakdown replace the sample.
+    setTimeout(renderHead, 700);
+    setTimeout(renderHead, 2000);
+
+    // Pull one more page once the section is in view, so theme counts and the
+    // photo strip are drawn from a fuller sample without costing anything up front.
+    if ('IntersectionObserver' in window) {
+      var io = new IntersectionObserver(function (entries) {
+        if (entries[0].isIntersecting) {
+          io.disconnect();
+          topUp();
+        }
+      }, { rootMargin: '400px' });
+      io.observe(root);
+    }
+    return true;
+  }
+
+  // Judge.me renders asynchronously on some pages; retry briefly, then give up
+  // and leave the original widget exactly as it was.
+  var tries = 0;
+  (function attempt() {
+    try { if (boot()) return; } catch (err) { return; }
+    if (++tries < 20) setTimeout(attempt, 350);
+  })();
+})();
+</script>
+{%- endif -%}

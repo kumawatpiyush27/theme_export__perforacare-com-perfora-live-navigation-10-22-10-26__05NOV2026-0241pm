@@ -1,0 +1,191 @@
+
+
+{%-liquid
+  assign widths = '240, 352'
+  assign sizes = "auto, (min-width: 769px) 240px, 240px"
+  assign variant_label = settings.variant_swatches_option | downcase | default: 'color'
+-%}
+<ecx-variant-swtch class="custom-variant-swatchs hide-empty d-flex fw-wrap middle-xs no-js-hidden gap-8 pb-4">
+
+{% unless product.has_only_default_variant %}
+
+  {% comment %} Dropdown is the standard picker everywhere; a section must explicitly opt in to 'pills' {% endcomment %}
+  {% if section.settings.card_variant_picker != 'pills' %}
+
+    <div class="product-options">
+      <select class="custom-variant-selects" data-ga4-pack-select data-ga4-pack-product="{{ product.title | escape }}">
+
+        {%- comment -%}
+          Options read 2 -> 1 -> 3: price-sorted, then the first two swapped so the
+          middle pack leads and the single sits second. Same order on every product
+          regardless of the variant order set in the admin; in-stock before sold-out.
+          Two-variant products are exempt and stay cheapest-first — no middle pack
+          exists there, so the swap would only lift the headline price.
+        {%- endcomment -%}
+        {%- assign card_variants_sorted = product.variants | sort: 'price' -%}
+        {%- assign card_variants_count = card_variants_sorted.size -%}
+        {% for avail_pass in (1..2) %}
+        {% for slot in (0..card_variants_count) %}
+          {%- liquid
+            if slot >= card_variants_count
+              continue
+            endif
+            assign card_idx = slot
+            if card_variants_count > 2
+              if slot == 0
+                assign card_idx = 1
+              elsif slot == 1
+                assign card_idx = 0
+              endif
+            endif
+            assign variant = card_variants_sorted[card_idx]
+            if avail_pass == 1 and variant.available != true
+              continue
+            endif
+            if avail_pass == 2 and variant.available == true
+              continue
+            endif
+          -%}
+          {% assign var_image = variant.featured_image | default: product.featured_image %}
+          {%- liquid
+            assign v_compare = ''
+            assign v_discount = ''
+            if variant.compare_at_price > variant.price
+              assign v_compare = variant.compare_at_price | money
+              assign v_discount = variant.compare_at_price | minus: variant.price | times: 100 | divided_by: variant.compare_at_price
+            endif
+          -%}
+
+          <option
+            value="{{ variant.id }}"
+            data-image="{{ var_image | image_url: width: 800 }}"
+            data-price="{{ variant.price | money }}"
+            data-compare-price="{{ v_compare }}"
+            data-discount="{{ v_discount }}"
+            {%- comment -%} Matches the variant the card's price is rendered from. {%- endcomment -%}
+            {% if card_default_variant != blank %}
+              {% if variant.id == card_default_variant.id %}selected{% endif %}
+            {% elsif variant == product.selected_or_first_available_variant %}
+              selected
+            {% endif %}
+            {% unless variant.available %}disabled{% endunless %}
+          >
+            {{ variant.title }}{% unless variant.available %} — Out of stock{% endunless %}
+          </option>
+
+        {% endfor %}
+        {% endfor %}
+
+      </select>
+    </div>
+
+  {% else %}
+
+  {%- liquid
+    assign variant_label = settings.variant_swatches_option | downcase | default: 'color'
+  -%}
+
+  {%- assign has_color_option = false -%}
+
+  {%- for option in product.options_with_values -%}
+    {%- assign variant_name = option.name | downcase -%}
+
+    {%- if variant_name == variant_label -%}
+      {%- assign has_color_option = true -%}
+      <div class="product-options-buttons variant-color-swatches {{ has_color_option }} name-{{ variant_name }} label-{{ variant_label }}">
+        {%- for value in option.values -%}
+
+          {%- assign current_variant = blank -%}
+
+           {%- for variant in product.variants -%}
+            {%- if variant.title contains value -%}
+              {%- assign current_variant = variant -%}
+              {%- break -%}
+            {%- endif -%}
+          {%- endfor -%}
+
+           {%-liquid
+
+            assign variant_img = ''
+            for variant in product.variants
+              if variant.title contains value and variant.image
+                assign variant_img = variant.image | image_url: width: variant.image.width | image_tag: widths: widths, sizes: sizes, alt: variant.title, data_url: variant.url
+                assign variant_img = variant_img | prepend: '<template>' | append: '</template>'
+                break
+              endif
+            endfor
+
+            assign swatch_value = null
+            if value.swatch.color != blank or value.swatch.image != blank
+              if value.swatch.image
+                assign swatch_value = value.swatch.image | image_url
+              elsif value.swatch.color
+                assign swatch_value = value.swatch.color
+              else
+                assign swatch_value = null
+              endif
+            endif
+          -%}
+
+
+
+          <button
+            type="button"
+            aria-controls="{{ image_id }}"
+            data-product-link-class="{{ product_link_class }}"
+            data-product-image-id="{{ product_image_id }}"
+            data-option-value="{{ value | downcase | escape | remove: " " }}"
+            data-swatch-option-value="{{ swatch_value }}"
+            aria-label="{{ 'products.product.media.view_color_swatch' | t: color_swatch_name: value, product_name: product.title }}"
+            class="vs__item clr-swh__type js-variant-swatch-item p-relative has-tooltip c-pointer clr-swh__type--color clr-swh__has-value variant-btn color-swatch {% if current_variant == product.selected_or_first_available_variant %}active{% endif %}"
+            data-variant-id="{{ current_variant.id }}"
+            data-image="{{ current_variant.featured_image | default: product.featured_image | image_url: width: 800 }}"
+            data-price="{{ current_variant.price | money }}"
+            {% if current_variant.compare_at_price > current_variant.price %}data-compare-price="{{ current_variant.compare_at_price | money }}" data-discount="{{ current_variant.compare_at_price | minus: current_variant.price | times: 100 | divided_by: current_variant.compare_at_price }}"{% else %}data-compare-price="" data-discount=""{% endif %}
+            title="{{ value }}"
+
+            style="background-color:{{ swatch_color }};"
+          > <span class="tooltip tooltip__text tooltip--top p-absolute" aria-hidden="true">{{- value | escape -}}</span>
+        </button>
+
+        {%- endfor -%}
+      </div>
+
+    {%- endif -%}
+  {%- endfor -%}
+
+  {%- unless has_color_option -%}
+    <div class="product-options-buttons">
+      {% for avail_pass in (1..2) %}
+      {% for variant in product.variants %}
+        {%- liquid
+          if avail_pass == 1 and variant.available != true
+            continue
+          endif
+          if avail_pass == 2 and variant.available == true
+            continue
+          endif
+        -%}
+        <button
+          type="button"
+          class="variant-btn {% if variant == product.selected_or_first_available_variant %}active{% endif %}"
+          data-variant-id="{{ variant.id }}"
+          data-image="{{ variant.featured_image | default: product.featured_image | image_url: width: 800 }}"
+          data-ga4-pack-size="{{ variant.title | escape }}"
+          data-ga4-pack-product="{{ product.title | escape }}"
+          {% unless variant.available %}disabled title="Out of stock"{% endunless %}
+        >
+          {{ variant.title }}
+        </button>
+      {% endfor %}
+      {% endfor %}
+    </div>
+
+  {%- endunless -%}
+
+
+  {% endif %}
+
+{% endunless %}
+
+</ecx-variant-swtch>

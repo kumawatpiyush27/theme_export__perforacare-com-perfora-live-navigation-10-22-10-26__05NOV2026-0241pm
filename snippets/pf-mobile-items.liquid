@@ -1,0 +1,87 @@
+{% comment %}
+  Perfora - mobile drawer menu items.
+
+  Renders the "Shop All" items for a "Mobile Mega Menu" block. Markup matches
+  the loop that used to live inline in snippets/mega-menu-drawer.liquid, so the
+  existing CSS still applies:
+
+    .shop-all .sm-menu-content        3-column grid
+    .shop-all .sm-menu-content > div  white rounded card
+    .sm-menu-content > div a          column, centred
+
+  ORDER: Build Your Own Box, 6 in ₹899, the collections, All Products -
+  identical to the desktop Shop menu.
+
+  Any other mobile block (e.g. "Oral Concerns") still reads its own
+  menu_content/menu_link settings via the fallback branch below.
+
+  The block is matched on `main_menu | handle` == 'shop-all' rather than on the
+  raw string, so casing or stray whitespace in the theme-editor value cannot
+  silently drop us into the fallback branch.
+
+  The override branch iterates the arrays rather than a fixed (1..10) range, so
+  the list length is set purely by pf_titles. The fallback keeps (1..10)
+  because the theme editor only defines ten menu_content slots.
+
+  IMAGE WIDTH
+  -----------
+  The circle renders at 46 CSS px, so 96px covers a 2x screen exactly. These
+  twelve icons are fetched on every page load (the drawer markup is always in
+  the DOM, unlike the desktop menu which sits inside a closed <details> and is
+  therefore deferred), so the width is kept at the minimum that still looks
+  sharp: 96 costs ~43KB against ~56KB at 120.
+
+  GA4: assets/ga4-custom-events.js builds hamburger_menu_interaction's cta_text
+  by collapsing the anchor's whole textContent, so the <span> label below is
+  picked up correctly and no aria-label is needed here (unlike the desktop
+  snippet, which only gets the first line).
+
+  KEEP IN SYNC with snippets/pf-mega-items.liquid.
+{% endcomment %}
+
+{%- liquid
+  assign pf_override = false
+  assign pf_cdn = 'https://cdn.shopify.com/s/files/1/0587/1036/0271/files/'
+  assign pf_key = block.settings.main_menu | handle
+
+  if pf_key == 'shop-all'
+    assign pf_override = true
+    assign pf_titles = 'Build Your Own Box~6 in ₹899~Electric Toothbrush~Teeth Whitening~Dental Flosser~Toothpaste~Mouthwash~Purple Collection~Value Packs~Toothie Picks~Kids Range~All Products' | split: '~'
+    assign pf_links = '/collections/3-in-599~/collections/6-in-899~/collections/electric-toothbrush~/collections/teeth-whitening-products~/collections/dental-flossers~/collections/toothpaste~/collections/mouthwash~/collections/purple-collection~/collections/value-pack~/collections/mouth-freshners-copy~/collections/kids-range~/collections/all' | split: '~'
+    assign pf_imgs = 'august22.png~icons-01_686f8070-efbb-4093-8520-632355dcbc7f.png~icons-02_ca40f6ca-7371-4ffb-9d91-28ac888d0d81.png~icons-04_318f247d-19a9-410a-9328-10d5bc97e3b7.png~icons-03_906fe06d-b463-4f8b-b6a7-d6f782265764.png~august-41.png~august-42.png~pf-nav-purple-collection.png~icons-17.png~icons-05.png~pf-nav-kids.png~icons-01.png' | split: '~'
+  endif
+
+  assign pf_section = block.settings.main_menu | upcase | escape
+-%}
+{% if pf_override %}
+  {% for pf_t in pf_titles %}
+    {%- liquid
+      assign pf_l = pf_links[forloop.index0]
+      assign pf_src = pf_cdn | append: pf_imgs[forloop.index0] | append: '?width=96'
+    -%}
+    <div class="inner-content{{ forloop.index }}">
+      <a href="{{ pf_l }}" data-ga4-hamburger-link data-ga4-hamburger-section="{{ pf_section }}">
+        <span style="width:46px;height:46px;border-radius:50%;background:#ffffff;display:flex;align-items:center;justify-content:center;overflow:hidden;margin-bottom:5px;flex-shrink:0">
+          <img src="{{ pf_src }}" alt="{{ pf_t | escape }}" width="46" height="46" loading="lazy" decoding="async" style="width:100%;height:100%;object-fit:contain;display:block">
+        </span>
+        <span>{{ pf_t }}</span>
+      </a>
+    </div>
+  {% endfor %}
+{% else %}
+  {% for i in (1..10) %}
+    {% capture menu_content %}menu_content{{ i }}{% endcapture %}
+    {% capture menu_link %}menu_link{{ i }}{% endcapture %}
+    {% if block.settings[menu_content] != blank %}
+      <div class="inner-content{{ forloop.index }}">
+        {% if block.settings[menu_link] != blank %}
+          <a href="{{ block.settings[menu_link] }}" data-ga4-hamburger-link data-ga4-hamburger-section="{{ pf_section }}">
+        {% endif %}
+          {{ block.settings[menu_content] }}
+        {% if block.settings[menu_link] != blank %}
+          </a>
+        {% endif %}
+      </div>
+    {% endif %}
+  {% endfor %}
+{% endif %}

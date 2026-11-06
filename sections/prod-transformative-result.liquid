@@ -1,0 +1,55 @@
+
+
+{% assign meta_result = product.metafields.custom.transformative_whitening.value %}
+{% if meta_result %}
+<div class="prod-transform-result-wrapp">
+    <div class="ctnr">
+    {% if section.settings.title != blank %}
+    <div class="section-title">
+        <h2 class="text-block__heading type-heading-1">{{ section.settings.title }}</h2>
+    </div>
+    {%  endif %}
+    <div class="result-wrapper">
+        {% for meta_result_value in meta_result %}
+            {% if meta_result_value.image != blank or  meta_result_value.text != blank %}
+            <div class="value-content">
+                {% if meta_result_value.image != blank %}
+                <div class="meta-image image">
+                {{ meta_result_value.image 
+                    | image_url: width: meta_result_value.image.width ,height: meta_result_value.image.height
+                    | image_tag: loading:'lazy', class:'meta-img' 
+                }}
+                </div>
+                {% endif %}
+                {% if meta_result_value.text != blank %}
+                <div class="meta-text">{{ meta_result_value.text }}</div>
+                {% endif %}
+                {% if meta_result_value.content != blank %}
+                <div class="meta-text">{{ meta_result_value.content | metafield_tag }}</div>
+                {% endif %}
+            </div>
+            {% endif %}
+        {% endfor %}
+    </div>
+    </div>
+</div>
+{% endif %}
+
+{% schema %}
+{
+    "name":"Transformative Result",
+    "settings":[
+        {
+            "type": "html",
+            "id":"title",
+            "label":"Section Title"
+        }
+    ],
+    "presets":[
+        {
+        "name":"Product Transformative Result",
+        "category":"Product"
+        }
+    ]
+}
+{% endschema %}

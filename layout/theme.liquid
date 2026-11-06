@@ -1,0 +1,445 @@
+<!DOCTYPE html>
+<html class="no-js" lang="{{ request.locale.iso_code }}" {% if settings.enable_right_to_left %} dir="{% render 'direction'%}" {% endif %}>
+  <head>
+  {% render 'gtm-container', part: 'head' %}
+  {% render 'elevateab' %}
+<!-- Gokwik theme code start -->
+<link rel="preconnect" href="https://pdp.gokwik.co/">
+<link rel="dns-prefetch" href="https://api.gokwik.co">
+{% render 'gokwik' %}
+<!-- Google Tag Manager -->
+<script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
+new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
+j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
+'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
+})(window,document,'script','dataLayer','GTM-58N9CPBN');</script>
+<!-- End Google Tag Manager -->
+<!-- Google Tag Manager (noscript) -->
+<noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-58N9CPBN"
+height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+<!-- End Google Tag Manager (noscript) -->
+<!-- Gokwik theme code End -->
+    <meta charset="utf-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <link rel="canonical" href="{{ canonical_url }}">
+    <link rel="preconnect" href="https://cdn.shopify.com" crossorigin>
+    {%- unless settings.type_header_font.system? and settings.type_body_font.system? -%}
+      <link rel="preconnect" href="https://fonts.shopifycdn.com" crossorigin>
+    {%- endunless -%}
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="preconnect" href="https://cdn.jsdelivr.net">
+    <link rel="preconnect" href="https://cdnjs.cloudflare.com">
+    <link rel="dns-prefetch" href="https://www.clarity.ms">
+    <link rel="dns-prefetch" href="https://static.farziengineer.co">
+    <link rel="dns-prefetch" href="https://unpkg.com">
+    {%- comment -%}
+      LCP: preload the first product gallery image so its fetch starts from the
+      first HTML bytes instead of after the inline-CSS parse. The srcset must
+      mirror snippets/product-slideshow-image.liquid exactly — same widths list,
+      capped at the image's natural width the way image_tag caps it, and the
+      same sizes string (including its missing-space quirk) — so the browser
+      picks the identical URL and never downloads the image twice.
+    {%- endcomment -%}
+    {%- if request.page_type == 'product' and product.featured_media.media_type == 'image' -%}
+      {%- liquid
+        assign lcp_media_width_desktop = 'calc(100vw/2)'
+        if settings.enable_content_max_width
+          assign lcp_media_width_desktop = 'calc(min(100vw, ' | append: settings.content_max_width | append: 'px)/2)'
+        endif
+        assign lcp_sizes = '(min-width: 769px)' | append: lcp_media_width_desktop | append: ', 100vw'
+        assign lcp_widths = '832,1200,1600,1920,2560,3840' | split: ','
+        assign lcp_srcset = ''
+        for lcp_w in lcp_widths
+          assign lcp_wn = lcp_w | plus: 0
+          if lcp_wn < product.featured_media.width
+            assign lcp_u = product.featured_media | image_url: width: lcp_wn
+            assign lcp_srcset = lcp_srcset | append: lcp_u | append: ' ' | append: lcp_wn | append: 'w, '
+          endif
+        endfor
+        assign lcp_u = product.featured_media | image_url: width: product.featured_media.width
+        assign lcp_srcset = lcp_srcset | append: lcp_u | append: ' ' | append: product.featured_media.width | append: 'w'
+      -%}
+      <link rel="preload" as="image" fetchpriority="high" href="{{ lcp_u }}" imagesrcset="{{ lcp_srcset }}" imagesizes="{{ lcp_sizes }}">
+    {%- endif -%}
+
+    {%- if settings.favicon != blank -%}
+      <link rel="icon" type="image/png" href="{{ settings.favicon | image_url: width: 32, height: 32 }}">
+    {%- endif -%}
+    <title>
+      {{ page_title }}
+      {%- if current_tags -%}
+        &ndash; tagged "{{ current_tags | join: ', ' }}"
+      {%- endif -%}
+      {%- if current_page != 1 -%}
+        &ndash; Page {{ current_page }}
+      {%- endif -%}
+      {%- unless page_title contains shop.name -%}
+        &ndash; {{ shop.name }}
+      {%- endunless -%}
+    </title>
+
+    {% if page_description %}
+      <meta name="description" content="{{ page_description | escape }}">
+    {% endif %}
+
+    <script src="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.js" defer></script>
+
+    <style>
+      .perfcoins {
+        cursor: pointer;
+      }
+
+      .perfcoins:hover {
+        text-decoration: underline;
+      }
+    </style>
+
+    {% render 'meta-tags' %}
+    {% render 'style-variables' %}
+    {{ content_for_header }}
+    {%- render 'color-swatch-data' -%}
+    <script>
+      window.routes = {
+        root_url: `{{ routes.root_url }}`,
+        cart_add_url: `{{ routes.cart_add_url }}`,
+        cart_change_url: `{{ routes.cart_change_url }}`,
+        cart_update_url: `{{ routes.cart_update_url }}`,
+        predictive_search_url: `{{ routes.predictive_search_url }}`,
+        cart_url: `{{ routes.cart_url }}`
+      };
+
+      window.theme_variables = {
+        settings: {
+          money_format: "{{ shop.money_format }}",
+          money_with_currency_format: "{{ shop.money_with_currency_format }}",
+
+        }
+      }
+      var ECXHelper = window.ECXHelper || {};
+      ECXHelper.qs = document.querySelector.bind(document);
+      ECXHelper.qsa = document.querySelectorAll.bind(document);
+      ECXHelper.qid = document.getElementById.bind(document);
+      ECXHelper.qde = document.documentElement;
+      ECXHelper.isRTL = document.documentElement.dir === 'rtl';
+
+      var ECXLanguage = window.ECXLanguage || {};
+      ECXLanguage.cart = {
+        ERROR: `{{ 'sections.cart.cart_error' | t }}`,
+        QUANTITY_ERROR: `{{ 'sections.cart.cart_quantity_error' | t: quantity: '[quantity]' }}`,
+      };
+
+      ECXLanguage.free_shipping_bar = {
+        UNFULFILLED: `{{ 'sections.cart.free_shipping_notification_html' | t: remaining_amount: '[remaining_amount]' }}`,
+        FULFILLED: `{{ 'sections.cart.free_shipping_notification_qualified' | t }}`,
+      };
+
+      ECXLanguage.product = {
+        PRODUCT_ADD_TO_CART: `{{ 'products.product.add_to_cart' | t }}`,
+        PRODUCT_BUY_IT_NOW: `{{ 'products.product.buy_it_now' | t }}`,
+        PRODUCT_SOLD_OUT: `{{ 'products.product.sold_out' | t }}`,
+        PRODUCT_UNAVAILABLE: `{{ 'products.product.unavailable' | t }}`,
+        PRODUCT_UNAVAILABLE_WITH_OPTION: `{{ 'products.product.value_unavailable' | t: option_value: '[value]' }}`,
+        PRODUCT_REVIEW: `{{ 'products.product.review' | t }}`,
+        PRODUCT_REVIEWS: `{{ 'products.product.reviews' | t }}`,
+        PRODUCT_ADD: `{{ 'general.add' | t }}`,
+      };
+
+
+      ECXHelper.qde.className = ECXHelper.qde.className.replace('no-js', 'js');
+      Shopify.designMode && ECXHelper.qde.classList.add('shopify-design-mode');
+      var ECXDefer = [];
+
+      document.addEventListener('DOMContentLoaded', function () {
+        while (ECXDefer.length) ECXDefer.shift().call();
+        document.body.classList.add('loaded');
+        document.dispatchEvent(new CustomEvent('page:loaded'));
+      });
+    </script>
+
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Spectral:ital,wght@0,200;0,300;0,400;0,500;0,600;0,700;0,800;1,200;1,300;1,400;1,500;1,600;1,700;1,800&display=swap">
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&display=swap">
+    <link rel="stylesheet" href="{{ 'custom-css.css' | asset_url }}">
+    <link rel="stylesheet" href="{{ 'custom-css-simran.css' | asset_url }}">
+
+    <script type="text/javascript">
+    (function(c,l,a,r,i,t,y){
+        c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};
+        t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;
+        y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);
+    })(window, document, "clarity", "script", "amgix8tbhy");
+    </script>
+  </head>
+
+  <body
+    class="page-{{ page_title  | handleize }} js-main-body background template-{{ request.page_type }} {% if settings.enable_menu_item_uppercase %}menu-item--uppercase{% endif %} {{ settings.applies_uppercase_to_menu_item }}"
+    data-cart-show-type="{{ settings.add_to_cart_confirmation }}"
+    data-cart-type="{{ settings.cart_type }}"
+  >
+    {% render 'gtm-container', part: 'body' %}
+    {%- comment -%}
+      The theme's <loading-bar> was a full-screen white overlay (fixed, inset:0,
+      z-index:50) that JS only lifted on DOMContentLoaded — so the page was
+      deliberately hidden until all 13 deferred scripts had run. On mobile data
+      that read as a 2s blank screen with a spinner and cost conversions.
+      The page renders fine progressively; nothing above the fold needs JS to
+      become visible, so the overlay is removed rather than merely sped up.
+      theme.js still defines the custom element; with no tag it never upgrades.
+    {%- endcomment -%}
+    <a class="visually-hidden skip-to-content btn btn-primary d-block ta-center" href="#mainContent">
+      {{ 'accessibility.skip_to_text' | t }}
+    </a>
+    {%- liquid
+      sections 'header-group'
+    -%}
+    {% render 'kwikpass-add-button' %}
+    <script>
+      {{ 'header-properties.js' | inline_asset_content }}
+    </script>
+    <main id="mainContent" role="main" tabindex="-1">
+      {{ content_for_layout }}
+    </main>
+    {%- liquid
+      sections 'overlay-group'
+      sections 'footer-group'
+      render 'quickshop'
+    -%}
+    <ul hidden><li id="a11y-refresh-page-message">{{ 'accessibility.refresh_page' | t }}</li><li id="a11y-new-window-message">{{ 'accessibility.link_messages.new_window' | t }}</li></ul>
+    {% render 'ga4-datalayer' %}
+    <!-- GA4 Custom Events — loaded here to guarantee inclusion -->
+    <script src="{{ 'ga4-custom-events.js' | asset_url }}" defer></script>
+    {% render 'ga4-gokwik-checkout' %}
+    <script src="{{ 'custom.js' | asset_url }}" defer="defer"></script>
+
+    <script id="theme-file-js" src="{{ 'theme.js' | asset_url }}" defer="defer"></script>
+
+    {%- if settings.product_rating_app == 'judge_me' -%}
+      <script src="{{ 'component-rating.js' | asset_url }}" defer="defer"></script>
+    {%- endif -%}
+    {%- if request.design_mode -%}
+      <script src="{{ 'editor.js' | asset_url }}" defer="defer"></script>
+    {%- endif -%}
+    {%- if request.design_mode == false and settings.preload_links_on_hover -%}
+      <script src="{{ 'library-instant-page.js' | asset_url }}" type="module" defer="defer"></script>
+    {%- endif -%}
+    <link rel="stylesheet" href="{{ 'animation.css' | asset_url }}" media="print" onload="this.media='all'">
+
+
+    <script>
+      document.addEventListener("DOMContentLoaded", function () {
+        window.dataLayer = window.dataLayer || [];
+
+        {% comment %}
+          GA4 FIX (F-01): view_promotion is handled entirely by
+          assets/ga4-datalayer.js, which observes every [data-ga4-promo]
+          element and dedupes per element. The inline push that used to live
+          here only ever fired for the FIRST banner on the page and omitted
+          page_type / platform / user_status / user_id_event and the
+          ecommerce:null reset -- producing the duplicate, malformed
+          view_promotion flagged in the 05-08 audit. Do not re-add it.
+        {% endcomment %}
+
+        {% comment %} custom logo event {% endcomment %}
+        function getPageType() {
+          const path = window.location.pathname;
+
+          if (path === "/") {
+            return "home_page";
+          } else if (path.startsWith("/collections/")) {
+            return "collection_page";
+          } else if (path.startsWith("/products/")) {
+            return "product_page";
+          }
+
+          return "others";
+        }
+
+        function getPlatform() {
+          return window.innerWidth <= 768 ? "m-web" : "d-web";
+        }
+        const userId = {% if customer %}"{{ customer.id }}"{% else %}undefined{% endif %};
+        const userType = "{% if customer %}logged_in{% else %}guest{% endif %}";
+        const logoSelectors = [
+          ".header__heading-link",
+          ".header__heading a",
+          ".site-header__logo-link",
+          ".header-logo a"
+        ];
+
+        window.dataLayer = window.dataLayer || [];
+
+        document.addEventListener("click", function (e) {
+          const logo = e.target.closest(logoSelectors.join(","));
+
+          if (!logo) return;
+
+          window.dataLayer.push({
+            event: "logo_click",
+            page_type: getPageType(),
+            platform: getPlatform(),
+            user_id_event: userId,
+            user_type: userType
+          });
+        });
+      {% comment %} End custom logo event {% endcomment %}
+      });
+    </script>
+    <script>
+      window.freeGiftSettings = {
+        slab1: {
+          threshold: {{ settings.milestone_one }},
+          variantId: {{ settings.milestone_one_free.selected_or_first_available_variant.id | default: 'null' }}
+        },
+        slab2: {
+          threshold: {{ settings.milestone_two }},
+          variantId: {{ settings.milestone_two_free.selected_or_first_available_variant.id | default: 'null' }}
+        },
+        slab3: {
+          threshold: {{ settings.milestone_three }},
+          variantId: {{ settings.milestone_three_free.selected_or_first_available_variant.id | default: 'null' }}
+        }
+      };
+      </script>
+    {% render 'mango-mystery-gift' %}
+    {% render 'returnprime-warrenty' %}
+    {% render 'kwikpass' %}
+    {% render 'cart-deal-rail', deal_note: 'Refreshed daily' %}
+
+    {%- comment -%}
+      Retainley (Perfora Coins) wallet widget — ported from the previous live
+      theme. Renders the "You'll get ₹X Perfora Coins with this order" strip and
+      the "You can use N Perfora Coins at checkout" box into
+      #fc-wallet-cart-widget-19212 in the cart drawer footer.
+    {%- endcomment -%}
+    {% assign customerTagValue = '' -%}
+    {%- for tag in customer.tags -%}
+      {%- if tag contains 'fc_wallet_' -%}
+        {%- assign customerTagValue = tag | split: 'fc_wallet_' | last -%}
+        {%- break -%}
+      {%- endif -%}
+    {%- endfor %}
+    <script
+      src="https://static.farziengineer.co/retainley/latest/widget-custom-wallet/widget-custom-wallet.js"
+      defer
+      id="fc-wallet-cart-widget-script-19212"
+      data-customer-id="{{ customer.id }}"
+      data-customer-tag="{{ customerTagValue }}"
+      data-client-id="Q2xpZW50OjU4"
+      data-checkout-total="fc-wallet-checkout-tot"
+      data-show-wallet-amount-on-cart="fc_wallet_amt"
+      custom_message="Save More When You Shop More!"
+      custom_logout_message="Log in to check your savings!"
+      data-customer-email="{{ customer.email }}"
+      data-customer-phone="{{ customer.phone }}"
+      data-provider="gokwik"
+    ></script>
+
+    {% assign customerTagValue = '' -%}
+    {%- for tag in customer.tags -%}
+      {%- if tag contains 'fc_wallet_' -%}
+        {%- assign customerTagValue = tag | split: 'fc_wallet_' | last -%}
+        {%- break -%}
+      {%- endif -%}
+    {%- endfor %}
+    <script
+      src="https://static.farziengineer.co/retainley/latest/referral-popup-snippet/referral-popup.js"
+      data-loyalty-theme="popup"
+      data-active-page="all"
+      client-name="Perfora Care"
+      id="fc-referral-popup-script-19212"
+      data-customer-id="{{ customer.id }}"
+      data-customer-tag="{{ customerTagValue }}"
+      data-client-id="Q2xpZW50OjU4"
+      defer
+    ></script>
+
+
+    {% assign customerTagValue = '' %}
+    {% for tag in customer.tags %}
+      {% if tag contains 'fc_wallet_' %}
+        {% assign customerTagValue = tag | split: 'fc_wallet_' | last %}
+        {% break %}
+      {% endif %}
+    {% endfor %}
+
+    <script>
+      (function () {
+        var shopifyCustomerId = {{ customer.id | default: '' | json }};
+        var customerId =
+          shopifyCustomerId ||
+          localStorage.getItem('kp_customer_id') ||
+          '';
+
+        var script = document.createElement('script');
+
+        script.src =
+          'https://static.farziengineer.co/retainley/latest/loyalty-popupV2/loyalty-popupV2.js';
+        script.defer = true;
+        script.id = 'fc-loyalty-popup-script-19212';
+
+        script.setAttribute('data-loyalty-theme', 'popup');
+        script.setAttribute('data-active-page', 'all');
+        script.setAttribute('client-name', 'Perfora Care');
+        script.setAttribute('data-customer-id', customerId);
+        script.setAttribute('data-customer-tag', {{ customerTagValue | json }});
+        script.setAttribute('data-client-id', 'Q2xpZW50OjU4');
+
+        document.head.appendChild(script);
+      })();
+    </script>
+    <script>
+      window.fc_retainley_call_function_on_cart_update = async () => {
+        if (window.fc_retainley_widget_update_strip_amount) await window.fc_retainley_widget_update_strip_amount();
+      };
+      window.fc_retainley_amit_coupon_btn_click = window.fc_retainley_call_function_on_cart_update;
+      window.fc_retainley_call_function_before = async () => {};
+
+      // Customisations inside the wallet box (open shadow root that the widget
+      // recreates on every drawer re-render, so keep re-applying):
+      // - hide the "Perfora Coins" header row
+      // - darker background (#4d4491)
+      // The usage line stays as the widget renders it — no "Get ₹N OFF" prefix,
+      // since the shopper may not actually hold N coins.
+      // The widget only exists inside the cart drawer, so skip the shadow-root
+      // walk entirely while the drawer is closed. Timing while it IS open is
+      // unchanged (same 800ms cadence), so there is no new unstyled flash.
+      setInterval(function () {
+        if (!document.querySelector('.js-cart-drawer[open]')) return;
+        var t = document.querySelector('.fc-wallet-cart-widget-19212-target');
+        var sr = t && t.shadowRoot;
+        if (!sr) return;
+        if (!sr.querySelector('style[data-wallet-custom]')) {
+          var st = document.createElement('style');
+          st.setAttribute('data-wallet-custom', '');
+          st.textContent = '.wallet-header{display:none !important;}' +
+            '.wallet-widget, .wallet-widget .wallet-body{background:#4d4491 !important;}' +
+            /* Retainley's coupon API 400s for guest sessions (no email/phone) and the
+               widget toasts the raw server error on every cart change. Hide the toast;
+               vendor fix requested with Retainley. */
+            '.notification-container{display:none !important;}';
+          sr.appendChild(st);
+        }
+        // Logged-in view: "Total balance : 100.00" -> "Total Coin Balance : ₹100 Perfora Coins"
+        var bal = sr.querySelector('.wallet-balance');
+        if (bal) {
+          var span = bal.querySelector('span');
+          if (span && /^[0-9.]+$/.test(span.textContent.trim())) {
+            var amt = Math.round(parseFloat(span.textContent));
+            if (bal.firstChild && bal.firstChild.nodeType === 3) bal.firstChild.textContent = 'Total Coin Balance : ';
+            span.textContent = '₹' + amt + ' Perfora Coins';
+          }
+        }
+      }, 800);
+    </script>
+    <!-- Begin Shopify–payment-cart JavaScript -->
+    <script src="https://checkout-merchant.snapmint.com/js/v1/2437" defer></script>
+    <!-- End Shopify-payment JavaScript -->
+    {%- comment -%}
+      Keeps the paid "Item Personalization" line item tied to its parent
+      product on every surface (PDP, cart drawer, /cart). Must load on every
+      template, so it is included here rather than from a single section.
+    {%- endcomment -%}
+    {% render 'personalization-cart-sync' %}
+  </body>
+</html>

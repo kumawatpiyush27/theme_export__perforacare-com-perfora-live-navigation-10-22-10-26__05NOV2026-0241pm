@@ -1,0 +1,114 @@
+{% comment %}
+  Perfora - desktop mega menu items.
+
+  Renders the Shop menu's items for a "Desktop Mega Menu" block. Markup matches
+  the loop that used to live inline in sections/header.liquid.
+
+  ORDER: Build Your Own Box, 6 in ₹899, the collections, All Products.
+
+  The override branch iterates the arrays rather than a fixed (1..10) range, so
+  the list length is set purely by pf_titles - add or remove an entry in all
+  three arrays and the menu follows. The theme editor's own blocks still cap at
+  10, which is why the fallback branch keeps its (1..10) loop.
+
+  GA4 cta_text / aria-label
+  -------------------------
+  assets/ga4-custom-events.js builds navigation_interaction's cta_text as
+
+      (link.getAttribute("aria-label") || link.innerText || link.textContent)
+        .split("\n")[0].trim() || "NA"
+
+  i.e. it takes only the FIRST LINE. Because the anchor wraps a block-level
+  image div before the title div, innerText starts with a newline, the first
+  line is empty and cta_text fell back to "NA". That was true of the original
+  inline loop in header.liquid too, so every desktop Shop menu click has been
+  reporting cta_text="NA". The aria-label below is read first by that script,
+  so the real label is sent - and it gives the link a proper accessible name.
+  Do not remove it without checking the GA4 report.
+
+  ONE ROW
+  -------
+  .menu-sec-inner is a 1200px flex row with wrap and a 34px gap, and each item
+  is a fixed 88px. Twelve items need 12*88 + 11*34 = 1430px, so they wrapped to
+  a second row of two. The rule below switches to nowrap with a 16px gap and
+  lets items shrink (88 -> ~85px), which fits all twelve on one line. It is
+  scoped to the Shop menu only (data-ga4-nav-section="Shop"), because an unscoped
+  .menu-sec-inner rule also forced the Shop By Concern cards into one overflowing
+  row that overlapped its left panel, and to >=1200px because below that the panel is too narrow to fit twelve
+  without squashing the 72px circle - there it keeps the old wrapping.
+
+  WHITE CIRCLE
+  ------------
+  custom-css.css sets .mega-img { background: #EDE9FB } (lilac). Some icons
+  ship with an opaque white background and some are transparent, so the row
+  looked half lilac and half white. The inline background forces every circle
+  white so they match.
+
+  KEEP IN SYNC with snippets/pf-mobile-items.liquid.
+{% endcomment %}
+
+{%- liquid
+  assign pf_override = false
+  assign pf_cdn = 'https://cdn.shopify.com/s/files/1/0587/1036/0271/files/'
+  assign pf_circle = 'background:#ffffff'
+
+  if block.settings.trigger_menu == 'Shop'
+    assign pf_override = true
+    assign pf_titles = 'Build Your Own Box~6 in ₹899~Electric Toothbrush~Teeth Whitening~Dental Flosser~Toothpaste~Mouthwash~Purple Collection~Value Packs~Toothie Picks~Kids Range~All Products' | split: '~'
+    assign pf_links = '/collections/3-in-599~/collections/6-in-899~/collections/electric-toothbrush~/collections/teeth-whitening-products~/collections/dental-flossers~/collections/toothpaste~/collections/mouthwash~/collections/purple-collection~/collections/value-pack~/collections/mouth-freshners-copy~/collections/kids-range~/collections/all' | split: '~'
+    assign pf_imgs = 'august22.png~icons-01_686f8070-efbb-4093-8520-632355dcbc7f.png~icons-02_ca40f6ca-7371-4ffb-9d91-28ac888d0d81.png~icons-04_318f247d-19a9-410a-9328-10d5bc97e3b7.png~icons-03_906fe06d-b463-4f8b-b6a7-d6f782265764.png~august-41.png~august-42.png~pf-nav-purple-collection.png~icons-17.png~icons-05.png~pf-nav-kids.png~icons-01.png' | split: '~'
+  endif
+-%}
+
+{% if pf_override %}
+  <style>
+    @media (min-width: 1200px){
+      .mega-menu-wrapper[data-ga4-nav-section="Shop"] .menu-sec-inner{width:100% !important;max-width:1280px !important;gap:16px !important;flex-wrap:nowrap !important;justify-content:center !important}
+      .mega-menu-wrapper[data-ga4-nav-section="Shop"] .menu-sec-inner .menu-sec-cont{flex:0 1 88px !important;min-width:0 !important}
+      .mega-menu-wrapper[data-ga4-nav-section="Shop"] .menu-sec-inner .menu-sec-cont .mega-img{width:min(72px,100%) !important;height:auto !important;aspect-ratio:1/1 !important}
+    }
+  </style>
+  {% for pf_t in pf_titles %}
+    {%- liquid
+      assign pf_l = pf_links[forloop.index0]
+      assign pf_src = pf_cdn | append: pf_imgs[forloop.index0] | append: '?width=144'
+    -%}
+    <div class="menu-sec-cont">
+      <a href="{{ pf_l }}" aria-label="{{ pf_t | escape }}" data-ga4-nav-link>
+        <div class="mega-img image{{ forloop.index }}" style="{{ pf_circle }}">
+          <img src="{{ pf_src }}" alt="{{ pf_t | escape }}" width="144" height="144" loading="lazy" class="menu-img">
+        </div>
+        <div class="title{{ forloop.index }}">{{ pf_t }}</div>
+      </a>
+    </div>
+  {% endfor %}
+{% else %}
+  {% for i in (1..10) %}
+    <div class="menu-sec-cont">
+      {% capture image %}image{{ i }}{% endcapture %}
+      {% capture title %}title{{ i }}{% endcapture %}
+      {% capture link %}link{{ i }}{% endcapture %}
+      {%- liquid
+        assign pf_t = block.settings[title]
+        assign pf_l = block.settings[link]
+      -%}
+      {% if pf_l != blank %}
+        <a href="{{ pf_l }}" data-ga4-nav-link>
+      {% endif %}
+      {% if block.settings[image] != blank %}
+        <div class="mega-img image{{ forloop.index }}" style="{{ pf_circle }}">
+          {{ block.settings[image]
+            | image_url: width: 144
+            | image_tag: loading: 'lazy', class: 'menu-img'
+          }}
+        </div>
+      {% endif %}
+      {% if pf_t != blank %}
+        <div class="title{{ forloop.index }}">{{ pf_t }}</div>
+      {% endif %}
+      {% if pf_l != blank %}
+        </a>
+      {% endif %}
+    </div>
+  {% endfor %}
+{% endif %}

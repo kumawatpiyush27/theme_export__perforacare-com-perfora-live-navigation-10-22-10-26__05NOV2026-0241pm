@@ -1,0 +1,207 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+  "sections": {
+    "main": {
+      "type": "main-page",
+      "disabled": true,
+      "settings": {
+        "section_css_class": "Type your own CSS class",
+        "color_scheme": "",
+        "show_page_title": true,
+        "remove_padding_top": true,
+        "remove_padding_bottom": false
+      }
+    },
+    "custom_section_Um9w8Q": {
+      "type": "custom-section",
+      "blocks": {
+        "heading_chUx43": {
+          "type": "heading",
+          "settings": {
+            "heading": "Get in touch",
+            "heading_size": "1"
+          },
+          "blocks": {}
+        },
+        "html_text_WyzT4n": {
+          "type": "html-text",
+          "name": "HTML Text",
+          "settings": {
+            "html_text": "We'd love to <span>hear from you.</span>"
+          },
+          "blocks": {}
+        },
+        "description_VaJ3gL": {
+          "type": "description",
+          "settings": {
+            "description": "<p>Our team is available Monday to Saturday, 10 AM – 6 PM. We typically reply within a few hours.</p>"
+          },
+          "blocks": {}
+        }
+      },
+      "block_order": [
+        "heading_chUx43",
+        "html_text_WyzT4n",
+        "description_VaJ3gL"
+      ],
+      "name": "t:general.custom_section",
+      "settings": {
+        "section_css_class": "contact-custom-sec1",
+        "color_scheme": "scheme-0a938294-4f8a-4c4e-973d-a1bcb5f0bae0",
+        "section_overlay_opacity": 0,
+        "section_mask_overlay_color": "",
+        "section_content_overlay_color": "",
+        "enable_fullwidth": false,
+        "background_media": "none",
+        "enable_parallax_effect": false,
+        "video_source": "external",
+        "external_video": "https://www.youtube.com/watch?v=_9VUPq3SxOc",
+        "enable_video_loop": true,
+        "desktop_height": "auto",
+        "desktop_direction": "fd-column-md",
+        "content_alignment_desktop_vertical": "ta-left-md top-md",
+        "content_position_desktop_vertical": "start-md",
+        "content_alignment_desktop_horizontal": "ta-left-md start-md",
+        "content_position_desktop_horizontal": "top-md",
+        "desktop_gap": 24,
+        "mobile_height": "70vh",
+        "mobile_direction": "fd-column",
+        "content_alignment_mobile_vertical": "ta-center middle-xs",
+        "content_position_mobile_vertical": "center-xs",
+        "content_alignment_mobile_horizontal": "ta-left start-xs",
+        "content_position_mobile_horizontal": "top-xs",
+        "mobile_gap": 24,
+        "padding_top": 48,
+        "padding_bottom": 0,
+        "badge_text": "",
+        "badge_color": "color-accent-1",
+        "badge_position": "p-badge--top-right",
+        "badge_shape": "badge--star"
+      }
+    },
+    "0df8150d-f18d-4d12-8927-f86095d52393": {
+      "type": "contact-form",
+      "blocks": {
+        "contact_RbKjML": {
+          "type": "contact",
+          "settings": {
+            "icon": "",
+            "label": "EMAIL US",
+            "title": "hello@perforacare.com",
+            "subtitle": "General enquiries",
+            "link": "mailto:hello@perforacare.com"
+          }
+        },
+        "contact_DXrW4X": {
+          "type": "contact",
+          "settings": {
+            "icon": "",
+            "label": "Call US",
+            "title": "011 4309 2293",
+            "subtitle": "Mon–Sat · 10 AM–6 PM",
+            "link": "tel:01143092293"
+          }
+        },
+        "contact_FkRDVy": {
+          "type": "contact",
+          "settings": {
+            "icon": "",
+            "label": "WhatsApp",
+            "title": "+919999289288",
+            "subtitle": "Quickest response",
+            "link": "https://wa.me/919999289288"
+          }
+        },
+        "contact_wpDdpG": {
+          "type": "contact",
+          "settings": {
+            "icon": "",
+            "label": "Office",
+            "title": "1st Floor, MPD Tower, Golf Course Rd,Sector 43, Gurugram, Haryana 122002",
+            "subtitle": "Open in Google Maps",
+            "link": "https://maps.google.com/?q=MPD+Tower+Golf+Course+Rd+Sector+43+Gurugram"
+          }
+        },
+        "enquiry_N9mXMT": {
+          "type": "enquiry",
+          "settings": {
+            "left_text": "Collaborations",
+            "right_text": "collab@perforacare.com"
+          }
+        },
+        "enquiry_DX6zba": {
+          "type": "enquiry",
+          "settings": {
+            "left_text": "Careers",
+            "right_text": "future@perforacare.com"
+          }
+        },
+        "enquiry_BMCtkM": {
+          "type": "enquiry",
+          "settings": {
+            "left_text": "Corporate gifting",
+            "right_text": "hello@perforacare.com"
+          }
+        }
+      },
+      "block_order": [
+        "contact_RbKjML",
+        "contact_DXrW4X",
+        "contact_FkRDVy",
+        "contact_wpDdpG",
+        "enquiry_N9mXMT",
+        "enquiry_DX6zba",
+        "enquiry_BMCtkM"
+      ],
+      "settings": {
+        "color_scheme": "scheme-0a938294-4f8a-4c4e-973d-a1bcb5f0bae0",
+        "heading": "Send Us  A Message",
+        "subheading": "We read every message personally.",
+        "content_ordering": "text_first",
+        "remove_padding_top": false,
+        "remove_padding_bottom": false,
+        "image_ratio": "auto",
+        "button_label": "Send message"
+      }
+    },
+    "da1d0ca8-be14-4803-b415-d3a312c678dd": {
+      "type": "map",
+      "blocks": {
+        "template--15487742214365__da1d0ca8-be14-4803-b415-d3a312c678dd-16666624091af3147d-0": {
+          "type": "content",
+          "settings": {
+            "subheading": "",
+            "heading": "How to find us",
+            "description": "<p> <strong>Address</strong> <br/> 719 Forest Avenue, 10012 New York <br/><br/> <strong>Opening hours</strong> <br/> Mon-Fri: 11am - 9pm <br/> Sat-Sun: 10am - 9pm </p>",
+            "button_text": "Get direction"
+          }
+        }
+      },
+      "block_order": [
+        "template--15487742214365__da1d0ca8-be14-4803-b415-d3a312c678dd-16666624091af3147d-0"
+      ],
+      "disabled": true,
+      "settings": {
+        "color_scheme": "",
+        "map_address": "New york",
+        "content_ordering": "text-first",
+        "remove_padding_top": false,
+        "remove_padding_bottom": false
+      }
+    }
+  },
+  "order": [
+    "main",
+    "custom_section_Um9w8Q",
+    "0df8150d-f18d-4d12-8927-f86095d52393",
+    "da1d0ca8-be14-4803-b415-d3a312c678dd"
+  ]
+}

@@ -1,0 +1,236 @@
+
+{% if section.settings.image != blank %}
+{{ 'promo-banner.css' | asset_url | stylesheet_tag }}
+
+{%- comment -%}
+  GA4 FIX (F-10): promotion_name / creative_slot / creative_name are now
+  editor-configurable rather than hardcoded "promo_banner" / "1-1", which
+  collided with every other banner using the same defaults.
+{%- endcomment -%}
+{%- liquid
+  assign ga4_promotion_name = section.settings.ga4_promotion_name | default: 'promo_banner'
+  assign ga4_creative_slot = section.settings.ga4_creative_slot | default: '1-1'
+  assign ga4_creative_name = section.settings.ga4_creative_name | default: section.settings.heading | default: section.settings.image.alt | strip_html | strip | default: 'NA'
+-%}
+
+<section
+  class="promo-banner-section {{ section.settings.classname }}"
+  style="background: {{ section.settings.bg_color }};"
+>
+  <div class="page-width">
+
+    <div class="promo-banner"
+      data-ga4-promo
+      data-ga4-promo-id="{{ section.id }}"
+      data-ga4-promo-name="{{ ga4_promotion_name }}"
+      data-ga4-creative-slot="{{ ga4_creative_slot }}"
+      data-ga4-creative-name="{{ ga4_creative_name | escape }}"
+    >
+{% if section.settings.rating_text != blank or section.settings.heading != blank %}
+      <!-- Left Content -->
+      <div class="promo-banner__content">
+
+        {% if section.settings.rating_text != blank %}
+          <div class="promo-banner__rating">
+                {% if section.settings.banner__stars  != blank %}
+                    <span class="promo-banner__stars">
+                        {{ section.settings.banner__stars 
+                            | image_url: width:section.settings.banner__stars.width , height: section.settings.banner__stars.height
+                            | image_tag: loading:'lazy', class:'banner-star'
+                        }}
+                    </span>
+                {% endif %}
+                {% if section.settings.rating_text != blank %}
+                <span>{{ section.settings.rating_text }}</span>
+                {% endif %}
+          </div>
+        {% endif %}
+
+        {% if section.settings.heading != blank %}
+          <h2 class="promo-banner__heading">
+            {{ section.settings.heading }}
+          </h2>
+        {% endif %}
+
+        {% if section.settings.description != blank %}
+          <div class="promo-banner__description">
+            {{ section.settings.description }}
+          </div>
+        {% endif %}
+
+        {% if section.settings.button_text != blank %}
+          <a
+            href="{{ section.settings.button_link }}"
+            class="promo-banner__button button"
+          >
+            {{ section.settings.button_text }}
+          </a>
+        {% endif %}
+
+      </div>
+       {% endif %}
+
+      <!-- Right Image -->
+      <div class="promo-banner__image">
+
+        {% if section.settings.image != blank %}
+          {{
+            section.settings.image
+            | image_url: width: 1200
+            | image_tag:
+              loading: 'lazy',
+              class: 'promo-banner__img',
+              widths: '400,600,800,1000,1200'
+          }}
+        {% else %}
+          {{ 'image' | placeholder_svg_tag: 'placeholder-svg' }}
+        {% endif %}
+
+      </div>
+
+    </div>
+
+  </div>
+</section>
+{% endif %}
+
+{% schema %}
+{
+  "name": "Promo Banner",
+  "tag": "section",
+  "class": "promo-banner-wrapper",
+  "settings": [
+    {
+      "type": "header",
+      "content": "GA4 Tracking"
+    },
+    {
+      "type": "text",
+      "id": "ga4_promotion_name",
+      "label": "GA4: promotion_name",
+      "info": "Falls back to \"promo_banner\" if left blank."
+    },
+    {
+      "type": "text",
+      "id": "ga4_creative_slot",
+      "label": "GA4: creative_slot",
+      "info": "e.g. 1-1, 1-2. Must be unique per banner on the page."
+    },
+    {
+      "type": "text",
+      "id": "ga4_creative_name",
+      "label": "GA4: creative_name",
+      "info": "Falls back to the heading if left blank."
+    },
+    {
+      "type":"text",
+      "id":"classname",
+      "label":"ClassName"
+    },
+    {
+      "type": "image_picker",
+      "id": "image",
+      "label": "Banner Image"
+    },
+    {
+      "type": "image_picker",
+      "id": "banner__stars",
+      "label": "Star Image"
+    },
+    {
+      "type": "text",
+      "id": "rating_text",
+      "label": "Rating Text",
+      "default": "1000,000+ Reviews | Rated 4.6/5"
+    },
+    {
+      "type": "textarea",
+      "id": "heading",
+      "label": "Heading",
+      "default": "Purple science for whiter teeth"
+    },
+    {
+      "type": "richtext",
+      "id": "description",
+      "label": "Description",
+      "default": "<p>Instant results. No tooth sensitivity.</p>"
+    },
+    {
+      "type": "text",
+      "id": "button_text",
+      "label": "Button Text",
+      "default": "Limited Units"
+    },
+    {
+      "type": "url",
+      "id": "button_link",
+      "label": "Button Link"
+    },
+    {
+      "type": "color",
+      "id": "bg_color",
+      "label": "Background Color",
+      "default": "#B6AEF6"
+    },
+    {
+      "type": "color",
+      "id": "heading_color",
+      "label": "Heading Color",
+      "default": "#FFFFFF"
+    },
+    {
+      "type": "color",
+      "id": "text_color",
+      "label": "Text Color",
+      "default": "#FFFFFF"
+    },
+    {
+      "type": "color",
+      "id": "button_bg",
+      "label": "Button Background",
+      "default": "#000000"
+    },
+    {
+      "type": "color",
+      "id": "button_text_color",
+      "label": "Button Text Color",
+      "default": "#FFFFFF"
+    },
+    {
+      "type": "range",
+      "id": "border_radius",
+      "label": "Border Radius",
+      "min": 0,
+      "max": 40,
+      "step": 2,
+      "unit": "px",
+      "default": 20
+    },
+    {
+      "type": "range",
+      "id": "padding_top",
+      "label": "Padding Top",
+      "min": 0,
+      "max": 100,
+      "step": 4,
+      "unit": "px",
+      "default": 40
+    },
+    {
+      "type": "range",
+      "id": "padding_bottom",
+      "label": "Padding Bottom",
+      "min": 0,
+      "max": 100,
+      "step": 4,
+      "unit": "px",
+      "default": 40
+    }
+  ],
+  "presets": [
+    {
+      "name": "Promo Banner"
+    }
+  ]
+}
+{% endschema %}

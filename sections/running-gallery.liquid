@@ -1,0 +1,548 @@
+{%- liquid
+  assign section_id = section.id | md5 | truncate: 12, ""
+
+  assign loop = 5
+  case section.blocks.size
+    when 1, 2
+      assign loop = 12
+    when 3, 4
+      assign loop = 10
+    when 5, 6
+      assign loop = 7
+  endcase
+
+  assign speed = '4'
+  case section.settings.rotating_speed
+    when 'slow'
+      assign speed = '2'
+    when 'regular'
+      assign speed = '4'
+    when 'fast'
+      assign speed = '6'
+  endcase
+
+  assign hover_speed = '0'
+  if section.settings.hover_interaction == 'slow_down'
+    assign hover_speed = '1'
+  endif
+
+  assign direction = section.settings.running_direction | replace: 'right', 'animation-reverse'
+
+  assign list_alignment_class = 'top-xs'
+  case section.settings.list_alignment
+    when 'middle'
+      assign list_alignment_class = 'middle-xs'
+    when 'bottom'
+      assign list_alignment_class = 'bottom-xs'
+  endcase
+
+  assign content_position_class = 'top-xs'
+  case section.settings.content_position
+    when 'middle'
+      assign content_position_class = 'middle-xs'
+    when 'bottom'
+      assign content_position_class = 'bottom-xs'
+  endcase
+
+  assign item_shape = section.settings.item_shape
+  assign content_alignment = section.settings.content_alignment
+-%}
+
+{%- if section.blocks.size > 0 -%}
+<div class="{{ section.settings.section_css_class }} running-gallery section color-{{- section.settings.color_scheme }} {% render 'animation-loader', section: section %}" data-ui-component="Running Gallery Section" role="region" aria-labelledby="sectionHeading-{{ section_id }}" data-ga4-brand-section="{{ section.settings.heading | default: 'TRUSTED BY SHOPPERS ACROSS' | escape }}"{% if section.settings.ga4_section_name != blank %} data-ga4-brand-section-id="{{ section.settings.ga4_section_name | escape }}"{% endif %}>
+  <div class="ctnr">
+    {%- render 'section-header',
+      heading: section.settings.heading,
+      heading_classes: section.settings.heading_size,
+      description: section.settings.description,
+      badge_text: section.settings.badge_text,
+      badge_position: section.settings.badge_position,
+      badge_shape: section.settings.badge_shape,
+      badge_color: section.settings.badge_color,
+      section: section
+    -%}
+  </div>
+  <div class="s-content">
+    <ecx-marquee-section
+      class="d-block o-hidden w-100 p-relative"
+      normal-speed="{{ speed }}"
+      hover-speed="{{ hover_speed }}"
+      direction="{{ direction }}"
+    >
+      <div class="marquee-container d-flex {{ list_alignment_class }} js-marquee-container" loop-marquee="{{ loop }}">
+        {%- capture gallery_items -%}
+          <div class="js-marquee-list d-flex {{ list_alignment_class }} fs-0">
+            {%- for block in section.blocks -%}
+              <div class="running-gallery__item p-relative" {{ block.shopify_attributes }}>
+                {%- case block.type -%}
+
+                  {%- when 'image_link' -%}
+                    {%- liquid
+                      assign block_image_obj = block.settings.image
+                      assign ratio = item_shape
+                      if item_shape == 'auto' and block_image_obj != blank
+                        assign ratio = block_image_obj.aspect_ratio
+                      endif
+                      if block_image_obj != blank
+                        assign block_image = block_image_obj | image_url: width: block_image_obj.width | image_tag: widths: '240, 352, 550, 832', class: 'media of-cover w-100', loading: 'lazy', decoding: 'async'
+                      endif
+                    -%}
+                    <a href="{{ block.settings.link | default: '#' }}" class="running-gallery__card d-flex fd-column h-100 {{ content_alignment }}" {% if block.settings.link == blank %}aria-hidden="true" tabindex="-1"{% endif %}
+                      data-ga4-brand-logo
+                      {% comment %} GA4: no link fallback -- "/pages/press" is not a brand. ga4-custom-events.js resolves the logo file when this is empty. {% endcomment %}
+                      data-ga4-brand-name="{{ block.settings.brand_name | default: block_image_obj.alt | escape }}">
+                      <div class="running-gallery__media p-relative o-hidden w-100">
+                        {%- if block_image_obj != blank -%}
+                          {% render 'image', image_item: block_image, ratio: ratio, image_classes: 'w-100 of-cover' %}
+                        {%- else -%}
+                          <div class="media-wrapper d-block p-relative" style="--ratio: {{ item_shape | default: '1/1' }}">
+                            {{ 'collection-apparel-1' | placeholder_svg_tag: 'placeholder w-100 of-cover' }}
+                          </div>
+                        {%- endif -%}
+                      </div>
+                      <div class="running-gallery__content d-flex fd-column fg-1 {{ content_position_class }}">
+                        {%- if block.settings.heading != blank -%}
+                          <h3 class="running-gallery__title h6 m-zero">{{ block.settings.heading }}</h3>
+                        {%- endif -%}
+                        {%- if block.settings.description != blank -%}
+                          <p class="running-gallery__desc subtext m-zero mt-4">{{ block.settings.description }}</p>
+                        {%- endif -%}
+                      </div>
+                    </a>
+
+                  {%- when 'product_link' -%}
+                    {%- liquid
+                      assign product = block.settings.product
+                      assign product_image_obj = product.featured_image
+                      assign ratio = item_shape
+                      if item_shape == 'auto' and product_image_obj != blank
+                        assign ratio = product_image_obj.aspect_ratio
+                      endif
+                      if product_image_obj != blank
+                        assign product_image = product_image_obj | image_url: width: product_image_obj.width | image_tag: widths: '240, 352, 550, 832', class: 'media of-cover w-100', loading: 'lazy', decoding: 'async', alt: product.title
+                      endif
+                    -%}
+                    <a href="{{ product.url | default: '#' }}" class="running-gallery__card d-flex fd-column h-100 {{ content_alignment }}" {% if product == blank %}aria-hidden="true" tabindex="-1"{% endif %}>
+                      <div class="running-gallery__media p-relative o-hidden w-100">
+                        {%- if product_image_obj != blank -%}
+                          {% render 'image', image_item: product_image, ratio: ratio, image_classes: 'w-100 of-cover' %}
+                        {%- else -%}
+                          <div class="media-wrapper d-block p-relative" style="--ratio: {{ item_shape | default: '1/1' }}">
+                            {{ 'product-apparel-1' | placeholder_svg_tag: 'placeholder w-100 of-cover' }}
+                          </div>
+                        {%- endif -%}
+                      </div>
+                      <div class="running-gallery__content d-flex fd-column fg-1 {{ content_position_class }}">
+                        <h3 class="running-gallery__title h6 m-zero">{{ product.title | default: 'Random product name' }}</h3>
+                        {%- if product != blank -%}
+                          <div class="running-gallery__price subtext mt-4">
+                            {%- if product.compare_at_price > product.price -%}
+                              <span>{{ product.price | money }}</span>
+                              <s>{{ product.compare_at_price | money }}</s>
+                            {%- else -%}
+                              <span>{{ product.price | money }}</span>
+                            {%- endif -%}
+                          </div>
+                        {%- else -%}
+                          <div class="running-gallery__price subtext mt-4">
+                            <span>{{ 5300 | money }}</span>
+                            <s>{{ 6000 | money }}</s>
+                          </div>
+                        {%- endif -%}
+                      </div>
+                    </a>
+
+                  {%- when 'collection_link' -%}
+                    {%- liquid
+                      assign collection = block.settings.collection
+                      assign collection_image_obj = collection.image | default: collection.products.first.featured_image
+                      assign ratio = item_shape
+                      if item_shape == 'auto' and collection_image_obj != blank
+                        assign ratio = collection_image_obj.aspect_ratio
+                      endif
+                      if collection_image_obj != blank
+                        assign collection_image = collection_image_obj | image_url: width: collection_image_obj.width | image_tag: widths: '240, 352, 550, 832', class: 'media of-cover w-100', loading: 'lazy', decoding: 'async', alt: collection.title
+                      endif
+                    -%}
+                    <a href="{{ collection.url | default: '#' }}" class="running-gallery__card d-flex fd-column h-100 {{ content_alignment }}" {% if collection == blank %}aria-hidden="true" tabindex="-1"{% endif %}>
+                      <div class="running-gallery__media p-relative o-hidden w-100">
+                        {%- if collection_image_obj != blank -%}
+                          {% render 'image', image_item: collection_image, ratio: ratio, image_classes: 'w-100 of-cover' %}
+                        {%- else -%}
+                          <div class="media-wrapper d-block p-relative" style="--ratio: {{ item_shape | default: '1/1' }}">
+                            {{ 'collection-apparel-1' | placeholder_svg_tag: 'placeholder w-100 of-cover' }}
+                          </div>
+                        {%- endif -%}
+                      </div>
+                      <div class="running-gallery__content d-flex fd-column fg-1 {{ content_position_class }}">
+                        <h3 class="running-gallery__title h6 m-zero">{{ collection.title | default: 'Random collection name' }}</h3>
+                        <div class="running-gallery__count subtext mt-4">
+                          {%- if collection != blank -%}
+                            {{ 'general.collection.view_collection' | t: count: collection.products.size }}
+                          {%- else -%}
+                            99 items
+                          {%- endif -%}
+                        </div>
+                      </div>
+                    </a>
+
+                {%- endcase -%}
+              </div>
+            {%- endfor -%}
+          </div>
+        {%- endcapture -%}
+        {%- for i in (1..loop) -%}
+          <div class="d-flex fs-0 {{ list_alignment_class }} js-marquee-items">
+            {{- gallery_items -}}
+          </div>
+        {%- endfor -%}
+      </div>
+    </ecx-marquee-section>
+  </div>
+</div>
+{%- endif -%}
+
+{% schema %}
+{
+  "name": "t:general.running_gallery",
+  "settings": [
+    {
+      "type": "header",
+      "content": "t:general.general"
+    },
+    {
+      "type": "color_scheme",
+      "id": "color_scheme",
+      "label": "t:general.color_scheme",
+      "default": "scheme-1"
+    },
+    {
+      "type": "text",
+      "id": "section_css_class",
+      "label": "Custom Class"
+    },
+    {
+      "type": "text",
+      "id": "ga4_section_name",
+      "label": "GA4 section name",
+      "info": "section_name sent with brand_logo_click. Leave empty on the homepage: the slider under the hero sends below_hero_banner, the one under the bottom promo banner sends below_bottom_promo_banner."
+    },
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "t:general.section_heading",
+      "default": "Running image link"
+    },
+    {
+      "type": "select",
+      "id": "heading_size",
+      "label": "t:general.heading_size",
+      "default": "h2",
+      "options": [
+        {
+          "value": "h3",
+          "label": "t:general.small"
+        },
+        {
+          "value": "h2",
+          "label": "t:general.regular"
+        },
+        {
+          "value": "headline",
+          "label": "t:general.large"
+        }
+      ]
+    },
+    {
+      "type": "richtext",
+      "id": "description",
+      "label": "t:general.description"
+    },
+    {
+      "type": "header",
+      "content": "t:general.running_method"
+    },
+    {
+      "type": "select",
+      "id": "running_direction",
+      "label": "t:general.running_direction",
+      "default": "left",
+      "options": [
+        {
+          "value": "left",
+          "label": "t:general.right_to_left"
+        },
+        {
+          "value": "right",
+          "label": "t:general.left_to_right"
+        }
+      ]
+    },
+    {
+      "type": "select",
+      "id": "rotating_speed",
+      "label": "t:general.rotating_speed",
+      "default": "regular",
+      "options": [
+        {
+          "value": "slow",
+          "label": "t:general.slow"
+        },
+        {
+          "value": "regular",
+          "label": "t:general.regular"
+        },
+        {
+          "value": "fast",
+          "label": "t:general.fast"
+        }
+      ]
+    },
+    {
+      "type": "select",
+      "id": "hover_interaction",
+      "label": "t:general.hover_interaction",
+      "default": "slow_down",
+      "options": [
+        {
+          "value": "slow_down",
+          "label": "t:general.slow_down"
+        },
+        {
+          "value": "pause",
+          "label": "t:general.pause"
+        }
+      ]
+    },
+    {
+      "type": "select",
+      "id": "list_alignment",
+      "label": "t:general.list_alignment",
+      "default": "top",
+      "info": "t:general.list_alignment_info",
+      "options": [
+        {
+          "value": "top",
+          "label": "t:general.top"
+        },
+        {
+          "value": "middle",
+          "label": "t:general.middle"
+        },
+        {
+          "value": "bottom",
+          "label": "t:general.bottom"
+        }
+      ]
+    },
+    {
+      "type": "header",
+      "content": "t:general.list_item"
+    },
+    {
+      "type": "select",
+      "id": "item_shape",
+      "label": "t:general.item_shape",
+      "default": "1/1",
+      "options": [
+        {
+          "value": "1/1",
+          "label": "t:general.square"
+        },
+        {
+          "value": "2/3",
+          "label": "t:general.portrait_2_3"
+        },
+        {
+          "value": "3/2",
+          "label": "t:general.landscape_3_2"
+        },
+        {
+          "value": "auto",
+          "label": "t:general.adapt_to_image"
+        }
+      ]
+    },
+    {
+      "type": "select",
+      "id": "content_position",
+      "label": "t:general.content_position",
+      "default": "top",
+      "options": [
+        {
+          "value": "top",
+          "label": "t:general.top"
+        },
+        {
+          "value": "middle",
+          "label": "t:general.middle"
+        },
+        {
+          "value": "bottom",
+          "label": "t:general.bottom"
+        }
+      ]
+    },
+    {
+      "type": "select",
+      "id": "content_alignment",
+      "label": "t:general.content_alignment",
+      "default": "ta-left",
+      "options": [
+        {
+          "value": "ta-left",
+          "label": "t:general.left"
+        },
+        {
+          "value": "ta-center",
+          "label": "t:general.center"
+        },
+        {
+          "value": "ta-right",
+          "label": "t:general.right"
+        }
+      ]
+    },
+    {
+      "type": "header",
+      "content": "t:general.prominent_badge"
+    },
+    {
+      "type": "text",
+      "id": "badge_text",
+      "label": "t:general.text",
+      "info": "t:general.prominent_badge_text_info",
+      "default": "Get ready"
+    },
+    {
+      "type": "select",
+      "id": "badge_color",
+      "label": "t:general.accent_scheme",
+      "default": "color-accent-1",
+      "visible_if": "{{ section.settings.badge_text != blank }}",
+      "options": [
+        {
+          "value": "color-accent-1",
+          "label": "t:general.main"
+        },
+        {
+          "value": "color-accent-2",
+          "label": "t:general.extra"
+        }
+      ]
+    },
+    {
+      "type": "select",
+      "id": "badge_position",
+      "label": "t:general.position",
+      "default": "p-badge--bottom-right",
+      "visible_if": "{{ section.settings.badge_text != blank }}",
+      "options": [
+        {
+          "value": "p-badge--bottom-left",
+          "label": "t:general.left"
+        },
+        {
+          "value": "p-badge--bottom-right",
+          "label": "t:general.right"
+        }
+      ]
+    },
+    {
+      "type": "select",
+      "id": "badge_shape",
+      "label": "t:general.shape",
+      "default": "badge--star",
+      "visible_if": "{{ section.settings.badge_text != blank }}",
+      "options": [
+        {
+          "value": "badge--star",
+          "label": "t:general.star"
+        },
+        {
+          "value": "badge--diamond",
+          "label": "t:general.diamond"
+        },
+        {
+          "value": "badge--asterisk",
+          "label": "t:general.asterisk"
+        }
+      ]
+    }
+  ],
+  "blocks": [
+    {
+      "type": "image_link",
+      "name": "t:general.image_link",
+      "settings": [
+        {
+          "type": "image_picker",
+          "id": "image",
+          "label": "t:general.image"
+        },
+        {
+          "type": "text",
+          "id": "heading",
+          "label": "t:general.heading",
+          "default": "Image heading"
+        },
+        {
+          "type": "text",
+          "id": "description",
+          "label": "t:general.description",
+          "default": "Highlight your new collection or share content related to this image"
+        },
+        {
+          "type": "url",
+          "id": "link",
+          "label": "t:general.link"
+        },
+        {
+          "type": "text",
+          "id": "brand_name",
+          "label": "Brand Name (for GA4 tracking)",
+          "info": "E.g. Myntra, Amazon, GRAZIA. Used for analytics."
+        }
+      ]
+    },
+    {
+      "type": "product_link",
+      "name": "t:general.product_link",
+      "settings": [
+        {
+          "type": "product",
+          "id": "product",
+          "label": "t:general.product"
+        }
+      ]
+    },
+    {
+      "type": "collection_link",
+      "name": "t:general.collection_link",
+      "settings": [
+        {
+          "type": "collection",
+          "id": "collection",
+          "label": "t:general.collection"
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "t:general.running_gallery",
+      "blocks": [
+        {
+          "type": "image_link"
+        },
+        {
+          "type": "product_link"
+        },
+        {
+          "type": "collection_link"
+        }
+      ]
+    }
+  ]
+}
+{% endschema %}

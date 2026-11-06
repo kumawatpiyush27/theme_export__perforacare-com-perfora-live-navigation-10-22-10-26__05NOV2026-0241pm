@@ -1,0 +1,54 @@
+{%- comment -%}
+  Google Tag Manager container.
+
+  The 05-08 / 17-08 / 25-08 audits could not be run because no GTM container
+  existed anywhere in this theme -- every dataLayer.push() from
+  assets/ga4-datalayer.js landed in an array nothing was listening to.
+
+  Usage in layout/theme.liquid:
+    {% render 'gtm-container', part: 'head' %}   <- first thing inside <head>
+    {% render 'gtm-container', part: 'body' %}   <- first thing inside <body>
+
+  The container ID comes from Theme settings -> Analytics -> GTM Container ID,
+  falling back to GTM_FALLBACK_ID below so the tag still ships if the setting
+  was never filled in on a given theme copy.
+{%- endcomment -%}
+
+{%- liquid
+  assign gtm_fallback_id = ''
+  assign gtm_id = settings.gtm_container_id | default: gtm_fallback_id | strip
+  assign part_name = part | default: 'head'
+-%}
+
+{%- if gtm_id != blank -%}
+  {%- if part_name == 'head' -%}
+    <script>
+      window.dataLayer = window.dataLayer || [];
+    </script>
+    <!-- Google Tag Manager -->
+    <script>
+      (function (w, d, s, l, i) {
+        w[l] = w[l] || [];
+        w[l].push({ 'gtm.start': new Date().getTime(), event: 'gtm.js' });
+        var f = d.getElementsByTagName(s)[0],
+          j = d.createElement(s),
+          dl = l != 'dataLayer' ? '&l=' + l : '';
+        j.async = true;
+        j.src = 'https://www.googletagmanager.com/gtm.js?id=' + i + dl;
+        f.parentNode.insertBefore(j, f);
+      })(window, document, 'script', 'dataLayer', {{ gtm_id | json }});
+    </script>
+    <!-- End Google Tag Manager -->
+  {%- else -%}
+    <!-- Google Tag Manager (noscript) -->
+    <noscript
+      ><iframe
+        src="https://www.googletagmanager.com/ns.html?id={{ gtm_id | url_encode }}"
+        height="0"
+        width="0"
+        style="display:none;visibility:hidden"
+      ></iframe
+    ></noscript>
+    <!-- End Google Tag Manager (noscript) -->
+  {%- endif -%}
+{%- endif -%}

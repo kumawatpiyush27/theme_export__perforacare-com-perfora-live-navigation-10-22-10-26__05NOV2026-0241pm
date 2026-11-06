@@ -1,0 +1,240 @@
+{%- comment -%}
+  Product legal / compliance strip (Legal Metrology Rules, 2011).
+
+  Per-product data comes from these metafields:
+    custom.legal_mfr_name        - Manufactured by, name
+    custom.legal_mfr_address     - Manufactured by, full address
+    custom.legal_country_origin  - Country of origin
+    custom.legal_licence_no      - Manufacturing licence number
+    custom.legal_is_imported     - true when the item is imported
+    custom.ingredients           - existing field, reused as-is
+    custom.bottom_heading        - heading inside the panel, e.g.
+                                   "Certified Manufacturing Details for X"
+
+  The closed strip reads "<label_prefix> <product title>", built here rather
+  than stored per product.
+
+  Everything that is the same for every product (marketed by, consumer
+  care, importer) is passed in from the section settings.
+
+  Rows render only when they have data, so products still waiting on
+  their legal data show fewer rows rather than empty labels.
+{%- endcomment -%}
+
+{%- if product -%}
+  {%- liquid
+    assign mfr_name = product.metafields.custom.legal_mfr_name | append: '' | strip
+    assign mfr_address = product.metafields.custom.legal_mfr_address | append: '' | strip
+    assign country = product.metafields.custom.legal_country_origin | append: '' | strip
+    assign licence = product.metafields.custom.legal_licence_no | append: '' | strip
+    assign is_imported = product.metafields.custom.legal_is_imported.value
+
+    assign has_mfr = false
+    if mfr_name != blank or mfr_address != blank
+      assign has_mfr = true
+    endif
+
+    assign bar_label = label_prefix | append: ' ' | append: product.title
+
+    assign panel_heading = product.metafields.custom.bottom_heading | append: '' | strip
+    if panel_heading == blank
+      assign panel_heading = product.title
+    endif
+  -%}
+
+  {%- comment -%}
+    Full INCI ingredient list for the legal panel. If custom.legal_ingredients
+    is set it is used here; otherwise falls back to custom.ingredients, so every
+    other product behaves exactly as before. This lets the "Key Features"
+    dropdown keep a short list while the legal panel shows the full one.
+  {%- endcomment -%}
+  {%- assign legal_ingredients = product.metafields.custom.legal_ingredients | append: '' | strip -%}
+  {%- capture ingredients_html -%}
+    {%- if legal_ingredients != blank -%}
+      {{ legal_ingredients | escape | newline_to_br }}
+    {%- else -%}
+      {{ product.metafields.custom.ingredients | metafield_tag }}
+    {%- endif -%}
+  {%- endcapture -%}
+  {%- assign ingredients_text = ingredients_html | strip_html | strip -%}
+
+  {%- if require_mfr and has_mfr == false -%}
+    {%- comment -%} Waiting on legal data for this product. {%- endcomment -%}
+  {%- else -%}
+    <section
+      class="pdp-legal"
+      style="--pdp-legal-bar-bg: {{ bar_background }}; --pdp-legal-bar-fg: {{ bar_text }}; --pdp-legal-panel-bg: {{ panel_background }};"
+    >
+      <div class="pdp-legal__disclosure">
+        <div class="pdp-legal__bar">
+          <span class="pdp-legal__bar-text">{{ bar_label }}</span>
+        </div>
+
+        <div class="pdp-legal__panel">
+          <h3 class="pdp-legal__title">{{ panel_heading }}</h3>
+
+          <dl class="pdp-legal__list">
+            {%- if has_mfr -%}
+              <div class="pdp-legal__row">
+                <dt>Manufactured by</dt>
+                <dd>
+                  {%- if mfr_name != blank -%}
+                    <strong>{{ mfr_name | escape }}</strong>{% if mfr_address != blank %}<br />{% endif %}
+                  {%- endif -%}
+                  {{- mfr_address | escape | newline_to_br -}}
+                </dd>
+              </div>
+            {%- endif -%}
+
+            {%- if country != blank -%}
+              <div class="pdp-legal__row">
+                <dt>Country of origin</dt>
+                <dd>{{ country | escape }}</dd>
+              </div>
+            {%- endif -%}
+
+            {%- if is_imported and importer_details != blank -%}
+              <div class="pdp-legal__row">
+                <dt>Imported by</dt>
+                <dd>{{ importer_details | escape | newline_to_br }}</dd>
+              </div>
+            {%- endif -%}
+
+            {%- if marketed_by_name != blank or marketed_by_address != blank -%}
+              <div class="pdp-legal__row">
+                <dt>Marketed by</dt>
+                <dd>
+                  {%- if marketed_by_name != blank -%}
+                    <strong>{{ marketed_by_name | escape }}</strong>{% if marketed_by_address != blank %}<br />{% endif %}
+                  {%- endif -%}
+                  {{- marketed_by_address | escape | newline_to_br -}}
+                </dd>
+              </div>
+            {%- endif -%}
+
+            {%- if ingredients_text != blank -%}
+              <div class="pdp-legal__row" id="pdp-legal-ingredients">
+                <dt>Ingredients</dt>
+                <dd class="rte">{{ ingredients_html }}</dd>
+              </div>
+            {%- endif -%}
+
+            {%- if licence != blank -%}
+              <div class="pdp-legal__row">
+                <dt>Manufacturing licence no.</dt>
+                <dd>{{ licence | escape }}</dd>
+              </div>
+            {%- endif -%}
+
+            {%- if consumer_care != blank -%}
+              <div class="pdp-legal__row">
+                <dt>Consumer care</dt>
+                <dd>{{ consumer_care | escape | newline_to_br }}</dd>
+              </div>
+            {%- endif -%}
+          </dl>
+        </div>
+      </div>
+    </section>
+
+    <style>
+      .pdp-legal {
+        max-width: 1100px;
+        margin: 0 auto;
+        padding: 0 1.5rem;
+      }
+
+      .pdp-legal__disclosure {
+        border-radius: 0.8rem;
+        overflow: hidden;
+      }
+
+      .pdp-legal__bar {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 1.6rem;
+        padding: 1.6rem 2.4rem;
+        background: var(--pdp-legal-bar-bg);
+        color: var(--pdp-legal-bar-fg);
+        font-size: 1.7rem;
+        line-height: 1.3;
+      }
+
+      .pdp-legal__panel {
+        padding: 2.4rem;
+        background: var(--pdp-legal-panel-bg);
+        font-size: 1.4rem;
+        line-height: 1.6;
+      }
+
+      .pdp-legal__title {
+        margin: 0 0 1.6rem;
+        font-size: 1.8rem;
+      }
+
+      .pdp-legal__list {
+        margin: 0;
+      }
+
+      .pdp-legal__row {
+        display: grid;
+        grid-template-columns: 22rem 1fr;
+        gap: 0.8rem 2.4rem;
+        padding: 1.2rem 0;
+        border-top: 1px solid rgba(0, 0, 0, 0.08);
+      }
+
+      .pdp-legal__row:first-child {
+        border-top: 0;
+        padding-top: 0;
+      }
+
+      .pdp-legal__row.is-highlighted {
+        animation: pdp-legal-flash 2.4s ease;
+      }
+
+      @keyframes pdp-legal-flash {
+        0%, 100% { background: transparent; box-shadow: 0 0 0 0 transparent; }
+        15%, 70% { background: rgba(147, 114, 255, 0.18); box-shadow: 0 0 0 0.8rem rgba(147, 114, 255, 0.18); }
+      }
+
+      .pdp-legal__row dt {
+        margin: 0;
+        font-weight: 600;
+      }
+
+      .pdp-legal__row dd {
+        margin: 0;
+      }
+
+      .pdp-legal__row dd p {
+        margin: 0 0 0.6rem;
+      }
+
+      .pdp-legal__row dd p:last-child {
+        margin-bottom: 0;
+      }
+
+      @media screen and (max-width: 749px) {
+        .pdp-legal {
+          padding: 0 1rem;
+        }
+
+        .pdp-legal__bar {
+          padding: 1.4rem 1.6rem;
+          font-size: 1.5rem;
+        }
+
+        .pdp-legal__panel {
+          padding: 1.6rem;
+        }
+
+        .pdp-legal__row {
+          grid-template-columns: 1fr;
+          gap: 0.2rem;
+        }
+      }
+    </style>
+  {%- endif -%}
+{%- endif -%}

@@ -1,0 +1,110 @@
+{%- comment -%}
+  Build Your Bathroom Shelf — product data, read live from the "Buy 3 in 599"
+  collection so the page never carries a stale price and anything added to the
+  collection shows up on its own.
+
+  Rows are decided by product type, so anything added to the collection lands
+  somewhere sensible without a code change. The row ids stay short and stable
+  (hype / must / tools) while the labels above them are pure copy:
+    ...Toothpaste / Kids      -> "must"  -> Start with the Essentials
+    ...Teeth Whitening        -> "hype"  -> Add a Freshness Boost
+    everything else           -> "tools" -> Go the Extra Mile
+
+  The `*_pinned` lists override that: a handle listed there is forced into that
+  row and shown in exactly that order, ahead of anything the type rule adds.
+  Every mouthwash sits in the front row this way (the type rule alone would push
+  them into the third), and the Purple Magic toothpaste leads the Toothpaste row.
+
+  Config comes from the collection's own metafields, the same ones the older
+  box builder uses, so the offer only has to be changed in one place:
+    airf.a_b_price          bundle price   (fallback 599)
+    custom.step_box_count   how many picks (fallback 3)
+    custom.step_offer_code  discount code  (fallback 3IN599)
+{%- endcomment -%}
+{%- liquid
+  assign coll = collections['3-in-599']
+  assign bundle_price = coll.metafields.airf.a_b_price.value | default: 599 | plus: 0
+  assign box_count = coll.metafields.custom.step_box_count.value | default: 3 | plus: 0
+  assign offer_code = coll.metafields.custom.step_offer_code.value | default: '3IN599'
+  assign hype_pinned = 'purple-teeth-whitening-serum-10-ml,purple-magic-whitening-mouthwash-copy-1,lemon-mint-probiotic-rinse,teeth-whitening-powder,activated-charcoal-mouthwash-for-teeth-whitening-pack-of-1,teeth-whitening-mouthwash-pack-of-1' | split: ','
+  assign must_pinned = 'purple-magic-whitening-toothpaste-copy' | split: ','
+  comment
+    Handles carrying a "Bestseller" flag on the card, and the three that make up
+    the recommended combo shown under the rows. Both are handle lists so they
+    survive a product being renamed or repriced.
+  endcomment
+  assign bestsellers = 'purple-teeth-whitening-serum-10-ml,purple-magic-whitening-mouthwash-copy-1,purple-magic-whitening-toothpaste-copy,tongue-cleaner' | split: ','
+  assign combo_handles = 'purple-teeth-whitening-serum-10-ml,purple-magic-whitening-toothpaste-copy,ultra-soft-bristles-manual-toothbrush-pack-of-5' | split: ','
+  assign n = 0
+-%}
+{%- capture items -%}
+{%- for p in coll.products -%}
+  {%- if p.available -%}
+    {%- assign v = p.selected_or_first_available_variant -%}
+    {%- comment -%}
+      Skip ₹0 lines. A free chewing-gum SKU currently sits in this collection,
+      and offering it as one of the three picks would let someone fill a slot
+      with nothing while skewing the savings maths.
+    {%- endcomment -%}
+    {%- if v and v.available and v.price > 0 -%}
+      {%- assign ptype = p.type | downcase -%}
+      {%- comment -%} Liquid has no index_of, so find the pinned position by hand. {%- endcomment -%}
+      {%- assign pin = 0 -%}
+      {%- assign pin_row = '' -%}
+      {%- for hh in hype_pinned -%}
+        {%- if hh == p.handle -%}{%- assign pin = forloop.index0 -%}{%- assign pin_row = 'hype' -%}{%- endif -%}
+      {%- endfor -%}
+      {%- for hh in must_pinned -%}
+        {%- if hh == p.handle -%}{%- assign pin = forloop.index0 -%}{%- assign pin_row = 'must' -%}{%- endif -%}
+      {%- endfor -%}
+      {%- assign sort = 999 -%}
+      {%- if pin_row != '' -%}
+        {%- assign row = pin_row -%}
+        {%- assign sort = pin -%}
+      {%- elsif ptype contains 'whitening' -%}
+        {%- assign row = 'hype' -%}
+      {%- elsif ptype contains 'toothpaste' or ptype contains 'kids' -%}
+        {%- assign row = 'must' -%}
+      {%- else -%}
+        {%- assign row = 'tools' -%}
+      {%- endif -%}
+      {%- assign best = false -%}
+      {%- for bh in bestsellers -%}
+        {%- if bh == p.handle -%}{%- assign best = true -%}{%- endif -%}
+      {%- endfor -%}
+      {%- assign mrp = v.compare_at_price -%}
+      {%- if mrp == blank or mrp < v.price -%}{%- assign mrp = v.price -%}{%- endif -%}
+      {%- if n > 0 -%},{%- endif -%}
+      {
+        "id": "{{ v.id }}",
+        "handle": {{ p.handle | json }},
+        "best": {{ best }},
+        "row": "{{ row }}",
+        "sort": {{ sort }},
+        "title": {{ p.title | json }},
+        "variant": {{ v.title | json }},
+        "price": {{ v.price | divided_by: 100 }},
+        "mrp": {{ mrp | divided_by: 100 }},
+        "img": {{ p.featured_image | image_url: width: 320 | json }},
+        "url": {{ p.url | json }}
+      }
+      {%- assign n = n | plus: 1 -%}
+    {%- endif -%}
+  {%- endif -%}
+{%- endfor -%}
+{%- endcapture -%}
+<script type="application/json" data-shelf-data>
+{
+  "bundlePrice": {{ bundle_price }},
+  "boxCount": {{ box_count }},
+  "offerCode": {{ offer_code | json }},
+  "collectionUrl": {{ coll.url | json }},
+  "combo": {{ combo_handles | json }},
+  "rows": [
+    { "id": "must",  "label": {{ coll.metafields.custom.shelf_row_1.value | default: 'Start with the Essentials' | json }} },
+    { "id": "hype",  "label": {{ coll.metafields.custom.shelf_row_2.value | default: 'Add a Freshness Boost' | json }} },
+    { "id": "tools", "label": {{ coll.metafields.custom.shelf_row_3.value | default: 'Go the Extra Mile' | json }} }
+  ],
+  "items": [{{ items }}]
+}
+</script>

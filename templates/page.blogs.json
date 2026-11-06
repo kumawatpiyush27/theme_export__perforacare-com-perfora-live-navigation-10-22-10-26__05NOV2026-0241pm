@@ -1,0 +1,269 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+  "sections": {
+    "breadcrumb": {
+      "type": "breadcrumb",
+      "settings": {
+        "color_scheme": ""
+      }
+    },
+    "main": {
+      "type": "main-page",
+      "disabled": true,
+      "settings": {
+        "color_scheme": "",
+        "show_page_title": true,
+        "remove_padding_top": true,
+        "remove_padding_bottom": false
+      }
+    },
+    "icon_with_text_new_nLeLKq": {
+      "type": "icon-with-text-new",
+      "blocks": {
+        "item_KDC4p4": {
+          "type": "item",
+          "settings": {
+            "icon_source": "custom_img",
+            "options_icon": "global",
+            "custom_img": "shopify://shop_images/Toothbrush_Tips_f35e7122-5025-439a-a8f1-bca5596ef590.webp",
+            "html_code": "",
+            "heading_url": "shopify://blogs/toothbrush-tips",
+            "heading": "Toothbrush Tips",
+            "description": ""
+          }
+        },
+        "item_h6ENBi": {
+          "type": "item",
+          "settings": {
+            "icon_source": "custom_img",
+            "options_icon": "global",
+            "custom_img": "shopify://shop_images/Teeth_Whitening.webp",
+            "html_code": "",
+            "heading_url": "shopify://blogs/teeth-whitening",
+            "heading": "Teeth Whitening",
+            "description": ""
+          }
+        },
+        "item_gawxWb": {
+          "type": "item",
+          "settings": {
+            "icon_source": "custom_img",
+            "options_icon": "global",
+            "custom_img": "shopify://shop_images/Toothpaste_tips.webp",
+            "html_code": "",
+            "heading_url": "shopify://blogs/toothpaste-tips",
+            "heading": "Toothpaste Tips",
+            "description": ""
+          }
+        },
+        "item_GMfY3Q": {
+          "type": "item",
+          "settings": {
+            "icon_source": "custom_img",
+            "options_icon": "global",
+            "custom_img": "shopify://shop_images/Blog_Category_Images.webp",
+            "html_code": "",
+            "heading_url": "shopify://collections/kids-range",
+            "heading": "Kids Oral Care",
+            "description": ""
+          }
+        },
+        "item_a9PcUj": {
+          "type": "item",
+          "settings": {
+            "icon_source": "custom_img",
+            "options_icon": "global",
+            "custom_img": "shopify://shop_images/Plaque.webp",
+            "html_code": "",
+            "heading_url": "shopify://blogs/plaque",
+            "heading": "Plaque",
+            "description": ""
+          }
+        },
+        "item_aMQThf": {
+          "type": "item",
+          "settings": {
+            "icon_source": "custom_img",
+            "options_icon": "global",
+            "custom_img": "shopify://shop_images/Flossing.webp",
+            "html_code": "",
+            "heading_url": "shopify://blogs/flossing",
+            "heading": "Flossing",
+            "description": ""
+          }
+        },
+        "item_FjNeaE": {
+          "type": "item",
+          "settings": {
+            "icon_source": "custom_img",
+            "options_icon": "global",
+            "custom_img": "shopify://shop_images/Cavities.webp",
+            "html_code": "",
+            "heading_url": "shopify://blogs/dental-cavities",
+            "heading": "Dental Cavities",
+            "description": ""
+          }
+        },
+        "item_VjijJX": {
+          "type": "item",
+          "settings": {
+            "icon_source": "custom_img",
+            "options_icon": "subscription",
+            "custom_img": "shopify://shop_images/Bad_Breath.webp",
+            "html_code": "",
+            "heading_url": "shopify://blogs/bad-breath",
+            "heading": "Bad Breath",
+            "description": ""
+          }
+        },
+        "item_Q8UP9R": {
+          "type": "item",
+          "settings": {
+            "icon_source": "custom_img",
+            "options_icon": "global",
+            "custom_img": "shopify://shop_images/Mouthwash_Tips.webp",
+            "html_code": "",
+            "heading_url": "shopify://blogs/mouthwash-tips",
+            "heading": "Mouthwash Tips",
+            "description": ""
+          }
+        },
+        "item_VCiWyn": {
+          "type": "item",
+          "settings": {
+            "icon_source": "custom_img",
+            "options_icon": "global",
+            "custom_img": "shopify://shop_images/sensitive_teeth.webp",
+            "html_code": "",
+            "heading_url": "shopify://blogs/sensitive-teeth",
+            "heading": "Sensitive Teeth",
+            "description": ""
+          }
+        },
+        "item_zyPmY7": {
+          "type": "item",
+          "settings": {
+            "icon_source": "custom_img",
+            "options_icon": "global",
+            "custom_img": "shopify://shop_images/stained_teeth.webp",
+            "html_code": "",
+            "heading_url": "shopify://blogs/stained-teeth",
+            "heading": "Stained Teeth",
+            "description": ""
+          }
+        },
+        "item_dgkH9d": {
+          "type": "item",
+          "settings": {
+            "icon_source": "custom_img",
+            "options_icon": "global",
+            "custom_img": "shopify://shop_images/Gum_Health.webp",
+            "html_code": "",
+            "heading_url": "shopify://blogs/gum-health",
+            "heading": "Gum Health",
+            "description": ""
+          }
+        },
+        "item_P6XXzx": {
+          "type": "item",
+          "settings": {
+            "icon_source": "custom_img",
+            "options_icon": "global",
+            "custom_img": "shopify://shop_images/Oil_Pulling_tips.webp",
+            "html_code": "",
+            "heading_url": "shopify://blogs/oil-pulling-tips",
+            "heading": "Oil Pulling Tips",
+            "description": ""
+          }
+        },
+        "item_6nrVVy": {
+          "type": "item",
+          "settings": {
+            "icon_source": "custom_img",
+            "options_icon": "global",
+            "custom_img": "shopify://shop_images/oral_health.webp",
+            "html_code": "",
+            "heading_url": "shopify://blogs/oral-health",
+            "heading": "Oral Health",
+            "description": ""
+          }
+        },
+        "item_fftTKY": {
+          "type": "item",
+          "settings": {
+            "icon_source": "custom_img",
+            "options_icon": "global",
+            "custom_img": "shopify://shop_images/Tongue_Cleaner.webp",
+            "html_code": "",
+            "heading_url": "shopify://blogs/tongue-cleaning",
+            "heading": "Tongue Cleaning",
+            "description": ""
+          }
+        },
+        "item_8bNDzx": {
+          "type": "item",
+          "settings": {
+            "icon_source": "custom_img",
+            "options_icon": "global",
+            "custom_img": "shopify://shop_images/Chewing_Gum.webp",
+            "html_code": "",
+            "heading_url": "shopify://blogs/chewing-gum",
+            "heading": "Chewing Gum",
+            "description": ""
+          }
+        }
+      },
+      "block_order": [
+        "item_KDC4p4",
+        "item_h6ENBi",
+        "item_gawxWb",
+        "item_GMfY3Q",
+        "item_a9PcUj",
+        "item_aMQThf",
+        "item_FjNeaE",
+        "item_VjijJX",
+        "item_Q8UP9R",
+        "item_VCiWyn",
+        "item_zyPmY7",
+        "item_dgkH9d",
+        "item_P6XXzx",
+        "item_6nrVVy",
+        "item_fftTKY",
+        "item_8bNDzx"
+      ],
+      "settings": {
+        "color_scheme": "",
+        "subheading": "",
+        "heading": "Tooth Talk",
+        "description": "",
+        "icon_color": "color-accent-bg-1",
+        "items_per_row_on_desktop": "3",
+        "items_per_row_on_tablet": "2",
+        "content_align": "ta-center",
+        "enable_carousel": false,
+        "show_navigation": false,
+        "remove_padding_top": false,
+        "remove_padding_bottom": false,
+        "button_main_text": "",
+        "button_main_link": "",
+        "badge_text": "",
+        "badge_color": "color-accent-1",
+        "badge_position": "p-badge--bottom-right",
+        "badge_shape": "badge--star"
+      }
+    }
+  },
+  "order": [
+    "breadcrumb",
+    "main",
+    "icon_with_text_new_nLeLKq"
+  ]
+}

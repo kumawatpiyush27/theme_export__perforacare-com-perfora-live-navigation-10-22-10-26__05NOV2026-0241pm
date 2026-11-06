@@ -1,0 +1,194 @@
+{%- comment -%}
+  founders-story.liquid — "We're making oral care…" founders section.
+  Story beats: the promise (heading) → the frustration (beat 1) → the answer (beat 2) → the invitation (button).
+  The founders image is a transparent cutout, split into two layers (left / right founder) so each can idle
+  on its own; layers are only moved as a whole, the faces are never altered.
+{%- endcomment -%}
+
+{%- liquid
+  assign image = section.settings.image
+  assign image_alt = image.alt | default: 'Perfora founders holding Perfora products'
+-%}
+
+<style>
+  .founders-story{
+    --fs-navy:#1a0a3d; --fs-deep:#2f1a6b; --fs-violet:#5d4697; --fs-accent:#b8a2ff; --fs-brand:#9372FF;
+    position:relative;overflow:hidden;isolation:isolate;
+    background:
+      radial-gradient(60% 75% at 78% 60%, rgba(168,140,255,.45) 0%, rgba(168,140,255,0) 72%),
+      linear-gradient(165deg, var(--fs-deep) 0%, {{ section.settings.color_background }} 55%, #5b3fb3 100%);
+    color:#fff;
+    padding:clamp(56px,8vw,112px) 0 0;
+  }
+  .founders-story *,.founders-story *::before,.founders-story *::after{box-sizing:border-box}
+  .founders-story__inner{
+    position:relative;z-index:2;
+    max-width:1200px;margin:0 auto;padding:0 clamp(20px,4vw,48px);
+    display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);gap:clamp(24px,5vw,72px);
+    align-items:end;
+  }
+
+  /* ---- copy ---- */
+  .founders-story__copy{align-self:center;padding-bottom:clamp(56px,8vw,112px);max-width:640px}
+  .founders-story__title{margin:0;font-family:'Spectral','Spectral Fallback',serif;font-weight:700;color:#fff;letter-spacing:-.01em;line-height:1.08}
+  .founders-story__l1{display:block;font-size:clamp(30px,3.4vw,46px)}
+  .founders-story__l2{display:block;margin-top:.12em;font-size:clamp(34px,3.9vw,56px);text-wrap:balance;font-weight:500;font-style:italic;color:var(--fs-accent);letter-spacing:-.02em;line-height:1.04}
+  .founders-story__rule{display:flex;align-items:center;gap:12px;margin:clamp(22px,2.6vw,32px) 0}
+  .founders-story__rule::before{content:"";width:56px;height:2px;border-radius:2px;background:linear-gradient(90deg,var(--fs-brand),rgba(147,114,255,0))}
+  .founders-story__rule i{width:14px;height:14px;background:var(--fs-accent);-webkit-mask:var(--fs-star) center/contain no-repeat;mask:var(--fs-star) center/contain no-repeat}
+  .founders-story{--fs-star:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M12 0C12.9 6.4 14.6 9.1 24 12c-9.4 2.9-11.1 5.6-12 12-.9-6.4-2.6-9.1-12-12C9.4 9.1 11.1 6.4 12 0Z'/%3E%3C/svg%3E")}
+
+  .founders-story__story{display:grid;gap:clamp(16px,2vw,22px)}
+  .founders-story__beat{margin:0;font-family:Inter,'Inter Fallback',sans-serif;line-height:1.6}
+  .founders-story__beat--1{font-size:clamp(16px,1.35vw,18px);color:rgba(255,255,255,.78)}
+  .founders-story__beat--2{
+    font-size:clamp(18px,1.6vw,21px);font-weight:500;color:#fff;
+    padding-left:18px;border-left:3px solid var(--fs-accent);
+  }
+  .founders-story__btn{
+    display:inline-flex;align-items:center;gap:10px;margin-top:clamp(26px,3vw,38px);
+    padding:16px 28px;border-radius:999px;background:#fff;color:var(--fs-navy);
+    font:600 16px/1 Inter,'Inter Fallback',sans-serif;text-decoration:none;
+    box-shadow:0 10px 30px -10px rgba(26,10,61,.55);
+    transition:background-color .25s,transform .25s,box-shadow .25s;
+  }
+  .founders-story__btn svg{width:18px;height:18px;transition:transform .25s}
+  .founders-story__btn path{stroke:currentColor}
+  .founders-story__btn:hover{background:var(--fs-accent);transform:translateY(-2px)}
+  .founders-story__btn:hover svg{transform:translateX(4px)}
+  .founders-story__btn:focus-visible{outline:3px solid var(--fs-accent);outline-offset:3px}
+
+  /* ---- stage: soft glow + founders + sparkles ---- */
+  .founders-story__stage{position:relative;align-self:end;display:flex;justify-content:center;width:100%;max-width:480px;margin-inline:auto;min-height:clamp(260px,30vw,400px)}
+  .founders-story__halo{
+    position:absolute;left:50%;bottom:-24%;width:150%;aspect-ratio:1;transform:translateX(-50%);border-radius:50%;
+    background:radial-gradient(closest-side, rgba(176,150,255,.5) 0%, rgba(150,120,245,.22) 45%, rgba(150,120,245,0) 100%);
+  }
+  .founders-story__media{position:relative;z-index:2;display:block;width:100%;height:auto;margin:0 auto;filter:drop-shadow(0 14px 22px rgba(8,2,24,.35))}
+  .founders-story__spark{position:absolute;z-index:3;background:var(--fs-accent);-webkit-mask:var(--fs-star) center/contain no-repeat;mask:var(--fs-star) center/contain no-repeat;animation:fs-twinkle 3.6s ease-in-out infinite}
+  .founders-story__spark--a{width:34px;height:34px;top:4%;left:6%}
+  .founders-story__spark--b{width:20px;height:20px;top:18%;right:4%;background:#fff;animation-delay:1.2s}
+  .founders-story__spark--c{width:14px;height:14px;bottom:34%;left:0;animation-delay:2.1s}
+  .founders-story__bubble{position:absolute;z-index:1;border-radius:50%;border:1.5px solid rgba(255,255,255,.35);background:rgba(255,255,255,.06);animation:fs-float 7s ease-in-out infinite}
+  .founders-story__bubble--a{width:46px;height:46px;top:30%;right:-2%}
+  .founders-story__bubble--b{width:22px;height:22px;top:10%;left:30%;animation-delay:1.8s}
+  .founders-story__bubble--c{width:30px;height:30px;bottom:26%;right:8%;animation-delay:3.2s}
+  @keyframes fs-twinkle{0%,100%{transform:scale(.7) rotate(0);opacity:.55}50%{transform:scale(1.15) rotate(18deg);opacity:1}}
+  @keyframes fs-float{0%,100%{transform:translateY(0)}50%{transform:translateY(-14px)}}
+
+  /* ---- idle life: each founder breathes / bobs on their own (rigid motion only, faces untouched) ---- */
+  .founders-story__duo{aspect-ratio:1168 / 872}
+  .founders-story__who{position:absolute;inset:0;width:100%;height:100%;display:block;will-change:transform}
+  .founders-story__who--l{transform-origin:25% 100%;animation:fs-idle-l 5.6s ease-in-out infinite}
+  .founders-story__who--r{transform-origin:75% 100%;animation:fs-idle-r 6.4s ease-in-out -2.1s infinite}
+  @keyframes fs-idle-l{0%,100%{transform:translateY(0) rotate(0) scale(1)}35%{transform:translateY(-1.1%) rotate(-.7deg) scale(1.006)}70%{transform:translateY(-.3%) rotate(.5deg) scale(1.002)}}
+  @keyframes fs-idle-r{0%,100%{transform:translateY(0) rotate(0) scale(1)}40%{transform:translateY(-1.3%) rotate(.8deg) scale(1.007)}75%{transform:translateY(-.4%) rotate(-.4deg) scale(1.002)}}
+
+  /* ---- entrance (only when JS has marked the section) ---- */
+  .founders-story.is-js .fs-r{opacity:0;transform:translateY(22px);transition:opacity .8s cubic-bezier(.22,.68,0,1),transform .8s cubic-bezier(.22,.68,0,1);transition-delay:calc(var(--i,0) * 120ms)}
+  .founders-story.is-js .founders-story__stage .fs-r{transform:translateY(60px)}
+  .founders-story.is-js.is-in .fs-r{opacity:1;transform:none}
+
+  /* ---- desktop: compact, text and image roughly the same height ---- */
+  @media (min-width:861px){
+    .founders-story{padding-top:clamp(32px,3.4vw,52px)}
+    .founders-story__copy{padding-bottom:clamp(32px,3.4vw,52px)}
+    .founders-story__rule{display:none}
+    .founders-story__l2{white-space:nowrap;font-size:clamp(24px,2.45vw,36px)}
+    .founders-story__l1{font-size:clamp(24px,2.45vw,36px)}
+    .founders-story__copy{margin-left:calc(-1 * min(90px, max(0px, clamp(20px,4vw,48px) + max(0px,(100vw - 1200px)/2) - 24px)))}
+    .founders-story__story{margin-top:clamp(18px,1.8vw,24px);gap:14px}
+    .founders-story__stage{max-width:540px;min-height:0}
+    .founders-story__beat--1{font-size:16px}
+    .founders-story__beat--2{font-size:clamp(16px,1.3vw,18px)}
+    .founders-story__btn{margin-top:clamp(20px,2vw,28px)}
+  }
+
+  @media (max-width:860px){
+    .founders-story{background:
+      radial-gradient(90% 50% at 50% 85%, rgba(168,140,255,.5) 0%, rgba(168,140,255,0) 72%),
+      linear-gradient(170deg, var(--fs-deep) 0%, {{ section.settings.color_background }} 60%, #5b3fb3 100%)}
+    .founders-story__inner{grid-template-columns:1fr;gap:12px}
+    .founders-story__copy{padding-bottom:0;max-width:none}
+    .founders-story__media{width:min(92%,440px)}
+    @media (prefers-reduced-motion:reduce){
+    .founders-story__spark,.founders-story__bubble,.founders-story__who{animation:none}
+    .founders-story.is-js .fs-r{opacity:1;transform:none;transition:none}
+  }
+</style>
+
+<section class="founders-story" id="founders-story-{{ section.id }}" data-section-id="{{ section.id }}">
+  <div class="founders-story__inner">
+    <div class="founders-story__copy">
+      <h2 class="founders-story__title fs-r" style="--i:0">
+        <span class="founders-story__l1">{{ section.settings.heading_line_1 }}</span>
+        <span class="founders-story__l2">{{ section.settings.heading_line_2 }}</span>
+      </h2>
+      <div class="founders-story__rule fs-r" style="--i:1" aria-hidden="true"><i></i></div>
+      <div class="founders-story__story">
+        <p class="founders-story__beat founders-story__beat--1 fs-r" style="--i:2">{{ section.settings.beat_1 | escape | newline_to_br }}</p>
+        <p class="founders-story__beat founders-story__beat--2 fs-r" style="--i:3">{{ section.settings.beat_2 | escape | newline_to_br }}</p>
+      </div>
+      {%- if section.settings.button_text != blank and section.settings.button_link != blank -%}
+        <a class="founders-story__btn fs-r" style="--i:4" href="{{ section.settings.button_link }}">
+          {{ section.settings.button_text }}
+          <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </a>
+      {%- endif -%}
+    </div>
+
+    <div class="founders-story__stage" aria-hidden="{% if image == blank %}true{% else %}false{% endif %}">
+      <span class="founders-story__halo"></span>
+      <span class="founders-story__bubble founders-story__bubble--a"></span>
+      <span class="founders-story__bubble founders-story__bubble--b"></span>
+      <span class="founders-story__bubble founders-story__bubble--c"></span>
+      <span class="founders-story__spark founders-story__spark--a"></span>
+      <span class="founders-story__spark founders-story__spark--b"></span>
+      <span class="founders-story__spark founders-story__spark--c"></span>
+      {%- if image != blank and image.width >= 1000 -%}
+        {{ image | image_url: width: 1168 | image_tag: widths: '584, 876, 1168', sizes: '(min-width: 861px) 480px, 92vw', alt: image_alt, class: 'founders-story__media fs-r', loading: 'lazy', decoding: 'async' }}
+      {%- else -%}
+        <div class="founders-story__media founders-story__duo fs-r" role="img" aria-label="{{ image_alt | escape }}">
+          <img class="founders-story__who founders-story__who--l" src="{{ 'founders-story-left.webp' | asset_url }}" width="1168" height="872" alt="" loading="lazy" decoding="async">
+          <img class="founders-story__who founders-story__who--r" src="{{ 'founders-story-right.webp' | asset_url }}" width="1168" height="872" alt="" loading="lazy" decoding="async">
+        </div>
+      {%- endif -%}
+    </div>
+  </div>
+</section>
+
+<script>
+  (function () {
+    var el = document.getElementById('founders-story-{{ section.id }}');
+    if (!el) return;
+    el.classList.add('is-js');
+    if (!('IntersectionObserver' in window) || window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      el.classList.add('is-in');
+      return;
+    }
+    var io = new IntersectionObserver(function (entries) {
+      if (entries[0].isIntersecting) { el.classList.add('is-in'); io.disconnect(); }
+    }, { threshold: 0.1 });
+    io.observe(el);
+    // safety net: never leave the content hidden if the observer is slow to fire
+    setTimeout(function () { el.classList.add('is-in'); io.disconnect(); }, 4000);
+  })();
+</script>
+
+{% schema %}
+{
+  "name": "Founders story",
+  "tag": "section",
+  "settings": [
+    { "type": "text", "id": "heading_line_1", "label": "Heading line 1", "default": "We’re making oral care" },
+    { "type": "text", "id": "heading_line_2", "label": "Heading line 2 (italic, accent colour)", "default": "more effective, easier, and more fun!" },
+    { "type": "textarea", "id": "beat_1", "label": "Story – frustration", "default": "We were disappointed by the existing oral care solutions available\nto us and felt our teeth deserved better." },
+    { "type": "textarea", "id": "beat_2", "label": "Story – answer", "default": "So, we set out to build oral care that’s more effective, easier to use,\nand genuinely better for your teeth." },
+    { "type": "text", "id": "button_text", "label": "Button text", "default": "Know More" },
+    { "type": "url", "id": "button_link", "label": "Button link" },
+    { "type": "image_picker", "id": "image", "label": "Founders image (transparent PNG cutout works best)" },
+    { "type": "color", "id": "color_background", "label": "Background", "default": "#432a8c" }
+  ],
+  "presets": [{ "name": "Founders story" }]
+}
+{% endschema %}

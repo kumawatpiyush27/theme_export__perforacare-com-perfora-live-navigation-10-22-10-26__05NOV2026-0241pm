@@ -1,0 +1,84 @@
+ 
+{%- liquid
+  assign section_id = section.id | md5 | truncate: 12, ""
+
+  assign loop = 5
+  case section.blocks.size
+    when 1, 2
+      assign loop = 12
+    when 3, 4
+      assign loop = 10
+    when 5, 6
+      assign loop = 7
+  endcase
+
+  assign speed = '4'
+  case block.settings.rotating_speed
+    when 'slow'
+      assign speed = '1'
+    when 'regular'
+      assign speed = '4'
+    when 'fast'
+      assign speed = '6'
+  endcase
+
+  assign hover_speed = '0'
+  if block.settings.hover_interaction == 'slow_down'
+    assign hover_speed = '1'
+  endif
+
+  assign direction = block.settings.running_direction | replace: 'right', 'animation-reverse'
+
+  assign list_alignment_class = 'top-xs'
+  case block.settings.list_alignment
+    when 'middle'
+      assign list_alignment_class = 'middle-xs'
+    when 'bottom'
+      assign list_alignment_class = 'bottom-xs'
+  endcase
+
+  assign content_position_class = 'top-xs'
+  case block.settings.content_position
+    when 'middle'
+      assign content_position_class = 'middle-xs'
+    when 'bottom'
+      assign content_position_class = 'bottom-xs'
+  endcase
+
+-%}
+
+<div class="s-content">
+        <ecx-marquee-section
+        class="d-block o-hidden w-100 p-relative"
+        normal-speed="{{ speed }}"
+        hover-speed="{{ hover_speed }}"
+        direction="{{ direction }}"
+        >
+        <div class="marquee-container d-flex {{ list_alignment_class }} js-marquee-container" loop-marquee="{{ loop }}">
+            {%- capture gallery_items -%}
+            <div class="js-marquee-list d-flex {{ list_alignment_class }} fs-0">
+                {% assign prod_advantage = product.metafields.custom.product_advantages %}
+                {% for adv in prod_advantage.value %}
+                    <div class="adv-value running-gallery__item p-relative" {{ block.shopify_attributes }}>
+                        <div class="running-gallery__media p-relative o-hidden w-100">
+                            {% if adv.image != blank %}
+                            <span class="adv-image">{{ adv.image | image_url: width: '50x50' | image_tag: loading:'lazy',class:'adv-img' }}</span>
+                            {% endif %}
+                        </div>
+                        <div class="running-gallery__content d-flex fd-column fg-1 {{ content_position_class }}">
+                            {% if adv.text != blank %}
+                            <span class="adv-text">{{ adv.text }}</span>
+                            {% endif %}
+                        </div>
+                    </div>
+                {%- endfor -%}
+            </div>
+            {%- endcapture -%}
+            {%- for i in (1..loop) -%}
+            <div class="d-flex fs-0 {{ list_alignment_class }} js-marquee-items">
+                {{- gallery_items -}}
+            </div>
+            {%- endfor -%}
+        </div>
+        </ecx-marquee-section>
+</div>

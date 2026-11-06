@@ -1,0 +1,393 @@
+{%- liquid
+  assign section_id = section.id | md5 | truncate: 12, ""
+  assign now = "now" | date: "%N"
+  assign tab_aria_controls_prefix = "tc-panel-" | append: section_id | append: now
+  assign tab_id = "tc-tab-" | append: section_id | append: now
+
+  assign media_width_desktop = 'calc(100vw / 2)'
+  if settings.enable_content_max_width
+    assign media_width_desktop = 'calc(min(100vw, ' | append: settings.content_max_width | append: 'px) / 2)'
+  endif
+  assign sizes = '(min-width: 769px) ' | append: media_width_desktop | append: ', 100vw'
+  assign widths = '240, 352, 550, 832, 1200, 1600, 1920, 2560, 3840'
+-%}
+
+{%- if section.blocks.size > 0 -%}
+<div class="section tabbed-content color-{{- section.settings.color_scheme }} {{ section.settings.remove_padding_top | replace: 'true', 'section-top-zero' | replace: section.settings.remove_padding_top, '' }} {{ section.settings.remove_padding_bottom | replace: 'true', 'section-bottom-zero' | replace: section.settings.remove_padding_bottom, '' }} {% render 'animation-loader', section: section %}" data-ui-component="Tabbed Content Section" role="region" aria-labelledby="sectionHeading-{{ section_id }}">
+  <div class="ctnr">
+    {%- render 'section-header',
+      heading: section.settings.heading,
+      heading_classes: section.settings.heading_size,
+      description: section.settings.description,
+      badge_text: section.settings.badge_text,
+      badge_position: section.settings.badge_position,
+      badge_shape: section.settings.badge_shape,
+      badge_color: section.settings.badge_color,
+      section: section
+    -%}
+    <div class="s-content">
+      <ecx-tabs class="d-block">
+        {%- if section.blocks.size > 1 -%}
+          <ul class="tab__header p-relative ox-auto disable-scrollbars ls-none ws-nowrap d-flex {{ section.settings.tab_alignment }}" role="tablist">
+            {%- for block in section.blocks -%}
+              <li class="tab__item d-inline-block" {{ block.shopify_attributes }} role="presentation">
+                <a class="tab__link h6 mb-0 d-block p-relative color-light {% if forloop.first %}tab__link--active{% endif %} js-tab-link" role="tab" id="{{ tab_id }}-{{ block.id }}" href="#{{ tab_aria_controls_prefix }}-{{ block.id }}" aria-controls="{{ tab_aria_controls_prefix }}-{{ block.id }}">
+                  {{ block.settings.tab_label | escape }}
+                </a>
+              </li>
+            {%- endfor -%}
+          </ul>
+        {%- endif -%}
+        <div class="tab__content">
+          {%- for block in section.blocks -%}
+            {%- liquid
+              assign block_image = block.settings.image
+              assign img_alt = block_image.alt | default: block.settings.heading | default: block.settings.tab_label
+              assign image_ratio = block.settings.image_ratio | default: 'auto'
+              if block.settings.media_type == 'video' and image_ratio == 'auto'
+                assign image_ratio = '16/9'
+              endif
+              assign block_layout = block.settings.content_layout
+              assign show_media = true
+              if block_layout == 'text_only'
+                assign show_media = false
+              endif
+            -%}
+            <div class="tab__panel {% if forloop.first %}tab__panel--active d-block{% else %}d-none{% endif %} js-tab-panel {{ tab_aria_controls_prefix }}-{{ block.id }}" data-tab-content-id="{{ tab_aria_controls_prefix }}-{{ block.id }}" aria-labelledby="{{ tab_id }}-{{ block.id }}" role="tabpanel" {{ block.shopify_attributes }}>
+              <div class="tc__panel-inner fw-wrap gap-unequal {{ block_layout }}">
+                {%- if show_media -%}
+                  <div class="tc__media clm" style="--w-xs: 12; --w-md: 6;">
+                    <div class="o-hidden" style="border-radius: var(--card-radius);">
+                      {%- if block.settings.media_type == 'video' -%}
+                        {%- liquid
+                          assign video_thumbnail = 'hero-apparel-1' | placeholder_svg_tag: 'placeholder media of-cover w-100'
+                          if block.settings.video_thumbnail != blank
+                            assign video_thumbnail = block.settings.video_thumbnail | image_url: width: block.settings.video_thumbnail.width | image_tag: widths: widths, sizes: sizes, alt: img_alt, class: 'media of-cover w-100', loading: 'lazy', decoding: 'async'
+                          endif
+                        -%}
+                        <ecx-load-media class="d-block p-relative o-hidden" style="--ratio: {{ image_ratio }}">
+                          <button class="w-100 h-100 b-zero p-zero c-pointer d-block p-relative zi-1 js-load-media-trigger media-hover-zoomed" type="button" aria-label="{{ 'accessibility.load_video' | t }}">
+                            {% render 'image', image_item: video_thumbnail, ratio: image_ratio %}
+                            <span class="p-absolute center-middle">
+                              <span class="btn btn-secondary--animate btn-large btn-icon">
+                                {%- render 'icon-play' -%}
+                              </span>
+                            </span>
+                          </button>
+                          {%- if block.settings.video_hosted -%}
+                            <template>
+                              {{- block.settings.video_hosted | video_tag: autoplay: true, muted: block.settings.enable_video_mute, loop: block.settings.enable_video_loop, controls: true, preload: 'none', class: 'background-video w-100 h-100 media d-block js-media-item-video' -}}
+                            </template>
+                          {%- elsif block.settings.video_url != blank -%}
+                            <template>
+                              {%- if block.settings.video_url.type == 'youtube' -%}
+                                <iframe title="{{ block.settings.video_url.type }}" class="w-100 h-100 media js-media-item-youtube" allow="autoplay; encrypted-media" src="https://www.youtube.com/embed/{{ block.settings.video_url.id }}?version=3&enablejsapi=1&mute={{ block.settings.enable_video_mute | default: '0' | replace: 'true', '1' }}&autoplay=1&loop={{ block.settings.enable_video_loop | default: '0' | replace: 'true', '1' }}&playlist={{ block.settings.video_url.id }}" style="--ratio: {{ image_ratio }}"></iframe>
+                              {%- elsif block.settings.video_url.type == 'vimeo' -%}
+                                <iframe title="{{ block.settings.video_url.type }}" class="w-100 h-100 media js-media-item-vimeo background-video" allow="autoplay; encrypted-media" src="https://player.vimeo.com/video/{{ block.settings.video_url.id }}?loop={{ block.settings.enable_video_loop | default: '0' | replace: 'true', '1' }}&autoplay=1&muted={{ block.settings.enable_video_mute | default: '0' | replace: 'true', '1' }}" style="--ratio: {{ image_ratio }}"></iframe>
+                              {%- endif -%}
+                            </template>
+                          {%- else -%}
+                            <template>
+                              <iframe title="youtube" class="w-100 h-100 media js-media-item-youtube" allow="autoplay; encrypted-media" src="https://www.youtube.com/embed/_9VUPq3SxOc?version=3&enablejsapi=1&mute=1&autoplay=1&loop=1&playlist=_9VUPq3SxOc" style="--ratio: {{ image_ratio }}"></iframe>
+                            </template>
+                          {%- endif -%}
+                        </ecx-load-media>
+                      {%- elsif block_image != blank -%}
+                        {%- assign media_tag = block_image | image_url: width: block_image.width | image_tag: widths: widths, sizes: sizes, alt: img_alt, class: 'media of-cover w-100', loading: 'lazy', decoding: 'async' -%}
+                        {% render 'image', image_item: media_tag, ratio: image_ratio, image_classes: 'w-100 of-cover' %}
+                      {%- else -%}
+                        {%- capture placeholder_img -%}{{ 'detailed-apparel-1' | placeholder_svg_tag: 'placeholder w-100 of-cover' }}{%- endcapture -%}
+                        {% render 'image', image_item: placeholder_img, ratio: image_ratio, image_classes: 'w-100 of-cover' %}
+                      {%- endif -%}
+                    </div>
+                  </div>
+                {%- endif -%}
+                <div class="tc__text clm d-flex fd-column center-xs {{ block.settings.content_alignment }}" style="--w-xs: 12; {% if show_media %}--w-md: 6;{% endif %}">
+                  {%- if block.settings.heading != blank -%}
+                    <h3 class="tc__title h3 m-zero">{{ block.settings.heading | escape }}</h3>
+                  {%- endif -%}
+                  {%- if block.settings.description != blank -%}
+                    <div class="tc__desc mt-16 text-block">{{ block.settings.description }}</div>
+                  {%- endif -%}
+                  {%- if block.settings.button_text != blank -%}
+                    <div class="mt-24">
+                      <a class="btn btn-primary--animate btn-large hide-empty" href="{{- block.settings.button_link | default: '#' -}}">
+                        <span class="d-block o-hidden p-relative">
+                          <span class="btn-primary__content">
+                            {{ block.settings.button_text | escape }}
+                          </span>
+                        </span>
+                      </a>
+                    </div>
+                  {%- endif -%}
+                </div>
+              </div>
+            </div>
+          {%- endfor -%}
+        </div>
+      </ecx-tabs>
+    </div>
+  </div>
+</div>
+{%- endif -%}
+
+{% schema %}
+{
+  "name": "t:general.tabbed_content",
+  "settings": [
+    {
+      "type": "header",
+      "content": "t:general.general"
+    },
+    {
+      "type": "color_scheme",
+      "id": "color_scheme",
+      "label": "t:general.color_scheme",
+      "default": "scheme-1"
+    },
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "t:general.section_heading",
+      "default": "Tabbed content"
+    },
+    {
+      "type": "select",
+      "id": "heading_size",
+      "label": "t:general.heading_size",
+      "default": "h2",
+      "options": [
+        { "value": "h3", "label": "t:general.small" },
+        { "value": "h2", "label": "t:general.regular" },
+        { "value": "headline", "label": "t:general.large" }
+      ]
+    },
+    {
+      "type": "richtext",
+      "id": "description",
+      "label": "t:general.description"
+    },
+    {
+      "type": "header",
+      "content": "t:general.layout"
+    },
+    {
+      "type": "select",
+      "id": "tab_alignment",
+      "label": "t:general.tab_alignment",
+      "default": "start-xs",
+      "options": [
+        { "value": "start-xs", "label": "t:general.left" },
+        { "value": "center-xs", "label": "t:general.center" }
+      ]
+    },
+    {
+      "type": "checkbox",
+      "id": "remove_padding_top",
+      "label": "t:general.remove_padding_top",
+      "default": false
+    },
+    {
+      "type": "checkbox",
+      "id": "remove_padding_bottom",
+      "label": "t:general.remove_padding_bottom",
+      "default": false
+    },
+    {
+      "type": "header",
+      "content": "t:general.prominent_badge"
+    },
+    {
+      "type": "text",
+      "id": "badge_text",
+      "label": "t:general.text",
+      "info": "t:general.prominent_badge_text_info"
+    },
+    {
+      "type": "select",
+      "id": "badge_color",
+      "label": "t:general.accent_scheme",
+      "default": "color-accent-1",
+      "visible_if": "{{ section.settings.badge_text != blank }}",
+      "options": [
+        { "value": "color-accent-1", "label": "t:general.main" },
+        { "value": "color-accent-2", "label": "t:general.extra" }
+      ]
+    },
+    {
+      "type": "select",
+      "id": "badge_position",
+      "label": "t:general.position",
+      "default": "p-badge--bottom-right",
+      "visible_if": "{{ section.settings.badge_text != blank }}",
+      "options": [
+        { "value": "p-badge--bottom-left", "label": "t:general.left" },
+        { "value": "p-badge--bottom-right", "label": "t:general.right" }
+      ]
+    },
+    {
+      "type": "select",
+      "id": "badge_shape",
+      "label": "t:general.shape",
+      "default": "badge--star",
+      "visible_if": "{{ section.settings.badge_text != blank }}",
+      "options": [
+        { "value": "badge--star", "label": "t:general.star" },
+        { "value": "badge--diamond", "label": "t:general.diamond" },
+        { "value": "badge--asterisk", "label": "t:general.asterisk" }
+      ]
+    }
+  ],
+  "blocks": [
+    {
+      "type": "tab",
+      "name": "t:general.tab",
+      "settings": [
+        {
+          "type": "text",
+          "id": "tab_label",
+          "label": "t:general.tab_label",
+          "default": "Tab content"
+        },
+        {
+          "type": "select",
+          "id": "media_type",
+          "label": "t:general.media_type",
+          "default": "image",
+          "visible_if": "{{ block.settings.content_layout != 'text_only' }}",
+          "options": [
+            { "value": "image", "label": "t:general.image" },
+            { "value": "video", "label": "t:general.video" }
+          ]
+        },
+        {
+          "type": "image_picker",
+          "id": "image",
+          "label": "t:general.image",
+          "visible_if": "{{ block.settings.content_layout != 'text_only' and block.settings.media_type == 'image' }}"
+        },
+        {
+          "type": "video_url",
+          "id": "video_url",
+          "accept": ["youtube", "vimeo"],
+          "label": "t:general.external_video",
+          "visible_if": "{{ block.settings.content_layout != 'text_only' and block.settings.media_type == 'video' }}"
+        },
+        {
+          "type": "video",
+          "id": "video_hosted",
+          "label": "t:general.shopify_hosted_video",
+          "visible_if": "{{ block.settings.content_layout != 'text_only' and block.settings.media_type == 'video' }}",
+          "info": "t:general.video_hosted_info"
+        },
+        {
+          "type": "image_picker",
+          "id": "video_thumbnail",
+          "label": "t:general.video_thumbnail",
+          "visible_if": "{{ block.settings.content_layout != 'text_only' and block.settings.media_type == 'video' }}"
+        },
+        {
+          "type": "checkbox",
+          "id": "enable_video_loop",
+          "label": "t:general.enable_video_loop",
+          "default": false,
+          "visible_if": "{{ block.settings.content_layout != 'text_only' and block.settings.media_type == 'video' }}"
+        },
+        {
+          "type": "checkbox",
+          "id": "enable_video_mute",
+          "label": "t:general.enable_video_mute",
+          "default": true,
+          "visible_if": "{{ block.settings.content_layout != 'text_only' and block.settings.media_type == 'video' }}"
+        },
+        {
+          "type": "select",
+          "id": "content_layout",
+          "label": "t:general.content_layout",
+          "default": "d-flex",
+          "options": [
+            { "value": "d-flex", "label": "t:general.image_left" },
+            { "value": "d-flex fd-row-reverse", "label": "t:general.image_right" },
+            { "value": "text_only", "label": "t:general.text_only" }
+          ]
+        },
+        {
+          "type": "select",
+          "id": "image_ratio",
+          "label": "t:general.image_ratio",
+          "default": "auto",
+          "visible_if": "{{ block.settings.content_layout != 'text_only' }}",
+          "options": [
+            { "value": "auto", "label": "t:general.adapt_to_image" },
+            { "value": "1/1", "label": "t:general.square" },
+            { "value": "2/3", "label": "t:general.portrait_2_3" },
+            { "value": "3/2", "label": "t:general.landscape_3_2" }
+          ]
+        },
+        {
+          "type": "text",
+          "id": "heading",
+          "label": "t:general.heading",
+          "default": "Tab heading"
+        },
+        {
+          "type": "richtext",
+          "id": "description",
+          "label": "t:general.description",
+          "default": "<p>Share detailed information about this topic. Use this space to describe materials, care instructions, shipping policies, or any other content.</p>"
+        },
+        {
+          "type": "text",
+          "id": "button_text",
+          "label": "t:general.button_label",
+          "default": "Button label"
+        },
+        {
+          "type": "url",
+          "id": "button_link",
+          "label": "t:general.button_link"
+        },
+        {
+          "type": "select",
+          "id": "content_alignment",
+          "label": "t:general.content_alignment",
+          "default": "ta-left",
+          "options": [
+            { "value": "ta-left", "label": "t:general.left" },
+            { "value": "ta-center", "label": "t:general.center" },
+            { "value": "ta-right", "label": "t:general.right" }
+          ]
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "t:general.tabbed_content",
+      "blocks": [
+        {
+          "type": "tab",
+          "settings": {
+            "heading": "100% Organic Cotton",
+            "description": "<p>We source only the finest organic cotton from certified farms. Every thread is carefully selected for softness, durability, and breathability.</p>"
+          }
+        },
+        {
+          "type": "tab",
+          "settings": {
+            "heading": "Easy Care Instructions",
+            "description": "<p>Machine wash cold with like colors. Tumble dry low. Do not bleach. Iron on low heat if needed.</p>"
+          }
+        },
+        {
+          "type": "tab",
+          "settings": {
+            "heading": "Free Shipping Over $50",
+            "description": "<p>Standard shipping takes 3-5 business days. Express shipping available at checkout for next-day delivery.</p>"
+          }
+        }
+      ]
+    }
+  ]
+}
+{% endschema %}

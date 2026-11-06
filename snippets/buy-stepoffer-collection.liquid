@@ -1,0 +1,592 @@
+{%- comment -%}
+  Build-your-own-box bar for collection.buy-stepoffer templates.
+  Ported 2026-09-07 from the old-lineage theme ("(Old theme) Super Fresh listicle").
+  Rendered by sections/main-collection-products.liquid when
+  collection.template_suffix contains 'buy-stepoffer'.
+  Cards get an "Add to Box" button from snippets/custom-card-product.liquid.
+
+  Config:
+    - box size:    collection.metafields.custom.step_box_count (default 3)
+    - bundle price: collection.metafields.airf.a_b_price (default 599)
+    - discount code auto-applied on Buy Bundle: collection.metafields.custom.step_offer_code (default 3IN599)
+{%- endcomment -%}
+{%- liquid
+  assign steptotbox = collection.metafields.custom.step_box_count | default: 3 | plus: 0
+  if steptotbox < 1
+    assign steptotbox = 3
+  endif
+  assign bundleprice_raw = collection.metafields.airf.a_b_price | strip
+  if bundleprice_raw == blank or bundleprice_raw == '&nbsp'
+    assign bundleprice_raw = '599'
+  endif
+  assign bundleprice = bundleprice_raw | remove: '₹' | remove: 'Rs.' | remove: 'Rs' | strip | prepend: '₹'
+  assign offer_code = collection.metafields.custom.step_offer_code | default: '3IN599'
+-%}
+<style>
+  /* ---- page-level tweaks for the box builder template ---- */
+  .page-buy-{{ collection.handle }} .WhatsAppButton__root { display: none !important; }
+  .page-buy-{{ collection.handle }} main { padding-bottom: 170px; }
+  .products.buy-offer .product__quickbuy { display: none !important; }
+
+  /* Add to Box button on cards. The theme's --animate buttons paint their colour in a
+     ::before layer, so the label must sit above it (same trick the card ATC uses). */
+  /* Same geometry as the live card ATC (.product-atc-btn.js-custom-atc in custom-css) */
+  .product-atc-btn.add-to-box {
+    max-width: calc(100% - 10px);
+    margin: 0;
+    position: absolute;
+    padding: 12px;
+    border-radius: 50px;
+    font-weight: 600;
+    bottom: 10px;
+    width: calc(100% - 20px);
+    left: 10px;
+    right: 10px;
+    text-align: center;
+    cursor: pointer;
+  }
+  .product-atc-btn.add-to-box.btn-primary--animate:before { border-radius: 50px; transition: all .3s; }
+  .product-atc-btn.add-to-box.btn-primary--animate:hover:before { background-color: rgb(61, 31, 143); }
+  .main-collection-product .product-atc-btn.add-to-box { font-weight: 600; font-size: 14px; padding: 8px; }
+  .products.buy-offer .btn.add-to-box .product__atc-text { position: relative; z-index: 11; font-weight: 500; }
+  .products.buy-offer .btn.add-to-box.selected { background: #fff !important; color: #000; box-shadow: inset 0 0 0 2px #000; }
+  .products.buy-offer .btn.add-to-box.selected::before,
+  .products.buy-offer .btn.add-to-box.selected::after { display: none !important; }
+  .products.buy-offer .btn.add-to-box.selected .product__atc-text { color: #000; }
+  .products.buy-offer .btn.add-to-box.box-full:not(.selected) {
+    opacity: .5;
+    cursor: not-allowed;
+  }
+  .products.buy-offer .btn.add-to-box.soldout {
+    background: #858585;
+    cursor: not-allowed;
+    pointer-events: none;
+  }
+
+  /* ---- sticky bundle bar ---- */
+  .bundle-offer-bar-wrapper {
+    position: fixed;
+    bottom: 15px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 100%;
+    max-width: 600px;
+    background: #ECEAFF;
+    border-radius: 16px;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+    z-index: 5;
+    overflow: hidden;
+    font-family: var(--font-heading-family, 'Spectral', serif);
+  }
+  .bundle-offer-bar-message {
+    background: #000;
+    color: #fff;
+    text-align: center;
+    font-weight: 600;
+    font-size: 15px;
+    padding: 6px 10px;
+  }
+  .bundle-offer-bar-products {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 10px 14px;
+    position: relative;
+  }
+  .bundle-offer-bar-preview {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+  }
+  .bundle-offer-bar-preview-item {
+    width: 42px;
+    height: 42px;
+    border-radius: 50%;
+    overflow: hidden;
+    border: 2px solid #000;
+    background: #fff;
+    font-size: 22px;
+    margin-inline-start: -12px;
+    color: #8787e9;
+    text-align: center;
+    align-items: center;
+    display: flex;
+    justify-content: center;
+    flex: 0 0 auto;
+  }
+  .bundle-offer-bar-preview-item:first-child { margin-inline-start: 0; }
+  .bundle-offer-bar-preview-item img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    border-radius: 50%;
+  }
+  .bundle-offer-bar-info { flex: 1; text-align: center; }
+  .bundle-offer-bar-info p { margin: 0; line-height: 1.4; }
+  .bundle-offer-bar-count { font-size: 14px; font-weight: 500; color: #333; }
+  .bundle-offer-bar-total { font-size: 16px; font-weight: 700; color: #000; }
+  span.bundle-main-total-price.unlocked {
+    color: #8c8c8c;
+    text-decoration: line-through;
+    margin-left: 8px;
+  }
+  .bundle-offer-bar-button {
+    background: #000;
+    color: #fff;
+    border: none;
+    border-radius: 24px;
+    font-size: 15px;
+    font-weight: 400;
+    font-family: inherit;
+    padding: 10px 20px;
+    cursor: pointer;
+    position: relative;
+    transition: opacity 0.3s ease;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .bundle-offer-bar-button:hover { opacity: 0.8; }
+  .bundle-offer-bar-button.disabled { opacity: 0.55; }
+  .bundle-offer-bar-button .bundle-loader {
+    display: none;
+    width: 14px;
+    height: 14px;
+    border: 2px solid #fff;
+    border-right-color: transparent;
+    border-radius: 50%;
+    animation: bundleSpin .6s linear infinite;
+  }
+  .bundle-offer-bar-button.is-adding .bundle-loader { display: inline-block; }
+  .bundle-offer-bar-button.is-adding { pointer-events: none; }
+  .bundle-offer-bar-error-message {
+    position: absolute;
+    background: #000;
+    color: #fff;
+    left: 50%;
+    top: -34px;
+    transform: translateX(-50%);
+    padding: 5px 12px;
+    z-index: 1;
+    opacity: 0;
+    visibility: hidden;
+    border-radius: 10px;
+    white-space: nowrap;
+    font-size: 13px;
+  }
+
+  /* expandable list of picked products */
+  .bundle-offer-bar-preview-icon {
+    cursor: pointer;
+    transition: transform 0.3s ease;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    vertical-align: text-bottom;
+    max-width: 30px;
+  }
+  .bundle-offer-bar-preview-icon svg {
+    width: 20px;
+    color: #000;
+    transform: rotate(180deg);
+    display: inline-block;
+  }
+  .bundle-offer-bar-preview-icon.preview-open { transform: rotate(180deg); }
+  .bundle-edit-wrap-products {
+    max-height: 0;
+    opacity: 0;
+    overflow: hidden;
+    transform: translateY(20px);
+    transition: all 0.4s ease-in-out;
+  }
+  .bundle-edit-wrap-products.preview-open {
+    max-height: 500px;
+    opacity: 1;
+    transform: translateY(0);
+  }
+  .bundle-edit-wrap-products ul {
+    display: flex;
+    flex-direction: column;
+    row-gap: 0.75rem;
+    padding: 1rem;
+    margin: 0;
+    list-style: none;
+    background: #fff;
+  }
+  li.bundle-edit-wrap-product-item {
+    align-items: center;
+    display: flex;
+    justify-content: start;
+    column-gap: 0.5rem;
+  }
+  .bundle-edit-wrap-product-item img {
+    max-width: 50px;
+    border: 1px solid;
+    border-radius: 1rem;
+  }
+  .bundle-edit-wrap-product-info {
+    margin-inline-end: auto;
+    display: flex;
+    flex-direction: column;
+    row-gap: 0.5rem;
+  }
+  .bundle-edit-wrap-product-info p { margin: 0; padding: 0; line-height: 1; }
+  .bundle-edit-wrap-product-price { display: flex; align-items: center; column-gap: 0.75rem; }
+  button.bundle-edit-wrap-remove-btn { background: none; border: none; cursor: pointer; }
+  .bundle-edit-wrap-remove-btn svg { width: 20px; height: 20px; color: rgb(107, 36, 178); }
+
+  /* mobile: two compact rows — [circles | BUY BUNDLE] then [Total | n/3 Products] */
+  @media (max-width: 500px) {
+    .bundle-offer-bar-wrapper { max-width: 95%; font-size: 14px; }
+    .bundle-offer-bar-products { flex-wrap: wrap; row-gap: 8px; padding: 10px 12px; }
+    .bundle-offer-bar-preview { order: 1; flex: 1 1 auto; }
+    .bundle-offer-bar-button { order: 2; padding: 9px 16px; font-size: 14px; }
+    .bundle-offer-bar-info {
+      order: 3;
+      flex: 0 0 100%;
+      display: flex;
+      flex-direction: row-reverse;
+      justify-content: space-between;
+      align-items: center;
+    }
+  }
+
+  @keyframes bundleSpin { to { transform: rotate(360deg); } }
+</style>
+
+<div class="bundle-offer-bar-wrapper" data-box-size="{{ steptotbox }}" data-bundle-price="{{ bundleprice }}" data-offer-code="{{ offer_code | escape }}">
+  <div class="bundle-offer-bar-message">
+    <span class="deal-bundle-locked">Add {{ steptotbox }} products to get the bundle at {{ bundleprice }}</span>
+    <span class="deal-bundle-unlocked" style="display:none">That's smooth, deal unlocked! {{ steptotbox }} products at {{ bundleprice }}</span>
+  </div>
+  <div class="bundle-edit-wrap-products">
+    <ul></ul>
+  </div>
+  <div class="bundle-offer-bar-products">
+    <div class="bundle-offer-bar-preview">
+      {%- for i in (1..steptotbox) -%}
+        <div class="bundle-offer-bar-preview-item">+</div>
+      {%- endfor -%}
+    </div>
+    <div class="bundle-offer-bar-error-message">Add one more product</div>
+    <div class="bundle-offer-bar-info">
+      <p class="bundle-offer-bar-count-wrap">
+        <span class="bundle-offer-bar-count">0/{{ steptotbox }} Products</span>
+        <span class="bundle-offer-bar-preview-icon" role="button" aria-label="Show selected products">
+          <svg class="arrow-icon down" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M18 15l-6-6-6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </span>
+      </p>
+      <p class="bundle-offer-bar-total">Total: <span class="bundle-main-final-price" style="display:none;">{{ bundleprice }}</span><span class="bundle-main-total-price">₹0</span></p>
+    </div>
+    <button type="button" class="bundle-offer-bar-button disabled">
+      <span class="bundle-loader"></span>
+      <span>BUY BUNDLE</span>
+    </button>
+  </div>
+</div>
+
+<script>
+(function () {
+  function showBundleOfferMessage(message) {
+    var el = document.querySelector('.bundle-offer-bar-error-message');
+    if (!el) return;
+    if (!el._hasTransition) { el.style.transition = 'opacity 0.25s ease'; el._hasTransition = true; }
+    if (el._hideTimeout) clearTimeout(el._hideTimeout);
+    el.textContent = message;
+    el.style.opacity = '1';
+    el.style.visibility = 'visible';
+    el._hideTimeout = setTimeout(function () {
+      el.style.opacity = '0';
+      setTimeout(function () { el.style.visibility = 'hidden'; }, 300);
+    }, 2000);
+  }
+
+  function parsePrice(text) {
+    var n = parseFloat(String(text || '').replace(/[^\d.]/g, ''));
+    return isNaN(n) ? 0 : n;
+  }
+
+  // Card helpers — the live theme renders cards via snippets/custom-card-product.liquid
+  function cardOf(btn) {
+    return btn.closest('.card-product-item') || btn.closest('.product-card') || btn.parentElement;
+  }
+  function cardVariantId(card, btn) {
+    var sel = card.querySelector('.custom-variant-selects');
+    if (sel && sel.value) return sel.value;
+    var active = card.querySelector('.variant-btn.active');
+    if (active && active.dataset.variantId) return active.dataset.variantId;
+    return btn.dataset.variantId || '';
+  }
+  function cardPrice(card) {
+    var sel = card.querySelector('.custom-variant-selects');
+    if (sel && sel.selectedOptions && sel.selectedOptions[0] && sel.selectedOptions[0].dataset.price) {
+      return parsePrice(sel.selectedOptions[0].dataset.price);
+    }
+    var active = card.querySelector('.variant-btn.active');
+    if (active && active.dataset.price) return parsePrice(active.dataset.price);
+    var sale = card.querySelector('.price__sale:not(.d-none) .price-item--last, .price__sale:not(.hidden) .price-item--last');
+    var el = sale || card.querySelector('.price .price-item--last');
+    return parsePrice(el ? el.textContent : '0');
+  }
+  function cardQty(card) {
+    var sel = card.querySelector('.custom-variant-selects');
+    if (sel && sel.selectedOptions && sel.selectedOptions[0]) return sel.selectedOptions[0].textContent.trim();
+    var active = card.querySelector('.variant-btn.active');
+    if (active) return active.textContent.trim();
+    return 'x1';
+  }
+
+  function init() {
+    var barWrapper = document.querySelector('.bundle-offer-bar-wrapper');
+    var bar = barWrapper && barWrapper.querySelector('.bundle-offer-bar-products');
+    if (!bar || !barWrapper || barWrapper.dataset.inited) return;
+    barWrapper.dataset.inited = '1';
+
+    var stepToBox = parseInt(barWrapper.dataset.boxSize, 10) || 3;
+    var offerCode = barWrapper.dataset.offerCode || '';
+    var previewItems = barWrapper.querySelectorAll('.bundle-offer-bar-preview-item');
+    var countText = barWrapper.querySelector('.bundle-offer-bar-count');
+    var totalText = barWrapper.querySelector('.bundle-main-total-price');
+    var finalText = barWrapper.querySelector('.bundle-main-final-price');
+    var buyButton = barWrapper.querySelector('.bundle-offer-bar-button');
+    var lockedMsg = barWrapper.querySelector('.deal-bundle-locked');
+    var unlockedMsg = barWrapper.querySelector('.deal-bundle-unlocked');
+    var editWrap = barWrapper.querySelector('.bundle-edit-wrap-products');
+    var lockedDefault = lockedMsg.textContent;
+
+    var selectedItems = []; // {key, variantId, img, title, qty, price, btn, card}
+    var seq = 0;
+
+
+    /* ---------- Add / remove ---------- */
+    document.addEventListener('click', function (e) {
+      var btn = e.target.closest('.add-to-box');
+      if (!btn) return;
+      e.preventDefault();
+      e.stopPropagation();
+      if (btn.classList.contains('soldout')) return;
+
+      var card = cardOf(btn);
+      if (btn.classList.contains('selected')) {
+        selectedItems = selectedItems.filter(function (i) { return i.btn !== btn; });
+        markButton(btn, false);
+      } else {
+        if (selectedItems.length >= stepToBox) {
+          showBundleOfferMessage('Your box is full. Remove a product to add another.');
+          return;
+        }
+        var imgEl = card.querySelector('.img-first') || card.querySelector('img');
+        var titleEl = card.querySelector('.card__heading a') || card.querySelector('.card__heading');
+        selectedItems.push({
+          key: ++seq,
+          variantId: cardVariantId(card, btn),
+          img: imgEl ? (imgEl.currentSrc || imgEl.src) : '',
+          title: titleEl ? titleEl.textContent.trim() : 'Product',
+          qty: cardQty(card),
+          price: cardPrice(card),
+          btn: btn,
+          card: card
+        });
+        markButton(btn, true);
+      }
+      updateBar();
+    });
+
+    function markButton(btn, selected) {
+      btn.classList.toggle('selected', selected);
+      var label = btn.querySelector('.product__atc-text') || btn;
+      label.textContent = selected ? 'Remove from Box' : 'Add to Box';
+    }
+
+    /* ---------- Bar state ---------- */
+    function updateBar() {
+      previewItems.forEach(function (slot, i) {
+        slot.classList.remove('selected');
+        slot.innerHTML = '+';
+        if (selectedItems[i]) {
+          slot.classList.add('selected');
+          slot.innerHTML = '<img src="' + selectedItems[i].img + '" alt="">';
+        }
+      });
+
+      var totalSelected = selectedItems.length;
+      countText.textContent = totalSelected + '/' + stepToBox + ' Products';
+      var totalPrice = selectedItems.reduce(function (a, b) { return a + b.price; }, 0);
+      totalText.textContent = '₹' + totalPrice.toLocaleString('en-IN');
+
+      var full = totalSelected === stepToBox;
+      document.querySelectorAll('.add-to-box').forEach(function (b) { b.classList.toggle('box-full', full); });
+
+      if (full) {
+        finalText.style.display = 'inline';
+        totalText.classList.add('unlocked');
+        lockedMsg.style.display = 'none';
+        unlockedMsg.style.display = 'inline';
+        buyButton.classList.remove('disabled');
+      } else {
+        totalText.classList.remove('unlocked');
+        finalText.style.display = 'none';
+        lockedMsg.style.display = 'inline';
+        unlockedMsg.style.display = 'none';
+        buyButton.classList.add('disabled');
+        var remaining = stepToBox - totalSelected;
+        lockedMsg.textContent = totalSelected === 0
+          ? lockedDefault
+          : 'Add ' + remaining + ' more product' + (remaining > 1 ? 's' : '') + ' to unlock the bundle';
+      }
+      renderEditList();
+    }
+
+    function renderEditList() {
+      var ul = editWrap.querySelector('ul');
+      ul.innerHTML = '';
+      if (selectedItems.length === 0) {
+        editWrap.classList.remove('preview-open');
+        var icon = barWrapper.querySelector('.bundle-offer-bar-preview-icon');
+        if (icon) icon.classList.remove('preview-open');
+        return;
+      }
+      selectedItems.forEach(function (p) {
+        var li = document.createElement('li');
+        li.className = 'bundle-edit-wrap-product-item';
+        li.dataset.key = p.key;
+        li.innerHTML =
+          '<img src="' + p.img + '" alt="">' +
+          '<div class="bundle-edit-wrap-product-info">' +
+            '<p class="bundle-edit-wrap-product-name"></p>' +
+            '<div class="bundle-edit-wrap-product-price"><p class="price">₹' + p.price.toLocaleString('en-IN') + '</p><p class="qty"></p></div>' +
+          '</div>' +
+          '<button class="bundle-edit-wrap-remove-btn" type="button" aria-label="Remove">' +
+            '<svg viewBox="0 0 24 24"><path d="M3 6h18M9 6v12m6-12v12M5 6l1 14a2 2 0 0 0 2 2h8a2 2 0 0 0 2-2l1-14" fill="none" stroke="currentColor" stroke-width="2"/></svg>' +
+          '</button>';
+        li.querySelector('.bundle-edit-wrap-product-name').textContent = p.title;
+        li.querySelector('.qty').textContent = p.qty;
+        ul.appendChild(li);
+      });
+    }
+
+    editWrap.addEventListener('click', function (e) {
+      var rm = e.target.closest('.bundle-edit-wrap-remove-btn');
+      if (!rm) return;
+      var key = parseInt(rm.closest('li').dataset.key, 10);
+      var item = selectedItems.find(function (i) { return i.key === key; });
+      selectedItems = selectedItems.filter(function (i) { return i.key !== key; });
+      if (item && item.btn) markButton(item.btn, false);
+      updateBar();
+    });
+
+    var previewIcon = barWrapper.querySelector('.bundle-offer-bar-preview-icon');
+    if (previewIcon) {
+      previewIcon.addEventListener('click', function () {
+        if (selectedItems.length === 0) return;
+        var isOpen = previewIcon.classList.toggle('preview-open');
+        editWrap.classList.toggle('preview-open', isOpen);
+      });
+    }
+
+    /* ---------- Buy bundle ---------- */
+    buyButton.addEventListener('click', function (e) {
+      e.preventDefault();
+      if (buyButton.classList.contains('disabled')) {
+        var need = Math.max(1, stepToBox - selectedItems.length);
+        showBundleOfferMessage('Please add ' + need + ' more product' + (need > 1 ? 's' : ''));
+        return;
+      }
+      if (buyButton.classList.contains('is-adding')) return;
+      buyButton.classList.add('is-adding');
+
+      var items = [];
+      var EXTRA_PRODUCT_ID = 40692874707151; // personalization add-on (same as card ATC flow)
+      selectedItems.forEach(function (p, idx) {
+        var id = parseInt(p.variantId, 10);
+        if (!id) return;
+        // No marker properties: KwikCart prints every line property (even _underscored ones)
+        // under the item, and the ₹599 pricing comes from the discount code, not from properties.
+        var line = { id: id, quantity: 1 };
+        var pers = p.card.querySelector('input[name="properties[Personalization]"]');
+        if (pers && pers.value) line.properties = { 'Personalization': pers.value };
+        items.push(line);
+        if (pers && pers.value) {
+          items.push({ id: EXTRA_PRODUCT_ID, quantity: 1, properties: { 'Personalization': pers.value } });
+        }
+      });
+
+      var addReq = fetch('/cart/add.js', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ items: items })
+      }).then(function (r) { return r.json().then(function (d) { if (!r.ok) throw new Error(d.description || d.message || 'Add to cart failed'); return d; }); });
+
+      // Pre-apply the offer code so checkout picks it up without the customer typing it.
+      // Must run AFTER the add resolves: /discount/ can rotate the cart cookie, and racing
+      // it against /cart/add.js drops the just-added lines.
+      addReq.then(function () {
+        if (!offerCode) return;
+        return fetch('/discount/' + encodeURIComponent(offerCode), { credentials: 'same-origin' }).catch(function () {});
+      }).then(function () {
+        // Theme helpers can throw if the drawer isn't rendered yet; never let that block the reset.
+        var refresh = Promise.resolve();
+        try { if (typeof updateCartCount === 'function') refresh = Promise.resolve(updateCartCount()); } catch (e) {}
+        return refresh.catch(function () {});
+      }).then(function () {
+        try { if (window.ECXHelper && window.ECXHelper.forceUpdateCartStatus) window.ECXHelper.forceUpdateCartStatus(); } catch (e) {}
+        document.documentElement.dispatchEvent(new CustomEvent('cart:update', { bubbles: true }));
+        // reset the box
+        selectedItems.forEach(function (p) { markButton(p.btn, false); });
+        selectedItems = [];
+        updateBar();
+        // Open the cart. Live site uses GoKwik KwikCart (window.openGokwikSideCart);
+        // fall back to the theme drawer if a theme still renders one; last resort: cart page.
+        var tries = 0;
+        (function openCart() {
+          if (typeof window.openGokwikSideCart === 'function') {
+            try { window.openGokwikSideCart(); return; } catch (e) {}
+          }
+          var headerCartBtn = document.querySelector('.js-header-cart-status-btn');
+          if (headerCartBtn && window.ecxCartDrawer && typeof window.ecxCartDrawer.openDrawer === 'function') {
+            try { window.ecxCartDrawer.openDrawer(headerCartBtn); return; } catch (e) {}
+          }
+          if (++tries < 20) return setTimeout(openCart, 100);
+          window.location.href = '/cart';
+        })();
+      }).catch(function (err) {
+        console.error(err);
+        showBundleOfferMessage(err.message || 'Could not add the bundle, please try again');
+      }).finally(function () {
+        buyButton.classList.remove('is-adding');
+      });
+    });
+
+    updateBar();
+  }
+
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init);
+  else init();
+})();
+</script>
+
+{%- comment -%} Hide the sticky bundle bar while the cart drawer is open / when leaving the page {%- endcomment -%}
+<style>
+  body:has(.js-cart-drawer[open]) .bundle-offer-bar-wrapper,
+  .bundle-offer-bar-wrapper.is-hidden-by-cart { display: none !important; }
+</style>
+<script>
+  (function () {
+    function init() {
+      var bar = document.querySelector('.bundle-offer-bar-wrapper');
+      var drawer = document.querySelector('.js-cart-drawer');
+      if (!bar || !drawer) return;
+      function sync() {
+        var open = drawer.hasAttribute('open') && !drawer.hasAttribute('hidden');
+        bar.classList.toggle('is-hidden-by-cart', open);
+      }
+      new MutationObserver(sync).observe(drawer, { attributes: true, attributeFilter: ['open', 'hidden', 'aria-hidden'] });
+      sync();
+      window.addEventListener('pagehide', function () { bar.style.visibility = 'hidden'; });
+      window.addEventListener('pageshow', function () { bar.style.visibility = ''; sync(); });
+    }
+    if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init);
+    else init();
+  })();
+</script>

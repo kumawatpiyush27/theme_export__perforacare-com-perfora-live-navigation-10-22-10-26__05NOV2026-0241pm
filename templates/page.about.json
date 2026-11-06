@@ -1,0 +1,235 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+  "sections": {
+    "main": {
+      "type": "main-page",
+      "disabled": true,
+      "settings": {
+        "section_css_class": "Type your own CSS class",
+        "color_scheme": "",
+        "show_page_title": false,
+        "remove_padding_top": true,
+        "remove_padding_bottom": false
+      }
+    },
+    "c0b272ae-779b-4ba9-a971-44a9e4c95a7a": {
+      "type": "image-with-text",
+      "settings": {
+        "classname": "about-sec1",
+        "hsubheading": "",
+        "title": "",
+        "color_scheme": "scheme-2",
+        "content_alignment": "ta-right",
+        "content_position": "middle",
+        "remove_padding_top": true,
+        "remove_padding_bottom": true,
+        "primary_image": "shopify://shop_images/founders_38860c9e-3220-4e26-859b-5785dd465f56.png",
+        "primary_image_ratio": "portrait",
+        "secondary_image_ratio": "square",
+        "subheading": "Our Story",
+        "heading": "We made oral care<br>\n<span>worth caring about.</span>",
+        "enable_large_heading": false,
+        "description": "<p><strong>\"</strong> We're a little anxious about whether we can build something iconic. But we believe in learning along the way.</p><p><strong>— Tushar & Jatan, Founders</strong></p><p></p><p>In 2021, Tushar and Jatan looked at the oral care aisle and saw a category that had been neglected for decades. Generic packaging. Boring formulas. No joy whatsoever. So they built Perfora — a brand that treats your daily routine as a ritual worth elevating.<br/></p>",
+        "button_main_text": "Shop the range",
+        "button_main_link": "shopify://collections/all",
+        "button_sub_text": "",
+        "button_sub_link": "",
+        "badge_text": "",
+        "badge_color": "color-accent-2",
+        "badge_position": "p-badge--bottom-right",
+        "badge_shape": "badge--diamond"
+      }
+    },
+    "3dea16b7-bb3f-4f16-a296-70c5379c53cc": {
+      "type": "testimonials",
+      "blocks": {
+        "template--16586360357085__3dea16b7-bb3f-4f16-a296-70c5379c53cc-testimonial-1": {
+          "type": "testimonial",
+          "settings": {
+            "name": "01",
+            "job_title": "Boring has no place here.",
+            "text": "Every product we make has to look good on your shelf, feel good in your hand, and actually work. That's the bar. We don't ship below it."
+          }
+        },
+        "testimonial_mnBXQE": {
+          "type": "testimonial",
+          "settings": {
+            "name": "02",
+            "job_title": "Expert-backed, always.",
+            "text": "Dentist-formulated. Clinically tested. We believe in science as much as we believe in design — you deserve both."
+          }
+        },
+        "testimonial_Gmc4Lb": {
+          "type": "testimonial",
+          "settings": {
+            "name": "03",
+            "job_title": "Built for the everyday.",
+            "text": "Not for special occasions. For the two minutes you spend brushing every morning and night. We made those minutes worth it."
+          }
+        }
+      },
+      "block_order": [
+        "template--16586360357085__3dea16b7-bb3f-4f16-a296-70c5379c53cc-testimonial-1",
+        "testimonial_mnBXQE",
+        "testimonial_Gmc4Lb"
+      ],
+      "settings": {
+        "section_css_class": "things-wrap",
+        "color_scheme": "scheme-3",
+        "subheading": "What we stand for",
+        "heading": "Three things we'll never <br> <em> compromise on.</em>",
+        "description": "",
+        "content_align": "ta-left",
+        "items_per_row_on_desktop": "3",
+        "enable_carousel": false,
+        "show_navigation": true,
+        "remove_padding_top": false,
+        "remove_padding_bottom": false,
+        "image_style": "br-50p bblr-0",
+        "image_size": 180,
+        "section_mask_overlay_color": "#000000",
+        "image_overlay_opacity": 0,
+        "show_icon_quote": true,
+        "icon_color": "color-accent-bg-2",
+        "badge_text": "",
+        "badge_color": "color-accent-1",
+        "badge_position": "p-badge--bottom-right",
+        "badge_shape": "badge--star"
+      }
+    },
+    "running_gallery_BKECfa": {
+      "type": "running-gallery",
+      "blocks": {
+        "image_link_3XXVhU": {
+          "type": "image_link",
+          "settings": {
+            "image": "shopify://shop_images/perfora_retail_nykaa.svg",
+            "heading": "",
+            "description": "",
+            "link": ""
+          }
+        },
+        "image_link_wffbpK": {
+          "type": "image_link",
+          "settings": {
+            "image": "shopify://shop_images/perfora_retail_zepto.svg",
+            "heading": "",
+            "description": "",
+            "link": ""
+          }
+        },
+        "image_link_3qYAeM": {
+          "type": "image_link",
+          "settings": {
+            "image": "shopify://shop_images/perfora_retail_zepto.svg",
+            "heading": "",
+            "description": "",
+            "link": ""
+          }
+        },
+        "image_link_nyeAYh": {
+          "type": "image_link",
+          "settings": {
+            "image": "shopify://shop_images/perfora_retail_swiggy-instamart.png",
+            "heading": "",
+            "description": "",
+            "link": ""
+          }
+        },
+        "image_link_8XCJKj": {
+          "type": "image_link",
+          "settings": {
+            "image": "shopify://shop_images/WhatsApp_Image_2026-08-06_at_11.28.08.jpg",
+            "heading": "",
+            "description": "",
+            "link": ""
+          }
+        },
+        "image_link_RXHhjQ": {
+          "type": "image_link",
+          "disabled": true,
+          "settings": {
+            "image": "shopify://shop_images/Container_1.jpg",
+            "heading": "",
+            "description": "",
+            "link": ""
+          }
+        },
+        "image_link_8kH3X6": {
+          "type": "image_link",
+          "disabled": true,
+          "settings": {
+            "image": "shopify://shop_images/Container.jpg",
+            "heading": "",
+            "description": "",
+            "link": ""
+          }
+        },
+        "image_link_HPKFzr": {
+          "type": "image_link",
+          "disabled": true,
+          "settings": {
+            "image": "shopify://shop_images/Container.jpg",
+            "heading": "",
+            "description": "",
+            "link": ""
+          }
+        },
+        "image_link_ReaPjY": {
+          "type": "image_link",
+          "disabled": true,
+          "settings": {
+            "image": "shopify://shop_images/Container_2.jpg",
+            "heading": "",
+            "description": "",
+            "link": ""
+          }
+        }
+      },
+      "block_order": [
+        "image_link_3XXVhU",
+        "image_link_wffbpK",
+        "image_link_3qYAeM",
+        "image_link_nyeAYh",
+        "image_link_8XCJKj",
+        "image_link_RXHhjQ",
+        "image_link_8kH3X6",
+        "image_link_HPKFzr",
+        "image_link_ReaPjY"
+      ],
+      "name": "t:general.running_gallery",
+      "settings": {
+        "color_scheme": "",
+        "section_css_class": "",
+        "heading": "As seen in",
+        "heading_size": "h3",
+        "description": "",
+        "running_direction": "left",
+        "rotating_speed": "slow",
+        "hover_interaction": "slow_down",
+        "list_alignment": "top",
+        "item_shape": "auto",
+        "content_position": "middle",
+        "content_alignment": "ta-center",
+        "badge_text": "",
+        "badge_color": "color-accent-1",
+        "badge_position": "p-badge--bottom-right",
+        "badge_shape": "badge--star"
+      }
+    }
+  },
+  "order": [
+    "main",
+    "c0b272ae-779b-4ba9-a971-44a9e4c95a7a",
+    "3dea16b7-bb3f-4f16-a296-70c5379c53cc",
+    "running_gallery_BKECfa"
+  ]
+}

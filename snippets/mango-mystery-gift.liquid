@@ -1,0 +1,564 @@
+{%- comment -%}
+  Mango Bite "Mystery gift".
+
+  When the Mango Bite toothpaste (trigger SKU) is in the cart, the collectible
+  tin with candy (gift SKU PER3472, a separate Rs. 0 product) is added
+  automatically, with the same quantity. Remove the toothpaste and the gift
+  goes too. In the cart the gift is shown as "Mystery gift added" with a short
+  reveal animation (gift box drops in, lid pops, sparkles and confetti).
+
+  How it hooks in (nothing in the theme's own cart code is changed):
+    * wraps window.freeGift(), which the theme already calls after every
+      add-to-cart and on every cart-drawer re-render, and runs its own sync
+      after it (single-flight, same pattern as the milestone gifts)
+    * adds the gift with properties _free_product + _mystery_gift (underscore
+      properties are hidden from the customer); the drawer already treats
+      _free_product lines as "free gift": no quantity buttons, excluded from
+      bundle maths
+    * fires the theme's own `cart:update` event so the drawer re-renders
+
+  Safety: the whole feature stays off unless the gift product exists and is
+  available. Only PER3432 triggers the gift (see `triggerSkus` below).
+{%- endcomment -%}
+{%- assign mg_product = all_products['mango-bite-mystery-gift'] -%}
+<script>
+  window.mangoMysteryGift = {
+    variantId: {{ mg_product.selected_or_first_available_variant.id | default: 'null' }},
+    available: {{ mg_product.available | default: false }},
+    giftSku: 'PER3472',
+    triggerVariantIds: {{ all_products['mango-bite-inspired-fluoride-toothpaste'].variants | where: 'sku', 'PER3432' | map: 'id' | json }},
+    // Only the toothpaste-only SKU PER3432 triggers the mystery gift.
+    triggerSkus: ['PER3432']
+  };
+</script>
+
+<style>
+  /* ---------- Mystery gift row (cart drawer) ---------- */
+  /* higher specificity than the theme's generic ".is-free-gift" look */
+  ul.js-cart-items > .cart-drawer__product.is-free-gift.is-mystery-gift {
+    position: relative;
+    order: -1;
+    margin: 10px 12px 12px;
+    padding: 14px;
+    border: 1.5px dashed #e3b400;
+    border-left: 1.5px dashed #e3b400;
+    border-radius: 16px;
+    background:
+      radial-gradient(120px 60px at 0% 0%, rgba(255,217,61,.35), transparent 70%),
+      linear-gradient(135deg, #fff8d6 0%, #ffffff 72%);
+    box-shadow: 0 2px 10px rgba(227,180,0,.12);
+    align-items: center;
+  }
+  /* ---------- Mango Bite + mystery gift grouped (like the 3-for-599 bundle) ---------- */
+  .mgg-head {
+    display: flex; gap: 10px; align-items: center; margin: 10px 12px 0; padding: 12px 14px;
+    background: #fff6c9; border: 1.5px solid #e3b400; border-bottom: 0; border-radius: 16px 16px 0 0;
+    list-style: none;
+  }
+  .mgg-head p { margin: 0; line-height: 1.3; }
+  .mgg-head__tick { font-size: 20px; line-height: 1; }
+  .mgg-head__title { font-weight: 700; font-size: 14px; color: #5a4300; }
+  .mgg-head__sub { font-size: 12px; color: #7a6720; margin-top: 2px !important; }
+  ul.js-cart-items > .cart-drawer__product.is-mgg {
+    margin-left: 12px; margin-right: 12px; padding-left: 12px; padding-right: 12px;
+    border-left: 1.5px solid #e3b400; border-right: 1.5px solid #e3b400; background: #fffdf0;
+  }
+  /* no header any more: the toothpaste row opens the framed group */
+  ul.js-cart-items > .cart-drawer__product.is-mgg:not(.is-mystery-gift) {
+    margin-top: 10px; padding-top: 14px; border-top: 1.5px solid #e3b400; border-radius: 16px 16px 0 0;
+  }
+  ul.js-cart-items > .cart-drawer__product.is-free-gift.is-mystery-gift.is-mgg {
+    order: 0; margin: 0 12px 12px; padding: 14px 12px;
+    border: 1.5px solid #e3b400; border-top: 1.5px dashed #e3b400;
+    border-radius: 0 0 16px 16px; box-shadow: none; background: linear-gradient(135deg, #fff8d6 0%, #fffdf0 72%);
+  }
+  .is-mystery-gift .cart-drawer__product-info--top { align-items: center; padding-bottom: 0 !important; }
+  .is-mystery-gift .mg-media {
+    position: relative; width: 84px; height: 84px; max-width: 100%; display: grid; place-items: center;
+    background: radial-gradient(circle at 50% 35%, #fff2a8 0%, #ffe066 100%);
+    border-radius: 16px; overflow: visible;
+    box-shadow: inset 0 0 0 1px rgba(227,180,0,.35);
+  }
+  .is-mystery-gift .mg-box { width: 78%; height: 78%; transform-origin: 50% 90%; filter: drop-shadow(0 3px 3px rgba(0,0,0,.18)); }
+  /* the real tin photo instead of the drawn gift box */
+  .is-mystery-gift .mg-media { background: radial-gradient(circle at 50% 35%, #ffffff 0%, #fff4bf 100%); }
+  .is-mystery-gift .mg-tin { width: 88%; height: 88%; object-fit: contain; display: block; }
+  .is-mystery-gift .mg-lid { transform-origin: 18% 100%; transform-box: fill-box; }
+  .is-mystery-gift .mg-spark {
+    position: absolute; left: 50%; top: 42%; width: 11px; height: 11px; opacity: 0; pointer-events: none;
+    background: #f6c90e; clip-path: polygon(50% 0, 62% 38%, 100% 50%, 62% 62%, 50% 100%, 38% 62%, 0 50%, 38% 38%);
+  }
+  .is-mystery-gift .mg-title {
+    display: block; margin: 0 0 6px; font-size: 17px; line-height: 1.2; color: #1b1740;
+  }
+  .is-mystery-gift .cart-drawer__gift-tag.mg-tag {
+    position: relative; overflow: hidden; display: inline-flex; align-items: center; gap: 4px;
+    margin: 0; font-size: 10px; font-weight: 800; letter-spacing: .06em; text-transform: uppercase;
+    color: #5a4300; background: #ffe56a; border-radius: 99px; padding: 4px 10px;
+  }
+  .is-mystery-gift .mg-sub { display: block; margin-top: 8px; font-size: 12.5px; line-height: 1.35; color: #6b5a1c; }
+  .is-mystery-gift .cart-drawer__product-price { align-self: start; }
+  .is-mystery-gift .mg-free {
+    display: inline-block; font-size: 11px; font-weight: 800; letter-spacing: .08em;
+    color: #fff; background: #146b3a; border-radius: 99px; padding: 4px 11px;
+  }
+
+  /* reveal: plays once when the row first becomes visible */
+  .is-mystery-gift.mg-play .mg-box { animation: mg-drop .85s cubic-bezier(.3,1.35,.5,1) both; }
+  .is-mystery-gift.mg-play .mg-lid { animation: mg-lid 1.1s .5s cubic-bezier(.3,.1,.3,1) both; }
+  .is-mystery-gift.mg-play .mg-spark { animation: mg-spark .9s .75s ease-out both; }
+  .is-mystery-gift.mg-play { animation: mg-glow 1.1s .3s ease-out 2; }
+  .is-mystery-gift.mg-play .mg-tag::after {
+    content: ''; position: absolute; inset: 0; transform: translateX(-120%);
+    background: linear-gradient(100deg, transparent 30%, rgba(255,255,255,.85) 50%, transparent 70%);
+    animation: mg-shine 1s 1s ease-out 1 both;
+  }
+  .is-mystery-gift.mg-play .mg-title,
+  .is-mystery-gift.mg-play .mg-tag,
+  .is-mystery-gift.mg-play .mg-sub { animation: mg-text .5s .7s ease-out both; }
+
+  @keyframes mg-drop {
+    0%   { transform: translateY(-46px) rotate(-16deg) scale(.5); opacity: 0; }
+    55%  { transform: translateY(4px) rotate(5deg) scale(1.1); opacity: 1; }
+    75%  { transform: translateY(-4px) rotate(-3deg) scale(.98); }
+    100% { transform: none; opacity: 1; }
+  }
+  @keyframes mg-lid {
+    0%, 8%  { transform: translateY(0) rotate(0); }
+    35%     { transform: translateY(-9px) rotate(-14deg); }
+    70%     { transform: translateY(-9px) rotate(-14deg); }
+    100%    { transform: translateY(0) rotate(0); }
+  }
+  @keyframes mg-spark {
+    0%   { opacity: 0; transform: translate(-50%, 0) scale(.2) rotate(0); }
+    30%  { opacity: 1; }
+    100% { opacity: 0; transform: translate(calc(-50% + var(--dx)), var(--dy)) scale(1.1) rotate(90deg); }
+  }
+  /* quantity went up: the card pops and a "+1" chip floats off the gift */
+  .is-mystery-gift.mg-bump { animation: mg-pop .7s cubic-bezier(.3,1.6,.5,1); }
+  .is-mystery-gift.mg-bump .mg-tag { animation: mg-tagpop .7s cubic-bezier(.3,1.6,.5,1); }
+  @keyframes mg-pop {
+    0% { transform: scale(1); box-shadow: 0 0 0 0 rgba(246,201,14,.7); }
+    35% { transform: scale(1.035); }
+    100% { transform: scale(1); box-shadow: 0 0 0 16px rgba(246,201,14,0); }
+  }
+  @keyframes mg-tagpop { 0% { transform: scale(1); } 35% { transform: scale(1.18); } 100% { transform: scale(1); } }
+  .mg-plus-chip {
+    position: absolute; z-index: 6; pointer-events: none; font-size: 12px; font-weight: 800;
+    color: #fff; background: #146b3a; border-radius: 99px; padding: 3px 9px;
+    animation: mg-chip 1.2s ease-out forwards;
+  }
+  @keyframes mg-chip {
+    0% { opacity: 0; transform: translateY(8px) scale(.7); }
+    20% { opacity: 1; transform: translateY(-4px) scale(1.05); }
+    80% { opacity: 1; transform: translateY(-22px) scale(1); }
+    100% { opacity: 0; transform: translateY(-30px) scale(.95); }
+  }
+  /* toothpaste removed: the gift leaves at once */
+  .is-mystery-gift.mg-leaving {
+    transition: opacity .18s ease, transform .22s ease, max-height .24s ease, margin .24s ease, padding .24s ease, border-width .24s ease;
+    opacity: 0 !important; transform: scale(.96) !important; max-height: 0 !important;
+    margin-top: 0 !important; margin-bottom: 0 !important; padding-top: 0 !important; padding-bottom: 0 !important;
+    border-width: 0 !important; overflow: hidden !important; pointer-events: none;
+  }
+  @keyframes mg-glow {
+    0%   { box-shadow: 0 0 0 0 rgba(242,194,0,.65); }
+    100% { box-shadow: 0 0 0 16px rgba(242,194,0,0); }
+  }
+  @keyframes mg-shine { to { transform: translateX(120%); } }
+  @keyframes mg-text { from { opacity: 0; transform: translateX(10px); } to { opacity: 1; transform: none; } }
+
+  /* confetti pieces (created by JS, removed after ~1.4s) */
+  .mg-confetti {
+    position: absolute; left: 0; top: 0; width: 7px; height: 11px; border-radius: 2px; pointer-events: none;
+    opacity: 0; z-index: 5; animation: mg-confetti 1.2s ease-out forwards;
+  }
+  @keyframes mg-confetti {
+    0%   { opacity: 1; transform: translate(0,0) rotate(0); }
+    100% { opacity: 0; transform: translate(var(--cx), var(--cy)) rotate(var(--cr)); }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .is-mystery-gift.mg-play, .is-mystery-gift.mg-play * { animation: none !important; }
+    .mg-confetti, .mg-plus-chip { display: none !important; }
+    .is-mystery-gift.mg-bump, .is-mystery-gift.mg-bump * { animation: none !important; }
+  }
+</style>
+
+<script>
+  (function () {
+    if (window.__mgInit) return;
+    window.__mgInit = true;
+
+    var cfg = window.mangoMysteryGift || {};
+    var FLAG = 'mgRevealed';
+    var busy = false, again = false;
+
+    function isTrigger(item) {
+      var sku = String(item.sku || '').toUpperCase();
+      var props = item.properties || {};
+      return cfg.triggerSkus.indexOf(sku) > -1 && !props._mystery_gift && !props._free_product;
+    }
+    function isGift(item) {
+      return (item.properties && item.properties._mystery_gift) || Number(item.variant_id) === Number(cfg.variantId);
+    }
+    function notifyCartUpdate() {
+      document.documentElement.dispatchEvent(new CustomEvent('cart:update', { bubbles: true }));
+    }
+
+    // ---- keep the gift in step with the toothpaste -------------------------
+    async function sync() {
+      if (!cfg.variantId || !cfg.available) return;
+      if (busy) { again = true; return; }
+      busy = true;
+      // Same safeguard as the milestone gifts: no checkout while the gift is syncing.
+      var syncTok = window.pfSync ? window.pfSync.begin() : null;
+      try {
+        var cart = await fetch('/cart.js', { headers: { Accept: 'application/json' } }).then(function (r) { return r.json(); });
+        var need = 0, giftLines = [];
+        cart.items.forEach(function (it) {
+          if (isGift(it)) giftLines.push(it);
+          else if (isTrigger(it)) need += it.quantity;
+        });
+        var have = giftLines.reduce(function (n, l) { return n + l.quantity; }, 0);
+        var changed = false, freshSections = null;
+        var WANT = { sections: 'cart-drawer,header-cart-status', sections_url: location.pathname };
+        async function keepSections(res) {
+          try { var j = await res.clone().json(); if (j && j.sections) freshSections = j.sections; } catch (e) {}
+        }
+
+        if (need > 0 && giftLines.length === 0) {
+          var res = await fetch('/cart/add.js', {
+            method: 'POST', headers: { 'Content-Type': 'application/json', Accept: 'application/json', 'X-MG': '1' },
+            body: JSON.stringify({ items: [{ id: Number(cfg.variantId), quantity: need, properties: { _free_product: 'true', _mystery_gift: 'mango-bite' } }], sections: WANT.sections, sections_url: WANT.sections_url })
+          });
+          changed = res.ok;
+          if (res.ok) await keepSections(res);
+        } else if (need > 0 && (have !== need || giftLines.length > 1)) {
+          var first = giftLines[0];
+          var r1 = await fetch('/cart/change.js', {
+            method: 'POST', headers: { 'Content-Type': 'application/json', Accept: 'application/json', 'X-MG': '1' },
+            body: JSON.stringify({ id: first.key, quantity: need, sections: WANT.sections, sections_url: WANT.sections_url })
+          });
+          changed = r1.ok;
+          if (r1.ok) await keepSections(r1);
+          for (var i = 1; i < giftLines.length; i++) {
+            await fetch('/cart/change.js', {
+              method: 'POST', headers: { 'Content-Type': 'application/json', Accept: 'application/json', 'X-MG': '1' },
+              body: JSON.stringify({ id: giftLines[i].key, quantity: 0 })
+            });
+          }
+        } else if (need === 0 && giftLines.length) {
+          for (var j = 0; j < giftLines.length; j++) {
+            var r2 = await fetch('/cart/change.js', {
+              method: 'POST', headers: { 'Content-Type': 'application/json', Accept: 'application/json', 'X-MG': '1' },
+              body: JSON.stringify({ id: giftLines[j].key, quantity: 0 })
+            });
+            changed = changed || r2.ok;
+          }
+          try { sessionStorage.removeItem(FLAG); } catch (e) {}   // play the reveal again next time
+        }
+        if (need === 0) {
+          // no gift line left in the cart: never leave a stale gift row in the drawer
+          giftRows().forEach(function (row) {
+            if (!row.classList.contains('mg-leaving')) leave(row);
+            setTimeout(function () { if (row.parentNode) row.parentNode.removeChild(row); }, 500);
+          });
+        }
+        if (changed) {
+          // refresh the drawer heading / badge too (the theme's own refresh only
+          // updates the list and totals)
+          if (freshSections && need > 0) paint(freshSections);
+          notifyCartUpdate();
+        }
+      } catch (e) {
+        console.error('Mystery gift sync error:', e);
+      } finally {
+        busy = false;
+        if (window.pfSync && syncTok) window.pfSync.end(syncTok);
+        if (again) { again = false; sync(); }
+      }
+    }
+    window.mangoMysterySync = sync;
+
+    // First add of the toothpaste: add the gift right away AND ask Shopify for the
+    // re-rendered drawer in the same request, so the gift row shows ~2 round trips
+    // sooner than the generic sync (which needs /cart.js + add + /cart.js + sections).
+    function paint(sections) {
+      if (typeof window.pfPaintCart === 'function') { window.pfPaintCart(sections); return; }
+      var frm = document.querySelector('ecx-cart-drwr-frm');
+      if (frm && typeof frm.renderContents === 'function' && sections && sections['cart-drawer']) frm.renderContents({ sections: sections });
+    }
+    function fastGift(j) {
+      try {
+        if (!j || j.items || !cfg.variantId || !cfg.available || busy) return false;
+        if (!isTrigger(j)) return false;
+        if (document.querySelector('.is-mystery-gift') || lastQty() !== null) return false;   // gift already there: normal sync
+        var q = Number(j.quantity) || 0;
+        if (q < 1) return false;
+        busy = true;
+        var fastTok = window.pfSync ? window.pfSync.begin() : null;
+        fetch('/cart/add.js', {
+          method: 'POST', headers: { 'Content-Type': 'application/json', Accept: 'application/json', 'X-MG': '1' },
+          body: JSON.stringify({
+            items: [{ id: Number(cfg.variantId), quantity: q, properties: { _free_product: 'true', _mystery_gift: 'mango-bite' } }],
+            sections: 'cart-drawer,header-cart-status', sections_url: location.pathname
+          })
+        }).then(function (r) { return r.ok ? r.json() : null; }).then(function (d) {
+          if (d && d.sections) {
+            paint(d.sections);
+            // let the reveal play out before the theme re-renders the drawer again
+            setTimeout(notifyCartUpdate, 2600);
+          } else if (d) {
+            notifyCartUpdate();
+          }
+        }).catch(function (e) { console.error('Mystery gift fast add error:', e); })
+          .then(function () {
+            busy = false;
+            if (window.pfSync && fastTok) window.pfSync.end(fastTok);
+            again = false;
+            sync();   // verifies qty; no-op when everything matches
+          });
+        return true;
+      } catch (e) { return false; }
+    }
+
+    // Run after every freeGift() call the theme already makes.
+    function wrapFreeGift() {
+      var orig = window.freeGift;
+      if (typeof orig !== 'function' || orig.__mgWrapped) return false;
+      var wrapped = async function () {
+        var out;
+        try { out = await orig.apply(this, arguments); } finally { sync(); }
+        return out;
+      };
+      wrapped.__mgWrapped = true;
+      window.freeGift = wrapped;
+      return true;
+    }
+    // Fire straight away when the theme changes the cart (add / change / update),
+    // so the gift is there by the time the drawer renders. Observation only:
+    // the original response is returned untouched.
+    (function hookFetch() {
+      if (window.fetch.__mgHooked) return;
+      var nativeFetch = window.fetch;
+      var hooked = function (input, init) {
+        var url = '';
+        try { url = typeof input === 'string' ? input : (input && input.url) || ''; } catch (e) {}
+        var p = nativeFetch.apply(this, arguments);
+        if (/\/cart\/(add|change|update)(\.js)?(\?|$)/.test(url)) {
+          var isOwn = init && init.headers && init.headers['X-MG'];
+          if (!isOwn) {
+            var isAdd = /\/cart\/add/.test(url);
+            p.then(function (res) {
+              if (!res || !res.ok) return;
+              if (!isAdd) { setTimeout(sync, 0); return; }
+              // Fast path for a plain add: the add response already tells us the
+              // toothpaste qty, so add the gift straight away (no /cart.js first).
+              res.clone().json().then(function (j) { if (!fastGift(j)) sync(); }).catch(function () { sync(); });
+            }).catch(function () {});
+          }
+        }
+        return p;
+      };
+      hooked.__mgHooked = true;
+      window.fetch = hooked;
+    })();
+
+    var tries = 0;
+    var poll = setInterval(function () {
+      if (wrapFreeGift() || ++tries > 100) clearInterval(poll);
+    }, 100);
+    // Also check once on load (covers carts changed in another tab / page load).
+    window.addEventListener('load', function () { setTimeout(sync, 800); });
+
+    // ---- instant feedback on the toothpaste row ---------------------------
+    var QTY_KEY = 'mgQty';
+    function lastQty() { try { var v = sessionStorage.getItem(QTY_KEY); return v === null ? null : Number(v); } catch (e) { return null; } }
+    function setLastQty(n) { try { if (n === null) sessionStorage.removeItem(QTY_KEY); else sessionStorage.setItem(QTY_KEY, String(n)); } catch (e) {} }
+    var pending = null;   // target gift qty while the real cart is still catching up
+    function giftRows() { return [].slice.call(document.querySelectorAll('ul.js-cart-items > li.is-mystery-gift')); }
+    function triggerRows() {
+      var ids = (cfg.triggerVariantIds || []).map(Number);
+      return [].slice.call(document.querySelectorAll('ul.js-cart-items > li.cart-drawer__product'))
+        .filter(function (li) { return !li.classList.contains('is-mystery-gift') && ids.indexOf(Number(li.dataset.variantId)) > -1; });
+    }
+    function rowQty(li) {
+      var i = li.querySelector('.js-cart-drawer-quantity-input');
+      return i ? (parseInt(i.value, 10) || 0) : 0;
+    }
+    function label(row, qty) {
+      var t = row.querySelector('.mg-title'), g = row.querySelector('.mg-tag');
+      if (t) t.textContent = qty > 1 ? 'Surprise gifts \u00d7 ' + qty : 'Surprise gift';
+      if (g) g.innerHTML = (qty > 1 ? qty + ' gifts added to your order' : 'Added to your order') + ' &#127873;';
+      row.setAttribute('data-mg-qty', String(qty));
+    }
+    function bump(row, added) {
+      row.classList.remove('mg-bump'); void row.offsetWidth; row.classList.add('mg-bump');
+      var media = row.querySelector('.mg-media');
+      if (media) {
+        var chip = document.createElement('span');
+        chip.className = 'mg-plus-chip';
+        chip.textContent = '+' + added + ' \ud83c\udf81';
+        var rr = row.getBoundingClientRect(), mr = media.getBoundingClientRect();
+        chip.style.left = (mr.left - rr.left + mr.width - 18) + 'px';
+        chip.style.top = (mr.top - rr.top + 4) + 'px';
+        row.appendChild(chip);
+        setTimeout(function () { if (chip.parentNode) chip.parentNode.removeChild(chip); }, 1400);
+      }
+    }
+    function leave(row) {
+      row.style.maxHeight = row.offsetHeight + 'px';
+      void row.offsetHeight;
+      row.classList.add('mg-leaving');
+    }
+    // The UI above is optimistic (instant). The real cart is only touched once the
+    // toothpaste line has really changed, and only through sync(), so the theme's
+    // own line-index requests are never raced. If the theme ignored the click
+    // (it does while an earlier cart update is still running) the UI is put back.
+    function triggerQtyInCart(cart) {
+      var n = 0;
+      cart.items.forEach(function (it) { if (!isGift(it) && isTrigger(it)) n += it.quantity; });
+      return n;
+    }
+    async function reconcile(target) {
+      var recTok = window.pfSync ? window.pfSync.begin() : null;
+      var landed = false, mine = target;
+      try {
+        for (var i = 0; i < 25; i++) {
+          var cart = await fetch('/cart.js', { headers: { Accept: 'application/json', 'X-MG': '1' } }).then(function (r) { return r.json(); });
+          if (triggerQtyInCart(cart) === target) { landed = true; break; }
+          await new Promise(function (r) { setTimeout(r, 400); });
+        }
+        if (landed) {
+          await sync();                       // gift qty / removal follows the real toothpaste qty
+        } else {
+          // the click never took effect: show the true state again
+          pending = null;
+          var cart2 = await fetch('/cart.js', { headers: { Accept: 'application/json', 'X-MG': '1' } }).then(function (r) { return r.json(); });
+          var real = 0; cart2.items.forEach(function (it) { if (isGift(it)) real += it.quantity; });
+          [].slice.call(document.querySelectorAll('.mgg-head')).forEach(function (h) { h.style.display = ''; });
+          giftRows().forEach(function (row) {
+            row.classList.remove('mg-leaving'); row.style.maxHeight = '';
+            if (real > 0) label(row, real);
+          });
+          setLastQty(real > 0 ? real : null);
+          await sync();
+        }
+      } catch (e) {
+        console.error('Mystery gift reconcile error:', e);
+      } finally {
+        if (window.pfSync && recTok) window.pfSync.end(recTok);
+        setTimeout(function () { if (pending === mine) pending = null; }, 1500);   // let the final re-render pass first
+      }
+    }
+    function applyTarget(target) {
+      pending = target;
+      var rows = giftRows();
+      if (target === 0) {
+        [].slice.call(document.querySelectorAll('.mgg-head')).forEach(function (h) { h.style.display = 'none'; });
+        rows.forEach(leave);
+        setLastQty(null);
+        try { sessionStorage.removeItem(FLAG); } catch (e) {}
+      } else {
+        rows.forEach(function (row) {
+          var prev = Number(row.getAttribute('data-mg-qty')) || 0;
+          label(row, target);
+          if (target > prev) bump(row, target - prev);
+        });
+        setLastQty(target);
+      }
+      reconcile(target);
+    }
+    document.addEventListener('click', function (e) {
+      var b = e.target && e.target.closest && e.target.closest('.js-cart-drawer-delete-btn, .js-cart-drawer-quantity-btn');
+      if (!b) return;
+      var li = b.closest('li.cart-drawer__product');
+      if (!li || li.classList.contains('is-mystery-gift')) return;
+      if ((cfg.triggerVariantIds || []).map(Number).indexOf(Number(li.dataset.variantId)) === -1) return;
+      var others = triggerRows().filter(function (x) { return x !== li; }).reduce(function (n, x) { return n + rowQty(x); }, 0);
+      var cur = rowQty(li), next;
+      if (b.classList.contains('js-cart-drawer-delete-btn')) next = 0;
+      else if (b.classList.contains('js-cart-drawer-quantity-btn-plus') || b.dataset.name === 'plus') next = cur + 1;
+      else next = Math.max(0, cur - 1);
+      applyTarget(others + next);
+    }, true);
+    document.addEventListener('change', function (e) {
+      var inp = e.target;
+      if (!inp || !inp.classList || !inp.classList.contains('js-cart-drawer-quantity-input')) return;
+      var li = inp.closest('li.cart-drawer__product');
+      if (!li || li.classList.contains('is-mystery-gift')) return;
+      if ((cfg.triggerVariantIds || []).map(Number).indexOf(Number(li.dataset.variantId)) === -1) return;
+      var others = triggerRows().filter(function (x) { return x !== li; }).reduce(function (n, x) { return n + rowQty(x); }, 0);
+      applyTarget(others + Math.max(0, parseInt(inp.value, 10) || 0));
+    }, true);
+
+    // ---- reveal animation -------------------------------------------------
+    var COLORS = ['#f2c200', '#146b3a', '#d1352b', '#ffffff', '#ff9f1c'];
+    function confetti(row) {
+      var media = row.querySelector('.mg-media');
+      if (!media) return;
+      var host = row; var hr = host.getBoundingClientRect(), mr = media.getBoundingClientRect();
+      var ox = mr.left - hr.left + mr.width / 2, oy = mr.top - hr.top + mr.height * 0.4;
+      for (var i = 0; i < 16; i++) {
+        var p = document.createElement('span');
+        p.className = 'mg-confetti';
+        var ang = (Math.PI * 2 * i) / 16 + Math.random() * 0.4;
+        var dist = 40 + Math.random() * 46;
+        p.style.left = ox + 'px'; p.style.top = oy + 'px';
+        p.style.background = COLORS[i % COLORS.length];
+        p.style.setProperty('--cx', Math.cos(ang) * dist + 'px');
+        p.style.setProperty('--cy', (Math.sin(ang) * dist - 14) + 'px');
+        p.style.setProperty('--cr', (Math.random() * 540 - 270) + 'deg');
+        p.style.animationDelay = (0.7 + Math.random() * 0.15) + 's';
+        host.appendChild(p);
+        (function (n) { setTimeout(function () { if (n.parentNode) n.parentNode.removeChild(n); }, 2200); })(p);
+      }
+    }
+    function reveal(row) {
+      if (row.__mgDone) return;
+      row.__mgDone = true;
+      var seen = false;
+      try { seen = sessionStorage.getItem(FLAG) === '1'; } catch (e) {}
+      if (seen) return;                      // already celebrated: show it static
+      try { sessionStorage.setItem(FLAG, '1'); } catch (e) {}
+      row.classList.add('mg-play');
+      confetti(row);
+    }
+    var io = ('IntersectionObserver' in window) ? new IntersectionObserver(function (entries) {
+      entries.forEach(function (e) {
+        if (e.isIntersecting && e.intersectionRatio >= 0.6) { io.unobserve(e.target); reveal(e.target); }
+      });
+    }, { threshold: [0.6, 1] }) : null;
+
+    function scan() {
+      document.querySelectorAll('.is-mystery-gift:not([data-mg-seen])').forEach(function (row) {
+        row.setAttribute('data-mg-seen', '1');
+        if (pending) label(row, pending);           // a re-render must not show the stale server qty
+        var q = Number(row.getAttribute('data-mg-qty')) || 1, prev = lastQty();
+        if (prev !== null && q > prev) {            // quantity went up since the last render
+          row.setAttribute('data-mg-seen', '1');
+          row.__mgDone = true;
+          setTimeout(function () { bump(row, q - prev); }, 60);
+        } else if (io) io.observe(row); else reveal(row);
+        setLastQty(q);
+      });
+    }
+    var kick = null;
+    new MutationObserver(function (muts) {
+      scan();
+      // The drawer is re-rendered right after every add / change: that is the
+      // earliest dependable signal, so sync the gift on it (debounced; the sync
+      // itself is single-flight and a no-op when nothing needs changing).
+      for (var i = 0; i < muts.length; i++) {
+        var t = muts[i].target;
+        if (t && t.closest && (t.closest('ecx-cart-drwr') || t.closest('.js-cart-items'))) {
+          clearTimeout(kick);
+          kick = setTimeout(sync, 120);
+          break;
+        }
+      }
+    }).observe(document.documentElement, { childList: true, subtree: true });
+    scan();
+  })();
+</script>

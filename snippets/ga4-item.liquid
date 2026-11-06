@@ -1,0 +1,207 @@
+{%- comment -%}
+  Portable GA4 item serializer.
+
+  Usage:
+  {% render 'ga4-item',
+    product: product,
+    variant: variant,
+    quantity: 1,
+    index: 0,
+    list_id: '',
+    list_name: '',
+    filter_applied: 'NA',
+    sort_applied: 'NA'
+  %}
+
+  Optional:
+  line_item (cart line) instead of product/variant.
+{%- endcomment -%}
+
+{%- liquid
+
+assign qty = quantity | default: 1 | plus: 0
+assign idx = index | default: 0 | plus: 0
+
+assign filter_val = filter_applied | default: 'NA'
+assign sort_val = sort_applied | default: 'NA'
+
+# GA4 FIX (F-08): `| append: ''` forces the value to a String. Callers used to
+# pass collection.id (a Number), which the json filter emitted unquoted -- so
+# item_list_id arrived as a number in select_item but as a string in
+# view_item_list. Every caller now passes a handle; this guarantees the type.
+assign list_id_val = list_id | default: 'NA' | append: ''
+assign list_name_val = list_name | default: 'NA' | append: ''
+if list_id_val == blank
+  assign list_id_val = 'NA'
+endif
+if list_name_val == blank
+  assign list_name_val = 'NA'
+endif
+
+if line_item
+
+  assign li = line_item
+  assign p = li.product
+  assign v = li.variant
+
+  assign qty = li.quantity
+
+  assign item_id = v.sku | default: v.id | append: ''
+  assign item_name = p.title
+  assign item_brand = p.vendor | default: shop.name
+
+  if v.title == blank or v.title == 'Default Title'
+    assign item_variant = 'NA'
+  else
+    assign item_variant = v.title
+  endif
+
+  assign price_cents = li.final_price
+
+  assign compare_cents = v.compare_at_price | default: 0
+
+  if compare_cents > price_cents
+    assign discount_cents = compare_cents | minus: price_cents
+  else
+    assign discount_cents = 0
+  endif
+
+  if li.line_level_discount_allocations.size > 0
+    assign discount_cents = 0
+    for allocation in li.line_level_discount_allocations
+      assign discount_cents = discount_cents | plus: allocation.amount
+    endfor
+    assign discount_cents = discount_cents | divided_by: qty
+  endif
+
+else
+
+  assign p = product
+  assign v = variant | default: product.selected_or_first_available_variant
+
+  assign item_id = v.sku | default: v.id | append: ''
+  assign item_name = p.title
+  assign item_brand = p.vendor | default: shop.name
+
+  if v.title == blank or v.title == 'Default Title'
+    assign item_variant = 'NA'
+  else
+    assign item_variant = v.title
+  endif
+
+  assign price_cents = v.price
+
+  assign compare_cents = v.compare_at_price | default: 0
+
+  if compare_cents > price_cents
+    assign discount_cents = compare_cents | minus: price_cents
+  else
+    assign discount_cents = 0
+  endif
+
+endif
+
+assign price = price_cents | divided_by: 100.0
+assign discount = discount_cents | divided_by: 100.0
+
+# GA4 FIX (Audit-25-08): "item_category, item_category2 and item_category3 param
+# values are missing for all events." They were read from custom metafields only,
+# and those metafields are not populated -- so every event shipped "NA".
+#
+# Resolution order per level (first non-blank wins):
+#   item_category  (main category) : metafield -> tag "category:X" -> product.type
+#   item_category2 (subcategory)   : metafield -> tag "subcategory:X" / "subcat:X"
+#   item_category3 (concern)       : metafield -> tag "concern:X"
+#
+# Tag convention is case-insensitive and the value keeps its original casing,
+# e.g. tag "concern:Yellow Teeth" -> item_category3: "Yellow Teeth".
+assign tag_cat = ''
+assign tag_sub = ''
+assign tag_con = ''
+for ga4_tag in p.tags
+  assign ga4_tag_clean = ga4_tag | strip
+  assign ga4_tag_down = ga4_tag_clean | downcase
+  if ga4_tag_down contains 'subcategory:' or ga4_tag_down contains 'subcat:'
+    assign tag_sub = ga4_tag_clean | split: ':' | last | strip
+  elsif ga4_tag_down contains 'concern:'
+    assign tag_con = ga4_tag_clean | split: ':' | last | strip
+  elsif ga4_tag_down contains 'category:' or ga4_tag_down contains 'cat:'
+    assign tag_cat = ga4_tag_clean | split: ':' | last | strip
+  endif
+endfor
+
+assign cat1_val = p.metafields.custom.item_category.value | default: p.metafields.custom.item_category
+if cat1_val.first
+  assign cat1_val = cat1_val | join: ', '
+endif
+assign cat1 = cat1_val | default: tag_cat | default: p.type | default: 'NA' | strip
+if cat1 == blank
+  assign cat1 = 'NA'
+endif
+
+assign cat2_val = p.metafields.custom.item_category2.value | default: p.metafields.custom.item_category2
+if cat2_val.first
+  assign cat2_val = cat2_val | join: ', '
+endif
+assign cat2 = cat2_val | default: tag_sub | default: 'NA' | strip
+if cat2 == blank
+  assign cat2 = 'NA'
+endif
+
+assign cat3_val = p.metafields.custom.item_category3.value | default: p.metafields.custom.item_category3
+if cat3_val.first
+  assign cat3_val = cat3_val | join: ', '
+endif
+assign cat3 = cat3_val | default: tag_con | default: 'NA' | strip
+if cat3 == blank
+  assign cat3 = 'NA'
+endif
+
+assign cat4_val = p.metafields.custom.item_category4.value | default: p.metafields.custom.item_category4
+if cat4_val.first
+  assign cat4_val = cat4_val | join: ', '
+endif
+assign cat4 = cat4_val | default: 'NA' | strip
+if cat4 == blank
+  assign cat4 = 'NA'
+endif
+
+assign cat5_val = p.metafields.custom.item_category5.value | default: p.metafields.custom.item_category5
+if cat5_val.first
+  assign cat5_val = cat5_val | join: ', '
+endif
+assign cat5 = cat5_val | default: 'NA' | strip
+if cat5 == blank
+  assign cat5 = 'NA'
+endif
+
+assign coupon_val = coupon | default: 'NA'
+if coupon_val == blank
+  assign coupon_val = 'NA'
+endif
+
+-%}
+
+{
+  "item_id": {{ item_id | json }},
+  "item_name": {{ item_name | json }},
+  "affiliation": {{ shop.name | json }},
+  "coupon": {{ coupon_val | json }},
+  "discount": {{ discount }},
+  "item_brand": {{ item_brand | json }},
+  "item_category": {{ cat1 | json }},
+  "item_category2": {{ cat2 | json }},
+  "item_category3": {{ cat3 | json }},
+  "item_category4": {{ cat4 | json }},
+  "item_category5": {{ cat5 | json }},
+  "item_list_id": {{ list_id_val | json }},
+  "item_list_name": {{ list_name_val | json }},
+  "item_variant": {{ item_variant | json }},
+  "price": {{ price }},
+  "quantity": {{ qty }},
+  "index": {{ idx }},
+  "filter_applied": {{ filter_val | json }},
+  "sort_applied": {{ sort_val | json }},
+  "product_id": {{ p.id | json }},
+  "variant_id": {{ v.id | json }}
+}

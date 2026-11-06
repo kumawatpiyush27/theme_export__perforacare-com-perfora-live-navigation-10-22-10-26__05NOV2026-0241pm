@@ -1,0 +1,220 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+  "sections": {
+    "breadcrumb": {
+      "type": "breadcrumb",
+      "disabled": true,
+      "settings": {
+        "color_scheme": ""
+      }
+    },
+    "main": {
+      "type": "main-page",
+      "disabled": true,
+      "settings": {
+        "color_scheme": "",
+        "show_page_title": true,
+        "remove_padding_top": true,
+        "remove_padding_bottom": false
+      }
+    },
+    "blog_image_banner_f8Ewtr": {
+      "type": "blog-image-banner",
+      "disabled": true,
+      "name": "Blog Image Banner",
+      "settings": {
+        "banner_heading": "Your Blog Title Here",
+        "desktop_image": "shopify://shop_images/Desktop.webp",
+        "mobile_image": "shopify://shop_images/Mobile.webp"
+      }
+    },
+    "custom_liquid_3Hmeg6": {
+      "type": "custom-liquid",
+      "name": "t:sections.custom_liquid.name",
+      "settings": {
+        "color_scheme": "",
+        "subheading": "",
+        "heading": "",
+        "description": "",
+        "liquid_code": "<h1 class=\"cntr\">5 Tips for Whiter Teeth\n</h1>",
+        "remove_padding_top": false,
+        "remove_padding_bottom": true,
+        "badge_text": "",
+        "badge_color": "color-accent-1",
+        "badge_position": "p-badge--bottom-right",
+        "badge_shape": "badge--star"
+      }
+    },
+    "blog_text_custom_withblock_ajKxt9": {
+      "type": "blog-text-custom-withblock",
+      "blocks": {
+        "text_block_iCjtft": {
+          "type": "text_block",
+          "settings": {
+            "image": "shopify://shop_images/Baking_Soda_and_Lemon_Paste.webp",
+            "heading": "Baking Soda and Lemon Paste",
+            "number": "1",
+            "text_content": "<p>No, baking soda is not bad for your teeth, moderation is key. A mix of baking soda and lemon juice can act as a mild abrasive, helping teeth whitening at home. Baking soda is also alkaline, which means that it can help neutralize the acids in your mouth that can erode your enamel and cause tooth decay.<br/><br/></p>",
+            "url": ""
+          }
+        },
+        "text_block_AnNaL6": {
+          "type": "text_block",
+          "settings": {
+            "image": "shopify://shop_images/Coconut_Oil_Pulling.webp",
+            "heading": "Coconut Oil Pulling",
+            "number": "2",
+            "text_content": "<p>Swishing coconut oil in your mouth for 10-15 minutes helps remove bacteria and stains. Doing this is fairly simple; first thing in the morning, take about a tablespoon of coconut oil  into your mouth (while several oils can be used, coconut oil is the most highly recommended). Swish the oil around in your mouth, pushing and pulling it through your teeth. Do this for 15 to 20 minutes and then spit the oil out. Rinse your mouth well with warm water, then proceed with your regular oral hygiene routine.<br/><br/></p>",
+            "url": ""
+          }
+        },
+        "text_block_7YXkCf": {
+          "type": "text_block",
+          "settings": {
+            "image": "shopify://shop_images/Whitening_Accessories.webp",
+            "heading": "Teeth Whitening Serum",
+            "number": "3",
+            "text_content": "<p>This is typically an add-on to enhance the whitening effect of your products. Whitening serums are portable and easy to use. Whitening serums, like <a href=\"https://perforacare.com/products/purple-magic-whitening-serum\"><span style=\"text-decoration:underline\">Perfora’s Purple Magic Whitening Serum</span></a>, use colour corrector technology for whitening, these are used in addition to your toothpaste. This also contains ImerCare® PerlWhite 19 which is clinically proven to help whiten teeth. You can layer your toothpaste with the powder and brush normally.<br/><br/></p>",
+            "url": ""
+          }
+        },
+        "text_block_RDPVNT": {
+          "type": "text_block",
+          "disabled": true,
+          "settings": {
+            "image": "shopify://shop_images/Whitening_toothpaste.webp",
+            "heading": "Whitening Toothpaste",
+            "number": "3",
+            "text_content": "<p><a href=\"https://perforacare.com/products/dream-white-teeth-whitening-toothpaste-combos\"><span style=\"text-decoration:underline\">Whitening toothpaste</span></a> are a great way to go about this as they can easily integrate into your daily routine. These toothpaste typically contain mild abrasives and peroxide to remove surface stains. Some toothpastes may be dual-action, helping to prevent plaque and cavities while also whitening your teeth.</p>",
+            "url": ""
+          }
+        },
+        "text_block_MD6weB": {
+          "type": "text_block",
+          "disabled": true,
+          "settings": {
+            "image": "shopify://shop_images/Whitening_Strips.webp",
+            "heading": "Whitening Strips",
+            "number": "4",
+            "text_content": "<p>A relatively newer concept teeth <a href=\"/products/teeth-whitening-strips\" target=\"_blank\" title=\"Teeth Whitening Strips\">w<span style=\"text-decoration:underline\">hitening strip</span>s</a> are a great, efficient, effective and easy way to whiten teeth. These products may contain bleaching agents due to which you may see results from the first use. You can apply them during your daily chores/activities and they’ll do their work. Use is daily simple; you apply them on your teeth (one strip on your upper set and one on your lower), you keep the strips on for 30 minutes and then you remove them. </p>",
+            "url": ""
+          }
+        },
+        "text_block_9V4qmP": {
+          "type": "text_block",
+          "disabled": true,
+          "settings": {
+            "image": "shopify://shop_images/Professional_Whitening_Treatments.webp",
+            "heading": "Professional Whitening Treatments",
+            "number": "5",
+            "text_content": "<p>Typically done by dentists, this uses a precise and controlled amount of hydrogen peroxide applied directly to your teeth. These treatments are quick and effective, though they are a bit costly and will only last a few months. You’ll need to keep visiting your dentist to maintain the whiteness.<br/><br/></p>",
+            "url": ""
+          }
+        },
+        "text_block_b4ARG6": {
+          "type": "text_block",
+          "settings": {
+            "image": "shopify://shop_images/Whitening_kits.webp",
+            "heading": "Whitening Kits",
+            "number": "4",
+            "text_content": "<p>LED whitening kits and Whitening Gels with trays are also a very popular at-home method with promising results. These are notably famous in the west. Both these methods use similar application techniques- you have to put them in your mouth, as if biting down on them and sit with them while they work. LED kits typically use blue LED lights for the whitening while trays use a whitening gel (typically consisting of hydrogen peroxide) along with blue light to deliver a stronger effect.</p>",
+            "url": ""
+          }
+        },
+        "text_block_RfRN7a": {
+          "type": "text_block",
+          "settings": {
+            "image": "shopify://shop_images/Other_Items_you_may_use.webp",
+            "heading": "Other Items You May Use",
+            "number": "5",
+            "text_content": "<p>You can use activated charcoal; it absorbs toxins and removes surface stains effectively, some Apple Cider Vinegar which acts like a mild acidic solution that can help whiten teeth at home when used in moderation or rub your teeth with an orange/banana peel (the inside of citrus peels contains compounds that help polish teeth).</p>",
+            "url": ""
+          }
+        }
+      },
+      "block_order": [
+        "text_block_iCjtft",
+        "text_block_AnNaL6",
+        "text_block_7YXkCf",
+        "text_block_RDPVNT",
+        "text_block_MD6weB",
+        "text_block_9V4qmP",
+        "text_block_b4ARG6",
+        "text_block_RfRN7a"
+      ],
+      "name": "Blog Text Custom with Block",
+      "settings": {
+        "section_text": "<p>A bright, white smile can do wonders for your confidence and it leaves a lasting impression. It’s not just about aesthetics, but it also reflects good self-grooming and hygiene. Over time, teeth can lose their shine due to various reasons but can be recovered easily as well. While numerous professional treatments are available, learning how to whiten teeth at home can be an effective and affordable solution. This article will explore white teeth home remedies, preventive measures, and some effective whitening products.</p><p><br/></p><p></p><p></p>"
+      }
+    },
+    "custom_html_DB94tk": {
+      "type": "custom-html",
+      "name": "t:sections.custom_html.name",
+      "settings": {
+        "color_scheme": "",
+        "subheading": "",
+        "heading": "",
+        "description": "",
+        "html_code": "<h3 style=\"text-align:center\">Conclusion</h3>\n<p style=\"width:95%;margin: 0 auto;\">A radiant smile is achievable with the right care and habits. For those searching how to get white teeth, consistency in oral hygiene and avoiding stain-causing foods are essential. Additionally, patience is crucial when trying natural remedies, as results may take time to become visible. Drinking plenty of water after consuming staining foods and drinks can also help prevent discolouration. If you have sensitive teeth, it’s essential to consult a dentist before using any whitening products.</p>",
+        "remove_padding_top": true,
+        "remove_padding_bottom": false,
+        "badge_text": "",
+        "badge_color": "color-accent-1",
+        "badge_position": "p-badge--bottom-right",
+        "badge_shape": "badge--star"
+      }
+    },
+    "custom_html_P4QnA7": {
+      "type": "custom-html",
+      "disabled": true,
+      "name": "t:sections.custom_html.name",
+      "settings": {
+        "color_scheme": "",
+        "subheading": "",
+        "heading": "Related Products",
+        "description": "",
+        "html_code": "",
+        "remove_padding_top": true,
+        "remove_padding_bottom": true,
+        "badge_text": "",
+        "badge_color": "color-accent-1",
+        "badge_position": "p-badge--bottom-right",
+        "badge_shape": "badge--star"
+      }
+    },
+    "175135117941c6f109": {
+      "type": "apps",
+      "blocks": {
+        "shoppable_video_instagram_reel_app_block_47LmQU": {
+          "type": "shopify://apps/shoppable-video-instagram-reel/blocks/app-block/f19e5d4b-198e-478b-9f10-15eb1964910e",
+          "settings": {
+            "carousel_name": "Homepage 1"
+          }
+        }
+      },
+      "block_order": [
+        "shoppable_video_instagram_reel_app_block_47LmQU"
+      ],
+      "disabled": true,
+      "settings": {}
+    }
+  },
+  "order": [
+    "breadcrumb",
+    "main",
+    "blog_image_banner_f8Ewtr",
+    "custom_liquid_3Hmeg6",
+    "blog_text_custom_withblock_ajKxt9",
+    "custom_html_DB94tk",
+    "custom_html_P4QnA7",
+    "175135117941c6f109"
+  ]
+}

@@ -1,0 +1,219 @@
+<section class="top-feature-bar" id="top-feature-bar-{{ section.id }}">
+  <div class="page-width ctnr">
+    <div class="top-feature-bar__wrapper">
+      {% for i in (1..2) %}
+        <div class="top-feature-bar__track" {% if i == 2 %}aria-hidden="true"{% endif %}>
+          {% for block in section.blocks %}
+            <div class="top-feature-bar__item" {% if i == 1 %}{{ block.shopify_attributes }}{% endif %}>
+              {% if block.settings.icon_image != blank %}
+                <img
+                  src="{{ block.settings.icon_image | image_url: width: 40 }}"
+                  alt="{{ block.settings.text }}"
+                  width="14"
+                  height="14"
+                  loading="lazy"
+                >
+              {% else %}
+                <span class="top-feature-bar__icon">
+                  {{ block.settings.icon }}
+                </span>
+              {% endif %}
+
+              <span class="top-feature-bar__text">
+                {{ block.settings.text }}
+              </span>
+            </div>
+          {% endfor %}
+        </div>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+
+<style>
+#top-feature-bar-{{ section.id }}{
+    background:{{ section.settings.bg_color }};
+    padding:10px 0;
+    border-top:1px solid #000000;
+    border-bottom:1px solid #000000;
+}
+
+#top-feature-bar-{{ section.id }} .top-feature-bar__wrapper{
+    display:flex;
+    align-items:center;
+    gap:20px;
+    overflow:hidden;
+}
+#top-feature-bar-{{ section.id }} .top-feature-bar__track{
+    display:flex;
+    align-items:center;
+    gap:20px;
+    flex:0 0 auto;
+    min-width:100%;
+    justify-content:space-between;
+}
+@media (max-width: 767px){
+  #top-feature-bar-{{ section.id }} .top-feature-bar__wrapper{
+      gap:32px;
+  }
+  #top-feature-bar-{{ section.id }} .top-feature-bar__track{
+      gap:32px;
+      min-width:max-content;
+      justify-content:flex-start;
+      animation:tfb-marquee-{{ section.id }} 18s linear infinite;
+  }
+  @keyframes tfb-marquee-{{ section.id }}{
+      0%{transform:translateX(0);}
+      100%{transform:translateX(calc(-100% - 32px));}
+  }
+}
+@media (min-width: 768px){
+  #top-feature-bar-{{ section.id }} .top-feature-bar__track[aria-hidden="true"]{
+      display:none;
+  }
+}
+
+#top-feature-bar-{{ section.id }} .top-feature-bar__item{
+    display:flex;
+    align-items:center;
+    gap:8px;
+    color:{{ section.settings.text_color }};
+    font-size:12px;
+    font-weight:600;
+    text-transform:uppercase;
+    letter-spacing:1px;
+    white-space:nowrap;
+}
+
+#top-feature-bar-{{ section.id }} .top-feature-bar__icon{
+    font-size:18px;
+    line-height:1;
+}
+
+#top-feature-bar-{{ section.id }} img{
+    width:14px;
+    height:14px;
+    object-fit:contain;
+}
+.top-feature-bar__text{font-family: Inter;
+font-weight: 700;
+font-size: 12px;
+line-height: 18px;
+letter-spacing: 1.2px;
+text-transform: uppercase;
+color:#1A0A3E}
+#top-feature-bar-{{ section.id }} .page-width.ctnr{    padding: 1px 20px;}
+
+
+
+@media(max-width:767px){
+
+#top-feature-bar-{{ section.id }}{
+    padding:8px 0;
+}
+
+#top-feature-bar-{{ section.id }} .top-feature-bar__wrapper{
+    justify-content:center;
+    gap:12px 20px;
+}
+
+#top-feature-bar-{{ section.id }} .top-feature-bar__item{
+    font-size:11px;
+}
+
+}
+</style>
+
+{% schema %}
+{
+  "name": "Top Feature Bar",
+  "settings": [
+    {
+      "type": "color",
+      "id": "bg_color",
+      "label": "Background Color",
+      "default": "#ffffff"
+    },
+    {
+      "type": "color",
+      "id": "text_color",
+      "label": "Text Color",
+      "default": "#1e1b5d"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "feature",
+      "name": "Feature",
+      "settings": [
+        {
+          "type": "text",
+          "id": "icon",
+          "label": "Icon (Emoji or Symbol)",
+          "default": "✦"
+        },
+        {
+          "type": "image_picker",
+          "id": "icon_image",
+          "label": "Icon Image (Optional)"
+        },
+        {
+          "type": "text",
+          "id": "text",
+          "label": "Feature Text",
+          "default": "CLINICALLY TESTED"
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Top Feature Bar",
+      "blocks": [
+        {
+          "type": "feature",
+          "settings": {
+            "icon": "✦",
+            "text": "CLINICALLY TESTED"
+          }
+        },
+        {
+          "type": "feature",
+          "settings": {
+            "icon": "✦",
+            "text": "PEROXIDE-FREE"
+          }
+        },
+        {
+          "type": "feature",
+          "settings": {
+            "icon": "✦",
+            "text": "ENAMEL SAFE"
+          }
+        },
+        {
+          "type": "feature",
+          "settings": {
+            "icon": "✦",
+            "text": "DENTIST FORMULATED"
+          }
+        },
+        {
+          "type": "feature",
+          "settings": {
+            "icon": "✦",
+            "text": "AT HOME WHITENING"
+          }
+        },
+        {
+          "type": "feature",
+          "settings": {
+            "icon": "✦",
+            "text": "VISIBLE RESULTS IN 2 WEEKS"
+          }
+        }
+      ]
+    }
+  ]
+}
+{% endschema %}

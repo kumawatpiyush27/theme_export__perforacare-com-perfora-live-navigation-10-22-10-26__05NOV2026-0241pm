@@ -1,0 +1,562 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+  "sections": {
+    "breadcrumb": {
+      "type": "breadcrumb",
+      "disabled": true,
+      "settings": {
+        "color_scheme": ""
+      }
+    },
+    "custom_html_KHKtDd": {
+      "type": "custom-html",
+      "disabled": true,
+      "name": "t:general.custom_html",
+      "settings": {
+        "section_css_class": "press-page-section",
+        "color_scheme": "scheme-0a938294-4f8a-4c4e-973d-a1bcb5f0bae0",
+        "subheading": "In The Press",
+        "heading": "",
+        "description": "",
+        "html_code": "<h2>India's oral care story,\n</h2>",
+        "remove_padding_top": true,
+        "remove_padding_bottom": true,
+        "badge_text": "",
+        "badge_color": "color-accent-1",
+        "badge_position": "p-badge--bottom-right",
+        "badge_shape": "badge--star"
+      }
+    },
+    "main": {
+      "type": "main-page",
+      "settings": {
+        "section_css_class": "press-page",
+        "color_scheme": "scheme-2",
+        "show_page_title": false,
+        "remove_padding_top": false,
+        "remove_padding_bottom": false
+      }
+    },
+    "running_gallery_JABbfr": {
+      "type": "running-gallery",
+      "blocks": {
+        "image_link_kerLUU": {
+          "type": "image_link",
+          "settings": {
+            "image": "shopify://shop_images/Group_22.webp",
+            "heading": "",
+            "description": "",
+            "link": ""
+          }
+        },
+        "product_link_e3PiLx": {
+          "type": "product_link",
+          "disabled": true,
+          "settings": {
+            "product": ""
+          }
+        },
+        "collection_link_3DN9dU": {
+          "type": "collection_link",
+          "disabled": true,
+          "settings": {
+            "collection": ""
+          }
+        },
+        "image_link_aXtn3M": {
+          "type": "image_link",
+          "settings": {
+            "image": "shopify://shop_images/Group_21.webp",
+            "heading": "",
+            "description": "",
+            "link": ""
+          }
+        },
+        "image_link_aNThMg": {
+          "type": "image_link",
+          "settings": {
+            "image": "shopify://shop_images/Group_25.webp",
+            "heading": "",
+            "description": "",
+            "link": ""
+          }
+        },
+        "image_link_KUbYeQ": {
+          "type": "image_link",
+          "settings": {
+            "image": "shopify://shop_images/Group_28.webp",
+            "heading": "",
+            "description": "",
+            "link": ""
+          }
+        },
+        "image_link_WWNLRF": {
+          "type": "image_link",
+          "settings": {
+            "image": "shopify://shop_images/Group_24.webp",
+            "heading": "",
+            "description": "",
+            "link": ""
+          }
+        },
+        "image_link_M3Rk4h": {
+          "type": "image_link",
+          "settings": {
+            "image": "shopify://shop_images/Group_26_1.webp",
+            "heading": "",
+            "description": "",
+            "link": ""
+          }
+        }
+      },
+      "block_order": [
+        "image_link_kerLUU",
+        "product_link_e3PiLx",
+        "collection_link_3DN9dU",
+        "image_link_aXtn3M",
+        "image_link_aNThMg",
+        "image_link_KUbYeQ",
+        "image_link_WWNLRF",
+        "image_link_M3Rk4h"
+      ],
+      "name": "t:general.running_gallery",
+      "settings": {
+        "color_scheme": "",
+        "section_css_class": "pres-running-section",
+        "heading": "AS SEEN IN",
+        "heading_size": "h2",
+        "description": "",
+        "running_direction": "left",
+        "rotating_speed": "slow",
+        "hover_interaction": "slow_down",
+        "list_alignment": "top",
+        "item_shape": "1/1",
+        "content_position": "top",
+        "content_alignment": "ta-left",
+        "badge_text": "",
+        "badge_color": "color-accent-1",
+        "badge_position": "p-badge--bottom-right",
+        "badge_shape": "badge--star"
+      }
+    },
+    "custom_html_Ym7Jcc": {
+      "type": "custom-html",
+      "name": "t:general.custom_html",
+      "settings": {
+        "section_css_class": "press-page-section",
+        "color_scheme": "scheme-0a938294-4f8a-4c4e-973d-a1bcb5f0bae0",
+        "subheading": "Spotlight Coverage",
+        "heading": "",
+        "description": "",
+        "html_code": "<h2>The stories that shaped  <em>how India sees us</em>\n</h2>",
+        "remove_padding_top": false,
+        "remove_padding_bottom": true,
+        "badge_text": "",
+        "badge_color": "color-accent-1",
+        "badge_position": "p-badge--bottom-right",
+        "badge_shape": "badge--star"
+      }
+    },
+    "custom_section_CRnWfk": {
+      "type": "custom-section",
+      "blocks": {
+        "html_text_7RKBy6": {
+          "type": "html-text",
+          "name": "HTML Text",
+          "settings": {
+            "html_text": "<a href=\"https://elle.in/\" target=\"_blank\" rel=\"noopener noreferrer\" class=\"review-card\">\n  <div class=\"review-card__header\">\n    <img src=\"https://perforacare.com/cdn/shop/files/Untitled-1-01_1.png?v=1658137283\" alt=\"Elle India\" class=\"review-card__logo\">\n\n    <div class=\"review-card__meta\">\n      <span class=\"review-tag review-tag--lifestyle\">\n        Lifestyle\n      </span>\n\n      <span class=\"review-card__date\">\n        December 2021\n      </span>\n    </div>\n  </div>\n\n  <blockquote class=\"review-card__quote\">\n    <p class=\"font-display\">\n      \"My mouth felt extremely clean and fresh.\"\n    </p>\n\n    <p class=\"review-card__author\">\n      — Editorial Review — Elle India\n    </p>\n  </blockquote>\n\n  <div class=\"review-card__footer\">\n    <p class=\"review-card__description\">\n      India's leading fashion and lifestyle magazine put Perfora's electric\n      toothbrush through a real-world test — and the results spoke for\n      themselves.\n    </p>\n\n    <div class=\"review-card__link\">\n      <span>Read the story</span>\n\n      <svg width=\"14\" height=\"14\" viewbox=\"0 0 14 14\" fill=\"none\">\n        <path d=\"M3 7h8M8 4l3 3-3 3\" stroke=\"currentColor\" stroke-width=\"1.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\"></path>\n      </svg>\n    </div>\n  </div>\n</a>"
+          },
+          "blocks": {}
+        },
+        "html_text_rWxGiA": {
+          "type": "html-text",
+          "settings": {
+            "html_text": "<a href=\"https://www.outlookindia.com/\" target=\"_blank\" rel=\"noopener noreferrer\" class=\"review-card\">\n  <div class=\"review-card__header\">\n    <img src=\"https://perforacare.com/cdn/shop/files/Outlook.webp?v=1658166962\" alt=\"Outlook India\" class=\"review-card__logo\">\n\n    <div class=\"review-card__meta\">\n      <span class=\"review-tag review-tag--award\">\n        Product Award\n      </span>\n\n      <span class=\"review-card__date\">\n        April 2024\n      </span>\n    </div>\n  </div>\n\n  <blockquote class=\"review-card__quote\">\n    <p class=\"font-display\">\n      \"Efficient brushing with two modes, smart timer, and eco-friendly design.\"\n    </p>\n\n    <p class=\"review-card__author\">\n      — Outlook India — Product Awards 2024\n    </p>\n  </blockquote>\n\n  <div class=\"review-card__footer\">\n    <p class=\"review-card__description\">\n      One of India's most-read news publications independently ranked Perfora\n      among the country's top ten electric toothbrushes.\n    </p>\n\n    <div class=\"review-card__link\">\n      <span>Read the story</span>\n\n      <svg width=\"14\" height=\"14\" viewbox=\"0 0 14 14\" fill=\"none\">\n        <path d=\"M3 7h8M8 4l3 3-3 3\" stroke=\"currentColor\" stroke-width=\"1.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\"></path>\n      </svg>\n    </div>\n  </div>\n</a>"
+          },
+          "blocks": {}
+        }
+      },
+      "block_order": [
+        "html_text_7RKBy6",
+        "html_text_rWxGiA"
+      ],
+      "name": "t:general.custom_section",
+      "settings": {
+        "section_css_class": "press-page-inner-content",
+        "color_scheme": "scheme-0a938294-4f8a-4c4e-973d-a1bcb5f0bae0",
+        "section_overlay_opacity": 0,
+        "section_mask_overlay_color": "",
+        "section_content_overlay_color": "",
+        "enable_fullwidth": false,
+        "background_media": "image",
+        "enable_parallax_effect": false,
+        "video_source": "external",
+        "external_video": "https://www.youtube.com/watch?v=_9VUPq3SxOc",
+        "enable_video_loop": true,
+        "desktop_height": "auto",
+        "desktop_direction": "fd-row-md",
+        "content_alignment_desktop_vertical": "ta-center-md middle-md",
+        "content_position_desktop_vertical": "start-md",
+        "content_alignment_desktop_horizontal": "ta-left-md start-md",
+        "content_position_desktop_horizontal": "top-md",
+        "desktop_gap": 20,
+        "mobile_height": "auto",
+        "mobile_direction": "fd-column",
+        "content_alignment_mobile_vertical": "ta-left top-xs",
+        "content_position_mobile_vertical": "center-xs",
+        "content_alignment_mobile_horizontal": "ta-left start-xs",
+        "content_position_mobile_horizontal": "top-xs",
+        "mobile_gap": 24,
+        "padding_top": 48,
+        "padding_bottom": 48,
+        "badge_text": "",
+        "badge_color": "color-accent-1",
+        "badge_position": "p-badge--top-right",
+        "badge_shape": "badge--star"
+      }
+    },
+    "custom_section_FPk3RY": {
+      "type": "custom-section",
+      "blocks": {
+        "html_text_iPepXD": {
+          "type": "html-text",
+          "settings": {
+            "html_text": "<div class=\"shark-banner\">\n  <div class=\"shark-banner__highlight\">\n    <svg width=\"32\" height=\"32\" viewbox=\"0 0 32 32\" fill=\"none\">\n      <circle cx=\"16\" cy=\"16\" r=\"15\" stroke=\"rgba(255,255,255,0.3)\" stroke-width=\"1.5\"></circle>\n      <path d=\"M16 8l2 5.5h5.5l-4.5 3.2 1.7 5.3L16 19l-4.7 3 1.7-5.3-4.5-3.2H14z\" fill=\"white\"></path>\n    </svg>\n\n    <p class=\"shark-banner__title\">\n      Featured on Shark Tank India\n    </p>\n  </div>\n\n  <div class=\"shark-banner__divider\"></div>\n\n  <p class=\"shark-banner__description\">\n    After our Shark Tank India appearance, investor Namita Thapar reported our\n    monthly sales jumped\n    <strong>5×</strong>\n    — growth that India's business media couldn't stop talking about.\n  </p>\n</div>"
+          },
+          "blocks": {}
+        }
+      },
+      "block_order": [
+        "html_text_iPepXD"
+      ],
+      "name": "t:general.custom_section",
+      "settings": {
+        "section_css_class": "shark-tank-section",
+        "color_scheme": "",
+        "section_overlay_opacity": 0,
+        "section_mask_overlay_color": "",
+        "section_content_overlay_color": "",
+        "enable_fullwidth": false,
+        "background_media": "image",
+        "enable_parallax_effect": false,
+        "video_source": "external",
+        "external_video": "https://www.youtube.com/watch?v=_9VUPq3SxOc",
+        "enable_video_loop": true,
+        "desktop_height": "auto",
+        "desktop_direction": "fd-column-md",
+        "content_alignment_desktop_vertical": "ta-center-md middle-md",
+        "content_position_desktop_vertical": "start-md",
+        "content_alignment_desktop_horizontal": "ta-left-md start-md",
+        "content_position_desktop_horizontal": "top-md",
+        "desktop_gap": 0,
+        "mobile_height": "auto",
+        "mobile_direction": "fd-column",
+        "content_alignment_mobile_vertical": "ta-center middle-xs",
+        "content_position_mobile_vertical": "center-xs",
+        "content_alignment_mobile_horizontal": "ta-left start-xs",
+        "content_position_mobile_horizontal": "top-xs",
+        "mobile_gap": 24,
+        "padding_top": 0,
+        "padding_bottom": 48,
+        "badge_text": "",
+        "badge_color": "color-accent-1",
+        "badge_position": "p-badge--top-right",
+        "badge_shape": "badge--star"
+      }
+    },
+    "custom_section_tcmb3j": {
+      "type": "custom-section",
+      "blocks": {
+        "heading_KU37ac": {
+          "type": "heading",
+          "settings": {
+            "heading": "Full Media Coverage",
+            "heading_size": "1"
+          },
+          "blocks": {}
+        },
+        "description_dxbLW6": {
+          "type": "description",
+          "disabled": true,
+          "settings": {
+            "description": "<h2>Every article. <em>Every mention.</em></h2>"
+          },
+          "blocks": {}
+        },
+        "html_text_3RKENa": {
+          "type": "html-text",
+          "settings": {
+            "html_text": "<h2>Every article.<em>Every mention.</em>\n</h2>"
+          },
+          "blocks": {}
+        }
+      },
+      "block_order": [
+        "heading_KU37ac",
+        "description_dxbLW6",
+        "html_text_3RKENa"
+      ],
+      "name": "t:general.custom_section",
+      "settings": {
+        "section_css_class": "Full-Media-Coverage",
+        "color_scheme": "",
+        "section_overlay_opacity": 0,
+        "section_mask_overlay_color": "",
+        "section_content_overlay_color": "",
+        "enable_fullwidth": false,
+        "background_media": "image",
+        "enable_parallax_effect": false,
+        "video_source": "external",
+        "external_video": "https://www.youtube.com/watch?v=_9VUPq3SxOc",
+        "enable_video_loop": true,
+        "desktop_height": "auto",
+        "desktop_direction": "fd-column-md",
+        "content_alignment_desktop_vertical": "ta-left-md top-md",
+        "content_position_desktop_vertical": "start-md",
+        "content_alignment_desktop_horizontal": "ta-left-md start-md",
+        "content_position_desktop_horizontal": "top-md",
+        "desktop_gap": 0,
+        "mobile_height": "auto",
+        "mobile_direction": "fd-column",
+        "content_alignment_mobile_vertical": "ta-left top-xs",
+        "content_position_mobile_vertical": "start-xs",
+        "content_alignment_mobile_horizontal": "ta-left start-xs",
+        "content_position_mobile_horizontal": "top-xs",
+        "mobile_gap": 0,
+        "padding_top": 0,
+        "padding_bottom": 0,
+        "badge_text": "",
+        "badge_color": "color-accent-1",
+        "badge_position": "p-badge--top-right",
+        "badge_shape": "badge--star"
+      }
+    },
+    "custom_section_TWNJxT": {
+      "type": "custom-section",
+      "blocks": {
+        "html_text_w6aw8p": {
+          "type": "html-text",
+          "name": "HTML Text",
+          "settings": {
+            "html_text": "<a href=\"https://www.indianretailer.com/\" target=\"_blank\" rel=\"noopener noreferrer\" class=\"press-card\">\n  <div class=\"press-card__header\">\n    <img src=\"https://perforacare.com/cdn/shop/files/Indian-Retailer-logo.webp?v=1658167177\" alt=\"Indian Retailer\" class=\"press-card__logo\">\n\n    <span class=\"press-tag press-tag--industry\">\n      Industry\n    </span>\n  </div>\n\n  <p class=\"press-card__title\">\n    How New-Age Brands are Evolving Oral Healthcare Industry in India\n  </p>\n\n  <div class=\"press-card__footer\">\n    <span class=\"press-card__date\">\n      Sep 2021\n    </span>\n\n    <svg class=\"press-card__arrow\" width=\"14\" height=\"14\" viewbox=\"0 0 14 14\" fill=\"none\">\n      <path d=\"M3 7h8M8 4l3 3-3 3\" stroke=\"currentColor\" stroke-width=\"1.4\" stroke-linecap=\"round\" stroke-linejoin=\"round\"></path>\n    </svg>\n  </div>\n</a>"
+          },
+          "blocks": {}
+        },
+        "html_text_yRmLhL": {
+          "type": "html-text",
+          "name": "HTML Text",
+          "settings": {
+            "html_text": "<a href=\"https://bwdisrupt.businessworld.in/\" target=\"_blank\" rel=\"noopener noreferrer\" class=\"press-card\">\n  <div class=\"press-card__header\">\n    <img src=\"https://perforacare.com/cdn/shop/files/BW-Disrupt.webp?v=1658167177\" alt=\"BW Disrupt\" class=\"press-card__logo\">\n\n    <span class=\"press-tag press-tag--business\">\n      Business\n    </span>\n  </div>\n\n  <p class=\"press-card__title\">\n    Homegrown Healthcare Startup Perfora is Keen to 'Elevate' Oral Care\n  </p>\n\n  <div class=\"press-card__footer\">\n    <span class=\"press-card__date\">\n      Sep 2021\n    </span>\n\n    <svg class=\"press-card__arrow\" width=\"14\" height=\"14\" viewbox=\"0 0 14 14\" fill=\"none\">\n      <path d=\"M3 7h8M8 4l3 3-3 3\" stroke=\"currentColor\" stroke-width=\"1.4\" stroke-linecap=\"round\" stroke-linejoin=\"round\"></path>\n    </svg>\n  </div>\n</a>"
+          },
+          "blocks": {}
+        },
+        "html_text_ikWhMW": {
+          "type": "html-text",
+          "name": "HTML Text",
+          "settings": {
+            "html_text": "<a href=\"https://homegrown.co.in/\" target=\"_blank\" rel=\"noopener noreferrer\" class=\"press-card\">\n  <div class=\"press-card__header\">\n    <img src=\"https://perforacare.com/cdn/shop/files/HomeGrown.webp?v=1658166904\" alt=\"Homegrown\" class=\"press-card__logo\">\n\n    <span class=\"press-tag press-tag--startup\">\n      Startup\n    </span>\n  </div>\n\n  <p class=\"press-card__title\">\n    Redesigning Oral Hygiene With This New Homegrown Brand\n  </p>\n\n  <div class=\"press-card__footer\">\n    <span class=\"press-card__date\">\n      Sep 2021\n    </span>\n\n    <svg class=\"press-card__arrow\" width=\"14\" height=\"14\" viewbox=\"0 0 14 14\" fill=\"none\">\n      <path d=\"M3 7h8M8 4l3 3-3 3\" stroke=\"currentColor\" stroke-width=\"1.4\" stroke-linecap=\"round\" stroke-linejoin=\"round\"></path>\n    </svg>\n  </div>\n</a>"
+          },
+          "blocks": {}
+        },
+        "html_text_tEMRdG": {
+          "type": "html-text",
+          "name": "HTML Text",
+          "settings": {
+            "html_text": "<a href=\"https://yourstory.com/\" target=\"_blank\" rel=\"noopener noreferrer\" class=\"press-card\">\n  <div class=\"press-card__header\">\n    <img src=\"https://perforacare.com/cdn/shop/files/Your_Story_Logo_1.png?v=1658137210\" alt=\"YourStory\" class=\"press-card__logo\">\n\n    <span class=\"press-tag press-tag--startup\">\n      Startup\n    </span>\n  </div>\n\n  <p class=\"press-card__title\">\n    This Gurugram-based D2C startup aims to elevate your everyday dental regime\n  </p>\n\n  <div class=\"press-card__footer\">\n    <span class=\"press-card__date\">\n      Dec 2021\n    </span>\n\n    <svg class=\"press-card__arrow\" width=\"14\" height=\"14\" viewbox=\"0 0 14 14\" fill=\"none\">\n      <path d=\"M3 7h8M8 4l3 3-3 3\" stroke=\"currentColor\" stroke-width=\"1.4\" stroke-linecap=\"round\" stroke-linejoin=\"round\"></path>\n    </svg>\n  </div>\n</a>"
+          },
+          "blocks": {}
+        },
+        "html_text_gEPkft": {
+          "type": "html-text",
+          "name": "HTML Text",
+          "settings": {
+            "html_text": "<a href=\"https://www.grazia.co.in/\" target=\"_blank\" rel=\"noopener noreferrer\" class=\"press-card\">\n  <div class=\"press-card__header\">\n    <img src=\"https://perforacare.com/cdn/shop/files/Grazia_1.png?v=1658137294\" alt=\"Grazia India\" class=\"press-card__logo\">\n\n    <span class=\"press-tag press-tag--lifestyle\">\n      Lifestyle\n    </span>\n  </div>\n\n  <p class=\"press-card__title\">\n    The Best Beauty Drops We Loved This November\n  </p>\n\n  <div class=\"press-card__footer\">\n    <span class=\"press-card__date\">\n      Nov 2021\n    </span>\n\n    <svg class=\"press-card__arrow\" width=\"14\" height=\"14\" viewbox=\"0 0 14 14\" fill=\"none\">\n      <path d=\"M3 7h8M8 4l3 3-3 3\" stroke=\"currentColor\" stroke-width=\"1.4\" stroke-linecap=\"round\" stroke-linejoin=\"round\"></path>\n    </svg>\n  </div>\n</a>"
+          },
+          "blocks": {}
+        },
+        "html_text_TEzJt9": {
+          "type": "html-text",
+          "name": "HTML Text",
+          "settings": {
+            "html_text": "<a href=\"https://elle.in/\" target=\"_blank\" rel=\"noopener noreferrer\" class=\"press-card\">\n  <div class=\"press-card__header\">\n    <img src=\"https://perforacare.com/cdn/shop/files/Untitled-1-01_1.png?v=1658137283\" alt=\"Elle India\" class=\"press-card__logo\">\n\n    <span class=\"press-tag press-tag--review\">\n      Review\n    </span>\n  </div>\n\n  <p class=\"press-card__title\">\n    I Tried The Perfora Electric Toothbrush And Here Are My Thoughts\n  </p>\n\n  <div class=\"press-card__footer\">\n    <span class=\"press-card__date\">\n      Dec 2021\n    </span>\n\n    <svg class=\"press-card__arrow\" width=\"14\" height=\"14\" viewbox=\"0 0 14 14\" fill=\"none\">\n      <path d=\"M3 7h8M8 4l3 3-3 3\" stroke=\"currentColor\" stroke-width=\"1.4\" stroke-linecap=\"round\" stroke-linejoin=\"round\"></path>\n    </svg>\n  </div>\n</a>"
+          },
+          "blocks": {}
+        },
+        "html_text_gcttat": {
+          "type": "html-text",
+          "name": "HTML Text",
+          "settings": {
+            "html_text": "<a href=\"https://www.vogue.in/\" target=\"_blank\" rel=\"noopener noreferrer\" class=\"press-card\">\n  <div class=\"press-card__header\">\n    <img src=\"https://perforacare.com/cdn/shop/files/Vogue.webp?v=1658167060\" alt=\"Vogue India\" class=\"press-card__logo\">\n\n    <span class=\"press-tag press-tag--lifestyle\">\n      Lifestyle\n    </span>\n  </div>\n\n  <p class=\"press-card__title\">\n    Perfora is Here To Elevate Your Everyday Experience\n  </p>\n\n  <div class=\"press-card__footer\">\n    <span class=\"press-card__date\">\n      Sep 2021\n    </span>\n\n    <svg class=\"press-card__arrow\" width=\"14\" height=\"14\" viewbox=\"0 0 14 14\" fill=\"none\">\n      <path d=\"M3 7h8M8 4l3 3-3 3\" stroke=\"currentColor\" stroke-width=\"1.4\" stroke-linecap=\"round\" stroke-linejoin=\"round\"></path>\n    </svg>\n  </div>\n</a>"
+          },
+          "blocks": {}
+        },
+        "html_text_RW6xVU": {
+          "type": "html-text",
+          "settings": {
+            "html_text": "<a href=\"https://timesofindia.indiatimes.com/\" target=\"_blank\" rel=\"noopener noreferrer\" class=\"press-card\">\n    <div class=\"press-card__header\">\n      <img src=\"https://perforacare.com/cdn/shop/files/toi-1-66600c54d7459.webp?v=1717570784\" alt=\"Times of India\" class=\"press-card__logo\">\n\n      <span class=\"press-tag press-tag--product\">Product</span>\n    </div>\n\n    <p class=\"press-card__title\">\n      Perfora's first-ever oscillating electric toothbrush comes with USB Type-C charging\n    </p>\n\n    <div class=\"press-card__footer\">\n      <span class=\"press-card__date\">Jan 2024</span>\n\n      <svg class=\"press-card__arrow\" width=\"14\" height=\"14\" viewbox=\"0 0 14 14\" fill=\"none\">\n        <path d=\"M3 7h8M8 4l3 3-3 3\" stroke=\"currentColor\" stroke-width=\"1.4\" stroke-linecap=\"round\" stroke-linejoin=\"round\"></path>\n      </svg>\n    </div>\n  </a>"
+          },
+          "blocks": {}
+        },
+        "html_text_wYd9yk": {
+          "type": "html-text",
+          "name": "HTML Text",
+          "settings": {
+            "html_text": "<a href=\"https://www.moneycontrol.com/\" target=\"_blank\" rel=\"noopener noreferrer\" class=\"press-card\">\n  <div class=\"press-card__header\">\n    <img src=\"https://perforacare.com/cdn/shop/files/money-control-1-66600c54138bc.webp?v=1717570715\" alt=\"Moneycontrol\" class=\"press-card__logo\">\n\n    <span class=\"press-tag press-tag--business\">\n      Business\n    </span>\n  </div>\n\n  <p class=\"press-card__title\">\n    Shark Tank India's Namita Thapar: 'Sales rose from ₹70 lakh to ₹3.5 crore a month'\n  </p>\n\n  <div class=\"press-card__footer\">\n    <span class=\"press-card__date\">\n      Aug 2023\n    </span>\n\n    <svg class=\"press-card__arrow\" width=\"14\" height=\"14\" viewbox=\"0 0 14 14\" fill=\"none\">\n      <path d=\"M3 7h8M8 4l3 3-3 3\" stroke=\"currentColor\" stroke-width=\"1.4\" stroke-linecap=\"round\" stroke-linejoin=\"round\"></path>\n    </svg>\n  </div>\n</a>"
+          },
+          "blocks": {}
+        },
+        "html_text_zqApFw": {
+          "type": "html-text",
+          "name": "HTML Text",
+          "settings": {
+            "html_text": "<a href=\"https://www.campaignindia.in/\" target=\"_blank\" rel=\"noopener noreferrer\" class=\"press-card\">\n  <div class=\"press-card__header\">\n    <img src=\"https://perforacare.com/cdn/shop/files/campaign-1-66600c5185d1f.webp?v=1717570945\" alt=\"Campaign India\" class=\"press-card__logo\">\n\n    <span class=\"press-tag press-tag--campaign\">\n      Campaign\n    </span>\n  </div>\n\n  <p class=\"press-card__title\">\n    Jim Sarbh advocates the switch to Perfora for dental wellness\n  </p>\n\n  <div class=\"press-card__footer\">\n    <span class=\"press-card__date\">\n      Dec 2023\n    </span>\n\n    <svg class=\"press-card__arrow\" width=\"14\" height=\"14\" viewbox=\"0 0 14 14\" fill=\"none\">\n      <path d=\"M3 7h8M8 4l3 3-3 3\" stroke=\"currentColor\" stroke-width=\"1.4\" stroke-linecap=\"round\" stroke-linejoin=\"round\"></path>\n    </svg>\n  </div>\n</a>"
+          },
+          "blocks": {}
+        },
+        "html_text_ikU3qP": {
+          "type": "html-text",
+          "name": "HTML Text",
+          "settings": {
+            "html_text": "<a href=\"https://www.outlookindia.com/\" target=\"_blank\" rel=\"noopener noreferrer\" class=\"press-card\">\n  <div class=\"press-card__header\">\n    <img src=\"https://perforacare.com/cdn/shop/files/Outlook.webp?v=1658166962\" alt=\"Outlook India\" class=\"press-card__logo\">\n\n    <span class=\"press-tag press-tag--award\">\n      Award\n    </span>\n  </div>\n\n  <p class=\"press-card__title\">\n    10 Best Electric Toothbrushes in India (2024)\n  </p>\n\n  <div class=\"press-card__footer\">\n    <span class=\"press-card__date\">\n      Apr 2024\n    </span>\n\n    <svg class=\"press-card__arrow\" width=\"14\" height=\"14\" viewbox=\"0 0 14 14\" fill=\"none\">\n      <path d=\"M3 7h8M8 4l3 3-3 3\" stroke=\"currentColor\" stroke-width=\"1.4\" stroke-linecap=\"round\" stroke-linejoin=\"round\"></path>\n    </svg>\n  </div>\n</a>"
+          },
+          "blocks": {}
+        }
+      },
+      "block_order": [
+        "html_text_w6aw8p",
+        "html_text_yRmLhL",
+        "html_text_ikWhMW",
+        "html_text_tEMRdG",
+        "html_text_gEPkft",
+        "html_text_TEzJt9",
+        "html_text_gcttat",
+        "html_text_RW6xVU",
+        "html_text_wYd9yk",
+        "html_text_zqApFw",
+        "html_text_ikU3qP"
+      ],
+      "name": "t:general.custom_section",
+      "settings": {
+        "section_css_class": "brand-section-press",
+        "color_scheme": "",
+        "section_overlay_opacity": 0,
+        "section_mask_overlay_color": "",
+        "section_content_overlay_color": "",
+        "enable_fullwidth": false,
+        "background_media": "image",
+        "enable_parallax_effect": false,
+        "video_source": "external",
+        "external_video": "https://www.youtube.com/watch?v=_9VUPq3SxOc",
+        "enable_video_loop": true,
+        "desktop_height": "auto",
+        "desktop_direction": "fd-column-md",
+        "content_alignment_desktop_vertical": "ta-left-md top-md",
+        "content_position_desktop_vertical": "start-md",
+        "content_alignment_desktop_horizontal": "ta-left-md start-md",
+        "content_position_desktop_horizontal": "top-md",
+        "desktop_gap": 0,
+        "mobile_height": "auto",
+        "mobile_direction": "fd-column",
+        "content_alignment_mobile_vertical": "ta-left top-xs",
+        "content_position_mobile_vertical": "center-xs",
+        "content_alignment_mobile_horizontal": "ta-left start-xs",
+        "content_position_mobile_horizontal": "top-xs",
+        "mobile_gap": 0,
+        "padding_top": 0,
+        "padding_bottom": 48,
+        "badge_text": "",
+        "badge_color": "color-accent-1",
+        "badge_position": "p-badge--top-right",
+        "badge_shape": "badge--star"
+      }
+    },
+    "custom_section_FjhfHT": {
+      "type": "custom-section",
+      "blocks": {
+        "heading_MMAhWW": {
+          "type": "heading",
+          "disabled": true,
+          "settings": {
+            "heading": "",
+            "heading_size": "1"
+          },
+          "blocks": {}
+        },
+        "description_GqBp4G": {
+          "type": "description",
+          "disabled": true,
+          "settings": {
+            "description": "<p>Highlight your new collection or share content related to this image </p>"
+          },
+          "blocks": {}
+        },
+        "html_text_yUYTGw": {
+          "type": "html-text",
+          "settings": {
+            "html_text": "<section class=\"press-contact-section\">\n  <div class=\"press-contact-container\">\n    <div class=\"press-contact-icon\">\n      <svg width=\"28\" height=\"28\" viewbox=\"0 0 28 28\" fill=\"none\">\n        <path d=\"M5 20V7a2 2 0 012-2h7l5 5v10a2 2 0 01-2 2H7a2 2 0 01-2-2z\" stroke=\"#A78BFA\" stroke-width=\"1.5\" stroke-linejoin=\"round\"></path>\n        <path d=\"M14 5v5h5M9 14h10M9 17.5h6\" stroke=\"#A78BFA\" stroke-width=\"1.5\" stroke-linecap=\"round\"></path>\n      </svg>\n    </div>\n\n    <h2 class=\"font-display press-contact-title\">\n      Writing about Perfora?\n    </h2>\n\n    <p class=\"press-contact-description\">\n      We'd love to tell you our full story — brand assets, founder bios,\n      product photography, and data are all ready to go. Drop us a line.\n    </p>\n\n    <div class=\"press-contact-actions\">\n      <a href=\"mailto:press@perforacare.com\" class=\"press-btn press-btn-primary\">\n        <svg width=\"16\" height=\"16\" viewbox=\"0 0 16 16\" fill=\"none\">\n          <rect x=\"1.5\" y=\"3.5\" width=\"13\" height=\"9\" rx=\"1.5\" stroke=\"white\" stroke-width=\"1.4\"></rect>\n          <path d=\"M1.5 5.5l6.5 4 6.5-4\" stroke=\"white\" stroke-width=\"1.4\" stroke-linecap=\"round\"></path>\n        </svg>\n        press@perforacare.com\n      </a>\n\n      <a href=\"https://perforacare.com\" target=\"_blank\" rel=\"noopener noreferrer\" class=\"press-btn press-btn-secondary\">\n        Visit our website\n        <svg width=\"14\" height=\"14\" viewbox=\"0 0 14 14\" fill=\"none\">\n          <path d=\"M3 7h8M8 4l3 3-3 3\" stroke=\"currentColor\" stroke-width=\"1.4\" stroke-linecap=\"round\" stroke-linejoin=\"round\"></path>\n        </svg>\n      </a>\n    </div>\n  </div>\n</section>"
+          },
+          "blocks": {}
+        }
+      },
+      "block_order": [
+        "heading_MMAhWW",
+        "description_GqBp4G",
+        "html_text_yUYTGw"
+      ],
+      "name": "t:general.custom_section",
+      "settings": {
+        "section_css_class": "press-writing-sec",
+        "color_scheme": "",
+        "section_overlay_opacity": 0,
+        "section_mask_overlay_color": "",
+        "section_content_overlay_color": "",
+        "enable_fullwidth": false,
+        "background_media": "image",
+        "enable_parallax_effect": false,
+        "video_source": "external",
+        "external_video": "https://www.youtube.com/watch?v=_9VUPq3SxOc",
+        "enable_video_loop": true,
+        "desktop_height": "auto",
+        "desktop_direction": "fd-column-md",
+        "content_alignment_desktop_vertical": "ta-center-md middle-md",
+        "content_position_desktop_vertical": "start-md",
+        "content_alignment_desktop_horizontal": "ta-left-md start-md",
+        "content_position_desktop_horizontal": "top-md",
+        "desktop_gap": 0,
+        "mobile_height": "auto",
+        "mobile_direction": "fd-column",
+        "content_alignment_mobile_vertical": "ta-center middle-xs",
+        "content_position_mobile_vertical": "center-xs",
+        "content_alignment_mobile_horizontal": "ta-left start-xs",
+        "content_position_mobile_horizontal": "top-xs",
+        "mobile_gap": 0,
+        "padding_top": 0,
+        "padding_bottom": 0,
+        "badge_text": "",
+        "badge_color": "color-accent-1",
+        "badge_position": "p-badge--top-right",
+        "badge_shape": "badge--star"
+      }
+    }
+  },
+  "order": [
+    "breadcrumb",
+    "custom_html_KHKtDd",
+    "main",
+    "running_gallery_JABbfr",
+    "custom_html_Ym7Jcc",
+    "custom_section_CRnWfk",
+    "custom_section_FPk3RY",
+    "custom_section_tcmb3j",
+    "custom_section_TWNJxT",
+    "custom_section_FjhfHT"
+  ]
+}

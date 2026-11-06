@@ -1,0 +1,280 @@
+{%- style -%}
+  #section-{{ section.id }}.custom-img-video-section {
+    padding: 0 0 0 0;
+    background-color: {{ section.settings.bg_color }};
+  }
+  #section-{{ section.id }} .custom-container {
+   /* max-width: 1600px; padding: 0 20px; */
+    margin: 0 auto;    
+    display: flex;
+    align-items: flex-start;
+    gap: 40px;
+    flex-direction: {% if section.settings.layout == 'right' %}row{% else %}row-reverse{% endif %};
+  }
+{% if section.settings.image_desktop != blank  %}
+  #section-{{ section.id }} .content-side { flex: 5; text-align: left;max-width: calc(68.72% + -0px); padding-top:50px; }
+{% else %}
+    #section-{{ section.id }} .content-side { flex: 5; text-align: left;max-width: calc(74.72% + -0px); padding-top:50px; }
+{% endif %}  
+  #section-{{ section.id }} .media-side { flex: 1; position: relative;  overflow: hidden;
+  max-width: calc(30.28% + -0px);
+  }
+  
+  #section-{{ section.id }} .content-side .inner-content-side { margin: 0 0 0 107px; gap: 16px; max-width: 750px; padding: 0; }
+
+  /* Top Review Bar */
+  #section-{{ section.id }} .review-bar { margin-bottom: 15px; display: flex; align-items: center; justify-content: flex-start; gap: 8px; font-size: 18px; color: {{ section.settings.text_color }}; }
+  #section-{{ section.id }} .stars-row { color: #FFB800; font-size: 18px; }
+
+  #section-{{ section.id }} .content-side h2 { font-size: clamp(32px, 5vw, 52px); line-height: 1.1; margin-bottom: 20px; color: {{ section.settings.text_color }}; font-weight: 700; }
+  #section-{{ section.id }} .content-side p { font-size: 20px; margin-bottom: 30px; color: {{ section.settings.text_color }}; opacity: 0.9; line-height: 1.4; }
+  
+  #section-{{ section.id }} .btn-shop {
+    background: {{ section.settings.btn_bg }};
+    color: {{ section.settings.btn_text }};
+    padding: 10px 50px;
+    text-decoration: none;
+    border-radius: 4px;
+    display: inline-block;
+    font-weight: bold;
+    font-size: 16px;
+    margin-bottom: 30px;
+    min-width: 225px;
+    text-align: center;
+  }
+
+  @media (min-width: 769px) { 
+    #section-{{ section.id }} .media-side img.mobile-only { display: none; }
+    #section-{{ section.id }} .media-side img.desktop-only { display: block; }
+  }
+  
+  /* Trust Icons Row */
+  #section-{{ section.id }} .trust-icons-container {
+    display: flex;
+    justify-content: flex-start;
+    gap: 20px;
+    flex-wrap: wrap;
+  }
+  #section-{{ section.id }} .trust-item { text-align: center; width: 70px; }
+  #section-{{ section.id }} .trust-item img, #section-{{ section.id }} .trust-item svg { 
+    width: 35px; height: 35px;
+    width: 60px;
+    height: 60px;
+     margin: 0 auto 5px; display: block; }
+  #section-{{ section.id }} .trust-item span { font-size: 11px; display: block; line-height: 1.2; color: {{ section.settings.text_color }}; }
+
+  #section-{{ section.id }} .media-side img, #section-{{ section.id }} .media-side video { width: 100%; height: auto; display: block;  }
+  #section-{{ section.id }} .mobile-only { display: none; }
+  #section-{{ section.id }} .ins-banner .ins-banner-controls{
+  left:unset;
+  }
+ #section-{{ section.id }} .ins-banner .ins-banner-container.ins-banner-container--vertical{
+border-radius:0;
+  }
+
+  @media (max-width: 768px) {
+      #section-{{ section.id }}  .media-side video{
+  aspect-ratio: 5.5 / 9;
+  }
+    #section-{{ section.id }} .trust-item img, #section-{{ section.id }} .trust-item svg { 
+    width: 35px; height: 35px;
+    }
+    #section-{{ section.id }} .custom-container { flex-direction: column !important;gap: 15px; padding:0;}
+    #section-{{ section.id }} .content-side { order: 2; background: linear-gradient(180deg, rgba(250, 250, 245, 0) 0, #fafaf5 50%);
+padding-top: 50px;margin-top: -31vh;z-index: 1; width: 100%;
+        max-width: unset;}
+#section-{{ section.id }} .content-side .inner-content-side {
+  display: flex;
+        flex-direction: column;
+        gap: 0;
+  background: #fff;    margin:0 20px 20px;    border-radius: 8px; border: 1px solid #090909; padding: 12px;
+text-align:center;
+}
+    #section-{{ section.id }} .media-side { order: 1; width: 100%;width: 100%;
+        max-width: unset; }
+    #section-{{ section.id }} .desktop-only { display: none !important; }
+    #section-{{ section.id }} .mobile-only { display: block; }
+      #section-{{ section.id }}.custom-img-video-section {
+    padding: 0 0;
+  }
+   #section-{{ section.id }} .content-side h2 { font-size:22px;margin-bottom: 10px;order: 2;}
+    #section-{{ section.id }} .btn-shop {
+    margin-bottom: 20px;
+    width: 100%;
+        text-align: center;
+        order: 3;
+  }
+  #section-{{ section.id }} .content-side p{
+ margin-bottom: 15px;
+ font-size: 16px;
+ order: 4;
+  }
+    #section-{{ section.id }} .trust-icons-container{
+margin-bottom: 20px;
+order: 5;
+  }
+ #section-{{ section.id }} .review-bar {
+      gap: 6px;
+    font-size: 13px;
+            order: 1;
+            justify-content: center;
+}
+  #section-{{ section.id }} .trust-icons-container {
+    gap: 10px;
+  }
+
+  }
+
+  {% if page.handle == "perfora-purple-collection" %}
+    @media(max-width:768px){
+      .custom-img-video-section.PP_CLS .trust-icons-container{
+        justify-content:center !important;
+      }
+      #section-{{ section.id }}.PP_CLS .stars-row { font-size: 14px;}
+      #section-{{ section.id }}.PP_CLS .review-bar{ font-size:12px;}
+      #section-{{ section.id }}.PP_CLS .content-side p{
+        font-size: 14px;
+        letter-spacing: -0.5px !important;
+      }
+    }
+     @media(max-width:360px){
+      #section-{{ section.id }}.PP_CLS .content-side p{
+        font-size: 13px;
+      }
+    }
+{% endif %}
+
+
+{%- endstyle -%}
+
+<section id="section-{{ section.id }}" class="custom-img-video-section PP_CLS">
+  <div class="custom-container">
+    
+    <div class="content-side">
+      <div class="inner-content-side">
+      {% if section.settings.review_text != blank %}
+      <div class="review-bar">
+        <div class="stars-row">★★★★★</div>
+        <span>{{ section.settings.review_text }}</span>
+      </div>
+      {% endif %}
+
+      {% if section.settings.title != blank %}
+      <h2>{{ section.settings.title }}</h2>
+      {% endif %}
+      
+      {% if section.settings.btn_label != blank %}
+        <a href="{{ section.settings.btn_link }}" class="btn-shop">{{ section.settings.btn_label }}</a>
+      {% endif %}
+      {% if section.settings.description != blank %}
+       <p>{{ section.settings.description }}</p>
+      {% endif %} 
+      <div class="trust-icons-container">
+        {% for block in section.blocks %}
+          <div class="trust-item" {{ block.shopify_attributes }}>
+            {% if block.settings.icon_svg != blank %}
+              <div class="svg-icon-wrapper">{{ block.settings.icon_svg }}</div>
+            {% elsif block.settings.icon_img != blank %}
+              <img src="{{ block.settings.icon_img | image_url: width: 100 }}" alt="{{ block.settings.label }}">
+            {% endif %}
+            <span>{{ block.settings.label }}</span>
+          </div>
+        {% endfor %}
+      </div>
+    </div>
+    </div>
+
+    <div class="media-side">
+
+
+      {% if section.settings.media_type == 'video' and section.settings.video_url != blank %}
+        <video autoplay muted loop playsinline id="secVideo-{{ section.id }}">
+          <source src="{{ section.settings.video_url }}" type="video/mp4">
+        </video>
+        <button onclick="toggleMute('{{ section.id }}')" style="position:absolute; bottom:15px; right:15px; cursor:pointer; background:rgba(0,0,0,0.6); color:white; border:none; width:35px; height:35px; border-radius:50%; display:flex; align-items:center; justify-content:center;">
+           🔊
+        </button>
+      {% elsif section.settings.image_desktop != blank %}
+        <img src="{{ section.settings.image_desktop | image_url: width: 1200 }}" class="desktop-only" alt="Desktop">
+        <img src="{{ section.settings.image_mobile | default: section.settings.image_desktop | image_url: width: 800 }}" class="mobile-only" alt="Mobile">
+      {%  else %}
+     
+    <!-- Instavid Video Banner: Place this div where you want the banner to appear -->
+<!-- Instavid Video Banner: Place this div where you want the banner to appear -->
+<div
+  id="instasell-banner-banner-123"
+  data-banner-name="Banner 123"
+  data-page-type="custom_page"
+  data-is-vertical="true"
+></div>
+
+<!-- Instavid Video Banner: Place this script immediately after the div above -->
+<script>
+  window.__INSTASELL_BANNER_CONFIG__ = window.__INSTASELL_BANNER_CONFIG__ || {};
+  window.__INSTASELL_BANNER_CONFIG__.pageType = "custom_page";
+  window.__INSTASELL_BANNER_CONFIG__.banners = window.__INSTASELL_BANNER_CONFIG__.banners || [];
+  window.__INSTASELL_BANNER_CONFIG__.banners.push({
+    elementId: "instasell-banner-banner-123",
+    name: "Banner 123",
+    pageType: "custom_page",
+    isVertical: true,
+  });
+</script>
+ {% endif %}
+    </div>
+
+  </div>
+</section>
+
+<script>
+  function toggleMute(id) {
+    var video = document.getElementById('secVideo-' + id);
+    if (video) {
+      video.muted = !video.muted;
+    }
+  }
+</script>
+
+{% schema %}
+{
+  "name": "Custom Img/Video Sec",
+  "settings": [
+    { "type": "select", "id": "layout", "label": "Media Alignment", "options": [
+      { "value": "right", "label": "Media Right" },
+      { "value": "left", "label": "Media Left" }
+    ], "default": "right" },
+    { "type": "header", "content": "Review Bar" },
+    { "type": "text", "id": "review_text", "label": "Review Text", "default": "10,000+ Reviews | 4.7/5 Average Rating" },
+    { "type": "header", "content": "Text Content" },
+    { "type": "html", "id": "title", "label": "Heading", "default": "Clinically Proven Teeth Whitening. Naturally Gentle." },
+    { "type": "textarea", "id": "description", "label": "Description", "default": "Peroxide-free formulas that actually work in just 2 weeks. Trusted by 3.5L+ Indians who wanted results without risk." },
+    { "type": "text", "id": "btn_label", "label": "Button Label", "default": "Shop Now" },
+    { "type": "url", "id": "btn_link", "label": "Button Link" },
+    { "type": "header", "content": "Media Settings" },
+    { "type": "radio", "id": "media_type", "label": "Media Type", "options": [
+      { "value": "image", "label": "Image" },
+      { "value": "video", "label": "Video" }
+    ], "default": "image" },
+    { "type": "image_picker", "id": "image_desktop", "label": "Desktop Image" },
+    { "type": "image_picker", "id": "image_mobile", "label": "Mobile Image" },
+    { "type": "url", "id": "video_url", "label": "Video URL (.mp4)" },
+    { "type": "header", "content": "Appearance" },
+    { "type": "color", "id": "bg_color", "label": "Section Background", "default": "#ffffff" },
+    { "type": "color", "id": "text_color", "label": "Text Color", "default": "#000000" },
+    { "type": "color", "id": "btn_bg", "label": "Button Color", "default": "#21005d" },
+    { "type": "color", "id": "btn_text", "label": "Button Text Color", "default": "#ffffff" }
+  ],
+  "blocks": [
+    {
+      "type": "icon_block",
+      "name": "Trust Icon",
+      "settings": [
+        { "type": "image_picker", "id": "icon_img", "label": "Icon Image" },
+        { "type": "html", "id": "icon_svg", "label": "OR SVG Code (Fastest)" },
+        { "type": "text", "id": "label", "label": "Icon Label", "default": "Fluoride Free" }
+      ]
+    }
+  ],
+  "presets": [{ "name": "Custom Img/Video Sec", "blocks": [ { "type": "icon_block" }, { "type": "icon_block" }, { "type": "icon_block" } ] }]
+}
+{% endschema %}

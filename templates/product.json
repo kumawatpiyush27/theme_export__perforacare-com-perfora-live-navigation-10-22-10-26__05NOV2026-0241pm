@@ -1,0 +1,315 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+  "sections": {
+    "f441d876-3351-4eb1-9393-a9ab792cb1ba": {
+      "type": "breadcrumb",
+      "settings": {
+        "color_scheme": ""
+      }
+    },
+    "main": {
+      "type": "main-product",
+      "blocks": {
+        "custom_text_QmrBrd": {
+          "type": "custom_text",
+          "settings": {
+            "classname": "mob-view view-clinical-text",
+            "prod_liquid": "<!-- Start of Judge.me code -->\n                  <div class='jdgm-widget jdgm-preview-badge' data-id='{{ product.id }}' data-auto-install='true'>\n                      {{ product.metafields.judgeme.badge }}\n                  </div>\n                  <!-- End of Judge.me code -->",
+            "text": "View Clinical Reports",
+            "custom_text_url": "",
+            "text_style": "body"
+          }
+        },
+        "c50c1341-4662-4443-a0cc-e6e8d6669753": {
+          "type": "title",
+          "settings": {
+            "enable_share": false
+          }
+        },
+        "custom_rating_QnWf69": {
+          "type": "custom_rating",
+          "disabled": true,
+          "settings": {}
+        },
+        "product_rating_hMAgV4": {
+          "type": "product_rating",
+          "settings": {
+            "star_rating_color": "#9372ff",
+            "classname": "desk-view view-clinical-text",
+            "text": "View Clinical Reports",
+            "custom_text_url": ""
+          }
+        },
+        "more_advantage_8WaPD9": {
+          "type": "more_advantage",
+          "settings": {
+            "running_direction": "left",
+            "rotating_speed": "slow",
+            "hover_interaction": "pause"
+          }
+        },
+        "price_W6fe4N": {
+          "type": "price",
+          "disabled": true,
+          "settings": {
+            "show_sale_badge": false,
+            "show_tax_and_shipping_policy": false,
+            "show_background": false,
+            "heading_size": "h4",
+            "custom_text_size": 16,
+            "color_product_price": "#000000"
+          }
+        },
+        "59465e5c-59ae-4d70-80fd-682269ad00b2": {
+          "type": "variants",
+          "settings": {
+            "show_stock_number": false,
+            "variant_picker_type": "button",
+            "enable_variant_swatches": true
+          }
+        },
+        "basic_personalization_VA7QqJ": {
+          "type": "basic_personalization",
+          "settings": {}
+        },
+        "046f1adb-c98d-4469-99e9-fef8847a2025": {
+          "type": "purchasing",
+          "settings": {
+            "show_quantity_selector": "never",
+            "show_dynamic_checkout_buttons": false,
+            "show_gift_card_recipient": true
+          }
+        },
+        "coupan_code_DFNNWK": {
+          "type": "coupan_code",
+          "settings": {}
+        },
+        "pincodevalidator_LEjiww": {
+          "type": "pincodevalidator",
+          "settings": {}
+        },
+        "shipping_content_HmqzT7": {
+          "type": "shipping_content",
+          "settings": {
+            "ship_icon_img": "shopify://shop_images/pdp-ships-24-48-hrs.png",
+            "ship_text": "Ships in 24⁠–⁠48 hrs",
+            "cod_icon_img": "shopify://shop_images/pdp-prepaid-shield-tick.png",
+            "cod_text": "Secure Prepaid Checkout",
+            "freeShip_icon_img": "shopify://shop_images/pdp-free-shipping.png",
+            "freeShip_text": "Free Shipping over ₹499"
+          }
+        },
+        "464319e1-4bc6-46f9-b77b-687d98610afa": {
+          "type": "extra_information",
+          "settings": {
+            "enable_icon": false,
+            "extra_info_accent_scheme": "color-accent-bg-1",
+            "display_style": "collapsibles",
+            "icon_source_1": "theme_library",
+            "primary_options_icon": "protect",
+            "html_code_1": "",
+            "primary_heading": "Benefits",
+            "primary_content": "{{ product.metafields.custom.benifits | metafield_tag }}",
+            "icon_source_2": "theme_library",
+            "secondary_options_icon": "iron",
+            "html_code_2": "",
+            "secondary_heading": "How To Use",
+            "secondary_content": "{{ product.metafields.custom.prod_how_to_use | metafield_tag }}",
+            "icon_source_3": "theme_library",
+            "tertiary_options_icon": "washing",
+            "html_code_3": "",
+            "tertiary_heading": "Key Features",
+            "tertiary_content": "{{ product.metafields.custom.ingredients | metafield_tag }}",
+            "icon_source_4": "theme_library",
+            "quaternary_options_icon": "error",
+            "html_code_4": "",
+            "quaternary_heading": "",
+            "quaternary_content": ""
+          }
+        }
+      },
+      "block_order": [
+        "custom_text_QmrBrd",
+        "c50c1341-4662-4443-a0cc-e6e8d6669753",
+        "custom_rating_QnWf69",
+        "product_rating_hMAgV4",
+        "more_advantage_8WaPD9",
+        "price_W6fe4N",
+        "59465e5c-59ae-4d70-80fd-682269ad00b2",
+        "basic_personalization_VA7QqJ",
+        "046f1adb-c98d-4469-99e9-fef8847a2025",
+        "coupan_code_DFNNWK",
+        "pincodevalidator_LEjiww",
+        "shipping_content_HmqzT7",
+        "464319e1-4bc6-46f9-b77b-687d98610afa"
+      ],
+      "settings": {
+        "color_scheme": "",
+        "enable_sticky_content": false,
+        "remove_padding_top": false,
+        "remove_padding_bottom": false,
+        "media_ratio": "1/1",
+        "thumbnails_ratio": "1/1 fit",
+        "enable_media_zoom": true,
+        "media_layout": "slideshow-left",
+        "width_on_large_screen": "product__media-wrapper--compact",
+        "enable_pagination_mobile": true,
+        "enable_thumbnail_mobile": true,
+        "media_background": "",
+        "content_source": "static-page",
+        "static_page": "",
+        "product_metafield_name": "",
+        "show_sticky_purchasing_bar": false,
+        "show_price_sticky_bar": true,
+        "show_variants_sticky_bar": true,
+        "show_product_information_on_mobile": true,
+        "sticky_button_type": "add_to_cart",
+        "purchasing_bar_position": "right-0 product__sticky--right"
+      }
+    },
+    "product_bundle_offers_XnAnc7": {
+      "type": "product-bundle-offers",
+      "blocks": {
+        "product_wVFejp": {
+          "type": "product",
+          "settings": {
+            "product": "activated-charcoal-toothpaste-1",
+            "heading": "Bundle and save",
+            "text": ""
+          }
+        },
+        "product_NnnLgf": {
+          "type": "product",
+          "settings": {
+            "product": "ultra-soft-bristles-manual-toothbrush-pack-of-bundle",
+            "heading": "Bundle and save",
+            "text": ""
+          }
+        }
+      },
+      "block_order": [
+        "product_wVFejp",
+        "product_NnnLgf"
+      ],
+      "name": "Bundle Offers",
+      "settings": {
+        "button_text": "Add"
+      }
+    },
+    "custom_liquid_pTcQwg": {
+      "type": "custom-liquid",
+      "name": "t:general.custom_liquid",
+      "settings": {
+        "color_scheme": "",
+        "subheading": "",
+        "heading": "",
+        "description": "",
+        "liquid_code": "{% render 'pdp-img-banner-metafiedls' %}",
+        "remove_padding_top": false,
+        "remove_padding_bottom": false,
+        "badge_text": "Your title",
+        "badge_color": "color-accent-1",
+        "badge_position": "p-badge--bottom-right",
+        "badge_shape": "badge--star"
+      }
+    },
+    "instasell_real_results": {
+      "type": "apps",
+      "blocks": {
+        "shoppable_video_instagram_reel_app_block_pdp1": {
+          "type": "shopify:\/\/apps\/shoppable-video-instagram-reel\/blocks\/app-block\/f19e5d4b-198e-478b-9f10-15eb1964910e",
+          "settings": {
+            "carousel_name": "Homepage 1"
+          }
+        }
+      },
+      "block_order": [
+        "shoppable_video_instagram_reel_app_block_pdp1"
+      ],
+      "settings": {
+        "title": "Real People, Real Results",
+        "color_scheme": "",
+        "enable_content_fullwidth": true,
+        "remove_padding_top": false,
+        "remove_padding_bottom": false
+      }
+    },
+    "17845444469f63ea64": {
+      "type": "apps",
+      "blocks": {
+        "judge_me_reviews_review_widget_twkHKt": {
+          "type": "shopify://apps/judge-me-reviews/blocks/review_widget/61ccd3b1-a9f2-4160-9fe9-4fec8413e5d8",
+          "settings": {
+            "review_data": "sample_data",
+            "max_width": 1200,
+            "show_shop_reviews": false,
+            "empty_state": "empty_widget"
+          }
+        }
+      },
+      "block_order": [
+        "judge_me_reviews_review_widget_twkHKt"
+      ],
+      "settings": {
+        "title": "",
+        "color_scheme": "",
+        "enable_content_fullwidth": false,
+        "remove_padding_top": false,
+        "remove_padding_bottom": false
+      }
+    },
+    "product_reviews_ui": {
+      "type": "product-reviews-ui",
+      "name": "Product Reviews UI",
+      "settings": {
+        "pr_themes": "Easy to use: easy to use, easy, simple, convenient|Cleaning: clean, plaque, fresh, hygiene|Gums and braces: gum, gums, braces, sensitiv, bleeding|Battery: battery, charge, charging, lasts|Value: value, price, worth, money|Delivery: deliver, shipping, courier, received, packaging",
+        "pr_themes_title": "What buyers mention",
+        "pr_themes_hint": "tap to filter",
+        "pr_photos_title": "Photos from buyers",
+        "pr_accent": "#9372FF",
+        "pr_accent_deep": "#6B45E8",
+        "pr_gold": "#E9A23B",
+        "pr_tint": "#F4F1FF"
+      }
+    },
+    "product_faq_metafield_FJ6xrB": {
+      "type": "product-faq-metafield",
+      "name": "Product FAQ Metafield",
+      "settings": {}
+    },
+    "product_legal_info": {
+      "type": "product-legal-info",
+      "name": "Product Legal Info",
+      "settings": {
+        "marketed_by_name": "Perfora - Oral Care",
+        "marketed_by_address": "Chipper Consumer Private Limited\nSecond Floor, ALT.F Co Work, MPD Tower, Golf Course Rd, Sector 43, Gurugram, Haryana 122009",
+        "consumer_care": "Perfora Care\n+91-9999289288 (10am-6pm, Monday to Saturday)\nhello@perforacare.com\nGurugram, Haryana",
+        "importer_details": "Chipper Consumer Private Limited\nSecond Floor, ALT.F Co Work, MPD Tower, Golf Course Rd, Sector 43, Gurugram, Haryana 122009",
+        "label_prefix": "Know more about",
+        "bar_background": "#9372FF",
+        "bar_text": "#FFFFFF",
+        "panel_background": "#F6F3FF",
+        "require_mfr": false
+      }
+    }
+  },
+  "order": [
+    "f441d876-3351-4eb1-9393-a9ab792cb1ba",
+    "main",
+    "product_bundle_offers_XnAnc7",
+    "custom_liquid_pTcQwg",
+    "instasell_real_results",
+    "17845444469f63ea64",
+    "product_reviews_ui",
+    "product_faq_metafield_FJ6xrB",
+    "product_legal_info"
+  ]
+}

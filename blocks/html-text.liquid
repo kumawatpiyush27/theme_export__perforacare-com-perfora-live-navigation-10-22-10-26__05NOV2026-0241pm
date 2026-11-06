@@ -1,0 +1,23 @@
+<div class="text-block hide-empty html_text" {{ block.shopify_attributes }}>
+  {{- block.settings.html_text -}}
+</div>
+
+{% schema %}
+  {
+    "name": "HTML Text",
+    "settings": [
+      {
+        "type": "html",
+        "id": "html_text",
+        "label": "HTML Text"
+      }
+    ],
+    "presets": [
+      {
+        "name": "HTML Text",
+        "category": "t:general.typography"
+      }
+    ]
+  }
+
+{% endschema %}

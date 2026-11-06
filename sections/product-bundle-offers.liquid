@@ -1,0 +1,469 @@
+{% comment %} Bundles always use the two common products configured as section blocks {% endcomment %}
+{% assign bundle_products = blank %}
+{%- comment -%}
+  GA4 (Remaining changes 11-2026): add_to_cart from this section sent
+  item_list_id / item_list_name / item_category..5 = "NA" because the cards had
+  no GA4 data. Each card now carries the full ga4-item payload inside a
+  "Bundle Offers" list, so view_item_list, select_item and add_to_cart all
+  report the same list and the product's real categories.
+{%- endcomment -%}
+{%- assign ga4_bundle_list = 'Bundle Offers' -%}
+
+<section class="bundle-offers">
+  <div class="page-width ctnr">
+    <div class="bundle-grid" data-ga4-list data-ga4-list-id="{{ ga4_bundle_list }}" data-ga4-list-name="{{ ga4_bundle_list }}">
+
+      {% if bundle_products != blank %}
+
+        {% for bundle_product in bundle_products %}
+          {% if bundle_product != blank %}
+            {% assign variant = bundle_product.selected_or_first_available_variant %}
+            {% assign product_form_id = 'productForm-bundle-' | append: forloop.index %}
+
+            <div class="product-content-value">
+              <div class="bundle-card">
+
+                <a href="{{ bundle_product.url }}" class="bundle-image">
+                  <img
+                    src="{{ bundle_product.featured_image | image_url: width: 200 }}"
+                    alt="{{ bundle_product.title | escape }}"
+                    loading="lazy"
+                    width="100"
+                    height="100"
+                  >
+                </a>
+
+                <div class="bundle-content">
+                  {%- liquid
+                    assign bundle_saving = variant.compare_at_price | default: 0 | minus: variant.price
+                  -%}
+                  {%- if bundle_saving > 0 -%}
+                    <h4>Bundle and Save Rs. {{ bundle_saving | divided_by: 100 }}</h4>
+                  {%- else -%}
+                    <h4>Bundle + Save 25%</h4>
+                  {%- endif -%}
+
+                  {% if bundle_product.description != blank %}
+                    <div class="bundle-cont">
+                      {{ bundle_product.description }}
+                    </div>
+                  {% endif %}
+
+                  <div class="bundle-price">
+                    <span class="price">
+                      {{ variant.price | money }}
+                    </span>
+
+                    {% if variant.compare_at_price > variant.price %}
+                      <span class="compare">
+                        {{ variant.compare_at_price | money }}
+                      </span>
+                    {% endif %}
+                  </div>
+                </div>
+
+                <div class="product__form">
+                  <ecx-prd-frm
+                    class="ecx-product__form product-form d-grid gap-12"
+                    data-section="{{ section.id }}"
+                  >
+
+                    <div
+                      class="form--error js-product-form-error-wrapper"
+                      data-type="error-wrapper"
+                      role="alert"
+                      hidden
+                    >
+                      <span class="d-flex middle-xs">
+                        <span class="icon--error icon icon--small mr-8 fs-0">
+                          {% render 'icon-error', size: 16 %}
+                        </span>
+                        <span
+                          class="js-product-form-error-message"
+                          data-type="error-message"
+                        ></span>
+                      </span>
+                    </div>
+
+                    {% form 'product',
+                      bundle_product,
+                      id: product_form_id,
+                      class: 'form form__fields',
+                      novalidate: 'novalidate',
+                      data-type: 'add-to-cart-form'
+                    %}
+
+                      <input
+                        type="hidden"
+                        name="id"
+                        value="{{ variant.id }}"
+                      >
+
+                      <div class="product-form__buttons d-flex top-xs fd-column">
+                        <div class="gap-16 d-flex w-100 middle-xs">
+
+                          <button
+                            type="submit"
+                            name="add"
+                            class="js-product-form-submit-btnn product-btn-atcc btn {% if variant.available %}btn-primary--animate{% else %}btn-primary{% endif %} btn-large w-100"
+                            {% unless variant.available %}disabled{% endunless %}
+                          >
+                            <span class="d-block o-hidden p-relative">
+                              <span class="p-relative d-flex middle-xs center-xs ta-center btn-secondary__content">
+
+                                <span class="js-product-form-spinner product-form-spinner p-absolute icon">
+                                  {% render 'icon-spinner' %}
+                                </span>
+
+                                <span class="js-product-form-submit-btn-text wb-break-word">
+                                  {% if variant.available %}
+                                    Add
+                                  {% else %}
+                                    {{ 'products.product.sold_out' | t }}
+                                  {% endif %}
+                                </span>
+
+                              </span>
+                            </span>
+                          </button>
+
+                        </div>
+                      </div>
+
+                    {% endform %}
+
+                  </ecx-prd-frm>
+                </div>
+
+              </div>
+            </div>
+          {% endif %}
+        {% endfor %}
+
+      {% else %}
+
+        {% for block in section.blocks %}
+          {% assign block_product = block.settings.product %}
+
+          {% if block_product != blank %}
+            {% assign variant = block_product.selected_or_first_available_variant %}
+            {% assign product_form_id = 'productForm-block-' | append: forloop.index %}
+
+            {%- capture ga4_bundle_item -%}
+              {% render 'ga4-item',
+                product: block_product,
+                variant: variant,
+                quantity: 1,
+                index: forloop.index0,
+                list_id: ga4_bundle_list,
+                list_name: ga4_bundle_list
+              %}
+            {%- endcapture -%}
+
+            <div class="product-content-value">
+
+              <div class="bundle-card" {{ block.shopify_attributes }}
+                data-ga4-item="{{ ga4_bundle_item | strip | escape }}"
+                data-ga4-item-id="{{ variant.id }}">
+
+                <a href="{{ block_product.url }}" class="bundle-image">
+                  <img
+                    src="{{ block_product.featured_image | image_url: width: 200 }}"
+                    alt="{{ block_product.title | escape }}"
+                    loading="lazy"
+                    width="100"
+                    height="100"
+                  >
+                </a>
+
+                <div class="bundle-content">
+
+                  {%- liquid
+                    assign bundle_saving = variant.compare_at_price | default: 0 | minus: variant.price
+                  -%}
+                  {%- if bundle_saving > 0 -%}
+                    <h4>Bundle and Save Rs. {{ bundle_saving | divided_by: 100 }}</h4>
+                  {%- else -%}
+                    <h4>{{ block.settings.heading | default: 'Bundle and save' }}</h4>
+                  {%- endif -%}
+
+                  <p class="bundle-product-title">{{ block_product.title }}</p>
+
+                  {% if block_product.metafields.custom.sub_title != blank %}
+                    <p class="bundle-product-subtitle">{{ block_product.metafields.custom.sub_title }}</p>
+                  {% endif %}
+
+                  <div class="bundle-price">
+                    <span class="price">
+                      {{ variant.price | money }}
+                    </span>
+
+                    {% if variant.compare_at_price > variant.price %}
+                      <span class="compare">
+                        {{ variant.compare_at_price | money }}
+                      </span>
+                    {% endif %}
+                  </div>
+
+                </div>
+
+                <div class="product__form">
+                  <ecx-prd-frm
+                    class="ecx-product__form product-form d-grid gap-12"
+                    data-section="{{ section.id }}"
+                  >
+
+                    <div
+                      class="form--error js-product-form-error-wrapper"
+                      data-type="error-wrapper"
+                      role="alert"
+                      hidden
+                    >
+                      <span class="d-flex middle-xs">
+                        <span class="icon--error icon icon--small mr-8 fs-0">
+                          {% render 'icon-error', size: 16 %}
+                        </span>
+                        <span
+                          class="js-product-form-error-message"
+                          data-type="error-message"
+                        ></span>
+                      </span>
+                    </div>
+
+                    {% form 'product',
+                      block_product,
+                      id: product_form_id,
+                      class: 'form form__fields',
+                      novalidate: 'novalidate',
+                      data-type: 'add-to-cart-form'
+                    %}
+
+                      <input
+                        type="hidden"
+                        name="id"
+                        value="{{ variant.id }}"
+                      >
+
+                      <div class="product-form__buttons d-flex top-xs fd-column">
+                        <div class="gap-16 d-flex w-100 middle-xs">
+
+                          <button
+                            type="submit"
+                            name="add"
+                            class="js-product-form-submit-btnn product-btn-atcc btn {% if variant.available %}btn-primary--animate{% else %}btn-primary{% endif %} btn-large w-100"
+                            {% unless variant.available %}disabled{% endunless %}
+                          >
+                            <span class="d-block o-hidden p-relative">
+                              <span class="p-relative d-flex middle-xs center-xs ta-center btn-secondary__content">
+
+                                <span class="js-product-form-spinner product-form-spinner p-absolute icon">
+                                  {% render 'icon-spinner' %}
+                                </span>
+
+                                <span class="js-product-form-submit-btn-text wb-break-word">
+                                  {% if variant.available %}
+                                    Add
+                                  {% else %}
+                                    {{ 'products.product.sold_out' | t }}
+                                  {% endif %}
+                                </span>
+
+                              </span>
+                            </span>
+                          </button>
+
+                        </div>
+                      </div>
+
+                    {% endform %}
+
+                  </ecx-prd-frm>
+                </div>
+
+              </div>
+
+            </div>
+          {% endif %}
+        {% endfor %}
+
+      {% endif %}
+
+    </div>
+  </div>
+</section>
+
+
+
+<style>
+    .bundle-grid{
+    display:grid;
+    grid-template-columns:repeat(2,1fr);
+    gap:30px;
+    }
+
+    .bundle-card{
+    display:flex;
+    align-items:center;
+    border:0 solid #e5e5e5;
+    padding:18px;
+    border-radius:16px;
+    position:relative;
+    background:#F1EFFC;    margin: 0 0 3.5rem;
+    }
+    .js-product-form-submit-btn-text{font-family: Inter;
+  font-weight: 600;
+  font-size: 16px;    padding: 1px 17px;
+  line-height: 22.4px;
+
+  }
+  .bundle-card .product-form__buttons {
+      margin: 0;
+      position: absolute;
+      bottom: 17px;
+      right: 15px;
+  }
+  .js-product-form-submit-btnn{min-height:32px;background: #000000;border: 1px solid #FFFFFF;    padding: 1px 2px;}
+      .bundle-image{
+      width:112px;
+      flex-shrink:0;
+      margin-right:18px;
+      }
+
+    .bundle-image img{
+    width:100%;
+    display:block;
+    border-radius:10px;
+    }
+
+    .bundle-content{
+    flex:1;
+    }
+
+    .bundle-content h4{
+    font-size:14px;
+    font-weight:700;
+    margin:0 0 6px;font-family: inter;
+    color:#5B3FCD;
+    }
+
+    .bundle-content p{
+    font-size:12px;
+    color:#232323;font-family: inter;
+    margin:0 0 13px;
+    line-height:1.3;
+    }
+
+    .bundle-price{
+    display:flex;
+    align-items:center;
+    gap:10px;
+    }
+
+    .bundle-price .price{
+    font-size: 14px;
+    font-weight: 700;
+    font-family: inter;
+    color: #232323;
+    }
+
+    .bundle-price .compare{
+    text-decoration:line-through;    color: #1C3A1380;
+    font-size: 14px;
+    font-weight: 600;
+    font-family: inter;
+    }
+
+    .bundle-add-btn{
+    width:70px;
+    height:36px;
+    border-radius:30px;
+    background:#000;
+    color:#fff;
+    border:none;
+    cursor:pointer;
+    font-weight:600;
+    transition:.3s;
+    }
+
+    .bundle-add-btn:hover{
+    opacity:.85;
+    }
+
+    @media(max-width:768px){
+
+    .bundle-grid{
+    grid-template-columns:1fr;
+    }
+
+    .bundle-card{
+    padding:15px; 
+        height: 100%;
+        margin: 0;
+    }
+
+    .bundle-image{
+    width:70px;
+    margin-right:15px;
+    }
+
+    .bundle-content h4{
+    font-size:14px;
+    }
+
+    .bundle-content p{
+    font-size:12px;
+    }
+
+    .bundle-price .price{
+    font-size:14px;
+    }
+    .bundle-card .product-form__buttons{    bottom: 10px;    right: 12px;}
+    }
+</style>
+
+
+{% schema %}
+{
+  "name": "Bundle Offers",
+  "tag": "section",
+  "class": "bundle-offers-section",
+  "settings": [
+    {
+      "type": "text",
+      "id": "button_text",
+      "label": "Button Text",
+      "default": "Add"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "product",
+      "name": "Bundle Item",
+      "settings": [
+        {
+          "type": "product",
+          "id": "product",
+          "label": "Product"
+        },
+        {
+          "type": "text",
+          "id": "heading",
+          "label": "Heading",
+          "default": "Bundle + Save 25%"
+        },
+        {
+          "type": "textarea",
+          "id": "text",
+          "label": "Description",
+          "default": "Add selected product to your routine and save on your first order."
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Bundle Offers"
+    }
+  ]
+}
+{% endschema %}

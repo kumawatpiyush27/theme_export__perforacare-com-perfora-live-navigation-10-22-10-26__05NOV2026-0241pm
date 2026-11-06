@@ -1,0 +1,236 @@
+<style>
+
+        margin-bottom: 0 !important;
+    }
+    .cashback-iframe-container {
+        margin-top: 12px !important;
+    }
+</style>
+
+<div class="cashback-widget-wrapper mt-12 pt-8 border-t border-gray-200" style="display: flex; flex-direction: column; align-items: flex-start; text-align: left; width: 100%;">
+  
+  <div class="mb-4 gap-4" style="display: flex; flex-direction: column; align-items: flex-start;">
+    <h2 class="text-large m-0" style="margin-bottom: 12px;">Cashback History</h2>
+    
+    {% assign extracted_user_hash = "" %}
+    {% for tag in customer.tags %}
+      {% if tag contains 'fc_wallet_' %}
+        {% assign extracted_user_hash = tag | remove: 'fc_wallet_' %}
+        {% break %} 
+      {% endif %}
+    {% endfor %}
+    
+    <!-- Button always visible, triggers fetch even if hash is empty -->
+    <button class="button btn fc-wallet-toggle-btn " style="display: none;"  onclick="toggleCashbackHistory(this)">
+      View Cashback History
+    </button>
+  </div>
+  
+  <!-- Container always rendered -->
+  <div class="cashback-iframe-container mt-4" style="display: none; width: 100%;">
+    <div id="cashback-history-content">Loading cashback history...</div>
+  </div>
+  
+</div>
+
+<script>
+  if (typeof window.toggleCashbackHistory !== 'function') {
+    window.toggleCashbackHistory = function(btnElement) {
+      var wrapper = btnElement.closest('.cashback-widget-wrapper');
+      var container = wrapper.querySelector('.cashback-iframe-container');
+      var contentDiv = wrapper.querySelector('#cashback-history-content');
+      
+      if (container.style.display === 'none' || container.style.display === '') {
+        // Open the container and set loading state
+        container.style.display = 'block';
+        btnElement.innerText = 'Loading...';
+        btnElement.disabled = true; // Prevent double clicks
+        
+        if (contentDiv.innerText === 'Loading cashback history...' || contentDiv.innerText.includes('Error')) {
+            contentDiv.innerHTML = 'Loading cashback history...';
+            
+            // Using liquid json filter to safely inject variables
+            const requestBody = {
+              client_id: "Q2xpZW50OjU4", /* <-- MAKE SURE TO PUT THE RIGHT CLIENT ID HERE */
+              customer_id: {{ customer.id | json }},
+              user_hash: {{ extracted_user_hash | json }}
+            };
+
+            Promise.all([
+              fetch("https://fastloyaltyapi.farziengineer.co/user-walletlogs", {
+                method: "POST",
+                headers: { "Content-Type": "application/json" },
+                body: JSON.stringify(requestBody)
+              }).then(res => res.json()),
+              
+              // Added individual catch so theme failure doesn't break the wallet logs
+              fetch("https://fastloyaltyapi.farziengineer.co/get-theme-details", {
+                method: "POST",
+                headers: { "Content-Type": "application/json" },
+                body: JSON.stringify({ client_id: requestBody.client_id })
+              }).then(res => res.json()).catch(err => {
+                  console.warn("Theme API failed, falling back to default styles.", err);
+                  return null;
+              })
+            ])
+            .then(([walletResponse, themeResponse]) => {
+                // Reset button state
+                btnElement.disabled = false;
+                btnElement.innerText = 'Hide Cashback History';
+
+                if(walletResponse && walletResponse.status === 'success' && walletResponse.data && walletResponse.data.data && walletResponse.data.data.wallet) {
+                    
+                    const wallet = walletResponse.data.data.wallet.wallet;
+                    const logs = wallet.logs ? wallet.logs.edges.map(e => e.node) : [];
+                    const displayAmount = wallet.amount ? Number(wallet.amount).toFixed(2) : "0.00";
+                    
+                    const customCss = themeResponse?.data?.wallet_logs_custom_css || "";
+
+                    const groupedLogs = {};
+                    logs.forEach(log => {
+                      const dateObj = new Date(log.created || Date.now());
+                      const monthYear = dateObj.toLocaleDateString("en-GB", { month: "short", year: "numeric" });
+                      if (!groupedLogs[monthYear]) { groupedLogs[monthYear] = []; }
+                      groupedLogs[monthYear].push(log);
+                    });
+
+                    let rowsHtml = '';
+                    Object.keys(groupedLogs).forEach(monthYear => {
+                      let groupRows = '';
+                      groupedLogs[monthYear].forEach(log => {
+                        const dateObj = new Date(log.created || Date.now());
+                        const dateStr = dateObj.toLocaleDateString("en-GB", { day: "numeric", month: "short", year: "numeric" });
+                        
+                        const type = (log.type || "").toUpperCase();
+                        const isCredited = type === "ADD" || type === "CREDIT" || type === "EARN" || type === "REWARD";
+                        
+                        const badgeClass = isCredited ? "badge--credited" : "badge--debited";
+                        const badgeText = isCredited ? "Credited" : "Debited";
+                        const amountClass = isCredited ? "amount--credited" : "amount--debited";
+                        const amountSign = isCredited ? "+" : "–";
+                        const amount = log.amount || 0;
+                        
+                        groupRows += `
+                          <div class="transaction-card">
+                            <div class="transaction-card__header">
+                              <span class="transaction-card__date">${dateStr}</span>
+                              <span class="badge ${badgeClass}">${badgeText}</span>
+                            </div>
+                            <div class="transaction-card__body">
+                              <div class="transaction-card__amount">${amountSign} ₹ ${amount}</div>
+                              <div class="transaction-card__reason">${log.reason || "-"}</div>
+                            </div>
+                          </div>
+                        `;
+                      });
+                      
+                      rowsHtml += `
+                        <div class="month-group">
+                          <div class="month-group__title">${monthYear}</div>
+                          ${groupRows}
+                        </div>
+                      `;
+                    });
+
+                    const contentHtml = logs.length ? rowsHtml : `<div class="empty">No wallet logs found.</div>`;
+
+                    let html = `
+                    <style>
+                      /* 1. SMART BUTTON FALLBACK */
+                      .fc-wallet-toggle-btn { display: block; margin: 0; padding: 12px 28px; background-color: var(--color-button, #111827); color: var(--color-button-text, #ffffff); border-radius: var(--buttons-radius, 8px); font-size: 15px; font-weight: 600; border: none; cursor: pointer; box-shadow: 0 4px 6px rgba(0,0,0,0.1); transition: opacity 0.2s; }
+                      .fc-wallet-toggle-btn:hover { opacity: 0.9; }
+
+                      /* 2. DEFAULT NATIVE SHOPIFY INHERITANCE */
+                      .fc-wallet-widget { font-family: inherit; color: var(--color-foreground, inherit); max-width: 600px; margin: 0; text-align: left; }
+                      .fc-wallet-widget .page-title { margin: 0 0 24px; font-size: 22px; font-weight: 800; border-bottom: 1px solid var(--color-border, #eaeaea); padding-bottom: 16px; }
+                      .fc-wallet-widget .wallet-card { position: relative; background: var(--color-background, #fafafa); border: 1px solid var(--color-border, #eaeaea); border-radius: 16px; padding: 24px; overflow: hidden; margin-bottom: 32px; }
+                      .fc-wallet-widget .wallet-card__bg-circle-1 { position: absolute; top: -30px; right: -30px; width: 140px; height: 140px; border-radius: 50%; background: var(--color-foreground, rgba(0, 0, 0, 0.03)); opacity: 0.03; }
+                      .fc-wallet-widget .wallet-card__bg-circle-2 { position: absolute; bottom: -40px; right: 50px; width: 100px; height: 100px; border-radius: 50%; background: var(--color-foreground, rgba(0, 0, 0, 0.03)); opacity: 0.03; }
+                      .fc-wallet-widget .wallet-card__content { position: relative; z-index: 1; }
+                      .fc-wallet-widget .wallet-card__header { display: flex; align-items: center; gap: 12px; margin-bottom: 16px; }
+                      .fc-wallet-widget .wallet-card__icon { display: flex; align-items: center; justify-content: center; width: 32px; height: 32px; background: var(--color-button, #111827); border-radius: 50%; color: var(--color-button-text, #ffffff); }
+                      .fc-wallet-widget .wallet-card__balance { font-size: 28px; font-weight: 800; color: var(--color-foreground, inherit); margin:0; line-height: 1; }
+                      .fc-wallet-widget .wallet-card__title { font-size: 15px; font-weight: 700; margin-bottom: 6px; }
+                      .fc-wallet-widget .wallet-card__subtitle { font-size: 12px; opacity: 0.7; line-height: 1.5; max-width: 85%; margin:0; }
+                      .fc-wallet-widget .transactions-section h2 { font-size: 18px; font-weight: 800; margin: 0 0 20px; }
+                      .fc-wallet-widget .month-group { margin-bottom: 24px; }
+                      .fc-wallet-widget .month-group__title { font-size: 16px; color: #333; margin-bottom: 16px; font-weight: normal; }
+                      .fc-wallet-widget .transaction-card { border: 1px solid var(--color-border, #eaeaea); border-radius: 8px; padding: 0; margin-bottom: 16px; background: #fff; overflow: hidden; }
+                      .fc-wallet-widget .transaction-card:last-child { margin-bottom: 0; }
+                      .fc-wallet-widget .transaction-card__header { display: flex; justify-content: space-between; align-items: center; padding: 16px 20px; border-bottom: 1px solid var(--color-border, #eaeaea); }
+                      .fc-wallet-widget .transaction-card__body { padding: 16px 20px; }
+                      .fc-wallet-widget .transaction-card__date { font-size: 15px; color: #666; }
+                      .fc-wallet-widget .badge { font-size: 13px; font-weight: 800; padding: 6px 12px; border-radius: 6px; text-transform: capitalize; }
+                      .fc-wallet-widget .transaction-card__reason { font-size: 15px; color: #666; }
+                      .fc-wallet-widget .empty { opacity: 0.6; font-size: 14px; padding: 16px 0; }
+
+                      /* 3. UNIVERSAL GREEN & RED DEFAULTS FOR DEBITS/CREDITS */
+                      .fc-wallet-widget .badge--credited { background: #c6f6d5 !important; color: #16a34a !important; }
+                      .fc-wallet-widget .badge--debited { background: #fee2e2 !important; color: #b91c1c !important; border: none !important; }
+                      .fc-wallet-widget .transaction-card__amount { font-size: 18px; font-weight: 800; margin-bottom: 8px; color: #111 !important;
+                      .fc-wallet-widget .amount--credited { color: #15803d !important; }
+                      .fc-wallet-widget .amount--debited { color: #b91c1c !important; }
+
+                      /* 4. INJECT DASHBOARD CUSTOM CSS OVERRIDES */
+                      ${customCss}
+                    </style>
+
+                    <div class="fc-wallet-widget">
+                      <div class="wallet-card">
+                        <div class="wallet-card__bg-circle-1"></div>
+                        <div class="wallet-card__bg-circle-2"></div>
+                        <div class="wallet-card__content">
+                          <div class="wallet-card__header">
+                            <div class="wallet-card__icon">
+                              <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor">
+                                <path d="M20 4H4C2.89 4 2.01 4.89 2.01 6L2 18C2 19.11 2.89 20 4 20H20C21.11 20 22 19.11 22 18V6C22 4.89 21.11 4 20 4ZM20 18H4V12H20V18ZM20 8H4V6H20V8Z"/>
+                              </svg>
+                            </div>
+                            <div class="wallet-card__balance">₹${displayAmount}</div>
+                          </div>
+                          <div class="wallet-card__title">Cashback Available</div>
+                          <div class="wallet-card__subtitle">Cashback will be credited to your wallet account within 24 hours post delivery.</div>
+                        </div>
+                      </div>
+
+                      <section class="transactions-section">
+                        <h2>Transactions Logs</h2>
+                        ${contentHtml}
+                      </section>
+                    </div>
+                    `;
+                    
+                    contentDiv.innerHTML = html;
+                } else {
+                    console.warn("Wallet API returned unexpected data:", walletResponse);
+                    contentDiv.innerHTML = '<p style="color: #666; margin-top: 20px;">Could not load wallet data. Please try again.</p>';
+                }
+            })
+            .catch(err => {
+                console.error("Fetch Error:", err);
+                btnElement.disabled = false;
+                btnElement.innerText = 'Hide Cashback History';
+                contentDiv.innerHTML = '<p style="color: #666; margin-top: 20px;">Error connecting to the reward server. Please try again later.</p>';
+            });
+        } else {
+            // Already loaded, just re-enable the button if it got stuck
+            btnElement.disabled = false;
+            btnElement.innerText = 'Hide Cashback History';
+        }
+      } else {
+        // Closing the container
+        container.style.display = 'none';
+        btnElement.innerText = 'View Cashback History';
+      }
+    };
+  }
+
+  // Auto-open the wallet when the page finishes loading
+  document.addEventListener("DOMContentLoaded", function() {
+    var walletButton = document.querySelector('.fc-wallet-toggle-btn');
+    if (walletButton && typeof window.toggleCashbackHistory === 'function') {
+      window.toggleCashbackHistory(walletButton);
+    }
+  });
+
+</script>

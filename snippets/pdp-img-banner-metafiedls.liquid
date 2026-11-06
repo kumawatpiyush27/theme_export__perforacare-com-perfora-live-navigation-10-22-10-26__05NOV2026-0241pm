@@ -1,0 +1,95 @@
+{% assign image_sect = product.metafields.airf.image_sect %}
+{% if image_sect == "true" %}
+<div class="image-banners produc-image-banners-metafields">  
+  {% assign ml_heading = product.metafields.airf.ml_heading %}
+  {%- comment -%}
+    Store-wide heading refresh: products still saved with the old heading
+    "The Perfora Difference" show the new one. Any other heading
+    (e.g. "Backed by Science..." or a custom one) is shown as saved.
+  {%- endcomment -%}
+  {% assign ml_heading_check = ml_heading | append: '' | strip %}
+  {% if ml_heading_check == 'The Perfora Difference' %}
+    {% assign ml_heading = 'Backed by Science, Designed for Results!' %}
+  {% endif %}
+  {% if ml_heading and ml_heading != '&nbsp' %}
+    <h2>
+    {{ ml_heading }}
+    </h2> 
+  {% endif %}
+  
+{% assign scope = product.metafields.airf %}
+{% assign images_ = scope.images_ %}
+{% if images_ and images_ != blank %}
+  {% for row in images_.rows %}
+     {% assign desk_key = 'image_new_' | append: forloop.index %}
+     {% assign mobile_key = 'mobile_img_' | append: forloop.index %}
+        <div class="image-inner">
+         <img class="m-hide" loading="lazy" decoding="async" src="{{ scope[desk_key] }}" alt="{{ scope[desk_key].alt | escape }}">
+    {% if scope[mobile_key] != blank and scope[mobile_key] != '&nbsp'%}
+             <img class="d-hide" loading="lazy" decoding="async" src="{{ scope[mobile_key] }}" alt="{{ scope[mobile_key].alt | escape }}">
+          {% else %}
+              <img class="m-hide" loading="lazy" decoding="async" src="{{ scope[desk_key] }}" alt="{{ scope[desk_key].alt | escape }}">
+          {% endif %}
+       </div>
+  {% endfor %}
+{% endif %}
+  </div>
+  <style>
+  
+  .image-inner .d-hide{
+    display:none;
+  }
+    .produc-image-banners-metafields img{
+     width:100%;     
+    }
+ .produc-image-banners-metafields h2 {
+    text-align: center;
+    margin-bottom: 20px;
+        font-weight: 700;    font-size: 33px;
+}
+.level_1 .discount-percentage {
+    display: none;
+}
+.level_1 .product__prices .price-item--regular.subtext{    color: #0e0d1c99;
+    font-size: 16px;
+    font-family: 'Spectral';}
+.level_1 .product__prices .product__badge{padding: 2px 8px;font-size:13.6px; font-family: 'Spectral';
+    color: #fff;}
+      .level_1 .product__badge .sale-badge{font-size:13.6px;}
+    .level_1  .product__badge .sale-badge:before {
+    background-color: #008E40;
+    transform: none;
+    border-radius: 10px;
+}
+    .level_1 .product-detail__item {
+        width: calc(50% - var(--gutter));}
+        .level_1 .product-detail__item.product__info-wrapper {
+        width: calc(50% - var(--gutter));}
+.product__info.ord-3.product__description > div{display:none;}
+.product__info.ord-3.product__description ul li{position: relative;list-style:none;    font-family: 'Spectral';font-size:16px;    color: #0e0d1c;
+    padding-left: 1.5em;}
+    .product__info.product__description ul li:before {
+    content: "";
+    position: absolute;
+    left: 0;
+    width: 16px;
+    height: 11px;
+    background: url(/cdn/shop/files/tick-new.png?v=1683136770) no-repeat;
+    top: 8px;
+}
+.produc-image-banners-metafields{    position: relative;}
+.produc-image-banners-metafields .image-inner {
+    padding-bottom: 10px;
+}
+@media (max-width:767px){   
+    .produc-image-banners-metafields h2{         margin-top: 20px;   font-size: 22px;}
+  .level_1 .product-detail__item.product__info-wrapper,.level_1 .product-detail__item{width:100%} 
+.image-inner .d-hide{
+    display:block;
+  }
+.image-inner .m-hide{
+    display:none;
+  }    
+}   
+    </style>
+{% endif %}

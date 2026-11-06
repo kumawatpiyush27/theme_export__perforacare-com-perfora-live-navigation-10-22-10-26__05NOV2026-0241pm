@@ -1,0 +1,60 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+  "sections": {
+    "b530cb40-acfb-445c-9fb4-cf3ddf549557": {
+      "type": "breadcrumb",
+      "settings": {
+        "color_scheme": ""
+      }
+    },
+    "main": {
+      "type": "main-blog",
+      "settings": {
+        "color_scheme": "",
+        "items_per_page": "24",
+        "items_per_row_on_desktop": "4",
+        "content_alignment": "ta-center",
+        "remove_padding_top": true,
+        "remove_padding_bottom": false,
+        "show_rss": true,
+        "show_tags_filter": false
+      }
+    },
+    "72d22f2b-d3e9-4fb1-99a5-aa121960587f": {
+      "type": "featured-product-carousel",
+      "settings": {
+        "color_scheme": "scheme-3",
+        "subheading": "",
+        "heading": "You may also like",
+        "description": "",
+        "items_per_row_on_desktop": "4",
+        "content_align": "ta-left",
+        "show_navigation": true,
+        "remove_padding_top": false,
+        "remove_padding_bottom": false,
+        "product_list": [],
+        "image_ratio": "2/3",
+        "image_overlay_opacity": 0,
+        "section_mask_overlay_color": "#000000",
+        "section_content_overlay_color": "#090C26",
+        "badge_text": "",
+        "badge_color": "color-accent-1",
+        "badge_position": "p-badge--bottom-right",
+        "badge_shape": "badge--star"
+      }
+    }
+  },
+  "order": [
+    "b530cb40-acfb-445c-9fb4-cf3ddf549557",
+    "main",
+    "72d22f2b-d3e9-4fb1-99a5-aa121960587f"
+  ]
+}

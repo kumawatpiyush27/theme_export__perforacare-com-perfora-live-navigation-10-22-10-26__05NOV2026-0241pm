@@ -1,0 +1,522 @@
+{%- comment -%}
+  cart-coupon-strip.liquid — rotating coupon banner for the cart drawer.
+
+  Sits directly ABOVE the existing .cart-total-savings-bar ("You are saving …"),
+  which is left untouched.
+
+  DATA SOURCE — the same setting as snippets/coupon-slider.liquid (the PDP
+  "Active Offers" cards): settings.coupon_offers, ';'-separated, each entry
+  pipe-separated as:  heading | code | label | pill
+  Editing that one setting updates the PDP cards and this strip together.
+
+  ELIGIBILITY — by CUSTOMER TYPE ONLY. Cart value never hides a coupon:
+    * new-customer codes    -> shown unless customer.orders_count > 0
+    * repeat-customer codes -> shown only when customer.orders_count > 0
+    * auto-applied offers   -> always shown
+  A shopper under the spend threshold still sees the coupon, with its "above
+  ₹1,199" condition on the card. That is the point: it gives them a reason to
+  add more, rather than hiding the offer until they already qualify.
+
+  EXCLUSIONS — pfc_exclude_labels drops offers from THIS strip only; they stay
+  on the PDP. The freebie tiers are excluded because the cart already has a
+  dedicated freebie progress ladder directly below this banner.
+
+  LOGGED-OUT SHOPPERS — Liquid cannot know order history for a guest, and most
+  cart traffic is logged out. 'both' shows a guest every code and lets the card
+  wording ("on your first order" / "on your repeat order") tell them which one
+  applies. Signed-in shoppers are always filtered exactly, by orders_count.
+{%- endcomment -%}
+
+{%- liquid
+  assign pfc_guest_treatment = 'both'
+
+  comment
+    Comma-separated, matched exactly. Add codes here as you create them.
+  endcomment
+  assign pfc_new_codes = 'NEW50'
+  assign pfc_repeat_codes = 'REPEAT50'
+
+  comment
+    Offer labels to keep OUT of the cart strip (PDP keeps them).
+  endcomment
+  assign pfc_exclude_labels = 'FREEBIES'
+
+  assign pfc_new_set = ',' | append: pfc_new_codes | append: ',' | upcase | replace: ' ', ''
+  assign pfc_repeat_set = ',' | append: pfc_repeat_codes | append: ',' | upcase | replace: ' ', ''
+  assign pfc_exclude_set = ',' | append: pfc_exclude_labels | append: ',' | upcase
+-%}
+
+{%- comment -%} Same default as coupon-slider.liquid, used when the theme setting still holds the legacy comma-separated value. {%- endcomment -%}
+{%- assign pfc_default_offers = 'Save <span>₹50</span> on orders above ₹899|FLAT50|FLAT ₹50 OFF|PREPAID ONLY;Save <span>₹100</span> on orders above ₹1,299|FLAT100|FLAT ₹100 OFF|PREPAID ONLY;5% off up to <span>₹50</span> on all prepaid orders|AUTO APPLIED|5% OFF;Freebies worth <span>₹351</span> on orders above ₹1,099|AUTO APPLIED|FREEBIES' -%}
+
+{%- assign pfc_raw = settings.coupon_offers | strip -%}
+{%- unless pfc_raw contains ';' -%}
+  {%- assign pfc_raw = pfc_default_offers -%}
+{%- endunless -%}
+{%- assign pfc_offers = pfc_raw | split: ';' -%}
+
+{%- liquid
+  assign pfc_is_repeat = false
+  assign pfc_known = false
+  if customer
+    assign pfc_known = true
+    if customer.orders_count > 0
+      assign pfc_is_repeat = true
+    endif
+  endif
+
+  assign pfc_live = ''
+-%}
+
+{%- for pfc_offer in pfc_offers -%}
+  {%- liquid
+    assign pfc_item = pfc_offer | split: '|'
+    assign pfc_heading = pfc_item[0] | strip
+    assign pfc_code = pfc_item[1] | strip
+    assign pfc_label = pfc_item[2] | strip
+  -%}
+
+  {%- if pfc_heading != blank -%}
+    {%- liquid
+      assign pfc_code_up = pfc_code | upcase
+      assign pfc_label_up = pfc_label | upcase
+      assign pfc_probe = ',' | append: pfc_code_up | append: ','
+      assign pfc_label_probe = ',' | append: pfc_label_up | append: ','
+
+      assign pfc_show = true
+
+      comment
+        Excluded from this surface.
+      endcomment
+      if pfc_label != blank and pfc_exclude_set contains pfc_label_probe
+        assign pfc_show = false
+      endif
+
+      comment
+        Customer-type rule. Cart value is deliberately NOT considered.
+      endcomment
+      if pfc_new_set contains pfc_probe
+        if pfc_known and pfc_is_repeat
+          assign pfc_show = false
+        endif
+        if pfc_known == false and pfc_guest_treatment == 'repeat'
+          assign pfc_show = false
+        endif
+      endif
+      if pfc_repeat_set contains pfc_probe
+        if pfc_known and pfc_is_repeat == false
+          assign pfc_show = false
+        endif
+        if pfc_known == false and pfc_guest_treatment == 'new'
+          assign pfc_show = false
+        endif
+      endif
+
+      if pfc_show
+        assign pfc_live = pfc_live | append: pfc_offer | append: ';'
+      endif
+    -%}
+  {%- endif -%}
+{%- endfor -%}
+
+{%- assign pfc_live_list = pfc_live | split: ';' -%}
+
+{%- if pfc_live_list.size > 0 -%}
+  <div class="pfc-strip" data-pfc-strip data-pfc-count="{{ pfc_live_list.size }}" data-pfc-index="0">
+    <div class="pfc-strip__card" data-pfc-card>
+      {%- for pfc_o in pfc_live_list -%}
+        {%- liquid
+          assign pfc_p = pfc_o | split: '|'
+          assign pfc_h = pfc_p[0] | strip
+          assign pfc_cd = pfc_p[1] | strip
+          assign pfc_lb = pfc_p[2] | strip
+          assign pfc_pl = pfc_p[3] | strip
+          assign pfc_cdu = pfc_cd | upcase
+
+          assign pfc_auto = false
+          if pfc_cdu == 'AUTO APPLIED' or pfc_cd == blank
+            assign pfc_auto = true
+          endif
+
+        -%}
+
+        {%- comment -%} Headline: the label ("FLAT ₹50 OFF") is the loud half; the heading carries the condition. {%- endcomment -%}
+        <div class="pfc-slide{% if forloop.first %} is-on{% endif %}" data-pfc-slide="{{ forloop.index0 }}">
+          <span class="pfc-slide__ic" aria-hidden="true">
+            {%- if pfc_auto -%}🎁{%- else -%}🎟️{%- endif -%}
+          </span>
+          <span class="pfc-slide__txt">
+            <span class="pfc-slide__head">
+              {%- if pfc_auto -%}
+                {%- comment -%} Auto offers: the heading is already a full sentence, so the label would only repeat it. {%- endcomment -%}
+                <b>{{ pfc_h | strip_html }}</b>
+              {%- elsif pfc_lb != blank -%}
+                <b>{{ pfc_lb }}</b> {{ pfc_h | strip_html }}
+              {%- else -%}
+                <b>{{ pfc_h | strip_html }}</b>
+              {%- endif -%}
+            </span>
+            <span class="pfc-slide__cond">
+              {%- if pfc_auto -%}
+                <span class="pfc-chip pfc-chip--auto">Auto applied</span>
+              {%- else -%}
+                <span class="pfc-chip pfc-chip--code"
+                      data-pfc-copy="{{ pfc_cd | escape }}"
+                      role="button"
+                      tabindex="0"
+                      aria-label="Copy coupon code {{ pfc_cd | escape }}">
+                  <svg width="11" height="11" viewBox="0 0 16 17" fill="currentColor" aria-hidden="true"><path d="M10.653 2.318c0-.341-.26-.618-.582-.618H3.579c-.651 0-1.179.554-1.179 1.237v8.028c0 .346.264.626.59.626s.59-.28.59-.626V2.937h6.491c.322 0 .582-.277.582-.619Zm1.768 1.855H5.937c-.651 0-1.179.553-1.179 1.236v8.655c0 .683.528 1.236 1.179 1.236h6.484c.651 0 1.179-.553 1.179-1.236V5.409c0-.683-.528-1.236-1.179-1.236Zm0 9.891H5.937V5.409h6.484v8.655Z"/></svg>
+                  <span data-pfc-code-text>{{ pfc_cd }}</span>
+                </span>
+              {%- endif -%}
+              <span class="pfc-slide__meta">
+                {%- comment -%} Only ever a qualifier here - never a repeat of the headline. {%- endcomment -%}
+                {%- if pfc_pl != blank -%}
+                  {{ pfc_pl | downcase }}
+                {%- endif -%}
+              </span>
+            </span>
+          </span>
+        </div>
+      {%- endfor -%}
+
+      {%- if pfc_live_list.size > 1 -%}
+        <button class="pfc-arrow pfc-arrow--prev" type="button" data-pfc-prev aria-label="Previous offer">
+          <svg width="8" height="12" viewBox="0 0 8 12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6.5 1 1.5 6l5 5"/></svg>
+        </button>
+        <button class="pfc-arrow pfc-arrow--next" type="button" data-pfc-next aria-label="Next offer">
+          <svg width="8" height="12" viewBox="0 0 8 12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m1.5 1 5 5-5 5"/></svg>
+        </button>
+      {%- endif -%}
+    </div>
+
+    {%- if pfc_live_list.size > 1 -%}
+      <div class="pfc-dots" data-pfc-dots aria-hidden="true">
+        {%- for pfc_o in pfc_live_list -%}
+          <i class="{% if forloop.first %}is-on{% endif %}" data-pfc-dot="{{ forloop.index0 }}"></i>
+        {%- endfor -%}
+      </div>
+    {%- endif -%}
+
+    <span class="pfc-toast" data-pfc-toast aria-live="polite"></span>
+  </div>
+
+  <style>
+    .pfc-strip{
+      /* Tint sampled from the FREE GIFT badge (#E9F6C9) so the cart is not
+         wall-to-wall lavender. Arrows/dots move to the theme's deep navy -
+         lavender controls on a yellow-green card read as a clash. */
+      --pfc-bg:#EEF7D6;
+      --pfc-accent:#26215c;
+      --pfc-ink:rgb(14,13,28);
+      --pfc-deep:#26215c;
+      --pfc-border:#000;
+      position:relative;
+      padding:10px 12px 0;
+      background:#fff;
+    }
+    .pfc-strip__card{
+      position:relative;
+      height:66px;
+      cursor:pointer;
+      border:1px solid var(--pfc-border);
+      border-radius:10px;
+      background:var(--pfc-bg);
+      overflow:hidden;
+    }
+    .pfc-slide{
+      position:absolute;
+      inset:0;
+      display:flex;
+      align-items:center;
+      gap:9px;
+      padding:0 30px;
+      opacity:0;
+      visibility:hidden;
+      transform:translateX(16px);
+      /* Incoming waits for the outgoing slide to clear, otherwise both sets of
+         offer text are legible at once and the strip reads as ghosting. */
+      transition:opacity .26s ease .14s, transform .34s cubic-bezier(.22,.9,.28,1) .14s;
+    }
+    .pfc-slide.is-on{opacity:1;visibility:visible;transform:none;}
+    .pfc-slide.is-out{
+      opacity:0;
+      visibility:visible;
+      transform:translateX(-16px);
+      transition:opacity .14s ease, transform .3s cubic-bezier(.22,.9,.28,1);
+    }
+    .pfc-slide__ic{font-size:19px;line-height:1;flex:none;}
+    .pfc-slide__txt{min-width:0;display:block;text-align:left;}
+    .pfc-slide__head{
+      /* Two lines, clamped - a single nowrap line clipped the offer text on 375px screens. */
+      display:-webkit-box;
+      -webkit-line-clamp:2;
+      -webkit-box-orient:vertical;
+      font-size:13px;
+      line-height:1.22;
+      color:var(--pfc-ink);
+      overflow:hidden;
+    }
+    .pfc-slide__head b{font-weight:700;font-size:15px;}
+    .pfc-slide__cond{
+      display:flex;
+      align-items:center;
+      gap:6px;
+      margin-top:3px;
+      font-size:11px;
+      line-height:1.3;
+      color:var(--pfc-deep);
+      white-space:nowrap;
+      overflow:hidden;
+    }
+    .pfc-slide__meta{overflow:hidden;text-overflow:ellipsis;opacity:.85;}
+    .pfc-chip{
+      display:inline-flex;
+      align-items:center;
+      gap:4px;
+      flex:none;
+      border-radius:5px;
+      padding:2px 7px;
+      font-size:10.5px;
+      font-weight:700;
+      letter-spacing:.05em;
+      text-transform:uppercase;
+    }
+    .pfc-chip--code{
+      background:#fff;
+      color:var(--pfc-deep);
+      border:1px dashed var(--pfc-deep);
+      cursor:pointer;
+    }
+    .pfc-chip--code:hover{background:#fbfdf4;}
+    .pfc-chip--code:focus-visible{outline:2px solid var(--pfc-deep);outline-offset:2px;}
+    .pfc-chip--code.is-copied{color:#1F9D55;border-color:#1F9D55;}
+    .pfc-chip--auto{background:var(--pfc-deep);color:#fff;}
+    .pfc-arrow{
+      position:absolute;
+      top:50%;
+      transform:translateY(-50%);
+      width:22px;
+      height:22px;
+      border-radius:50%;
+      border:0;
+      background:var(--pfc-accent);
+      color:#fff;
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      cursor:pointer;
+      padding:0;
+      z-index:3;
+    }
+    /* 22px is the visual size; the pseudo-element makes the tap target 42px. */
+    .pfc-arrow::after{content:"";position:absolute;inset:-10px;border-radius:50%;}
+    .pfc-arrow--prev{left:5px;}
+    .pfc-arrow--next{right:5px;}
+    .pfc-arrow:focus-visible{outline:2px solid var(--pfc-deep);outline-offset:2px;}
+    .pfc-dots{display:flex;justify-content:center;gap:5px;padding:7px 0 2px;}
+    .pfc-dots i{
+      width:5px;height:5px;border-radius:50%;
+      background:var(--pfc-accent);opacity:.4;cursor:pointer;
+      transition:width .25s ease, opacity .25s ease;
+    }
+    .pfc-dots i.is-on{opacity:1;width:14px;border-radius:3px;}
+    .pfc-toast{
+      position:absolute;
+      left:50%;
+      top:14px;
+      transform:translate(-50%,-6px);
+      background:var(--pfc-deep);
+      color:#fff;
+      font-size:11px;
+      font-weight:600;
+      padding:5px 12px;
+      border-radius:999px;
+      opacity:0;
+      pointer-events:none;
+      z-index:6;
+      white-space:nowrap;
+      transition:opacity .2s ease, transform .2s ease;
+    }
+    .pfc-toast.is-on{opacity:1;transform:translate(-50%,0);}
+    @media (prefers-reduced-motion:reduce){
+      .pfc-slide{transition:opacity .15s ease;transform:none;}
+      .pfc-slide.is-out{transition:opacity .1s ease;transform:none;}
+    }
+  </style>
+
+  <script>
+    /* Bound once at document level so it survives every cart-drawer re-render
+       (the drawer is replaced via innerHTML, which does not re-run inline scripts). */
+    (function () {
+      if (window.__pfcCouponStrip) { window.__pfcCouponStrip.scan(); return; }
+
+      var ROTATE_MS = 4000;
+
+      function slides(strip) { return strip.querySelectorAll('[data-pfc-slide]'); }
+
+      function goTo(strip, next) {
+        var all = slides(strip);
+        if (all.length < 2) return;
+        var cur = parseInt(strip.getAttribute('data-pfc-index') || '0', 10);
+        next = (next + all.length) % all.length;
+        if (next === cur) return;
+
+        all[cur].classList.remove('is-on');
+        all[cur].classList.add('is-out');
+        all[next].classList.remove('is-out');
+        all[next].classList.add('is-on');
+        window.setTimeout(function () { all[cur].classList.remove('is-out'); }, 400);
+
+        var dots = strip.querySelectorAll('[data-pfc-dot]');
+        for (var i = 0; i < dots.length; i++) {
+          dots[i].classList.toggle('is-on', i === next);
+        }
+        strip.setAttribute('data-pfc-index', String(next));
+      }
+
+      /* A tap used to freeze rotation forever, which made the banner look broken
+         the moment anyone copied a code. Pause, then resume. */
+      var RESUME_MS = 12000;
+      function pause(strip) {
+        strip.setAttribute('data-pfc-paused', 'true');
+        window.clearTimeout(strip.__pfcResume);
+        strip.__pfcResume = window.setTimeout(function () {
+          strip.removeAttribute('data-pfc-paused');
+        }, RESUME_MS);
+      }
+
+      function toast(strip, msg) {
+        var el = strip.querySelector('[data-pfc-toast]');
+        if (!el) return;
+        el.textContent = msg;
+        el.classList.add('is-on');
+        window.clearTimeout(el.__t);
+        el.__t = window.setTimeout(function () { el.classList.remove('is-on'); }, 1800);
+      }
+
+      function copy(chip, strip) {
+        var code = chip.getAttribute('data-pfc-copy');
+        if (!code) return;
+        pause(strip);
+
+        var done = function () {
+          var label = chip.querySelector('[data-pfc-code-text]');
+          var original = label ? label.textContent : '';
+          chip.classList.add('is-copied');
+          if (label) label.textContent = 'Copied';
+          toast(strip, code + ' copied — paste it at checkout');
+          window.setTimeout(function () {
+            chip.classList.remove('is-copied');
+            if (label) label.textContent = original;
+          }, 2000);
+        };
+
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(code).then(done, function () { fallback(code, done); });
+        } else {
+          fallback(code, done);
+        }
+      }
+
+      /* Older in-app browsers (a meaningful slice of Indian mobile traffic)
+         have no async clipboard API — without this the tap silently does nothing. */
+      function fallback(code, done) {
+        try {
+          var ta = document.createElement('textarea');
+          ta.value = code;
+          ta.setAttribute('readonly', '');
+          ta.style.position = 'fixed';
+          ta.style.opacity = '0';
+          document.body.appendChild(ta);
+          ta.select();
+          document.execCommand('copy');
+          document.body.removeChild(ta);
+          done();
+        } catch (e) { /* leave the code visible for manual copy */ }
+      }
+
+      document.addEventListener('click', function (e) {
+        var chip = e.target.closest ? e.target.closest('[data-pfc-copy]') : null;
+        var strip = e.target.closest ? e.target.closest('[data-pfc-strip]') : null;
+        if (!strip) return;
+
+        if (chip) { e.preventDefault(); e.stopPropagation(); copy(chip, strip); return; }
+
+        var prev = e.target.closest('[data-pfc-prev]');
+        var next = e.target.closest('[data-pfc-next]');
+        var dot = e.target.closest('[data-pfc-dot]');
+        var cur = parseInt(strip.getAttribute('data-pfc-index') || '0', 10);
+
+        if (prev) { e.preventDefault(); pause(strip); goTo(strip, cur - 1); }
+        else if (next) { e.preventDefault(); pause(strip); goTo(strip, cur + 1); }
+        else if (dot) { e.preventDefault(); pause(strip); goTo(strip, parseInt(dot.getAttribute('data-pfc-dot'), 10)); }
+        else {
+          /* Anywhere else on the card copies the visible code - the chip alone
+             was a 73x20px target, far under the 44px minimum. */
+          var live = strip.querySelector('[data-pfc-slide].is-on [data-pfc-copy]');
+          if (live) { e.preventDefault(); copy(live, strip); }
+        }
+      }, true);
+
+      document.addEventListener('keydown', function (e) {
+        if (e.key !== 'Enter' && e.key !== ' ') return;
+        var chip = e.target.closest ? e.target.closest('[data-pfc-copy]') : null;
+        if (!chip) return;
+        var strip = chip.closest('[data-pfc-strip]');
+        if (!strip) return;
+        e.preventDefault();
+        copy(chip, strip);
+      });
+
+      document.addEventListener('mouseover', function (e) {
+        var strip = e.target.closest ? e.target.closest('[data-pfc-strip]') : null;
+        if (strip) strip.setAttribute('data-pfc-hover', 'true');
+      });
+      document.addEventListener('mouseout', function (e) {
+        var strip = e.target.closest ? e.target.closest('[data-pfc-strip]') : null;
+        if (strip) strip.removeAttribute('data-pfc-hover');
+      });
+
+      /* Swipe - a carousel on a phone that cannot be swiped reads as broken. */
+      var swipeX = null, swipeY = null;
+      document.addEventListener('touchstart', function (e) {
+        var strip = e.target.closest ? e.target.closest('[data-pfc-strip]') : null;
+        if (!strip || !e.touches[0]) { swipeX = null; return; }
+        swipeX = e.touches[0].clientX; swipeY = e.touches[0].clientY;
+      }, { passive: true });
+
+      document.addEventListener('touchend', function (e) {
+        if (swipeX === null) return;
+        var strip = e.target.closest ? e.target.closest('[data-pfc-strip]') : null;
+        var touch = e.changedTouches && e.changedTouches[0];
+        if (!strip || !touch) { swipeX = null; return; }
+        var dx = touch.clientX - swipeX, dy = touch.clientY - swipeY;
+        swipeX = null;
+        if (Math.abs(dx) < 35 || Math.abs(dx) < Math.abs(dy)) return;
+        var cur = parseInt(strip.getAttribute('data-pfc-index') || '0', 10);
+        pause(strip);
+        goTo(strip, dx < 0 ? cur + 1 : cur - 1);
+      }, { passive: true });
+
+      var controller = {
+        scan: function () { /* no per-element binding needed; kept for callers */ }
+      };
+
+      /* One timer advances every strip on the page — survives re-renders,
+         and costs nothing when no strip is present. */
+      window.setInterval(function () {
+        var strips = document.querySelectorAll('[data-pfc-strip]');
+        for (var i = 0; i < strips.length; i++) {
+          var s = strips[i];
+          if (s.getAttribute('data-pfc-paused') === 'true') continue;
+          if (s.getAttribute('data-pfc-hover') === 'true') continue;
+          if (!s.offsetParent) continue; /* drawer closed */
+          goTo(s, parseInt(s.getAttribute('data-pfc-index') || '0', 10) + 1);
+        }
+      }, ROTATE_MS);
+
+      window.__pfcCouponStrip = controller;
+    })();
+  </script>
+{%- endif -%}

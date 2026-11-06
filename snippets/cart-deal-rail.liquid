@@ -1,0 +1,438 @@
+{%- comment -%}
+  Deal of the Day rail — a horizontal upsell inside the cart drawer.
+
+  Renders products from a collection as a swipeable strip, sitting in its own
+  tinted band so it reads as an offer rather than as something already in the
+  cart. Adding posts to /cart/add.js and fires the theme's `cart:update` event,
+  which is the same convention custom.js uses for the free-gift logic.
+
+  Products already in the cart, and anything out of stock or below the stock
+  floor, are skipped — a two-unit product in a cart upsell only creates
+  sold-out failures.
+
+    {% render 'cart-deal-rail' %}
+    {% render 'cart-deal-rail', deal_collection: 'frontpage', deal_limit: 10 %}
+
+  This snippet also carries the styling for free gift lines in the drawer,
+  since both belong to the same visual system, plus the Diwali-pataka burst
+  that fires on the progress bar when a milestone unlocks.
+{%- endcomment -%}
+
+{%- liquid
+  assign handle = deal_collection | default: 'frontpage'
+  assign limit = deal_limit | default: 10
+  assign min_stock = deal_min_stock | default: 5
+  assign coll = collections[handle]
+
+  assign in_cart = ''
+  for line in cart.items
+    assign in_cart = in_cart | append: ',' | append: line.variant_id
+  endfor
+  assign in_cart = in_cart | append: ','
+-%}
+
+{%- if coll != blank and coll.products_count > 0 -%}
+  {%- capture rail -%}
+    {%- for product in coll.products limit: limit -%}
+      {%- liquid
+        assign v = product.selected_or_first_available_variant
+        assign token = ',' | append: v.id | append: ','
+        assign already = false
+        if in_cart contains token
+          assign already = true
+        endif
+
+        assign enough = true
+        if v.inventory_management != blank and v.inventory_policy == 'deny' and v.inventory_quantity < min_stock
+          assign enough = false
+        endif
+      -%}
+      {%- if v.available and already == false and enough -%}
+        {%- assign off = 0 -%}
+        {%- if v.compare_at_price > v.price -%}
+          {%- assign off = v.compare_at_price | minus: v.price | times: 100 | divided_by: v.compare_at_price -%}
+        {%- endif -%}
+        {%- capture ga4_item_json -%}
+          {% render 'ga4-item',
+            product: product,
+            variant: v,
+            quantity: 1,
+            index: forloop.index0,
+            list_id: 'Deal of the day',
+            list_name: 'Deal of the day'
+          %}
+        {%- endcapture -%}
+        <article class="cdr__card"
+          data-ga4-item="{{ ga4_item_json | escape }}"
+          data-ga4-item-id="{{ v.id }}">
+          {%- if off > 0 -%}<span class="cdr__off">{{ off }}% OFF</span>{%- endif -%}
+          <a class="cdr__thumb" href="{{ product.url }}" tabindex="-1" aria-hidden="true">
+            {%- if v.image -%}
+              {{ v.image | image_url: width: 160 | image_tag: loading: 'lazy', alt: '', widths: '80,160' }}
+            {%- else -%}
+              {{ product.featured_image | image_url: width: 160 | image_tag: loading: 'lazy', alt: '', widths: '80,160' }}
+            {%- endif -%}
+          </a>
+          <p class="cdr__t">{{ product.title | escape }}</p>
+          <p class="cdr__s">{%- unless product.has_only_default_variant -%}{{ v.title | escape }}{%- endunless -%}</p>
+          <p class="cdr__p">
+            {{ v.price | money }}
+            {%- if off > 0 %}<s>{{ v.compare_at_price | money }}</s>{% endif -%}
+          </p>
+          <button
+            type="button"
+            class="cdr__add"
+            data-cdr-add
+            data-variant="{{ v.id }}"
+            aria-label="Add {{ product.title | escape }} to cart">Add</button>
+        </article>
+      {%- endif -%}
+    {%- endfor -%}
+  {%- endcapture -%}
+
+  {%- if rail contains 'cdr__card' -%}
+    <template data-cdr-tpl>
+    <section class="cdr" aria-labelledby="cdr-title"
+      data-ga4-list
+      data-ga4-list-id="Deal of the day"
+      data-ga4-list-name="Deal of the day">
+      <header class="cdr__hd">
+        <span class="cdr__pip" aria-hidden="true"></span>
+        <h4 id="cdr-title">{{ deal_title | default: 'Deal of the Day' }}</h4>
+      </header>
+      <div class="cdr__rail">
+        {{ rail }}
+        <div class="cdr__end"><span>Deals refresh daily</span></div>
+      </div>
+    </section>
+    </template>
+  {%- endif -%}
+{%- endif -%}
+
+<style>
+  /* ---------- Deal of the Day rail ---------- */
+  .cdr {
+    background: linear-gradient(180deg, #f3eeff 0%, #faf8ff 62%);
+    border-top: 7px solid #e4dcff;
+    border-bottom: 7px solid #e4dcff;
+    padding: 11px 0 13px;
+    margin: 2px 0;
+    /* empty-cart state: drawer__body becomes a centering flex box, which let
+       this section grow to its content width and clip off-screen left */
+    width: 100%;
+    max-width: 100%;
+    min-width: 0;
+    flex: 0 0 auto;
+  }
+  .cdr *, .cdr *::before, .cdr *::after { box-sizing: border-box; }
+  .cdr__hd { display: flex; align-items: center; gap: 8px; padding: 8px 15px 10px; }
+  .cdr__pip { width: 4px; height: 15px; border-radius: 99px; background: #6b45e8; flex: 0 0 auto; }
+  .cdr__hd h4 {
+    margin: 0; font-size: 12.5px; font-weight: 800; letter-spacing: .07em;
+    text-transform: uppercase; color: #2a1c52; font-family: inherit;
+  }
+  .cdr__note {
+    margin-left: auto; font-size: 10px; font-weight: 800; color: #8a5a12;
+    background: #ffeec2; border-radius: 99px; padding: 3px 8px; white-space: nowrap;
+  }
+  .cdr__rail {
+    display: flex; gap: 10px; overflow-x: auto; padding: 6px 15px 4px 27px;
+    scroll-snap-type: x mandatory; -webkit-overflow-scrolling: touch; scrollbar-width: none;
+  }
+  .cdr__rail::-webkit-scrollbar { display: none; }
+  .cdr__card {
+    position: relative; flex: 0 0 auto; width: 126px; scroll-snap-align: start;
+    background: #fff; border: 1px solid #e6e0fa; border-radius: 12px; padding: 9px;
+    box-shadow: 0 1px 3px rgba(60,40,120,.07);
+    display: flex; flex-direction: column;
+  }
+  .cdr__off {
+    position: absolute; top: -7px; left: 7px; background: #6b45e8; color: #fff;
+    font-size: 9px; font-weight: 800; letter-spacing: .04em; border-radius: 99px;
+    padding: 2px 7px; z-index: 2;
+  }
+  .cdr__thumb {
+    display: grid; place-items: center; background: #f7f5ff; border-radius: 8px;
+    height: 74px; margin-bottom: 7px; overflow: hidden;
+  }
+  .cdr__thumb img { max-width: 88%; max-height: 88%; width: auto; height: auto; object-fit: contain; }
+  /* Fixed row heights so every card lines up, whatever its content:
+     2-line title, a subtitle line that is reserved even when the product has
+     no variant to name, then the price and Add pinned to the bottom. */
+  .cdr__t {
+    margin: 0; font-size: 11px; font-weight: 700; line-height: 1.25; height: 28px;
+    overflow: hidden; color: #1a1626;
+    display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical;
+  }
+  .cdr__s { margin: 2px 0 4px; font-size: 9.5px; line-height: 1.25; min-height: 12px; color: #545558; }
+  .cdr__p { margin: auto 0 8px; font-size: 12.5px; font-weight: 800; color: #1a1626; }
+  .cdr__p s { font-weight: 500; color: #9c94b8; font-size: 10.5px; margin-left: 4px; }
+  .cdr__add {
+    width: 100%; border: 0; background: #6b45e8; color: #fff; border-radius: 99px;
+    padding: 7px; font: inherit; font-size: 11.5px; font-weight: 800; cursor: pointer;
+    min-height: 32px; line-height: 1;
+  }
+  .cdr__add:hover { background: #5836cc; }
+  .cdr__add:disabled { background: #dcd5f5; color: #6b45e8; cursor: default; }
+  .cdr__add:focus-visible { outline: 2px solid #2a1c52; outline-offset: 2px; }
+  .cdr__end {
+    flex: 0 0 auto; width: 78px; display: grid; place-items: center; text-align: center;
+    font-size: 10px; color: #8b83a3; border: 1px dashed #d9d1f5; border-radius: 12px; padding: 6px;
+  }
+
+  /* ---------- free gift lines ---------- */
+  .cart-drawer__product.is-free-gift {
+    background: linear-gradient(180deg, #f8fce9 0%, #ffffff 100%);
+    border-left: 3px solid #7cb518;
+    padding-left: 12px;
+  }
+  .cart-drawer__product.is-free-gift .cart-drawer__gift-tag {
+    display: inline-block; margin-top: 4px; font-size: 9.5px; font-weight: 800;
+    letter-spacing: .06em; text-transform: uppercase; color: #3f6208;
+    background: #e9f6c9; border-radius: 99px; padding: 2px 8px;
+  }
+  /* Paid items first, free gifts last. Visual order only - the DOM order is
+     left alone because the quantity inputs are name="updates[]", which Shopify
+     maps to cart lines by position. */
+  ul.js-cart-items { display: flex; flex-direction: column; }
+  ul.js-cart-items > .cart-drawer__product.is-free-gift { order: 1; }
+  @media (prefers-reduced-motion: reduce) { .cdr__add { transition: none; } }
+
+  /* ---------- milestone pataka (fires on the progress bar) ----------
+     Diwali-firecracker style: bright flash points that explode into radial
+     sparks with trails, instead of falling glitter. */
+  .cdr-confetti {
+    position: absolute; inset: 0; overflow: visible;
+    pointer-events: none; z-index: 5;
+  }
+  .cdr-confetti .cdr-spark {
+    position: absolute; width: 5px; height: 5px; border-radius: 50%;
+    opacity: 0; transform: translate(0, 0);
+    animation: cdr-spark-fly ease-out forwards;
+    box-shadow: 0 0 6px 1px currentColor;
+    background: currentColor;
+  }
+  @keyframes cdr-spark-fly {
+    0%   { opacity: 1; transform: translate(0, 0) scale(1.1); }
+    60%  { opacity: 1; }
+    100% { opacity: 0; transform: translate(var(--dx), var(--dy)) scale(.3); }
+  }
+  .cdr-confetti .cdr-flash {
+    position: absolute; width: 14px; height: 14px; border-radius: 50%;
+    background: radial-gradient(circle, #fff 0%, #ffd166 45%, rgba(255, 141, 109, 0) 72%);
+    transform: translate(-50%, -50%) scale(.4); opacity: 0;
+    animation: cdr-flash-pop .5s ease-out forwards;
+  }
+  @keyframes cdr-flash-pop {
+    0%   { opacity: 1; transform: translate(-50%, -50%) scale(.4); }
+    100% { opacity: 0; transform: translate(-50%, -50%) scale(3.4); }
+  }
+  @media (prefers-reduced-motion: reduce) { .cdr-confetti { display: none; } }
+</style>
+
+<script>
+(function () {
+  var tpl = document.querySelector('[data-cdr-tpl]');
+  if (window.__cdrBound) return;
+  window.__cdrBound = true;
+
+  var inCart = {};
+
+  function syncFromCart(done) {
+    fetch('/cart.js', { headers: { Accept: 'application/json' } })
+      .then(function (r) { return r.json(); })
+      .then(function (c) {
+        inCart = {};
+        (c.items || []).forEach(function (i) { inCart[i.variant_id] = true; });
+      })
+      .catch(function () {})
+      .then(function () { if (done) done(); });
+  }
+
+  // The drawer re-renders from markup we do not control, so rather than living
+  // inside it we re-insert on every change and let the template be the source.
+  function place() {
+    if (!tpl) return;
+    var body = document.querySelector('.cart__drawer .drawer__body');
+    if (!body) return;
+
+    var rail = body.querySelector('.cdr');
+    if (!rail) {
+      var frag = tpl.content.cloneNode(true);
+      var form = body.querySelector('ecx-cart-drwr-frm, .cart-drawer__form');
+      // The "add X more to unlock" milestone hint must stay above the deal
+      // rail, so anchor after it when it is present at drawer-body level.
+      var anchor = null;
+      var hint = body.querySelector('.free-gift-product-wrap');
+      if (hint && hint.parentNode === body) anchor = hint;
+      else if (form && form.parentNode === body) anchor = form;
+      if (anchor) body.insertBefore(frag, anchor.nextSibling);
+      else body.appendChild(frag);
+      rail = body.querySelector('.cdr');
+    }
+    if (!rail) return;
+
+    var shown = 0;
+    rail.querySelectorAll('.cdr__card').forEach(function (card) {
+      var btn = card.querySelector('[data-cdr-add]');
+      var has = btn && inCart[btn.dataset.variant];
+      card.hidden = !!has;
+      if (!has) shown++;
+    });
+    rail.hidden = shown === 0;
+    if (!rail.hidden && window.PerforaGA4 && typeof window.PerforaGA4.reobserve === 'function') {
+      window.PerforaGA4.reobserve(rail);
+    }
+  }
+
+  function refresh() { syncFromCart(place); }
+
+  // ---------- pataka on the progress bar when a milestone unlocks ----------
+  var celebrate = { slabs: 0, seeded: false, lastBurst: 0 };
+
+  function patakaBurst(target) {
+    if (!target) return;
+    if (window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    var old = target.querySelector(':scope > .cdr-confetti');
+    if (old) old.remove();
+    var wrap = document.createElement('div');
+    wrap.className = 'cdr-confetti';
+    var colors = ['#ffd166', '#ff8d6d', '#ff5e78', '#ffe89e', '#6b45e8', '#06d6a0'];
+    var w = target.clientWidth || 300;
+    var h = target.clientHeight || 90;
+    // three cracker pops across the bar, staggered like a ladi
+    var centers = [
+      { x: w * 0.22, y: h * 0.4, delay: 0 },
+      { x: w * 0.55, y: h * 0.3, delay: 220 },
+      { x: w * 0.82, y: h * 0.45, delay: 440 }
+    ];
+    centers.forEach(function (c) {
+      var flash = document.createElement('span');
+      flash.className = 'cdr-flash';
+      flash.style.left = c.x + 'px';
+      flash.style.top = c.y + 'px';
+      flash.style.animationDelay = c.delay + 'ms';
+      wrap.appendChild(flash);
+      var sparks = 16;
+      for (var i = 0; i < sparks; i++) {
+        var p = document.createElement('span');
+        p.className = 'cdr-spark';
+        var angle = (i / sparks) * Math.PI * 2 + Math.random() * 0.5;
+        var dist = 42 + Math.random() * 55;
+        p.style.left = c.x + 'px';
+        p.style.top = c.y + 'px';
+        p.style.color = colors[i % colors.length];
+        p.style.setProperty('--dx', Math.cos(angle) * dist + 'px');
+        p.style.setProperty('--dy', Math.sin(angle) * dist + 'px');
+        p.style.animationDelay = c.delay + 'ms';
+        p.style.animationDuration = (0.55 + Math.random() * 0.4) + 's';
+        wrap.appendChild(p);
+      }
+    });
+    if (getComputedStyle(target).position === 'static') target.style.position = 'relative';
+    target.appendChild(wrap);
+    setTimeout(function () { wrap.remove(); }, 2000);
+  }
+
+  function checkCelebrations() {
+    var body = document.querySelector('.cart__drawer .drawer__body');
+    if (!body) return;
+    var slabs = body.querySelectorAll('.custom-progressbar .icon-container.active').length;
+    // Fire ONLY when the bar itself moves to a new milestone. The freebie
+    // arriving re-renders the drawer moments later with the same slab count,
+    // and the cooldown swallows any double-render race, so one unlock = one
+    // burst.
+    var now = Date.now();
+    if (celebrate.seeded && slabs > celebrate.slabs && now - celebrate.lastBurst > 2500) {
+      celebrate.lastBurst = now;
+      patakaBurst(body.querySelector('.custom-progressbar'));
+    }
+    celebrate.slabs = slabs;
+    celebrate.seeded = true;
+  }
+
+  function reloadDrawerDeps() { place(); checkCelebrations(); }
+
+  // The drawer's count, total and gift ladder are all computed in Liquid, so the
+  // only honest way to update them after an add is to re-render from the server.
+  function reloadDrawer(done) {
+    fetch(window.location.href, { headers: { 'X-Requested-With': 'XMLHttpRequest' } })
+      .then(function (r) { return r.text(); })
+      .then(function (html) {
+        var doc = new DOMParser().parseFromString(html, 'text/html');
+        // Swap the whole wrapper, not body/footer piecemeal: on the
+        // empty -> filled transition the live DOM has the empty-cart body
+        // (centering flex classes) and no footer at all, so a piecemeal swap
+        // left items in a centering flexbox with no Checkout button.
+        var fresh = doc.querySelector('.cart__drawer .js-cart-drawer-wrapper');
+        var live = document.querySelector('.cart__drawer .js-cart-drawer-wrapper');
+        if (fresh && live) live.innerHTML = fresh.innerHTML;
+      })
+      .catch(function () {})
+      .then(function () { if (done) done(); });
+  }
+
+  document.addEventListener('click', function (e) {
+    var btn = e.target.closest('[data-cdr-add]');
+    if (!btn || btn.disabled) return;
+    var label = btn.textContent;
+    btn.disabled = true;
+    btn.textContent = 'Adding…';
+
+    var card = btn.closest('.cdr__card');
+    if (window.PerforaGA4 && typeof window.PerforaGA4.saveListAttr === 'function') {
+      window.PerforaGA4.saveListAttr({
+        item_id: btn.dataset.variant,
+        variant_id: btn.dataset.variant,
+        item_list_id: 'Deal of the day',
+        item_list_name: 'Deal of the day'
+      });
+    }
+
+    fetch('/cart/add.js', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({
+        items: [{
+          id: btn.dataset.variant,
+          quantity: 1,
+          properties: {
+            _ga4_list_id: 'Deal of the day',
+            _ga4_list_name: 'Deal of the day'
+          }
+        }]
+      })
+    })
+      .then(function (r) { if (!r.ok) throw new Error('add failed'); return r.json(); })
+      .then(function () {
+        btn.textContent = 'Added ✓';
+        document.documentElement.dispatchEvent(new CustomEvent('cart:update', { bubbles: true }));
+        reloadDrawer(refresh);
+      })
+      .catch(function () { btn.disabled = false; btn.textContent = label; });
+  });
+
+  // One listener on document catches both dispatch styles (document target
+  // and documentElement with bubbles); the old second listener made every
+  // cart update refresh twice.
+  document.addEventListener('cart:update', function () { setTimeout(refresh, 500); });
+
+  var drawer = document.querySelector('.cart__drawer');
+  if (drawer && 'MutationObserver' in window) {
+    var pending = false;
+    new MutationObserver(function (muts) {
+      // our own confetti nodes also mutate the tree — ignore those passes
+      var relevant = muts.some(function (m) {
+        var n = m.target;
+        return !(n.closest && n.closest('.cdr-confetti'));
+      });
+      if (!relevant || pending) return;
+      pending = true;
+      requestAnimationFrame(function () { pending = false; reloadDrawerDeps(); });
+    }).observe(drawer, { childList: true, subtree: true });
+  }
+
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', function () { refresh(); checkCelebrations(); });
+  else { refresh(); checkCelebrations(); }
+})();
+</script>

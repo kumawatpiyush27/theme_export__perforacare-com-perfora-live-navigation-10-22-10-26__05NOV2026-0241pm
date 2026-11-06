@@ -1,0 +1,546 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+  "sections": {
+    "breadcrumb": {
+      "type": "breadcrumb",
+      "disabled": true,
+      "settings": {
+        "color_scheme": ""
+      }
+    },
+    "main": {
+      "type": "main-page",
+      "disabled": true,
+      "settings": {
+        "color_scheme": "",
+        "show_page_title": true,
+        "remove_padding_top": true,
+        "remove_padding_bottom": false
+      }
+    },
+    "custom_imgvideo_section_VWwaJg": {
+      "type": "custom-imgvideo-section",
+      "blocks": {
+        "icon_block_zTHp7Y": {
+          "type": "icon_block",
+          "settings": {
+            "icon_img": "shopify://shop_images/enamel_Safe.png",
+            "icon_svg": "",
+            "label": "Enamel Safe"
+          }
+        },
+        "icon_block_qfUbEe": {
+          "type": "icon_block",
+          "settings": {
+            "icon_img": "shopify://shop_images/ChatGPT_Image_Mar_20_2026_03_07_30_PM.png",
+            "icon_svg": "",
+            "label": "Clinically Proven"
+          }
+        },
+        "icon_block_Gr8Wik": {
+          "type": "icon_block",
+          "settings": {
+            "icon_img": "shopify://shop_images/ChatGPT_Image_Mar_20_2026_03_06_18_PM.png",
+            "icon_svg": "",
+            "label": "Color Correction"
+          }
+        },
+        "icon_block_7VXmEt": {
+          "type": "icon_block",
+          "disabled": true,
+          "settings": {
+            "icon_img": "shopify://shop_images/cruelty_free_icon_53eeec93-c38e-42b5-bf10-537cde3d8a97.png",
+            "icon_svg": "",
+            "label": "Cruelty Free"
+          }
+        }
+      },
+      "block_order": [
+        "icon_block_zTHp7Y",
+        "icon_block_qfUbEe",
+        "icon_block_Gr8Wik",
+        "icon_block_7VXmEt"
+      ],
+      "name": "Custom Img/Video Sec",
+      "settings": {
+        "layout": "right",
+        "review_text": "10,000+ Reviews | 4.7/5 Average Rating",
+        "title": "Yellow to white teeth, <br>Powered by purple science!",
+        "description": "Clinically proven formulations that whiten teeth. <br>Trusted by 1 million+ people who love whiter teeth!",
+        "btn_label": "Shop Now",
+        "btn_link": "shopify://collections/purple-collection",
+        "media_type": "image",
+        "image_desktop": "shopify://shop_images/Screenshot_2026-03-19_at_4.10.21_PM.png",
+        "image_mobile": "shopify://shop_images/Screenshot_2026-03-20_at_5.48.38_PM.png",
+        "video_url": "shopify://collections/purple-collection",
+        "bg_color": "#ffffff",
+        "text_color": "#000000",
+        "btn_bg": "#9676fe",
+        "btn_text": "#ffffff"
+      }
+    },
+    "custom_marquee_splide_slideshow_WJ78jC": {
+      "type": "custom-marquee-splide-slideshow",
+      "blocks": {
+        "marquee_text_3444ir": {
+          "type": "marquee_text",
+          "settings": {
+            "text": "✨Smart Purple Science✨",
+            "link": "shopify://collections/purple-collection"
+          }
+        },
+        "marquee_text_89dBxz": {
+          "type": "marquee_text",
+          "disabled": true,
+          "settings": {
+            "text": "✨",
+            "link": ""
+          }
+        },
+        "marquee_text_4EYQPj": {
+          "type": "marquee_text",
+          "settings": {
+            "text": "✨Clinically Proven ✨",
+            "link": "shopify://collections/purple-collection"
+          }
+        },
+        "marquee_text_rm3Hd6": {
+          "type": "marquee_text",
+          "disabled": true,
+          "settings": {
+            "text": "✨",
+            "link": ""
+          }
+        },
+        "marquee_text_jky6LY": {
+          "type": "marquee_text",
+          "settings": {
+            "text": "✨Instantly Whiter Teeth✨",
+            "link": "shopify://collections/purple-collection"
+          }
+        }
+      },
+      "block_order": [
+        "marquee_text_3444ir",
+        "marquee_text_89dBxz",
+        "marquee_text_4EYQPj",
+        "marquee_text_rm3Hd6",
+        "marquee_text_jky6LY"
+      ],
+      "name": "Custom Marquee Slideshow",
+      "settings": {
+        "title": "",
+        "full_width": true,
+        "container_width": 1200,
+        "padding_top": 10,
+        "padding_bottom": 10,
+        "inner_gap": 14,
+        "bg_color": "#ffffff",
+        "text_color": "#000000",
+        "speed": 1,
+        "pause_on_hover": true
+      }
+    },
+    "slideshow_hmVUFx": {
+      "type": "slideshow-listicle",
+      "blocks": {
+        "slide_PEan97": {
+          "type": "slide",
+          "settings": {
+            "image_overlay_opacity": 30,
+            "slide_mask_overlay_color": "#000000",
+            "slide_content_overlay_color": "#ffffff",
+            "sub_heading": "",
+            "heading": "",
+            "description": "",
+            "desktop_image": "shopify://shop_images/desktop01.jpg",
+            "mobile_image": "shopify://shop_images/mobile01.jpg",
+            "primary_button_label": "",
+            "primary_button_link": "shopify://collections/purple-collection",
+            "secondary_button_label": "",
+            "secondary_button_link": ""
+          }
+        }
+      },
+      "block_order": [
+        "slide_PEan97"
+      ],
+      "name": "t:sections.slideshow.name",
+      "settings": {
+        "custom_class": "",
+        "color_scheme": "",
+        "enable_large_heading": true,
+        "height_desktop": "adapt_img",
+        "height_mobile": "adapt_img",
+        "enable_pagination": false,
+        "enable_navigation": false,
+        "enable_autoplay": false,
+        "delay": 3,
+        "content_position": "center",
+        "accessibility_content": "Slideshow about our brand"
+      }
+    },
+    "featured_collections_zVcmPL": {
+      "type": "featured-collections",
+      "blocks": {
+        "collection_Gzzjra": {
+          "type": "collection",
+          "settings": {
+            "collection": "purple-collection",
+            "heading": "Collection"
+          }
+        }
+      },
+      "block_order": [
+        "collection_Gzzjra"
+      ],
+      "name": "t:sections.featured_collection.name",
+      "settings": {
+        "color_scheme": "",
+        "subheading": "",
+        "heading": "The Only Products You Need",
+        "description": "For yellow to white teeth, instantly!",
+        "items_per_row_on_desktop": "3",
+        "items_per_row_on_mobile": "2",
+        "content_alignment": "ta-center",
+        "items_to_show": 8,
+        "enable_carousel": false,
+        "show_navigation": true,
+        "remove_padding_top": false,
+        "remove_padding_bottom": false,
+        "button_text": "View collection",
+        "badge_text": "",
+        "badge_color": "color-accent-1",
+        "badge_position": "p-badge--top-right",
+        "badge_shape": "badge--star"
+      }
+    },
+    "image_with_gallery_carousel_yFqr4c": {
+      "type": "image-with-gallery-carousel",
+      "blocks": {
+        "image_mmKqyc": {
+          "type": "image",
+          "settings": {
+            "image": "shopify://shop_images/combo-ingredients01_1.jpg"
+          }
+        },
+        "review_mtWcnC": {
+          "type": "review",
+          "disabled": true,
+          "settings": {
+            "name": "Leslie Alexander",
+            "status": "Verified Customer",
+            "rating": 5,
+            "review_text": "Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua."
+          }
+        },
+        "image_6L9wdj": {
+          "type": "image",
+          "settings": {
+            "image": "shopify://shop_images/combo-ingredients02_1.jpg"
+          }
+        },
+        "review_YMH4WF": {
+          "type": "review",
+          "disabled": true,
+          "settings": {
+            "name": "Leslie Alexander",
+            "status": "Verified Customer",
+            "rating": 5,
+            "review_text": "Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua."
+          }
+        },
+        "image_8BKf3H": {
+          "type": "image",
+          "settings": {
+            "image": "shopify://shop_images/combo-ingredients03_1.jpg"
+          }
+        }
+      },
+      "block_order": [
+        "image_mmKqyc",
+        "review_mtWcnC",
+        "image_6L9wdj",
+        "review_YMH4WF",
+        "image_8BKf3H"
+      ],
+      "name": "Swiper Image & Review",
+      "settings": {
+        "full_width": false,
+        "title": "The Formula Behind the Magic !",
+        "subtitle": "Every formula is a promise — to your teeth, your gums, and your confidence.",
+        "desktop_per_view": 3,
+        "tablet_per_view": 2.2,
+        "mobile_per_view": 1.2,
+        "enable_loop": true,
+        "enable_navigation": true,
+        "auto_scroll": true,
+        "scroll_speed": 3,
+        "bg_color": "rgba(0,0,0,0)",
+        "card_bg": "#f4f4f4",
+        "title_color": "#000000",
+        "subtitle_color": "#666666",
+        "body_color": "#000000",
+        "padding_y_xl": 30,
+        "padding_y_xs": 10
+      }
+    },
+    "image_banner_cN9GWr": {
+      "type": "image-banner",
+      "custom_css": [
+        ".sdp_fixed_banner{height: auto;min-height: auto;position: inherit;}",
+        ".sdp_fixed_banner .sht-mask{width: 100%;max-width: 1472px;padding: 0px 15px;margin: 0 auto;position: inherit;height: auto;min-height: auto;}",
+        ".sdp_fixed_banner .content--special{display:none !important;}"
+      ],
+      "name": "t:sections.image_banner.name",
+      "settings": {
+        "color_scheme": "",
+        "enable_large_heading": false,
+        "section_overlay_opacity": 30,
+        "section_mask_overlay_color": "#000000",
+        "section_content_overlay_color": "#ffffff",
+        "height_desktop": "adapt_img",
+        "height_mobile": "adapt_img",
+        "desktop_background_image": "shopify://shop_images/desktop-slider_8d773878-5b1a-4015-8026-0ff004820635.jpg",
+        "mobile_background_image": "shopify://shop_images/mobile-slider.jpg",
+        "badge_text": "",
+        "badge_color": "color-accent-1",
+        "badge_position": "p-badge--top-right",
+        "badge_shape": "badge--star"
+      }
+    },
+    "image_with_gallery_carousel_tHFA9w": {
+      "type": "image-with-gallery-carousel",
+      "blocks": {
+        "image_NwgD3k": {
+          "type": "image",
+          "settings": {
+            "image": "shopify://shop_images/Clinical_Carousel_slide_1_page-0001.jpg"
+          }
+        },
+        "review_Y4arhT": {
+          "type": "review",
+          "disabled": true,
+          "settings": {
+            "name": "Leslie Alexander",
+            "status": "Verified Customer",
+            "rating": 5,
+            "review_text": "Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua."
+          }
+        },
+        "image_JxrAMK": {
+          "type": "image",
+          "settings": {
+            "image": "shopify://shop_images/Clinical_Carousel_slide_2_page-0001.jpg"
+          }
+        },
+        "review_qB9YBA": {
+          "type": "review",
+          "disabled": true,
+          "settings": {
+            "name": "Leslie Alexander",
+            "status": "Verified Customer",
+            "rating": 5,
+            "review_text": "Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua."
+          }
+        },
+        "image_W63fhL": {
+          "type": "image",
+          "settings": {
+            "image": "shopify://shop_images/Clinical_Carousel_slide_3_page-0001.jpg"
+          }
+        },
+        "image_EG7h9x": {
+          "type": "image",
+          "settings": {
+            "image": "shopify://shop_images/Clinical_Carousel_slide_4_page-0001.jpg"
+          }
+        },
+        "image_U6HM88": {
+          "type": "image",
+          "settings": {
+            "image": "shopify://shop_images/Clinical_Carousel_slide_5_page-0001.jpg"
+          }
+        },
+        "image_bMFxdL": {
+          "type": "image",
+          "settings": {
+            "image": "shopify://shop_images/Clinical_Carousel_slide_6_page-0001.jpg"
+          }
+        },
+        "image_ypxWeC": {
+          "type": "image",
+          "settings": {
+            "image": "shopify://shop_images/Clinical_Carousel_slide_7_page-0001.jpg"
+          }
+        },
+        "image_wm9jtY": {
+          "type": "image",
+          "settings": {
+            "image": "shopify://shop_images/Clinical_Carousel_slide_8_page-0001.jpg"
+          }
+        },
+        "image_jkGg4b": {
+          "type": "image",
+          "settings": {
+            "image": "shopify://shop_images/Clinical_Carousel_slide_9_page-0001.jpg"
+          }
+        }
+      },
+      "block_order": [
+        "image_NwgD3k",
+        "review_Y4arhT",
+        "image_JxrAMK",
+        "review_qB9YBA",
+        "image_W63fhL",
+        "image_EG7h9x",
+        "image_U6HM88",
+        "image_bMFxdL",
+        "image_ypxWeC",
+        "image_wm9jtY",
+        "image_jkGg4b"
+      ],
+      "name": "Swiper Image & Review",
+      "settings": {
+        "full_width": false,
+        "title": "",
+        "subtitle": "",
+        "desktop_per_view": 2.8,
+        "tablet_per_view": 2.2,
+        "mobile_per_view": 1.2,
+        "enable_loop": true,
+        "enable_navigation": true,
+        "auto_scroll": true,
+        "scroll_speed": 3,
+        "bg_color": "rgba(0,0,0,0)",
+        "card_bg": "#f4f4f4",
+        "title_color": "#000000",
+        "subtitle_color": "#666666",
+        "body_color": "#000000",
+        "padding_y_xl": 30,
+        "padding_y_xs": 10
+      }
+    },
+    "text_CwbFTL": {
+      "type": "text",
+      "name": "t:sections.text.name",
+      "settings": {
+        "color_scheme": "",
+        "content_alignment": "ta-center m-auto",
+        "remove_padding_top": false,
+        "remove_padding_bottom": true,
+        "subheading": "",
+        "heading": "Real Customers, Real Reviews",
+        "heading_size": "h2",
+        "description": "",
+        "button_main_text": "",
+        "button_main_link": "",
+        "button_sub_text": "",
+        "button_sub_link": "",
+        "badge_text": "",
+        "badge_color": "color-accent-1",
+        "badge_position": "p-badge--bottom-right",
+        "badge_shape": "badge--star"
+      }
+    },
+    "177210202843e30328": {
+      "type": "apps",
+      "blocks": {
+        "shoppable_video_instagram_reel_app_block_w3nrjt": {
+          "type": "shopify://apps/shoppable-video-instagram-reel/blocks/app-block/f19e5d4b-198e-478b-9f10-15eb1964910e",
+          "settings": {
+            "carousel_name": "Homepage 2"
+          }
+        }
+      },
+      "block_order": [
+        "shoppable_video_instagram_reel_app_block_w3nrjt"
+      ],
+      "settings": {}
+    },
+    "image_with_text_columns_GBFAMc": {
+      "type": "image-with-text-columns",
+      "blocks": {
+        "text_mpMKRM": {
+          "type": "text",
+          "settings": {
+            "image": "shopify://shop_images/194-1940677_vogue-logo-png.png",
+            "heading": "",
+            "description": ""
+          }
+        },
+        "text_YVt3TA": {
+          "type": "text",
+          "settings": {
+            "image": "shopify://shop_images/Your_Story_Logo_1.png",
+            "heading": "",
+            "description": ""
+          }
+        },
+        "text_VFwTaT": {
+          "type": "text",
+          "settings": {
+            "image": "shopify://shop_images/Grazia_1.png",
+            "heading": "",
+            "description": ""
+          }
+        },
+        "text_gQKmRB": {
+          "type": "text",
+          "settings": {
+            "image": "shopify://shop_images/ELLE_Magazine_Logo.svg_62368cbb-899c-4d14-b27e-76a94a626a1f.png",
+            "heading": "",
+            "description": ""
+          }
+        }
+      },
+      "block_order": [
+        "text_mpMKRM",
+        "text_YVt3TA",
+        "text_VFwTaT",
+        "text_gQKmRB"
+      ],
+      "settings": {
+        "color_scheme": "",
+        "subheading": "",
+        "heading": "Buzz Worth Talking About",
+        "description": "",
+        "items_per_row_on_desktop": "4",
+        "content_alignment": "ta-center",
+        "enable_carousel": true,
+        "show_navigation": true,
+        "remove_padding_top": false,
+        "remove_padding_bottom": false,
+        "image_ratio": "0",
+        "text": "",
+        "link": "",
+        "badge_text": "",
+        "badge_color": "color-accent-1",
+        "badge_position": "p-badge--bottom-right",
+        "badge_shape": "badge--star"
+      }
+    }
+  },
+  "order": [
+    "breadcrumb",
+    "main",
+    "custom_imgvideo_section_VWwaJg",
+    "custom_marquee_splide_slideshow_WJ78jC",
+    "slideshow_hmVUFx",
+    "featured_collections_zVcmPL",
+    "image_with_gallery_carousel_yFqr4c",
+    "image_banner_cN9GWr",
+    "image_with_gallery_carousel_tHFA9w",
+    "text_CwbFTL",
+    "177210202843e30328",
+    "image_with_text_columns_GBFAMc"
+  ]
+}

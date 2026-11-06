@@ -1,0 +1,201 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+  "sections": {
+    "main": {
+      "type": "main-page",
+      "disabled": true,
+      "settings": {
+        "color_scheme": "",
+        "show_page_title": false,
+        "remove_padding_top": false,
+        "remove_padding_bottom": false
+      }
+    },
+    "purple_serum_final_iFLQFX": {
+      "type": "purple-serum-final",
+      "disabled": true,
+      "name": "Purple Serum Final",
+      "settings": {
+        "button_bg_color": "#000000",
+        "button_text_color": "#ffffff",
+        "button_hover_bg_color": "#222222",
+        "body_font_size_mobile": 14,
+        "body_font_size_desktop": 14,
+        "heading_font_size_mobile": 18,
+        "heading_font_size_desktop": 18,
+        "hero_image_max_width_mobile": "max-w-full",
+        "hero_image_max_width_desktop": "sm:max-w-full md:max-w-full",
+        "show_sticky_desktop": true,
+        "show_sticky_mobile": true
+      }
+    },
+    "purple_serum_final2_UVNG7n": {
+      "type": "Purple-Serum-Final2",
+      "blocks": {
+        "review_sourav_chatterjee_0": {
+          "type": "review_card",
+          "settings": {
+            "card_stars": 4,
+            "card_title": "Noticeable difference in 7 days",
+            "card_text": "Started using from monday and by sunday my husband asked if i got some treatment done. so happy with the results honestly",
+            "card_author": "Sourav Chatterjee"
+          }
+        },
+        "review_priya_menon_1": {
+          "type": "review_card",
+          "settings": {
+            "card_stars": 4,
+            "card_title": "So convenient yaar",
+            "card_text": "Finally a whitening strip that doesnt need removal!! i always used to forget to take off the strips lol. this one just dissolves. 10/10 from my side",
+            "card_author": "Priya Menon"
+          }
+        },
+        "review_radhika_sharma_2": {
+          "type": "review_card",
+          "settings": {
+            "card_stars": 4,
+            "card_title": "Actually works!!",
+            "card_text": "I was very skeptical tbh but after using for 5-6 days my teeth are visibly whiter. no sensitivity at all which was my main concern. will definitely repurchase",
+            "card_author": "Radhika Sharma"
+          }
+        },
+        "faq_how_do_purple_magic_whiten_0": {
+          "type": "faq_item",
+          "settings": {
+            "faq_question": "How do Purple Magic Whitening Strips whiten teeth?",
+            "faq_answer": "Whitening happens two ways. Optical whitening: the purple colour deposits temporarily on the enamel surface, masking yellowness for a brightening effect. PAP-based whitening: PAP works through a gentle oxidation process that helps break down discolouration on the tooth surface, without the sensitivity often associated with peroxide."
+          }
+        },
+        "faq_do_i_need_to_peel_them_off_1": {
+          "type": "faq_item",
+          "settings": {
+            "faq_question": "Do I need to peel them off?",
+            "faq_answer": "No. Let the strip fully dissolve on its own — there's no need to remove it. Avoid rinsing immediately after it dissolves, and don't brush right after use, as it may reduce the effect."
+          }
+        },
+        "faq_how_quickly_does_the_white_2": {
+          "type": "faq_item",
+          "settings": {
+            "faq_question": "How quickly does the whitening effect occur?",
+            "faq_answer": "Instant effect: the purple optical brightening gives visible results after use. Progressive effect: PAP and hydroxyapatite work over repeated applications to gradually improve the cosmetic whiteness of teeth."
+          }
+        },
+        "faq_does_the_purple_colour_sta_3": {
+          "type": "faq_item",
+          "settings": {
+            "faq_question": "Does the purple colour stain my teeth?",
+            "faq_answer": "No. The purple colour is designed to sit on the surface temporarily and then dissipate. It does not stain the enamel or create lasting colour changes — the goal is purely optical brightening."
+          }
+        },
+        "faq_are_these_strips_suitable__4": {
+          "type": "faq_item",
+          "settings": {
+            "faq_question": "Are these strips suitable for people with sensitive teeth?",
+            "faq_answer": "While the product is designed to be low sensitivity, it is a cosmetic product and is not intended to treat or prevent dental sensitivity. If you have concerns about sensitivity, consult your dental professional before use."
+          }
+        },
+        "faq_can_i_use_them_every_day_5": {
+          "type": "faq_item",
+          "settings": {
+            "faq_question": "Can I use them every day?",
+            "faq_answer": "Yes — the gentle, peroxide-free formula allows flexible use, including daily application if desired. The product remains strictly cosmetic."
+          }
+        }
+      },
+      "block_order": [
+        "review_sourav_chatterjee_0",
+        "review_priya_menon_1",
+        "review_radhika_sharma_2",
+        "faq_how_do_purple_magic_whiten_0",
+        "faq_do_i_need_to_peel_them_off_1",
+        "faq_how_quickly_does_the_white_2",
+        "faq_does_the_purple_colour_sta_3",
+        "faq_are_these_strips_suitable__4",
+        "faq_can_i_use_them_every_day_5"
+      ],
+      "name": "Purple Serum Final2",
+      "settings": {
+        "button_bg_color": "#7a3bea",
+        "button_text_color": "#ffffff",
+        "body_font_size_mobile": 14,
+        "body_font_size_desktop": 14,
+        "hero_image_max_width_mobile": "max-w-full",
+        "hero_heading_before_yellow": "Tired of",
+        "hero_heading_yellow": "yellow",
+        "hero_heading_middle": "teeth and don’t want to visit a dentist? Here is an easy and quick way to",
+        "hero_heading_purple": "whiten teeth at home",
+        "hero_heading_after": ".",
+        "hero_subtext": "Purple whitening strips are formulated to break down tough yellow stains and whiten teeth",
+        "hero_subtext_bold": "up to 4 shades in just 7 days",
+        "hero_cta_text": "See how the strips work",
+        "hero_cta_link": "#how-it-works",
+        "hero_image_mobile": "shopify://shop_images/ChatGPT_Image_Jul_18_2026_01_37_31_PM_1.png",
+        "hero_image_desktop": "shopify://shop_images/ChatGPT_Image_Jul_18_2026_01_37_31_PM_1.png",
+        "hero_image_alt": "Instagram comment from ananyamehta: I genuinely thought these would be another Instagram gimmick. Used them for a week before a friend's wedding and my teeth looked noticeably whiter. The best part? Zero sensitivity.",
+        "myth_heading": "",
+        "myth_image_mobile": "shopify://shop_images/myth-vs-fact-mobile.png",
+        "myth_image_desktop": "shopify://shop_images/myth-vs-fact-desktop.png",
+        "myth_image_alt": "Myth vs. Fact: common beliefs about yellow teeth and whitening, side by side with the truth.",
+        "banner_1_link": "",
+        "banner_1_alt": "",
+        "banner_2_link": "",
+        "banner_2_alt": "",
+        "banner_3_link": "",
+        "banner_3_alt": "",
+        "banner_4_link": "",
+        "banner_4_alt": "",
+        "myth_caption": "",
+        "myth_caption_bold": "",
+        "myth_caption_after": "",
+        "product_image_mobile": "shopify://shop_images/How-purple-strips-work-mobile.png",
+        "product_image_desktop": "shopify://shop_images/How-purple-strips-work-desktop.png",
+        "product_image_alt": "Why Purple Strips work - instant purple color correction, long-term whitening with P3 ingredient technology, strengthens enamel, and clinically proven.",
+        "clinical_banner_text": "Backed by clinical trials",
+        "show_color_wheel": false,
+        "how_heading": "How it works",
+        "how_description": "15 minutes of contact time on teeth release active ingredients and break down stubborn yellow stains. These strips make teeth",
+        "how_description_bold": "instantly white",
+        "how_description_after": " because of color correction tech, and underneath PAP and P3 ingredient blend remove yellow stains in a few days. No peroxide and hence no teeth sensitivity.",
+        "color_wheel_alt": "How to use, in 6 steps: remove the strip with dry hands, wet teeth with your tongue, apply to upper or lower teeth avoiding the gumline, fold the excess behind your teeth, wait for the strip to dissolve, then repeat on the other side.",
+        "before_after_intro": "",
+        "before_after_image": "shopify://shop_images/How-to-use-desktop.png",
+        "before_after_alt": "How to use, in 6 steps: remove the strip with dry hands, wet teeth with your tongue, apply to upper or lower teeth avoiding the gumline, fold the excess behind your teeth, wait for the strip to dissolve, then repeat on the other side.",
+        "step1_title": "Instant",
+        "step1_desc": "Purple cancels yellow on contact",
+        "step2_title": "Over 7 days",
+        "step2_desc": "PAP lifts real stains, gently",
+        "step3_title": "The result",
+        "step3_desc": "Up to 4X whiter teeth",
+        "how_disclaimer": "*Purple gives an instant cosmetic lift; the real whitening builds with daily use over about 7 days. It’s a cosmetic product, not a treatment for sensitivity.",
+        "reviews_heading": "Real people, real reviews",
+        "reviews_rating_score": "4.8 out of 5",
+        "reviews_count": "208 reviews",
+        "reviews_star_label": "82% rated it 5 stars",
+        "reviews_cta_text": "Shop Purple Strips",
+        "reviews_cta_link": "https://perforacare.com/products/purple-magic-teeth-whitening-strips",
+        "faq_heading": "Questions, answered",
+        "sticky_product_name": "Purple Magic Strips",
+        "sticky_price": "₹1,299",
+        "sticky_original_price": "₹1,449",
+        "sticky_buy_text": "Buy Now",
+        "sticky_buy_link": "https://perforacare.com/products/purple-magic-teeth-whitening-strips",
+        "featured_product": "purple-magic-teeth-whitening-strips",
+        "sticky_variant_id": "",
+        "hero_image_desktop_max_px": 650
+      }
+    }
+  },
+  "order": [
+    "main",
+    "purple_serum_final_iFLQFX",
+    "purple_serum_final2_UVNG7n"
+  ]
+}

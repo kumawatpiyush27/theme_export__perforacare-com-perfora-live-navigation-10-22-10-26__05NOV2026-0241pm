@@ -1,0 +1,202 @@
+{% if settings.cart_drawer_feature == 'cart_motivation_bar' %}
+
+  {% assign milestone_one = settings.milestone_one | plus: 0 %}
+  {% assign milestone_two = settings.milestone_two | plus: 0 %}
+  {% assign milestone_three = settings.milestone_three | plus: 0 %}
+  {% assign milestone_four = settings.milestone_four | plus: 0 %}
+
+  {% assign first_free_product = settings.milestone_one_free %}
+  {% assign two_free_product = settings.milestone_two_free %}
+  {% assign three_free_product = settings.milestone_three_free %}
+  {% assign four_free_product = settings.milestone_four_free %}
+
+  {% assign current_value = 0 %}
+
+  {% if settings.cart_drawer_motivation_type == 'qty' %}
+
+    {% for item in cart.items %}
+      {% unless item.properties["_free_product"] %}
+        {% assign current_value = current_value | plus: item.quantity %}
+      {% endunless %}
+    {% endfor %}
+
+  {% else %}
+
+    {% assign current_value = cart.total_price | divided_by: 100.0 %}
+
+  {% endif %}
+
+  {% assign morecount = 0 %}
+  {% assign freeproduct = blank %}
+
+  {% if milestone_one > 0 and current_value < milestone_one %}
+
+      {% assign morecount = milestone_one | minus: current_value %}
+      {% assign freeproduct = first_free_product %}
+
+  {% elsif milestone_two > 0 and current_value < milestone_two %}
+
+      {% assign morecount = milestone_two | minus: current_value %}
+      {% assign freeproduct = two_free_product %}
+
+  {% elsif milestone_three > 0 and current_value < milestone_three %}
+
+      {% assign morecount = milestone_three | minus: current_value %}
+      {% assign freeproduct = three_free_product %}
+
+  {% elsif milestone_four > 0 and current_value < milestone_four %}
+
+      {% assign morecount = milestone_four | minus: current_value %}
+      {% assign freeproduct = four_free_product %}
+
+  {% endif %}
+
+  {% if settings.cart_drawer_motivation_type == 'total' %}
+      {% assign morecount = morecount | round: 2 %}
+  {% endif %}
+
+  {% if freeproduct != blank %}
+
+    {% assign image = freeproduct.featured_image %}
+    {% assign ptitle = freeproduct.title %}
+
+    <div class="free-gift-product-wrap">
+  <div class="gift_lock_list">
+
+    <div class="gift_img_wrap">
+
+      <img
+        class="gift_prod_img lockedimg"
+        width="60"
+        height="60"
+        loading="lazy"
+        alt="{{ ptitle }}"
+        src="{{ image | image_url: width: 120 }}"
+        srcset="
+          {{ image | image_url: width: 120 }} 120w,
+          {{ image | image_url: width: 240 }} 240w,
+          {{ image | image_url: width: 360 }} 360w,
+          {{ image | image_url: width: 480 }} 480w"
+        sizes="60px">
+
+      <div class="free_gift_lock">
+
+        <svg xmlns="http://www.w3.org/2000/svg"
+             width="16"
+             height="16"
+             viewBox="0 0 16 16"
+             fill="none">
+
+          <path d="M11.3327 6.66667V5.33333C11.3327 3.49238 9.8403 2 7.99935 2C6.1584 2 4.66602 3.49238 4.66602 5.33333V6.66667M7.99935 9.66667V11M5.86602 14H10.1327C11.2528 14 11.8128 14 12.2407 13.782C12.617 13.5903 12.9229 13.2843 13.1147 12.908C13.3327 12.4802 13.3327 11.9201 13.3327 10.8V9.86667C13.3327 8.74656 13.3327 8.18651 13.1147 7.75869C12.9229 7.38236 12.617 7.0764 12.2407 6.88465C11.8128 6.66667 11.2528 6.66667 10.1327 6.66667H5.86602C4.74591 6.66667 4.18586 6.66667 3.75803 6.88465C3.38171 7.0764 3.07575 7.38236 2.884 7.75869C2.66602 8.18651 2.66602 8.74656 2.66602 9.86667V10.8C2.66602 11.9201 2.66602 12.4802 2.884 12.908C3.07575 13.2843 3.38171 13.5903 3.75803 13.782C4.18586 14 4.74591 14 5.86602 14Z"
+                stroke="#7839EE"
+                stroke-width="1.33333"
+                stroke-linecap="round"
+                stroke-linejoin="round">
+          </path>
+
+        </svg>
+
+      </div>
+
+    </div>
+
+    <div class="native_cart_info gc2">
+
+      <a class="native_cart_title lg2">
+
+        {% if settings.cart_drawer_motivation_type == 'total' %}
+
+          Add worth ₹{{ morecount }} more to unlock {{ ptitle }}
+
+        {% else %}
+
+          Add {{ morecount }} more to unlock Free {{ ptitle }}
+
+        {% endif %}
+
+        <svg class="free_gift_superscript"
+             xmlns="http://www.w3.org/2000/svg"
+             width="14"
+             height="14"
+             viewBox="0 0 14 14"
+             fill="none">
+
+          <path d="M7.58268 1.75008L8.59429 4.38025C8.75879 4.80797 8.84105 5.02183 8.96896 5.20171C9.08232 5.36115 9.22162 5.50044 9.38105 5.61381C9.56094 5.74172 9.77479 5.82397 10.2025 5.98848L12.8327 7.00008L10.2025 8.01168C9.7748 8.17619 9.56094 8.25844 9.38105 8.38635C9.22162 8.49972 9.08232 8.63902 8.96896 8.79845C8.84105 8.97834 8.75879 9.19219 8.59429 9.61991L7.58268 12.2501L6.57108 9.61991C6.40657 9.19219 6.32432 8.97834 6.19641 8.79845C6.08304 8.63902 5.94375 8.49972 5.78432 8.38635C5.60443 8.25844 5.39057 8.17619 4.96285 8.01169L2.33268 7.00008L4.96285 5.98848C5.39057 5.82397 5.60443 5.74172 5.78432 5.61381C5.94375 5.50044 6.08304 5.36115 6.19641 5.20171C6.32432 5.02183 6.40657 4.80797 6.57108 4.38025L7.58268 1.75008Z"
+                fill="#FF8D6D">
+          </path>
+
+        </svg>
+
+      </a>
+
+    </div>
+
+  </div>
+</div>
+
+{% endif %}
+
+{% endif %}
+
+
+<style>
+.free-gift-product-wrap{
+    padding:10px;
+    border-bottom:1px solid #EAECF0;
+}
+
+.gift_lock_list{
+    display:flex;
+    align-items:center;
+    gap:12px;
+}
+
+.gift_img_wrap{
+    position:relative;
+    flex:0 0 60px;
+    width:60px;
+    height:60px;
+}
+
+.gift_prod_img{
+    display:block;
+    width:60px;
+    height:60px;
+    object-fit:cover;
+    border-radius:6px;
+}
+
+.native_cart_info{
+    flex:1;
+}
+
+.native_cart_title{
+    display:flex;
+    align-items:center;
+    gap:4px;
+    font-size:12px;
+    font-weight:600;
+    line-height:18px;
+    color:#101828;
+    text-decoration:none;
+}
+
+.free_gift_lock{
+    position:absolute;
+    top:50%;
+    left:50%;
+    transform:translate(-50%,-50%);
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    width:32px;
+    height:32px;
+    border-radius:50%;
+    background:rgba(236,233,254,.55);
+    opacity:1;
+}
+
+.free_gift_superscript{
+    flex-shrink:0;
+}
+</style>

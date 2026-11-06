@@ -1,0 +1,221 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+  "sections": {
+    "breadcrumb": {
+      "type": "breadcrumb",
+      "disabled": true,
+      "settings": {
+        "color_scheme": ""
+      }
+    },
+    "main": {
+      "type": "main-page",
+      "disabled": true,
+      "settings": {
+        "color_scheme": "",
+        "show_page_title": true,
+        "remove_padding_top": true,
+        "remove_padding_bottom": false
+      }
+    },
+    "purple_magic_landing_KgmkwV": {
+      "type": "purple-magic-landing",
+      "blocks": {
+        "feature_qtW9HU": {
+          "type": "feature",
+          "settings": {
+            "feature_title": "Neutralizes Yellow Tones Instantly",
+            "feature_content": "<p>As per colour theory, purple instantly cancels out yellow undertones and that’s exactly how this serum works: by offsetting yellow stains on teeth.(just like your purple shampoo)</p>",
+            "feature_bold_text": "What you'll see:",
+            "feature_result": "Visibly whiter teeth in just 30 seconds!",
+            "feature_image": "shopify://shop_images/purple_toothpaste_listing_02.jpg",
+            "reverse_row": false
+          }
+        },
+        "feature_tXmnff": {
+          "type": "feature",
+          "settings": {
+            "feature_title": "Whitening Without Sensitivity",
+            "feature_content": "<p>Unlike traditional whitening products, Purple Serum is a quick beauty fix that instantly neutralises yellow tones. Peroxide-free and gentle enough for daily use, even on sensitive teeth.</p>",
+            "feature_bold_text": "Up to 2X whiter teeth in 30 seconds.",
+            "feature_result": "Just a quick, gentle, and effective way to whiten teeth instantly alongside your regular brushing.",
+            "feature_image": "shopify://shop_images/Screenshot_2026-03-06_at_5.19.45_PM.png",
+            "reverse_row": false
+          }
+        },
+        "feature_f9dBT4": {
+          "type": "feature",
+          "settings": {
+            "feature_title": "Clinically Proven Formula",
+            "feature_content": "<p>This Purple Serum is clinically proven to reduce yellow stains and visibly whiten teeth on use, while remaining safe on enamel.</p><p>This instant teeth whitening is-</p><p>✔️ <strong>Enamel-safe<br/>✔️ Peroxide-free<br/>✔️ Comes in fresh & exciting flavours</strong></p>",
+            "feature_bold_text": "",
+            "feature_result": "",
+            "feature_image": "shopify://shop_images/listing_purple_serum_pack_of_1_-_Copy.jpg",
+            "reverse_row": false
+          }
+        },
+        "feature_NgeMyU": {
+          "type": "feature",
+          "settings": {
+            "feature_title": "Works as a Concealer for Your Teeth",
+            "feature_content": "<p>Whether it’s the stubborn tea/coffee stains or yellow teeth giving you the ick, this serum helps conceal those nasty stains and reveal whiter teeth instantly.</p>",
+            "feature_bold_text": "Up to 2X whiter-looking teeth instantly!",
+            "feature_result": "(Results may vary based on lifestyle and usage.)",
+            "feature_image": "shopify://shop_images/Screenshot_2026-03-06_at_5.22.11_PM.png",
+            "reverse_row": false
+          }
+        },
+        "feature_jxhwtE": {
+          "type": "feature",
+          "settings": {
+            "feature_title": "Lightweight, No-Mess Application",
+            "feature_content": "<p>This serum fits seamlessly into your brushing routine.</p><p>Apply it to your toothbrush, brush for 2 minutes, rinse and enjoy instantly brighter teeth.</p>",
+            "feature_bold_text": "",
+            "feature_result": "",
+            "feature_image": "shopify://shop_images/Screenshot_2026-03-06_at_5.20.54_PM.png",
+            "reverse_row": false
+          }
+        },
+        "feature_HXxqzA": {
+          "type": "feature",
+          "settings": {
+            "feature_title": " Clean Formula You Can Trust",
+            "feature_content": "<p>This Magic Serum is made without harsh abrasives and uses effective ingredients backed by science.</p><p><strong>✕ No Peroxide<br/>✕ No SLS<br/>✕ No Parabens<br/>✕ No Fluoride</strong></p>",
+            "feature_bold_text": "",
+            "feature_result": "",
+            "feature_image": "shopify://shop_images/Purple_Serum_Listings_07.jpg",
+            "reverse_row": false
+          }
+        }
+      },
+      "block_order": [
+        "feature_qtW9HU",
+        "feature_tXmnff",
+        "feature_f9dBT4",
+        "feature_NgeMyU",
+        "feature_jxhwtE",
+        "feature_HXxqzA"
+      ],
+      "name": "Purple Magic Landing",
+      "settings": {
+        "hero_image": "shopify://shop_images/Purple_Serum_Carousel_03.jpg",
+        "title_text": "<span>6 Reasons</span> Purple Magic Serum Is a <span>Game-Changer</span> for Whiter-Looking Teeth",
+        "description": "<p>Teeth whitening doesn’t have to include long cosmetic procedures or frequent dentist visits. Our Purple Magic Serum is your at-home fix for whiter, brighter teeth instantly!</p><p>This revolutionary product is designed to visibly brighten your teeth while being gentle, enamel-safe, and easy to use, with no harsh chemicals, bleaching, or sensitivity.</p>",
+        "btn_text": "Buy Now",
+        "btn_link": "shopify://products/purple-magic-whitening-serum",
+        "review_text": "<span>4.8</span> stars - <span>80K+</span> reviews - <span>1M+</span> members",
+        "bottom_image": "shopify://shop_images/say-good-by-reviews-updated.png",
+        "bottom_image_url": "https://perforacare.com/collections/our-collection"
+      }
+    },
+    "featured_product_X8hhda": {
+      "type": "featured-product",
+      "blocks": {
+        "title_QppdXm": {
+          "type": "title",
+          "settings": {
+            "enable_share": true
+          }
+        },
+        "price_UngmRL": {
+          "type": "price",
+          "settings": {
+            "show_sale_badge": true,
+            "show_tax_and_shipping_policy": false
+          }
+        },
+        "variants_FPLRha": {
+          "type": "variants",
+          "settings": {
+            "show_stock_number": false,
+            "variant_picker_type": "button",
+            "enable_variant_swatches": true
+          }
+        },
+        "purchasing_eeq6f8": {
+          "type": "purchasing",
+          "settings": {
+            "show_quantity_selector": "never",
+            "show_dynamic_checkout_buttons": false
+          }
+        }
+      },
+      "block_order": [
+        "title_QppdXm",
+        "price_UngmRL",
+        "variants_FPLRha",
+        "purchasing_eeq6f8"
+      ],
+      "name": "t:sections.featured_product.name",
+      "settings": {
+        "color_scheme": "",
+        "subheading": "",
+        "heading": "",
+        "description": "",
+        "product": "purple-magic-whitening-serum",
+        "media_ratio": "1/1",
+        "thumbnails_ratio": "1/1",
+        "show_paginations": true,
+        "remove_padding_top": true,
+        "remove_padding_bottom": true,
+        "badge_text": "",
+        "badge_color": "color-accent-1",
+        "badge_position": "p-badge--top-right",
+        "badge_shape": "badge--star"
+      }
+    },
+    "text_ke37f9": {
+      "type": "text",
+      "name": "t:sections.text.name",
+      "settings": {
+        "color_scheme": "",
+        "content_alignment": "ta-center m-auto",
+        "remove_padding_top": false,
+        "remove_padding_bottom": true,
+        "subheading": "",
+        "heading": "Real Customers, Real Reviews",
+        "heading_size": "h2",
+        "description": "",
+        "button_main_text": "",
+        "button_main_link": "",
+        "button_sub_text": "",
+        "button_sub_link": "",
+        "badge_text": "",
+        "badge_color": "color-accent-1",
+        "badge_position": "p-badge--bottom-right",
+        "badge_shape": "badge--star"
+      }
+    },
+    "1769863749b0486348": {
+      "type": "apps",
+      "blocks": {
+        "shoppable_video_instagram_reel_app_block_3HWrMH": {
+          "type": "shopify://apps/shoppable-video-instagram-reel/blocks/app-block/f19e5d4b-198e-478b-9f10-15eb1964910e",
+          "settings": {
+            "carousel_name": "Testimonials"
+          }
+        }
+      },
+      "block_order": [
+        "shoppable_video_instagram_reel_app_block_3HWrMH"
+      ],
+      "settings": {}
+    }
+  },
+  "order": [
+    "breadcrumb",
+    "main",
+    "purple_magic_landing_KgmkwV",
+    "featured_product_X8hhda",
+    "text_ke37f9",
+    "1769863749b0486348"
+  ]
+}

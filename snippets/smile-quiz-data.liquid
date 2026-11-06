@@ -1,0 +1,87 @@
+{%- comment -%}
+  Oral Care Quiz data. Prices, MRPs, variant IDs and images are read live from the
+  six "6 IN 899" kit products, so the quiz can never show a stale price.
+  Copy (taglines, contents, claims) is static and edited here.
+  Teeth Whitening Combo is deliberately not a quiz outcome.
+{%- endcomment -%}
+{%- liquid
+  assign pw = all_products['purple-whitening-kit']
+  assign bb = all_products['bad-breath-killer-kit']
+  assign ch = all_products['charcoal-deep-clean-kit']
+  assign mn = all_products['morning-and-night-care-kit']
+  assign es = all_products['oral-care-essentials-kit']
+  assign cp = all_products['complete-oral-care-pack-1']
+-%}
+{%- capture kit_json -%}
+{%- assign kit_pairs = "purple-whitening:pw,bad-breath:bb,charcoal:ch,morning-night:mn,essentials:es,complete:cp" | split: "," -%}
+{%- for pair in kit_pairs -%}
+  {%- assign parts = pair | split: ":" -%}
+  {%- assign kid = parts[0] -%}
+  {%- case parts[1] -%}
+    {%- when 'pw' -%}{%- assign p = pw -%}
+    {%- when 'bb' -%}{%- assign p = bb -%}
+    {%- when 'ch' -%}{%- assign p = ch -%}
+    {%- when 'mn' -%}{%- assign p = mn -%}
+    {%- when 'es' -%}{%- assign p = es -%}
+    {%- else -%}{%- assign p = cp -%}
+  {%- endcase -%}
+  {%- assign v = p.selected_or_first_available_variant | default: p.variants.first -%}
+  {%- assign mrp = v.compare_at_price | default: v.price -%}
+  "{{ kid }}": {
+    "id": "{{ kid }}",
+    "title": {{ p.title | json }},
+    "handle": {{ p.handle | json }},
+    "variantId": "{{ v.id }}",
+    "price": {{ v.price | divided_by: 100 }},
+    "mrp": {{ mrp | divided_by: 100 }},
+    "image": {{ p.featured_image | image_url: width: 900 | json }},
+    {%- case kid -%}
+    {%- when 'purple-whitening' -%}
+    "tagline": "Colour-corrects yellow tones from the first use.",
+    "hero": "Purple Serum",
+    "contents": ["Purple Toothpaste 125 g", "Purple Serum 10 ml", "Purple Whitening Mouthwash 200 ml", "Triple Mint Teeth Powder", "OG Black + Lavender Love Manual Toothbrushes"],
+    "claims": ["Up to 2 shades whiter in 2–8 weeks", "Peroxide-free, enamel safe", "Made Safe certified"]
+    {%- when 'bad-breath' -%}
+    "tagline": "Targets the bacteria, not just the smell.",
+    "hero": "Super Fresh Toothpaste",
+    "contents": ["Super Fresh Toothpaste 100 g", "Lemon Mint Mouthwash 200 ml", "Assorted Mouth Spray", "Copper Tongue Cleaner", "Pack of 2 Manual Toothbrushes"],
+    "claims": ["Fresh from the first rinse", "Clinically tested formula", "SLS-free, no artificial colours"]
+    {%- when 'charcoal' -%}
+    "tagline": "For teeth that never feel properly clean.",
+    "hero": "Charcoal Toothpaste",
+    "contents": ["Charcoal Toothpaste 2 × 100 g", "Charcoal Mouthwash 200 ml", "Copper Tongue Cleaner", "Pack of 2 Manual Toothbrushes"],
+    "claims": ["Clinically tested, dentist approved", "Enamel safe", "SLS-free, no artificial colours"]
+    {%- when 'morning-night' -%}
+    "tagline": "A different paste for each end of the day.",
+    "hero": "Awake + Unwind Toothpastes",
+    "contents": ["Awake Toothpaste 100 g", "Unwind Toothpaste 100 g", "Lemon Mint Mouthwash 200 ml", "Copper Tongue Cleaner", "Pack of 2 Manual Toothbrushes"],
+    "claims": ["Dentist-recommended formulas", "Clinically tested", "SLS-free, no artificial colours"]
+    {%- when 'essentials' -%}
+    "tagline": "Gentle, SLS-free, and everything in one box.",
+    "hero": "Awake + Unwind Toothpastes",
+    "contents": ["Awake Toothpaste 100 g", "Unwind Toothpaste", "Lemon Mint Mouthwash 200 ml", "Ultramint Mouth Spray", "Copper Tongue Cleaner", "OG Black Manual Toothbrush"],
+    "claims": ["Clinically tested, dentist-recommended", "Safe for sensitive teeth", "SLS-free, no harsh chemicals"]
+    {%- else -%}
+    "tagline": "The all-rounder: whitening, freshness and a full routine.",
+    "hero": "Purple Toothpaste",
+    "contents": ["Purple Toothpaste 125 g", "Lemon Mint Mouthwash 200 ml", "Triple Mint Teeth Powder", "Copper Tongue Cleaner", "Pack of 2 Manual Toothbrushes"],
+    "claims": ["Visibly whiter in 30 days", "Clinically tested formulas", "Vegan, cruelty-free"]
+    {%- endcase -%}
+  }{% unless forloop.last %},{% endunless %}
+{%- endfor -%}
+{%- endcapture -%}
+<script type="application/json" data-sq-data>
+{
+  "collectionUrl": "/collections/6-in-899",
+  "trust": {
+    "users": "Trusted by 5 Million+ Users",
+    "orders": "10 Million+ Orders shipped",
+    "clinical": "Clinically tested",
+    "dentist": "Dentist-recommended formula",
+    "sharkTank": "As seen on Shark Tank India",
+    "madeSafe": "Made Safe certified",
+    "press": ["Elle", "Outlook", "The Times of India", "BW Disrupt"]
+  },
+  "kits": { {{ kit_json }} }
+}
+</script>

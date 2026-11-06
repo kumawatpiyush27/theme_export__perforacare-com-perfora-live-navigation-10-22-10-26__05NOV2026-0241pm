@@ -1,0 +1,209 @@
+{%- comment -%}
+  Mango Bite "Add to Cart" animation. Rendered ONLY for products tagged
+  `parle-mango-bite` (see main-product.liquid). 3 seconds end to end.
+
+  Toffees fall from the top of the screen to the Add to Cart button, at full
+  size. They start fading at 70% of the way down and are completely gone by
+  the time they reach the button. The cart drawer's open() call is held until
+  they are gone, so there are never toffees over the cart.
+
+  Smoothness rules (why it does not jitter):
+    - one continuous ease-in (gravity) per toffee, only 2 keyframes for the fall
+    - sway and spin live on their own layers with their own simple animations
+    - only transform + opacity are animated (GPU compositor, no layout)
+    - the fade is a function of DISTANCE fallen, not of time, so it looks even
+      even though the toffee accelerates
+{%- endcomment -%}
+<style>
+  .mb-candy {
+    position: fixed;
+    left: 0;
+    top: 0;
+    width: 54px;
+    height: 76px;
+    margin: -38px 0 0 -27px;       /* anchor = centre of the toffee */
+    z-index: 2147483000;
+    pointer-events: none;
+    backface-visibility: hidden;
+  }
+  .mb-candy .mb-sway, .mb-candy .mb-spin { width: 100%; height: 100%; }
+  .mb-candy img {
+    display: block; width: 100%; height: 100%; object-fit: contain;
+    -webkit-user-drag: none; filter: drop-shadow(0 3px 3px rgba(0,0,0,.28));
+  }
+  @keyframes mb-btn-pulse {
+    0%   { transform: scale(1); }
+    40%  { transform: scale(1.02); }
+    100% { transform: scale(1); }
+  }
+  .mb-btn-pulse { animation: mb-btn-pulse .45s cubic-bezier(.25,.1,.25,1); }
+  @media (prefers-reduced-motion: reduce) {
+    .mb-candy { display: none !important; }
+    .mb-btn-pulse { animation: none; }
+  }
+</style>
+
+<script>
+  (function () {
+    if (window.__mbAtcAnim) return;
+    window.__mbAtcAnim = true;
+
+    var TOTAL_MS    = 3000;   // click -> toffees gone -> cart may open
+    var CANDIES     = 6;
+    var STAGGER     = 140;    // last toffee starts at 700ms
+    var FLIGHT      = 2150;   // each toffee's fall; last one lands at 2850ms
+    var FADE_START  = 0.70;   // start disappearing 70% of the way down
+    var EASE        = [0.55, 0.085, 0.68, 0.53];  // ease-in quad: natural gravity
+    var CANDY_URL   = {{ 'mango-bite-candy.png' | asset_url | json }};
+    var CANDY_HTML  = '<div class="mb-sway"><div class="mb-spin"><img src="' + CANDY_URL + '" alt="" width="54" height="76" draggable="false"></div></div>';
+
+    var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    var running = false, pendingOpen = null, patched = false;
+
+    // cubic-bezier solver so the fade can be tied to distance fallen
+    function bezier(x1, y1, x2, y2) {
+      function c(a, b, t) { var m = 1 - t; return 3 * m * m * t * a + 3 * m * t * t * b + t * t * t; }
+      return function (x) {                       // progress (distance) for time x
+        var lo = 0, hi = 1, t = x;
+        for (var i = 0; i < 24; i++) {
+          t = (lo + hi) / 2;
+          if (c(x1, x2, t) < x) lo = t; else hi = t;
+        }
+        return c(y1, y2, t);
+      };
+    }
+    var dist = bezier.apply(null, EASE);          // time -> distance
+    function timeAtDistance(p) {                  // distance -> time (monotonic)
+      var lo = 0, hi = 1;
+      for (var i = 0; i < 24; i++) {
+        var mid = (lo + hi) / 2;
+        if (dist(mid) < p) lo = mid; else hi = mid;
+      }
+      return (lo + hi) / 2;
+    }
+    // opacity keyframes: 1 until 70% of the distance, then a smooth fade to 0 at 100%
+    var FADE_KF = (function () {
+      var kf = [{ opacity: 1, offset: 0 }, { opacity: 1, offset: timeAtDistance(FADE_START) }];
+      var N = 8;
+      for (var k = 1; k <= N; k++) {
+        var s = k / N;                            // 0..1 across the last 30% of distance
+        var o = 1 - (s * s * (3 - 2 * s));        // smoothstep fade
+        kf.push({ opacity: Math.max(0, o), offset: k === N ? 1 : timeAtDistance(FADE_START + (1 - FADE_START) * s) });
+      }
+      return kf;
+    })();
+
+    function visible(el) {
+      if (!el) return false;
+      var r = el.getBoundingClientRect();
+      return r.width > 0 && r.height > 0 && r.bottom > 0 && r.top < window.innerHeight;
+    }
+    function pickButton() {
+      var main = document.querySelector('.js-product-form-submit-btn');
+      if (visible(main)) return main;
+      var all = document.querySelectorAll('[name="add"], .js-product-form-submit-btn, .product-btn-atc');
+      for (var i = 0; i < all.length; i++) { if (visible(all[i])) return all[i]; }
+      return null;
+    }
+
+    // Hold the cart drawer's open() until the toffees are gone.
+    function patchDrawer() {
+      if (patched) return;
+      var drawer = document.getElementById('ecxCartDrawer');
+      if (!drawer || typeof drawer.openDrawer !== 'function') return;
+      var original = drawer.openDrawer;
+      drawer.openDrawer = function () {
+        var self = this, args = arguments;
+        if (running) { pendingOpen = function () { return original.apply(self, args); }; return; }
+        return original.apply(this, args);
+      };
+      patched = true;
+    }
+    function release() {
+      running = false;
+      if (pendingOpen) { var fn = pendingOpen; pendingOpen = null; fn(); }
+    }
+
+    function play(btn) {
+      var r = btn.getBoundingClientRect();
+      var targetY = r.top + r.height / 2;
+      var vw = window.innerWidth;
+      var els = [];
+
+      for (var i = 0; i < CANDIES; i++) {
+        var el = document.createElement('div');
+        el.className = 'mb-candy';
+        el.innerHTML = CANDY_HTML;
+        el.style.willChange = 'transform, opacity';
+        document.body.appendChild(el);
+        els.push(el);
+
+        // spread across the button; alternate so neighbours do not overlap
+        var frac = ((i * 0.618) % 1) * 2 - 1;                 // -1..1, well distributed
+        var x = r.left + r.width / 2 + frac * r.width * 0.34;
+        x = Math.min(vw - 30, Math.max(30, x));
+        var startY = -90 - (i % 3) * 18;
+        var delay = i * STAGGER;
+        var dir = i % 2 ? 1 : -1;
+
+        // 1) FALL: a single ease-in over the whole distance (two keyframes only)
+        el.animate(
+          [{ transform: 'translate3d(' + x + 'px,' + startY + 'px,0)' },
+           { transform: 'translate3d(' + x + 'px,' + targetY + 'px,0)' }],
+          { duration: FLIGHT, delay: delay, easing: 'cubic-bezier(' + EASE.join(',') + ')', fill: 'both' }
+        );
+        // 2) FADE: tied to distance (70% -> 100%); same duration, same clock
+        el.animate(FADE_KF, { duration: FLIGHT, delay: delay, easing: 'linear', fill: 'both' });
+        // 3) SWAY: gentle side-to-side drift, own layer
+        el.firstChild.animate(
+          [{ transform: 'translateX(0px)' },
+           { transform: 'translateX(' + (dir * (10 + (i % 3) * 4)) + 'px)', offset: 0.5 },
+           { transform: 'translateX(0px)' }],
+          { duration: FLIGHT, delay: delay, easing: 'ease-in-out', fill: 'both' }
+        );
+        // 4) SPIN: constant slow rotation, own layer, linear => no speed changes
+        el.firstChild.firstChild.animate(
+          [{ transform: 'rotate(0deg)' },
+           { transform: 'rotate(' + (dir * (70 + (i % 3) * 25)) + 'deg)' }],
+          { duration: FLIGHT, delay: delay, easing: 'linear', fill: 'both' }
+        );
+      }
+
+      // secondary action: one soft pulse as the last toffee disappears into the button
+      setTimeout(function () {
+        btn.classList.remove('mb-btn-pulse'); void btn.offsetWidth; btn.classList.add('mb-btn-pulse');
+      }, (CANDIES - 1) * STAGGER + FLIGHT - 150);
+
+      setTimeout(function () {
+        els.forEach(function (n) { if (n.parentNode) n.parentNode.removeChild(n); });
+        btn.classList.remove('mb-btn-pulse');
+        release();                       // toffees are gone: now the cart may open
+      }, TOTAL_MS);
+    }
+
+    function onSubmit(form) {
+      if (reduce || running) return;
+      if (form.querySelector('[name="add"][disabled], [name="add"][aria-disabled="true"]')) return;
+      var btn = pickButton();
+      if (!btn) return;
+      patchDrawer();
+      running = true;                    // hold the cart from this moment on
+      play(btn);
+      setTimeout(function () { if (running) release(); }, TOTAL_MS + 800);   // failsafe
+    }
+
+    function bind() {
+      document.querySelectorAll('form[data-type="add-to-cart-form"]').forEach(function (form) {
+        if (form.dataset.mbBound) return;
+        form.dataset.mbBound = '1';
+        // Capture phase: observe only; the theme's own handler is untouched.
+        form.addEventListener('submit', function () { onSubmit(form); }, true);
+      });
+    }
+
+    if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', bind);
+    else bind();
+    document.addEventListener('shopify:section:load', bind);
+    new MutationObserver(bind).observe(document.body, { childList: true, subtree: true });
+  })();
+</script>

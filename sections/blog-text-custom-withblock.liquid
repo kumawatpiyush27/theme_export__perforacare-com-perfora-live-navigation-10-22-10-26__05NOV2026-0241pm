@@ -1,0 +1,201 @@
+{% schema %}
+{
+  "name": "Blog Text Custom",
+  "tag": "section",
+  "class": "blog-text-custom-section",
+  "settings": [
+    {
+      "type": "richtext",
+      "id": "section_text",
+      "label": "Section Text"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "text_block",
+      "name": "Text Block",
+      "settings": [
+        {
+          "type": "image_picker",
+          "id": "image",
+          "label": "Image"
+        },
+        {
+          "type": "text",
+          "id": "heading",
+          "label": "Heading",
+          "default": "Heading here"
+        },
+        {
+          "type": "text",
+          "id": "number",
+          "label": "Number",
+          "default": "1"
+        },
+        {
+          "type": "richtext",
+          "id": "text_content",
+          "label": "Text Content"
+        },
+        {
+          "type": "url",
+          "id": "url",
+          "label": "Block URL"
+        }
+      ]
+    }
+  ],
+  "max_blocks": 10,
+  "presets": [
+    {
+      "name": "Blog Text Custom with Block",
+      "category": "Custom"
+    }
+  ]
+}
+{% endschema %}
+
+<section class="blog-text-custom-wrapper">
+  <div class="section-text cntr">
+    {{ section.settings.section_text }}
+  </div>
+
+  <div class="blocks-wrapper cntr">
+    {% for block in section.blocks %}
+      {% assign image = block.settings.image | image_url: width: 600 %}
+      {% assign heading = block.settings.heading %}
+      {% assign number = block.settings.number %}
+      {% assign content = block.settings.text_content %}
+      {% assign block_url = block.settings.url %}
+
+      {% if block_url != blank %}
+        <a href="{{ block_url }}" class="block-link">
+      {% endif %}
+
+      <div class="block-item">
+        <div class="block-inner">
+          <div class="block-image">
+            {% if image != blank %}
+              <img src="{{ image }}" alt="{{ heading }}">
+            {% endif %}
+          </div>
+          <div class="block-text">
+            <h2>{{ heading }}</h2>
+            <div class="content">
+              {{ content }}
+            </div>
+          </div>
+          <div class="block-number">
+            {{ number }}
+          </div>
+        </div>
+      </div>
+
+      {% if block_url != blank %}
+        </a>
+      {% endif %}
+    {% endfor %}
+  </div>
+
+  <style>
+    .blog-text-custom-wrapper {
+      padding: 30px 0;
+    }
+
+    .cntr {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 0 20px;
+    }
+
+    .block-item {
+      background-color: #c3cfffbd;
+      border-radius: 20px;
+      margin-bottom: 25px;
+      overflow: hidden;
+    }
+
+    .block-link {
+      display: block;
+      text-decoration: none;
+      color: inherit;
+    }
+
+    .block-inner {
+      display: flex;
+      align-items: flex-start;
+      gap: 20px;
+      padding: 20px;
+      position: relative;
+      flex-wrap: nowrap;
+    }
+
+    .block-image {
+      flex: 0 0 25%;
+    }
+
+    .block-image img {
+      width: 100%;
+      height: auto;
+      border-radius: 10px;
+    }
+
+    .block-text {
+      flex: 1;
+    }
+
+    .block-text h2 {
+      margin-top: 0;
+      margin-bottom: 10px;
+      font-size: 30px;
+    }
+
+    .block-number {
+    font-size: 36px;
+    font-weight: bold;
+    color: #333;
+    margin-left: auto;
+    position: absolute;
+    right: 30px;
+    top: 17px;
+}
+h2#sectionHeading-d9e13573275f {
+    text-align: center;
+    width: 100%;
+}
+
+#shopify-section-template--16296416248015__custom_html_P4QnA7 .s-header__content {
+    width: 100%;
+    max-width: 100%;
+}
+    @media (max-width: 768px) {
+      .block-inner {
+        gap: 15px;
+      }
+
+      .block-text h2 {
+        font-size: 22px;
+      }
+
+      .block-number {
+        font-size: 22px;
+      }
+    }
+
+    @media (max-width: 450px) {
+      .block-inner {
+        flex-direction: column;
+        align-items: flex-start;
+      }
+
+      .block-image, .block-text {
+        width: 100%;
+      }
+
+      .block-number {
+        align-self: flex-end;
+        margin-top: 10px;
+      }
+    }
+  </style>
+</section>

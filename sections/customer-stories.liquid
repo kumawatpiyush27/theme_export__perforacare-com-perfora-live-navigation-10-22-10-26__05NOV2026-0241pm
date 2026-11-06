@@ -1,0 +1,255 @@
+
+{{ 'customer-stories.css' | asset_url | stylesheet_tag }}
+
+<link
+  rel="stylesheet"
+  href="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.css"
+/>
+
+<section class="{{ section.settings.classname }} testimonial-section" id="testimonial-{{ section.id }}">
+  <div class="page-width ctnr">
+    <div class="testimonial-wrapper">
+
+      <!-- Left Content -->
+      <div class="testimonial-left">
+
+        {% if section.settings.subheading != blank %}
+          <div class="subheading">{{ section.settings.subheading }}</div>
+        {% endif %}
+
+        {% if section.settings.heading != blank %}
+          <h2 class="heading">{{ section.settings.heading }}</h2>
+        {% endif %}
+
+        {% if section.settings.content != blank %}
+          <div class="content">
+            {{ section.settings.content }}
+          </div>
+        {% endif %}
+
+        <div class="rating-wrapper">
+          <div class="stars">
+            ★★★★★
+            <strong>{{ section.settings.rating }}</strong>
+          </div>
+
+          {% if section.settings.review_text != blank %}
+            <p>{{ section.settings.review_text }}</p>
+          {% endif %}
+        </div>
+
+        <div class="testimonial-navigation">
+          <button class="slider-prev">
+            {% render 'slider-arrow' %}
+          </button>
+
+          <button class="slider-next">
+            {% render 'slider-arrow' %}
+          </button>
+        </div>
+
+        <div class="slider-bottom">
+          <div class="slider-counter">
+            <span class="current-slide">01</span>
+            /
+            <span class="total-slide">00</span>
+          </div>
+
+          <div class="slider-progress">
+            <div class="progress-fill"></div>
+          </div>
+        </div>
+
+      </div>
+
+      <!-- Right Slider -->
+      <div class="testimonial-right">
+        <div class="swiper testimonialSwiper">
+          <div class="swiper-wrapper">
+
+            {% for block in section.blocks %}
+              <div class="swiper-slide" {{ block.shopify_attributes }}>
+                <div class="testimonial-card">
+
+                  <div class="testimonial-header">
+                    <div class="customer">
+
+                      {% if block.settings.image %}
+                        {{
+                          block.settings.image
+                          | image_url: width: 120
+                          | image_tag:
+                            loading: 'lazy',
+                            class: 'customer-image'
+                        }}
+                      {% endif %}
+
+                      <div>
+                        {% if block.settings.name != blank %}
+                          <h4>{{ block.settings.name }}</h4>
+                        {% endif %}
+
+                        {% if block.settings.location != blank %}
+                          <span>{{ block.settings.location }}</span>
+                        {% endif %}
+                      </div>
+
+                    </div>
+
+                    <div class="verified">
+                      <svg width="9" height="9" viewBox="0 0 9 9" fill="none"><circle cx="4.5" cy="4.5" r="4.5" fill="#6B4FB3"></circle><path d="M2.5 4.5L4 6L6.5 3" stroke="white" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"></path></svg> Verified
+                    </div>
+                  </div>
+
+                  <div class="stars">
+
+                    <div class="star-icons">
+                      {% assign rating = block.settings.star_rating | round %}
+
+                      {% for i in (1..5) %}
+                        {% if i <= rating %}
+                          ★
+                        {% else %}
+                          ☆
+                        {% endif %}
+                      {% endfor %}
+                    </div>
+                  </div>
+
+                  {% if block.settings.rating_text != blank %}
+                    <p class="rating-text">
+                      {{ block.settings.rating_text }}
+                    </p>
+                  {% endif %}
+
+                  {% if block.settings.review != blank %}
+                    <div class="review">
+                      {{ block.settings.review }}
+                    </div>
+                  {% endif %}
+
+                  <div class="testimonial-footer">
+
+                    {% if block.settings.product != blank %}
+                      <span class="product-tag">
+                        {{ block.settings.product }}
+                      </span>
+                    {% endif %}
+
+                    {% if block.settings.time != blank %}
+                      <span class="time">
+                        {{ block.settings.time }}
+                      </span>
+                    {% endif %}
+
+                  </div>
+
+                </div>
+              </div>
+            {% endfor %}
+
+             <div class="swiper-pagination"></div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+{{ 'customer-stories.js' | asset_url | script_tag }}
+
+{% schema %}
+{
+  "name":"Testimonial Slider",
+  "settings":[
+    {
+      "type": "text",
+      "id": "classname",
+      "label": "Unique ClassName"
+    },
+    {
+      "type":"html",
+      "id":"subheading",
+      "label":"Sub Heading"
+    },
+    {
+      "type":"richtext",
+      "id":"heading",
+      "label":"Heading",
+      "default":"<p>Trusted by <em>thousands of smiles.</em></p>"
+    },
+    {
+      "type":"textarea",
+      "id":"content",
+      "label":"Content",
+      "default":"Real people. Real routines. Real visible results."
+    },
+    {
+      "type":"text",
+      "id":"rating",
+      "label":"Rating",
+      "default":"4.8/5"
+    },
+    {
+      "type":"text",
+      "id":"review_text",
+      "label":"Review Text",
+      "default":"Based on 12,000+ verified reviews"
+    }
+  ],
+  "blocks":[
+    {
+      "type":"testimonial",
+      "name":"Testimonial",
+      "settings":[
+        {
+          "type":"image_picker",
+          "id":"image",
+          "label":"Customer Image"
+        },
+        {
+          "type":"text",
+          "id":"name",
+          "label":"Customer Name"
+        },
+        {
+          "type":"text",
+          "id":"location",
+          "label":"Location"
+        },
+        {
+          "type":"textarea",
+          "id":"review",
+          "label":"Review"
+        },
+        {
+          "type":"text",
+          "id":"product",
+          "label":"Product"
+        },
+        {
+          "type": "range",
+          "id": "star_rating",
+          "label": "Star Rating",
+          "min": 1,
+          "max": 5,
+          "step": 0.1,
+          "default": 4.8
+        },
+        {
+          "type":"text",
+          "id":"time",
+          "label":"Review Time",
+          "default":"2 weeks ago"
+        }
+      ]
+    }
+  ],
+  "presets":[
+    {
+      "name":"Testimonial Slider"
+    }
+  ]
+}
+{% endschema %}

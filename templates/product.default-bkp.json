@@ -1,0 +1,428 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+  "sections": {
+    "f441d876-3351-4eb1-9393-a9ab792cb1ba": {
+      "type": "breadcrumb",
+      "settings": {
+        "color_scheme": ""
+      }
+    },
+    "main": {
+      "type": "main-product",
+      "blocks": {
+        "custom_text_QmrBrd": {
+          "type": "custom_text",
+          "settings": {
+            "classname": "mob-view view-clinical-text",
+            "text": "View Clinical Reports",
+            "custom_text_url": "",
+            "text_style": "body"
+          }
+        },
+        "c50c1341-4662-4443-a0cc-e6e8d6669753": {
+          "type": "title",
+          "settings": {
+            "enable_share": false
+          }
+        },
+        "product_rating_hMAgV4": {
+          "type": "product_rating",
+          "settings": {
+            "star_rating_color": "#9372ff",
+            "classname": "desk-view view-clinical-text",
+            "text": "View Clinical Reports",
+            "custom_text_url": ""
+          }
+        },
+        "custom_text_WCcDX8": {
+          "type": "custom_text",
+          "disabled": true,
+          "settings": {
+            "classname": "desk-view view-clinical-text",
+            "text": "View Clinical Reports",
+            "custom_text_url": "",
+            "text_style": "body"
+          }
+        },
+        "more_advantage_8WaPD9": {
+          "type": "more_advantage",
+          "settings": {
+            "running_direction": "left",
+            "rotating_speed": "slow",
+            "hover_interaction": "pause"
+          }
+        },
+        "price_W6fe4N": {
+          "type": "price",
+          "disabled": true,
+          "settings": {
+            "show_sale_badge": false,
+            "show_tax_and_shipping_policy": false,
+            "show_background": false,
+            "heading_size": "h4",
+            "custom_text_size": 16,
+            "color_product_price": "#000000"
+          }
+        },
+        "59465e5c-59ae-4d70-80fd-682269ad00b2": {
+          "type": "variants",
+          "settings": {
+            "show_stock_number": false,
+            "variant_picker_type": "button",
+            "enable_variant_swatches": true
+          }
+        },
+        "046f1adb-c98d-4469-99e9-fef8847a2025": {
+          "type": "purchasing",
+          "settings": {
+            "show_quantity_selector": "never",
+            "show_dynamic_checkout_buttons": false,
+            "show_gift_card_recipient": true
+          }
+        },
+        "pickup_availability_FAYerE": {
+          "type": "pickup_availability",
+          "disabled": true,
+          "settings": {
+            "color_scheme": "color-accent-1",
+            "show_expected_pickup_time": true
+          }
+        },
+        "coupan_code_DFNNWK": {
+          "type": "coupan_code",
+          "settings": {}
+        },
+        "pincodevalidator_LEjiww": {
+          "type": "pincodevalidator",
+          "settings": {}
+        },
+        "shipping_content_HmqzT7": {
+          "type": "shipping_content",
+          "settings": {
+            "ship_icon_img": "shopify://shop_images/c-icon.jpg",
+            "ship_text": "Ships within 48h",
+            "cod_icon_img": "shopify://shop_images/r-icn.jpg",
+            "cod_text": "COD Available",
+            "freeShip_icon_img": "shopify://shop_images/truck-i.jpg",
+            "freeShip_text": "Free Shipping"
+          }
+        },
+        "464319e1-4bc6-46f9-b77b-687d98610afa": {
+          "type": "extra_information",
+          "settings": {
+            "enable_icon": false,
+            "extra_info_accent_scheme": "color-accent-bg-1",
+            "display_style": "collapsibles",
+            "icon_source_1": "theme_library",
+            "primary_options_icon": "iron",
+            "html_code_1": "",
+            "primary_heading": "How To Use",
+            "primary_content": "<p>Take care to avoid extreme heat and direct sunlight when storing the product as this may cause colour fading and/or shrinkage. We recommend storing the product in a cool, shaded and dry place at all times. </p>",
+            "icon_source_2": "theme_library",
+            "secondary_options_icon": "washing",
+            "html_code_2": "",
+            "secondary_heading": "Ingredients",
+            "secondary_content": "<p>Dry-clean only. Wear more, clean less! Drycleaners use very large and technically advanced computer-controlled dry cleaning machines. Iron inside out on a low heat.</p>",
+            "icon_source_3": "theme_library",
+            "tertiary_options_icon": "protect",
+            "html_code_3": "",
+            "tertiary_heading": "Benefits",
+            "tertiary_content": "<p>As with all hand-dyed products, some colour variation within and between items is normal. Hand-dyed products may bleed slightly when wet, so please follow cleaning instructions carefully.</p>",
+            "icon_source_4": "theme_library",
+            "quaternary_options_icon": "error",
+            "html_code_4": "",
+            "quaternary_heading": "",
+            "quaternary_content": ""
+          }
+        },
+        "1cc20dbe-3ae3-4c10-905c-3bc3562b7d40": {
+          "type": "product_cross_sell",
+          "disabled": true,
+          "settings": {
+            "heading": "Style With",
+            "maximum_products_to_show": 3
+          }
+        }
+      },
+      "block_order": [
+        "custom_text_QmrBrd",
+        "c50c1341-4662-4443-a0cc-e6e8d6669753",
+        "product_rating_hMAgV4",
+        "custom_text_WCcDX8",
+        "more_advantage_8WaPD9",
+        "price_W6fe4N",
+        "59465e5c-59ae-4d70-80fd-682269ad00b2",
+        "046f1adb-c98d-4469-99e9-fef8847a2025",
+        "pickup_availability_FAYerE",
+        "coupan_code_DFNNWK",
+        "pincodevalidator_LEjiww",
+        "shipping_content_HmqzT7",
+        "464319e1-4bc6-46f9-b77b-687d98610afa",
+        "1cc20dbe-3ae3-4c10-905c-3bc3562b7d40"
+      ],
+      "settings": {
+        "color_scheme": "",
+        "enable_sticky_content": false,
+        "remove_padding_top": false,
+        "remove_padding_bottom": false,
+        "media_ratio": "1/1",
+        "thumbnails_ratio": "1/1 fit",
+        "enable_media_zoom": true,
+        "media_layout": "slideshow-left",
+        "width_on_large_screen": "product__media-wrapper--compact",
+        "enable_pagination_mobile": true,
+        "enable_thumbnail_mobile": true,
+        "media_background": "",
+        "content_source": "static-page",
+        "static_page": "",
+        "product_metafield_name": "",
+        "show_sticky_purchasing_bar": false,
+        "show_price_sticky_bar": true,
+        "show_variants_sticky_bar": true,
+        "show_product_information_on_mobile": true,
+        "sticky_button_type": "add_to_cart",
+        "purchasing_bar_position": "right-0 product__sticky--right"
+      }
+    },
+    "product_bundle_offers_XnAnc7": {
+      "type": "product-bundle-offers",
+      "blocks": {
+        "product_wVFejp": {
+          "type": "product",
+          "settings": {
+            "product": "brush-heads-model-005-rechargeable-edition",
+            "heading": "Bundle + Save 25%",
+            "text": "Add selected product to your routine and save on your first order."
+          }
+        },
+        "product_NnnLgf": {
+          "type": "product",
+          "settings": {
+            "product": "power-water-flosser",
+            "heading": "Bundle + Save 25%",
+            "text": "Add selected product to your routine and save on your first order."
+          }
+        }
+      },
+      "block_order": [
+        "product_wVFejp",
+        "product_NnnLgf"
+      ],
+      "name": "Bundle Offers",
+      "settings": {
+        "button_text": "Add"
+      }
+    },
+    "prod_proved_result_REKiUz": {
+      "type": "prod-proved-result",
+      "name": "Product Proved Result",
+      "settings": {
+        "title": "Clinically proved Results",
+        "text1": "Based on study done on 40 subjects over 2 weeks*",
+        "text2": "In-vivo Tested. Clinically Proven Formulation",
+        "btn_label": "View Full Clinical Report",
+        "btn_link": "shopify://collections"
+      }
+    },
+    "1784006042450da154": {
+      "type": "apps",
+      "blocks": {
+        "shoppable_video_instagram_reel_app_block_Xry9RQ": {
+          "type": "shopify://apps/shoppable-video-instagram-reel/blocks/app-block/f19e5d4b-198e-478b-9f10-15eb1964910e",
+          "settings": {
+            "carousel_name": "Homepage 1"
+          }
+        }
+      },
+      "block_order": [
+        "shoppable_video_instagram_reel_app_block_Xry9RQ"
+      ],
+      "disabled": true,
+      "settings": {
+        "title": "REAL PEOPLE, REAL RESULTS",
+        "color_scheme": "",
+        "enable_content_fullwidth": true,
+        "remove_padding_top": false,
+        "remove_padding_bottom": false
+      }
+    },
+    "prod_transformative_result_jFnp4K": {
+      "type": "prod-transformative-result",
+      "name": "Product Transformative Result",
+      "settings": {
+        "title": "<em><u>Advanced formula</u> for transformative whitening</em>"
+      }
+    },
+    "result_timeline_keqyGK": {
+      "type": "result-timeline",
+      "blocks": {
+        "timeline_y3zhDa": {
+          "type": "timeline",
+          "settings": {
+            "badge": "7 Days",
+            "title": "Instant neutralization",
+            "description": "The violet-toned pigments counteract yellow undertones on the tooth surface."
+          }
+        },
+        "timeline_JiJeRF": {
+          "type": "timeline",
+          "settings": {
+            "badge": "2 Weeks",
+            "title": "Surface stain removal",
+            "description": "Non-abrasive cleansing agents effectively dissolve micro-particulate surface stains."
+          }
+        },
+        "timeline_wpNjP6": {
+          "type": "timeline",
+          "settings": {
+            "badge": "4 Weeks",
+            "title": "Long-term maintenance",
+            "description": "Long-term brightness is maintained through consistent color correction and sensitivity protection."
+          }
+        }
+      },
+      "block_order": [
+        "timeline_y3zhDa",
+        "timeline_JiJeRF",
+        "timeline_wpNjP6"
+      ],
+      "name": "Results Timeline",
+      "settings": {
+        "heading": "Results that you can feel in as little as <em>7 days</em>",
+        "bg_color": "#f5f2fa",
+        "enable_video": true,
+        "video": "shopify://files/videos/e4379154-6e12-11f0-ade4-0a58a9feac03_video.mp4"
+      }
+    },
+    "17845444469f63ea64": {
+      "type": "apps",
+      "blocks": {
+        "judge_me_reviews_review_widget_twkHKt": {
+          "type": "shopify://apps/judge-me-reviews/blocks/review_widget/61ccd3b1-a9f2-4160-9fe9-4fec8413e5d8",
+          "settings": {
+            "review_data": "sample_data",
+            "max_width": 1200,
+            "show_shop_reviews": false,
+            "empty_state": "empty_widget"
+          }
+        }
+      },
+      "block_order": [
+        "judge_me_reviews_review_widget_twkHKt"
+      ],
+      "settings": {
+        "title": "",
+        "color_scheme": "",
+        "enable_content_fullwidth": false,
+        "remove_padding_top": false,
+        "remove_padding_bottom": false
+      }
+    },
+    "customer_stories_GMCbYM": {
+      "type": "customer-stories",
+      "blocks": {
+        "testimonial_8brkre": {
+          "type": "testimonial",
+          "settings": {
+            "image": "shopify://shop_images/Priya_A..jpg",
+            "name": "Priya A.",
+            "location": "Mumbai",
+            "review": "“My dentist actually commented on\nhow clean my teeth were at my last\ncheck-up. She asked what changed — I\ntold her I switched to Perfora. Worth…",
+            "product": "Electric Toothbrush",
+            "star_rating": 5,
+            "time": "2 weeks ago"
+          }
+        },
+        "testimonial_rdVJy6": {
+          "type": "testimonial",
+          "settings": {
+            "image": "shopify://shop_images/Priya_A..jpg",
+            "name": "Priya A.",
+            "location": "Mumbai",
+            "review": "“My dentist actually commented on\nhow clean my teeth were at my last\ncheck-up. She asked what changed — I\ntold her I switched to Perfora. Worth…",
+            "product": "Electric Toothbrush",
+            "star_rating": 3,
+            "time": "2 weeks ago"
+          }
+        },
+        "testimonial_Q8XECx": {
+          "type": "testimonial",
+          "settings": {
+            "image": "shopify://shop_images/Priya_A..jpg",
+            "name": "Priya A.",
+            "location": "Mumbai",
+            "review": "“My dentist actually commented on\nhow clean my teeth were at my last\ncheck-up. She asked what changed — I\ntold her I switched to Perfora. Worth…",
+            "product": "Electric Toothbrush",
+            "star_rating": 3,
+            "time": "2 weeks ago"
+          }
+        },
+        "testimonial_KtUdnf": {
+          "type": "testimonial",
+          "settings": {
+            "image": "shopify://shop_images/Priya_A..jpg",
+            "name": "Priya A.",
+            "location": "Mumbai",
+            "review": "“My dentist actually commented on\nhow clean my teeth were at my last\ncheck-up. She asked what changed — I\ntold her I switched to Perfora. Worth…",
+            "product": "Electric Toothbrush",
+            "star_rating": 3,
+            "time": "2 weeks ago"
+          }
+        },
+        "testimonial_Nfe3Lp": {
+          "type": "testimonial",
+          "settings": {
+            "image": "shopify://shop_images/Priya_A..jpg",
+            "name": "Priya A.",
+            "location": "Mumbai",
+            "review": "“My dentist actually commented on\nhow clean my teeth were at my last\ncheck-up. She asked what changed — I\ntold her I switched to Perfora. Worth…",
+            "product": "Electric Toothbrush",
+            "star_rating": 3,
+            "time": "2 weeks ago"
+          }
+        }
+      },
+      "block_order": [
+        "testimonial_8brkre",
+        "testimonial_rdVJy6",
+        "testimonial_Q8XECx",
+        "testimonial_KtUdnf",
+        "testimonial_Nfe3Lp"
+      ],
+      "name": "Customer Stories",
+      "settings": {
+        "classname": "trusted-section",
+        "subheading": "REAL CUSTOMER STORIES",
+        "heading": "<p>Trusted by <em>thousands of smiles.</em></p>",
+        "content": "Real people. Real routines. Real visible results.",
+        "rating": "4.8/5",
+        "review_text": "Based on 12,000+ verified reviews"
+      }
+    },
+    "product_faq_metafield_FJ6xrB": {
+      "type": "product-faq-metafield",
+      "name": "Product FAQ Metafield",
+      "settings": {}
+    }
+  },
+  "order": [
+    "f441d876-3351-4eb1-9393-a9ab792cb1ba",
+    "main",
+    "product_bundle_offers_XnAnc7",
+    "prod_proved_result_REKiUz",
+    "1784006042450da154",
+    "prod_transformative_result_jFnp4K",
+    "result_timeline_keqyGK",
+    "17845444469f63ea64",
+    "customer_stories_GMCbYM",
+    "product_faq_metafield_FJ6xrB"
+  ]
+}

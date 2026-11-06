@@ -1,0 +1,96 @@
+
+
+{% assign meta_result = product.metafields.custom.clinically_proved_result.value %}
+{% if meta_result %}
+<div class="prod-proved-result-wrapp">
+    <div class="ctnr">
+    {% if section.settings.title != blank %}
+    <div class="section-title">
+        <h2 class="text-block__heading type-heading-1">{{ section.settings.title }}</h2>
+    </div>
+    {%  endif %}
+    <div class="result-wrapper">
+        {% for meta_result_value in meta_result %}
+            {% if meta_result_value.image != blank or  meta_result_value.text != blank %}
+            <div class="value-content">
+                {% if meta_result_value.image != blank %}
+                <div class="meta-image image">
+                {{ meta_result_value.image 
+                    | image_url: width: meta_result_value.image.width ,height: meta_result_value.image.height
+                    | image_tag: loading:'lazy', class:'meta-img' 
+                }}
+                </div>
+                {% endif %}
+                {% if meta_result_value.text != blank %}
+                <div class="meta-text">{{ meta_result_value.text }}</div>
+                {% endif %}
+            </div>
+            {% endif %}
+        {% endfor %}
+    </div>
+    {% if section.settings.text1 != blank or section.settings.text2 != blank or section.settings.btn_label != blank %}
+    <div class="below-content">
+        {% if section.settings.text1 != blank %}
+        <div class="text1">{{ section.settings.text1 }}</div>
+        {% endif %}
+        {% if section.settings.text2 != blank %}
+         <div class="text2">{{ section.settings.text2 }}</div>
+        {% endif %}
+         {% if section.settings.btn_label != blank %}
+         <div class="btn_label">
+            <a href="{{ section.settings.btn_link }}" class="button">
+            {{ section.settings.btn_label }}  <svg xmlns="http://www.w3.org/2000/svg" width="15" height="15" viewBox="0 0 15 15" fill="none">
+<mask id="mask0_2113_2338" style="mask-type:alpha" maskUnits="userSpaceOnUse" x="0" y="0" width="15" height="15">
+<rect x="6.55671e-07" y="15" width="15" height="15" transform="rotate(-90 6.55671e-07 15)" fill="#D9D9D9"/>
+</mask>
+<g mask="url(#mask0_2113_2338)">
+<path d="M13.125 11.875C13.125 12.2188 13.0026 12.513 12.7578 12.7578C12.513 13.0026 12.2188 13.125 11.875 13.125L3.125 13.125C2.78125 13.125 2.48698 13.0026 2.24219 12.7578C1.9974 12.513 1.875 12.2188 1.875 11.875L1.875 3.125C1.875 2.78125 1.9974 2.48698 2.24219 2.24219C2.48698 1.9974 2.78125 1.875 3.125 1.875L7.5 1.875L7.5 3.125L3.125 3.125L3.125 11.875L11.875 11.875L11.875 7.5L13.125 7.5L13.125 11.875ZM13.125 6.25L11.875 6.25L11.875 4L6.0625 9.8125L5.1875 8.9375L10.9844 3.125L8.75 3.125L8.75 1.875L13.125 1.875L13.125 6.25Z" fill="#4C3075"/>
+</g>
+</svg>
+            </a>
+        </div>
+        {% endif %}
+    </div>
+    {% endif %}
+    </div>
+</div>
+{% endif %}
+
+{% schema %}
+{
+    "name":"Product Proved Result",
+    "settings":[
+        {
+            "type": "text",
+            "id":"title",
+            "label":"Section Title"
+        },
+        {
+            "type": "text",
+            "id":"text1",
+            "label":"Content 1"
+        },
+        {
+            "type": "text",
+            "id":"text2",
+            "label":"Content 2"
+        },
+        {
+            "type": "text",
+            "id":"btn_label",
+            "label":"Button Label"
+        },
+        {
+            "type": "url",
+            "id":"btn_link",
+            "label":"Button Link"
+        }
+    ],
+    "presets":[
+        {
+        "name":"Product Proved Result",
+        "category":"Product"
+        }
+    ]
+}
+{% endschema %}

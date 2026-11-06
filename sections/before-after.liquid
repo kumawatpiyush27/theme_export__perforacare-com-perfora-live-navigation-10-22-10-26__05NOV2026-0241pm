@@ -1,0 +1,245 @@
+{%- liquid
+  assign section_id = section.id | md5 | truncate: 12, ""
+  assign before_image = section.settings.before_image
+  assign before_mobile_image = section.settings.before_mobile_image
+  assign after_image = section.settings.after_image
+  assign after_mobile_image = section.settings.after_mobile_image
+  assign before_text = section.settings.before_text
+  assign after_text = section.settings.after_text
+  assign heading_size = section.settings.heading_size
+-%}
+
+<div class="before-after section color-{{- section.settings.color_scheme }} ta-center {% render 'animation-loader', section: section %}" data-ui-component="Before After Section" role="region" aria-labelledby="sectionHeading-{{ section_id }}">
+  <div class="ctnr ta-left">
+    {%- render 'section-header',
+      heading: section.settings.heading,
+      heading_classes: heading_size,
+      description: section.settings.description,
+      badge_text: section.settings.badge_text,
+      badge_position: section.settings.badge_position,
+      badge_shape: section.settings.badge_shape,
+      badge_color: section.settings.badge_color,
+      section: section
+    -%}
+    <div class="s-content">
+      <ecx-before-after class="before-after__wrapper d-block p-relative o-hidden js-animate anm anm-fadeInUp" style="--duration: .6s;">
+        <div class="before-after__container p-relative o-hidden">
+          {%- comment -%} After image (bottom layer - full width) {%- endcomment -%}
+          <div class="before-after__after w-100">
+            {%- if after_image != blank -%}
+              <picture>
+                {%- if after_mobile_image != blank -%}
+                  <source media="(max-width: 749px)" srcset="{{ after_mobile_image | image_url: width: 750 }} 750w, {{ after_mobile_image | image_url: width: 1200 }} 1200w" sizes="100vw">
+                {%- endif -%}
+                <source media="(min-width: 750px)" srcset="{{ after_image | image_url: width: 750 }} 750w, {{ after_image | image_url: width: 1200 }} 1200w, {{ after_image | image_url: width: 2000 }} 2000w" sizes="100vw">
+                {{ after_image | image_url: width: 2000 | image_tag: loading: 'lazy', class: 'before-after__image w-100 d-block of-cover', alt: after_text }}
+              </picture>
+            {%- else -%}
+              {{ 'hero-apparel-1' | placeholder_svg_tag: 'before-after__placeholder w-100 d-block' }}
+            {%- endif -%}
+          </div>
+
+          {%- comment -%} Before image (top layer - clipped from left) {%- endcomment -%}
+          <div class="before-after__before p-absolute top-0 left-0 w-100 h-100" style="clip-path: inset(0 50% 0 0);">
+            {%- if before_image != blank -%}
+              <picture>
+                {%- if before_mobile_image != blank -%}
+                  <source media="(max-width: 749px)" srcset="{{ before_mobile_image | image_url: width: 750 }} 750w, {{ before_mobile_image | image_url: width: 1200 }} 1200w" sizes="100vw">
+                {%- endif -%}
+                <source media="(min-width: 750px)" srcset="{{ before_image | image_url: width: 750 }} 750w, {{ before_image | image_url: width: 1200 }} 1200w, {{ before_image | image_url: width: 2000 }} 2000w" sizes="100vw">
+                {{ before_image | image_url: width: 2000 | image_tag: loading: 'eager', fetchpriority: 'high', class: 'before-after__image w-100 h-100 d-block of-cover', alt: before_text }}
+              </picture>
+            {%- else -%}
+              <div class="before-after__placeholder-before p-relative w-100 h-100">
+                {{ 'hero-apparel-1' | placeholder_svg_tag: 'before-after__placeholder w-100 d-block' }}
+              </div>
+            {%- endif -%}
+          </div>
+
+          {%- comment -%} Slider handle {%- endcomment -%}
+          <div class="before-after__slider p-absolute top-0 h-100 zi-2" style="left: 50%;" aria-hidden="true">
+            <div class="before-after__slider-line p-absolute h-100"></div>
+            <button type="button" class="before-after__slider-handle p-absolute center-middle d-flex middle-xs center-xs br-50p p-zero zi-3" aria-label="{{ 'accessibility.before_after_slider' | t | default: 'Drag to compare images' }}">
+              <span class="before-after__slider-arrows d-flex middle-xs">
+                {% render 'icon-chevron-left' %}
+                {% render 'icon-chevron-right' %}
+              </span>
+            </button>
+          </div>
+
+          {%- comment -%} Labels {%- endcomment -%}
+          {%- if before_text != blank -%}
+            <span class="before-after__label before-after__label--before p-absolute zi-1 pe-none">{{ before_text }}</span>
+          {%- endif -%}
+          {%- if after_text != blank -%}
+            <span class="before-after__label before-after__label--after p-absolute zi-1 pe-none">{{ after_text }}</span>
+          {%- endif -%}
+        </div>
+      </ecx-before-after>
+    </div>
+  </div>
+</div>
+
+{% schema %}
+{
+  "name": "t:general.before_after",
+  "settings": [
+    {
+      "type": "header",
+      "content": "t:general.general"
+    },
+    {
+      "type": "color_scheme",
+      "id": "color_scheme",
+      "label": "t:general.color_scheme",
+      "default": "scheme-1"
+    },
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "t:general.heading",
+      "default": "Before/After images"
+    },
+    {
+      "type": "select",
+      "id": "heading_size",
+      "label": "t:general.heading_size",
+      "default": "h2",
+      "options": [
+        {
+          "value": "h3",
+          "label": "t:general.small"
+        },
+        {
+          "value": "h2",
+          "label": "t:general.regular"
+        },
+        {
+          "value": "headline",
+          "label": "t:general.large"
+        }
+      ]
+    },
+    {
+      "type": "richtext",
+      "id": "description",
+      "label": "t:general.description"
+    },
+    {
+      "type": "header",
+      "content": "Before image"
+    },
+    {
+      "type": "image_picker",
+      "id": "before_image",
+      "label": "t:general.image",
+      "info": "2000 x 1200px .jpg recommended."
+    },
+    {
+      "type": "image_picker",
+      "id": "before_mobile_image",
+      "label": "t:general.mobile_image",
+      "info": "1200 x 1200px .jpg recommended."
+    },
+    {
+      "type": "text",
+      "id": "before_text",
+      "label": "t:general.text",
+      "default": "Before"
+    },
+    {
+      "type": "header",
+      "content": "After image"
+    },
+    {
+      "type": "image_picker",
+      "id": "after_image",
+      "label": "t:general.image",
+      "info": "t:general.before_after_info"
+    },
+    {
+      "type": "image_picker",
+      "id": "after_mobile_image",
+      "label": "t:general.mobile_image",
+      "info": "t:general.before_after_info"
+    },
+    {
+      "type": "text",
+      "id": "after_text",
+      "label": "t:general.text",
+      "default": "After"
+    },
+    {
+      "type": "header",
+      "content": "t:general.prominent_badge"
+    },
+    {
+      "type": "text",
+      "id": "badge_text",
+      "label": "t:general.text",
+      "info": "t:general.prominent_badge_text_info",
+      "default": "Get ready"
+    },
+    {
+      "type": "select",
+      "id": "badge_color",
+      "label": "t:general.accent_scheme",
+      "default": "color-accent-1",
+      "visible_if": "{{ section.settings.badge_text != blank }}",
+      "options": [
+        {
+          "value": "color-accent-1",
+          "label": "t:general.main"
+        },
+        {
+          "value": "color-accent-2",
+          "label": "t:general.extra"
+        }
+      ]
+    },
+    {
+      "type": "select",
+      "id": "badge_position",
+      "label": "t:general.position",
+      "default": "p-badge--bottom-right",
+      "visible_if": "{{ section.settings.badge_text != blank }}",
+      "options": [
+        {
+          "value": "p-badge--bottom-left",
+          "label": "t:general.left"
+        },
+        {
+          "value": "p-badge--bottom-right",
+          "label": "t:general.right"
+        }
+      ]
+    },
+    {
+      "type": "select",
+      "id": "badge_shape",
+      "label": "t:general.shape",
+      "default": "badge--star",
+      "visible_if": "{{ section.settings.badge_text != blank }}",
+      "options": [
+        {
+          "value": "badge--star",
+          "label": "t:general.star"
+        },
+        {
+          "value": "badge--diamond",
+          "label": "t:general.diamond"
+        },
+        {
+          "value": "badge--asterisk",
+          "label": "t:general.asterisk"
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "t:general.before_after"
+    }
+  ]
+}
+{% endschema %}

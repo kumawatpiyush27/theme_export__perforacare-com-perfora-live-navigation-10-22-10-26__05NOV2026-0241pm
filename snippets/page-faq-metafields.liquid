@@ -1,0 +1,5 @@
+{%- comment -%}
+  The FAQ page uses the same block as the product pages — see snippets/faq-block.liquid.
+  This file stays so templates/page.faq.json keeps working unchanged.
+{%- endcomment -%}
+{% render 'faq-block', faq_scope: page.metafields.airf %}

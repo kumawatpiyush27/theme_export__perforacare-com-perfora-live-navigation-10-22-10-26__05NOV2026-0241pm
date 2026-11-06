@@ -1,0 +1,551 @@
+
+
+{% assign prod_timline = product.metafields.custom.result_timeline.value %}
+<section
+  class="result-timeline-section"
+  id="result-timeline-{{ section.id }}"
+  style="background: {{ section.settings.bg_color }};"
+>
+  <div class="page-width ctnr">
+
+    {% if section.settings.heading != blank %}
+      <div class="section-heading">
+        <h2>{{ section.settings.heading }}</h2>
+      </div>
+    {% endif %}
+
+    <div class="result-timeline-wrapper">
+
+      <!-- Left Timeline -->
+      <div class="timeline-left">
+
+        {% if prod_timline.content %}
+          <div class="timeline-item" >
+              {{ prod_timline.content }}
+          </div>
+        {% else %}
+
+        {% for block in section.blocks %}
+
+          <div class="timeline-item" {{ block.shopify_attributes }}>
+
+            <div class="timeline-dot"></div>
+
+            <div class="timeline-content">
+
+              {% if block.settings.badge != blank %}
+                <span class="timeline-badge">
+                  {{ block.settings.badge }}
+                </span>
+              {% endif %}
+
+              {% if block.settings.title != blank %}
+                <h4>
+                  {{ block.settings.title }}
+                </h4>
+              {% endif %}
+
+              {% if block.settings.description != blank %}
+                <p>
+                  {{ block.settings.description }}
+                </p>
+              {% endif %}
+
+            </div>
+
+          </div>
+
+        {% endfor %}
+      {%  endif %}
+
+        
+
+      </div>
+
+      <!-- Right Media -->
+
+      <div class="timeline-media">
+        
+        {% if section.settings.enable_video %}
+
+          {% if prod_timline.video != blank %}
+            <video width="320" height="240" loop  muted  class='timeline-video'>
+              <source src="{{  prod_timline.video  | file_url }}" type="video/mp4">
+            </video>
+          {% else %}
+          {% if section.settings.video != blank %}
+            {{
+            section.settings.video
+            | video_tag:
+                autoplay: false,
+                loop: false,
+                muted: false,
+                controls: false,
+                class: 'timeline-video'
+            }}
+
+          {% endif %}
+          {% endif %}
+        {% else %}
+
+          {% if section.settings.image != blank %}
+
+            {{
+              section.settings.image
+              | image_url: width: 1400
+              | image_tag:
+                loading: 'lazy',
+                class: 'timeline-image'
+            }}
+
+          {% endif %}
+
+        {% endif %}
+        <div class="video-toggle-btn" aria-label="Play Video">
+        ▶
+        </div>
+      </div>
+
+    </div>
+
+  </div>
+</section>
+
+<script>
+document.addEventListener('DOMContentLoaded', () => {
+
+  document.querySelectorAll('.timeline-media').forEach((media) => {
+
+    const video = media.querySelector('video');
+    const button = media.querySelector('.video-toggle-btn');
+
+    if (!video || !button) return;
+
+    function updateButton() {
+      if (video.paused) {
+        button.innerHTML = '▶';
+        button.setAttribute('aria-label', 'Play Video');
+        button.style.display = 'flex';
+      } else {
+        button.innerHTML = '❚❚';
+        button.setAttribute('aria-label', 'Pause Video');
+
+        // Hide pause button after 1 second while playing
+        clearTimeout(button.hideTimer);
+        button.hideTimer = setTimeout(() => {
+          if (!video.paused) {
+            button.style.display = 'none';
+          }
+        }, 1000);
+      }
+    }
+
+    button.addEventListener('click', (e) => {
+      e.stopPropagation();
+
+      if (video.paused) {
+        video.play();
+      } else {
+        video.pause();
+      }
+
+      updateButton();
+    });
+
+    // Show button when hovering over video
+    media.addEventListener('mouseenter', () => {
+      button.style.display = 'flex';
+      updateButton();
+    });
+
+    media.addEventListener('mouseleave', () => {
+      if (!video.paused) {
+        button.style.display = 'none';
+      }
+    });
+
+    // Clicking on video also toggles play/pause
+    video.addEventListener('click', () => {
+      if (video.paused) {
+        video.play();
+      } else {
+        video.pause();
+      }
+      updateButton();
+    });
+
+    video.addEventListener('play', updateButton);
+    video.addEventListener('pause', updateButton);
+    video.addEventListener('ended', () => {
+      button.style.display = 'flex';
+      button.innerHTML = '▶';
+    });
+
+    updateButton();
+
+  });
+
+});
+</script>
+
+<style>
+    .timeline-media{
+    position:relative;
+    }
+
+    .video-toggle-btn{
+    position:absolute;
+       top: 10px;
+    right: 10px;
+    width:50px;
+    height:50px;
+    border:none;
+    border-radius:50%;
+    color:#fff;
+    font-size:12px;
+    cursor:pointer;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    transition:.3s;
+    z-index:2;
+    }
+
+    .video-toggle-btn:hover{
+    }
+    .result-timeline-section{
+    padding:40px 0 80px;
+    }
+
+    .result-timeline-section .section-heading{
+    text-align:center;
+    margin-bottom:70px;
+    }
+
+    .result-timeline-section .section-heading h2{
+    margin:0;
+    font-size:32px;
+    line-height:1.2;color:#2D0162;
+    font-weight:700;
+    }
+.result-timeline-section .section-heading em{text-decoration: underline;
+    text-decoration-thickness: 2px;
+    text-underline-offset: 3px;}
+    .result-timeline-wrapper{
+    display:grid;
+    grid-template-columns:530px 1fr;
+    gap:200px;
+    align-items:flex-start;
+    }
+
+    /*==========================
+    Timeline
+    ==========================*/
+
+    .timeline-left{
+    position:relative;
+    padding-left:45px;
+    }
+
+    .timeline-left::before{
+    content:"";
+    position:absolute;
+    left:15px;
+    top:5px;
+    bottom:5px;
+    width:2px;
+    background:#bdb4d6;
+    }
+
+    .timeline-item{
+    position:relative;
+    padding-bottom:42px;
+    }
+
+    .timeline-item:last-child{
+    padding-bottom:0;
+    }
+
+    .timeline-dot{
+    position:absolute;
+    left:-36px;
+    top:3px;
+    width:14px;
+    height:14px;
+    border-radius:50%;
+    background:url(https://cdn.shopify.com/s/files/1/0587/1036/0271/files/star-i.png?v=1784702132) no-repeat;
+    }
+
+    .timeline-content{
+    display:flex;    flex-wrap: wrap;
+    gap:10px;
+    }
+
+    .timeline-badge{
+    display:inline-flex;
+    align-items:center;
+    justify-content:center;
+    width:max-content;
+    padding:11px 12px;
+    border-radius:25px;
+    background:#9372FF;
+    color:#fff;
+    line-height:1;
+    font-family: Helvetica;
+font-weight: 400;
+font-size: 13.9px;
+letter-spacing: 1px;
+    }
+
+    .timeline-content h4{
+  font-family: Inter;
+font-weight: 600;
+font-size: 14px;
+line-height: 22.4px;
+letter-spacing: -0.16px;
+color:#232323;margin: 8px 0 0;
+    }
+
+    .timeline-content p{font-family: Inter;
+font-weight: 400;
+font-size: 14px;
+line-height: 140%;
+letter-spacing: -0.16px;
+vertical-align: middle;
+    margin:0;flex:1 0 100%;
+    color:#232323;
+    }
+
+    /*==========================
+    Media
+    ==========================*/
+
+    .timeline-media{
+    position:relative;
+    overflow:hidden;
+    border-radius:28px;
+    }
+
+    .timeline-image,
+    .timeline-video{
+    display:block;
+    width:100%;
+    height:100%;
+    object-fit:cover;
+    border-radius:28px;
+    }
+
+    .timeline-video{
+    aspect-ratio:16/8;
+    }
+
+    /*==========================
+    Play Button
+    ==========================*/
+
+    .timeline-media .deferred-media__poster-button,
+    .timeline-media .video-section__play-button{
+    width:70px;
+    height:70px;
+    border-radius:50%;
+    }
+
+    /*==========================
+    Hover
+    ==========================*/
+
+    .timeline-media img,
+    .timeline-media video{
+    transition:.4s ease;
+    }
+
+    .timeline-media:hover img,
+    .timeline-media:hover video{
+    transform:scale(1.04);
+    }
+
+    /*==========================
+    Responsive
+    ==========================*/
+
+    @media screen and (max-width:989px){
+
+    .result-timeline-wrapper{
+        grid-template-columns:1fr;
+        gap:50px;
+    }
+
+    .timeline-left{
+        order:2;
+    }
+
+    .timeline-media{
+        order:1;
+    }
+
+    .result-timeline-section{
+        padding:60px 0;
+    }
+
+    .result-timeline-section .section-heading{
+        margin-bottom:40px;
+    }
+
+    .result-timeline-section .section-heading h2{
+        font-size:34px;
+    }
+
+    }
+
+    @media screen and (max-width:749px){
+
+    .result-timeline-section{
+        padding:40px 0;
+    }
+
+    .result-timeline-wrapper{
+        gap:35px;flex-direction: column-reverse;
+        display: flex;
+    }
+
+    .timeline-left{
+        padding-left:35px;
+    }
+
+    .timeline-left::before{
+        left:10px;
+    }
+
+    .timeline-dot{
+        left:-31px;
+    }
+
+    .timeline-badge{
+        font-size:13.9px;
+        padding:10px 9px;
+    }
+
+    .timeline-content h4{
+        font-size:14px;    margin: 7px 0 0;
+    }
+
+    .timeline-content p{
+        font-size:14px;
+        line-height:1.6;
+    }
+
+    .result-timeline-section .section-heading h2{
+                font-size: 24px;
+        text-align: left;
+    }
+
+    .timeline-media{        width: 100%;
+        border-radius:18px;
+    }
+
+    .timeline-image,
+    .timeline-video{
+        border-radius:18px;
+    }
+    .timeline-media img, .timeline-media video {
+    transition: .4s ease;
+    min-height: 266px;
+}
+
+    }
+</style>
+
+{% schema %}
+{
+  "name": "Results Timeline",
+  "tag": "section",
+  "class": "section-results-timeline",
+  "settings": [
+    {
+      "type": "inline_richtext",
+      "id": "heading",
+      "label": "Heading",
+      "default": "Results that you can feel in as little as <em>7 days</em>"
+    },
+    {
+      "type": "color",
+      "id": "bg_color",
+      "label": "Background Color",
+      "default": "#F5F2FA"
+    },
+    {
+      "type": "checkbox",
+      "id": "enable_video",
+      "label": "Use Video",
+      "default": true
+    },
+    {
+      "type": "video",
+      "id": "video",
+      "label": "Video"
+    },
+    {
+      "type": "image_picker",
+      "id": "image",
+      "label": "Fallback Image"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "timeline",
+      "name": "Timeline Item",
+      "settings": [
+        {
+          "type": "text",
+          "id": "badge",
+          "label": "Badge",
+          "default": "7 Days"
+        },
+        {
+          "type": "text",
+          "id": "title",
+          "label": "Title",
+          "default": "Instant neutralization"
+        },
+        {
+          "type": "textarea",
+          "id": "description",
+          "label": "Description",
+          "default": "Add your description here."
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Results Timeline",
+      "blocks": [
+        {
+          "type": "timeline",
+          "settings": {
+            "badge": "7 Days",
+            "title": "Instant neutralization",
+            "description": "The violet-toned pigments counteract yellow undertones on the tooth surface."
+          }
+        },
+        {
+          "type": "timeline",
+          "settings": {
+            "badge": "2 Weeks",
+            "title": "Surface stain removal",
+            "description": "Non-abrasive cleansing agents effectively dissolve micro-particulate surface stains."
+          }
+        },
+        {
+          "type": "timeline",
+          "settings": {
+            "badge": "4 Weeks",
+            "title": "Long-term maintenance",
+            "description": "Long-term brightness is maintained through consistent color correction and sensitivity protection."
+          }
+        }
+      ]
+    }
+  ]
+}
+{% endschema %}

@@ -1,0 +1,17 @@
+<div class="category-tabs" data-ga4-collection-name="{{ collection.title | escape }}">
+  {% for block in section.blocks %}
+    {% assign tab_tag = block.settings.col_text | handle %}
+    {% assign current_path = request.path %}
+    {% assign link_path = block.settings.col_link.url %}
+
+    <div
+      class="category-tab {% if current_path == link_path %}active{% endif %} {{ tab_tag }}"
+      data-tags="{{ tab_tag }}"
+      {{ block.shopify_attributes }}
+    >
+      <a href="{{ block.settings.col_link }}" data-ga4-collection-cat="{{ block.settings.col_text | escape }}">
+        {{ block.settings.col_text }}
+      </a>
+    </div>
+  {% endfor %}
+</div>
