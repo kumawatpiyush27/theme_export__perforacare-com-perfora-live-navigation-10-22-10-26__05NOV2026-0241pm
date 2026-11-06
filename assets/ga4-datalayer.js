@@ -61,17 +61,13 @@
     if (path.indexOf('/search') !== -1 || path.indexOf('searchtap') !== -1 || (path.indexOf('/pages/') !== -1 && path.indexOf('search') !== -1) || query.indexOf('q=') !== -1) {
       pType = 'search_page';
     }
-    var params = {
+    // Key order follows the schema: page_type, platform, user_id_event, user_status.
+    return {
       page_type: pType,
       platform: platform(),
+      user_id_event: (CFG.user_status === 'logged_in' && CFG.user_id_event != null) ? String(CFG.user_id_event) : undefined,
       user_status: CFG.user_status || 'guest'
     };
-    if (CFG.user_status === 'logged_in' && CFG.user_id_event != null) {
-      params.user_id_event = String(CFG.user_id_event);
-    } else {
-      params.user_id_event = undefined;
-    }
-    return params;
   }
 
   function pushEvent(eventName, ecommerce, extra) {

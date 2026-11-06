@@ -122,13 +122,13 @@
 
   function commonParams() {
     var cfg = api();
-    var params = {
+    // Key order follows the schema: page_type, platform, user_id_event, user_status.
+    return {
       page_type: cfg.page_type || 'other_page',
       platform: platform(),
+      user_id_event: (cfg.user_status === 'logged_in' && cfg.user_id_event != null) ? String(cfg.user_id_event) : undefined,
       user_status: cfg.user_status || 'guest'
     };
-    params.user_id_event = (cfg.user_status === 'logged_in' && cfg.user_id_event != null) ? String(cfg.user_id_event) : undefined;
-    return params;
   }
 
   function pushGa4(eventName, ecommerce, overrides) {

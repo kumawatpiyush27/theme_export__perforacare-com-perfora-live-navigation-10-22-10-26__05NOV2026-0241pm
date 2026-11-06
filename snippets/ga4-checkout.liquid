@@ -143,6 +143,13 @@
       {% endfor %}
     ];
 
+    // Schema: value = price * quantity summed over the items (same as
+    // begin_checkout / add_shipping_info / add_payment_info and the GoKwik
+    // purchase_ce) -- not the order total, which includes shipping and tax.
+    var value = Math.round(items.reduce(function (sum, it) {
+      return sum + Number(it.price || 0) * Number(it.quantity || 1);
+    }, 0) * 100) / 100;
+
     dataLayer.push({ ecommerce: null });
     dataLayer.push({
       event: 'purchase_ce',
@@ -152,7 +159,7 @@
       user_status: userStatus,
       ecommerce: {
         transaction_id: {{ checkout.order_id | default: checkout.order_number | append: '' | json }},
-        value: {{ checkout.total_price | divided_by: 100.0 }},
+        value: value,
         tax: {{ checkout.tax_price | divided_by: 100.0 }},
         shipping: {{ checkout.shipping_price | divided_by: 100.0 }},
         currency: {{ checkout.currency | json }},
