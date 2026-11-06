@@ -1,61 +1,56 @@
 {%- comment -%}
   GA4 GoKwik checkout bridge
   ──────────────────────────
-  GoKwik checkout runs in a popup iframe (#gokwik-iframe). This snippet turns
-  GoKwik's own signals into the schema's checkout events:
+  Every time GoKwik fires one of its checkout events, the matching _ce event
+  fires right after it -- one GoKwik event, one _ce event:
 
-    begin_checkout_ce     when the GoKwik popup opens (cart Checkout or Buy Now)
-    add_shipping_info_ce  for each delivery address used: the default one,
-                          one picked from the saved list, a newly added one --
-                          again every time the shopper changes the address
-    add_payment_info_ce   for each payment method selected (UPI, COD, card,
-                          netbanking, wallet, pay later, ...) -- again every
-                          time the shopper switches method
-    purchase_ce           when GoKwik reports the order as placed
+    GoKwik event        ->  our event
+    begin_checkout      ->  begin_checkout_ce
+    add_shipping_info   ->  add_shipping_info_ce
+    add_payment_info    ->  add_payment_info_ce
+    purchase            ->  purchase_ce
 
   Same structure as every other ecommerce event: { ecommerce: null } reset,
   page_type / platform / user_id_event / user_status, and items built by
   assets/ga4-datalayer.js (SKU item_id, item_category..5, item_list_id /
   item_list_name carried from view_item_list, item_variant, price, discount,
-  coupon, index, quantity).
+  coupon, index, quantity). Event-level values are taken from GoKwik's own
+  event: payment_type, shipping_tier, coupon, transaction_id, tax, shipping
+  (GoKwik's shipping already includes COD charges).
 
-  Where the signals come from (verified against GoKwik's gokwik.js /
-  merchant.integration.js, Nov 2026):
-    1. Opening the popup: gokwikSdk.initCheckout() posts
-       { type: "merchantInfo", mid, ... } to this window.
-    2. Checkout steps: the iframe posts { analyticsName, eventName, data } once
-       per analytics integration enabled in the GoKwik dashboard, e.g.
-       analyticsName "datalayer" / "gaNew" -> eventName "add_shipping_info";
-       "shopifyAnalytics" -> "addressAdded", which gokwik.js also re-posts as
-       { type: "gokwik_events", data: { eventname: "Address_Added_GK", ... } }.
-       `data` carries GoKwik's cart, shippingMethod, evt.paymentMethod, coupon.
-    3. Closing the popup: gokwikSdk.emit("modal_closed").
-  If none of GoKwik's analytics integrations is enabled, step messages are
-  not sent at all -- keep the GA4 integration on in the GoKwik dashboard.
+  How (verified against GoKwik's gokwik.js / checkout.js, Nov 2026):
+  1. Mirror -- the main trigger. GoKwik's dataLayer integration pushes
+     { event: "add_payment_info", ecommerce: {...} } (or, through gtag,
+     ["event", "add_payment_info", {...}]) to window.dataLayer. This snippet
+     watches dataLayer.push and sends the _ce event right after each of those
+     pushes: every payment method GoKwik reports (including the "upi" it
+     reports by itself when the payment page opens), every address it reports.
+  2. Fallback -- for events NOT selected in GoKwik's dataLayer integration.
+     GoKwik still posts them from the checkout iframe to this window,
+     { analyticsName, eventName, data }, once per integration enabled (gaNew,
+     shopifyAnalytics, ...). The _ce event is then sent 0.7s after the first
+     message of an action; the other integrations' copies (which arrive
+     within the same second) are merged.
+     begin_checkout_ce last resort: the popup opening
+     (gokwikSdk.initCheckout posts { type: "merchantInfo" }), after 12s.
+  Items come from the cart GoKwik sends with the same action; if it sent none,
+  from the live /cart.js.
 
-  GA4 FIX (GoKwik checkout, 11-2026):
-  - begin_checkout_ce never fired: GoKwik's click handler stops the click on
-    its Checkout / Buy Now buttons before any GA4 listener sees it.
-  - shipping_tier was always "Standard" and payment_type always "GoKwik": the
-    old code read shipping_method / payment_method, GoKwik sends
-    shippingMethod / evt.paymentMethod.
-  - items came from the page's cart even when GoKwik reported its own cart.
-  - messages from any origin were accepted.
-  Client review 06-11-2026:
-  - add_payment_info_ce fired only for UPI: GoKwik reports "upi" by itself when
-    the payment page opens, and the once-per-checkout rule then blocked every
-    other method. Now one event per distinct method.
-  - add_shipping_info_ce did not fire again when the address was changed.
-    Now one event per distinct address.
-
-  purchase_ce: sent once per order (order name remembered in localStorage
+  purchase_ce: once per order (order name remembered in localStorage
   "perfora_ga4_gk_orders"); snippets/ga4-checkout.liquid on the thank-you
   page skips orders already sent from here. To switch it off, set
   window.PerforaGA4.gokwikPurchase = false.
 
-  GoKwik's own dataLayer integration may also push its standard-named events
-  (begin_checkout, add_shipping_info, add_payment_info, purchase,
-  gokwik_checkout_initiated). GTM should only map the _ce events to GA4 tags.
+  GoKwik's own events (begin_checkout, add_payment_info, ...) stay in the
+  dataLayer next to ours. In GTM, map only the _ce events to GA4 tags.
+
+  History:
+  - 11-2026: begin_checkout_ce never fired (GoKwik stops the click on its
+    buttons); shipping_tier / payment_type read the wrong fields; items came
+    from the page's cart; messages from any origin were accepted.
+  - 06-11-2026 client review: add_payment_info_ce only for UPI, no
+    add_shipping_info_ce on address change.
+  - 07-11-2026: _ce events now mirror GoKwik's dataLayer events one-to-one.
 
   Include once in layout/theme.liquid after {% render 'ga4-datalayer' %}.
   Requires assets/ga4-datalayer.js (PerforaGA4.itemsFromCartLines).
@@ -69,8 +64,15 @@
 
   var GK_ORIGIN = /^https:\/\/([a-z0-9-]+\.)*gokwik\.(co|io|in)$/i;
 
-  // GoKwik event names per checkout step (lower-cased). Each GoKwik analytics
-  // integration has its own vocabulary; older guessed names kept as aliases.
+  // GoKwik dataLayer event -> checkout step. Add a line to mirror another one.
+  var MIRROR = {
+    begin_checkout: 'begin',
+    add_shipping_info: 'shipping',
+    add_payment_info: 'payment',
+    purchase: 'purchase'
+  };
+
+  // Names GoKwik uses for the same steps in its iframe messages (fallback).
   var STEPS = {
     begin: ['begin_checkout', 'gokwik_checkout_initiated', 'checkoutstarted', 'started_checkout_gk', 'initiatecheckout', 'modal_opened'],
     shipping: ['add_shipping_info', 'addressadded', 'address_added_gk', 'address_selected_gk', 'address_complete_gk',
@@ -88,34 +90,21 @@
     return null;
   }
 
-  // begin_checkout_ce: once per checkout attempt.
-  // add_shipping_info_ce / add_payment_info_ce: once per *distinct* address /
-  // payment method, so changing the address or switching UPI -> COD -> Card
-  // reports again (client review 06-11-2026). GoKwik reports one action
-  // through every enabled integration (datalayer, gaNew, shopifyAnalytics)
-  // within milliseconds -- those copies are dropped by the 1.5s window.
-  var DUP_WINDOW_MS = 1500;
-  var session = {};
-  function resetSession() { session = { begin: false, last: {} }; }
-  resetSession();
+  var SAME_EVENT_MS = 1000;      // GoKwik's dataLayer object + gtag copy of one event
+  var MERGE_MS = 1000;           // integration copies of one GoKwik action (sent within ms)
+  var FALLBACK_MS = 700;         // wait for GoKwik's own dataLayer event first
+  var BEGIN_FALLBACK_MS = 12000; // popup opened, nothing else heard
+  var CONTEXT_MS = 3000;         // iframe message data that belongs to a push
 
-  function isRepeat(step, key) {
-    var now = Date.now();
-    var prev = session.last[step];
-    if (!key) key = 'unknown-' + now; // no detail in the message: rely on the window only
-    if (prev && (now - prev.at < DUP_WINDOW_MS || prev.key === key)) return true;
-    session.last[step] = { key: key, at: now };
-    return false;
+  var state;
+  function resetState() {
+    if (state) {
+      for (var s in state.pending) { if (state.pending[s]) clearTimeout(state.pending[s].timer); }
+    }
+    state = { lastPushAt: {}, lastSent: {}, actionAt: {}, pending: {}, data: {}, cart: null };
   }
-
-  // Identity of the delivery address in a GoKwik message. For "addressAdded"
-  // the new address is in evt.userAddress (userAddress can still be the old one).
-  function addressKey(d) {
-    var a = (d.evt && d.evt.userAddress) || d.userAddress || {};
-    return [a.id, a.address, a.address1, a.address2, a.pincode || a.zip, a.city, a.firstname || a.first_name || a.name]
-      .filter(function (v) { return v != null && v !== ''; })
-      .join('|').toLowerCase();
-  }
+  resetState();
+  var lastGkSignalAt = 0;
 
   function api() { return window.PerforaGA4 || {}; }
 
@@ -156,9 +145,10 @@
     return money((items || []).reduce(function (s, it) { return s + money(it.price) * (it.quantity || 1); }, 0));
   }
 
-  // ── reading GoKwik's payload ────────────────────────────────────────────
+  // ── reading GoKwik's data ───────────────────────────────────────────────
   function couponFrom(d) {
-    var c = d && ((d.commonAnalyticsData && d.commonAnalyticsData.coupon) || d['Coupon Code'] || d.coupon || d.discountCode || d.discount_code);
+    var c = d && (d.pushCoupon || (d.commonAnalyticsData && d.commonAnalyticsData.coupon) || d['Coupon Code'] ||
+      d.coupon || d.discountCode || d.discount_code);
     if (Array.isArray(c)) c = c.join(', ');
     var fromCart = typeof api().currentCoupon === 'function' ? api().currentCoupon() : '';
     return real(c) || real(fromCart) || 'NA';
@@ -198,18 +188,8 @@
     return Promise.resolve(items);
   }
 
-  // ── steps ───────────────────────────────────────────────────────────────
-  var lastOpenAt = 0;
-  // isOpen: the popup itself was opened (merchantInfo message) -- always a new
-  // checkout attempt, even if the "closed" signal was missed.
-  function onBegin(d, isOpen) {
-    if (isOpen) {
-      if (Date.now() - lastOpenAt < 5000) return; // double click / re-init
-      lastOpenAt = Date.now();
-      resetSession();
-    }
-    if (session.begin) return;
-    session.begin = true;
+  // ── sending the _ce events ──────────────────────────────────────────────
+  function sendBegin(d) {
     var a = api();
     // A non-GoKwik checkout button (ga4-datalayer.js) already sent it.
     if (a._beginCheckoutAt && Date.now() - a._beginCheckoutAt < 15000) return;
@@ -224,10 +204,7 @@
     });
   }
 
-  // GoKwik sends add_shipping_info for the default address on load, for an
-  // address picked from the saved list and for a newly added address.
-  function onShipping(d) {
-    if (isRepeat('shipping', addressKey(d))) return;
+  function sendShipping(d) {
     itemsFor(d).then(function (items) {
       if (!items || !items.length) return;
       pushGa4('add_shipping_info_ce', {
@@ -240,13 +217,7 @@
     });
   }
 
-  // GoKwik sends add_payment_info for every method the shopper picks -- and
-  // once with "upi" by itself when the payment page opens (UPI is shown by
-  // default). The old once-per-checkout rule let that automatic UPI event
-  // block every later choice, so only UPI was ever reported.
-  function onPayment(d) {
-    var type = paymentType(d);
-    if (isRepeat('payment', type === 'NA' ? '' : type.toLowerCase())) return;
+  function sendPayment(d) {
     itemsFor(d).then(function (items) {
       if (!items || !items.length) return;
       pushGa4('add_payment_info_ce', {
@@ -264,7 +235,7 @@
   var SENT_ORDERS_KEY = 'perfora_ga4_gk_orders';
   function orderKey(name) { return String(name || '').replace(/^#/, '').trim().toLowerCase(); }
 
-  function onPurchase(d) {
+  function sendPurchase(d) {
     if (api().gokwikPurchase === false) return; // switched off, see header
     var txn = real(d.orderName) || real(d['Order Name']) || real(d.order_name) || real(d.moid) || real(d.order_id) || real(d.orderId);
     if (!txn) return;
@@ -273,9 +244,14 @@
     if (sent[orderKey(txn)]) return;
     sent[orderKey(txn)] = Date.now();
     try { localStorage.setItem(SENT_ORDERS_KEY, JSON.stringify(sent)); } catch (e) {}
-    var pay = paymentType(d).toLowerCase();
-    var shipping = money(d.shippingPrice || 0) +
-      ((pay === 'cod' || pay.indexOf('ppcod') !== -1) ? money(d.commonAnalyticsData && d.commonAnalyticsData.codCharges) : 0);
+    var shipping;
+    if (d.shippingTotal != null) {
+      shipping = money(d.shippingTotal); // from GoKwik's purchase event: COD charges included
+    } else {
+      var pay = paymentType(d).toLowerCase();
+      shipping = money(d.shippingPrice || 0) +
+        ((pay === 'cod' || pay.indexOf('ppcod') !== -1) ? money(d.commonAnalyticsData && d.commonAnalyticsData.codCharges) : 0);
+    }
     itemsFor(d).then(function (items) {
       pushGa4('purchase_ce', {
         transaction_id: txn,
@@ -287,18 +263,148 @@
         items: items
       }, { page_type: 'thank_you_page' });
     });
-    resetSession();
   }
 
-  function handle(name, data) {
+  function send(step, d, via) {
+    state.lastSent[step] = { at: Date.now(), via: via };
+    if (step === 'begin') sendBegin(d);
+    else if (step === 'shipping') sendShipping(d);
+    else if (step === 'payment') sendPayment(d);
+    else if (step === 'purchase') sendPurchase(d);
+  }
+
+  // ── 1. mirror GoKwik's dataLayer events ─────────────────────────────────
+  // Iframe message data GoKwik sent for the same action (cart, address, ...).
+  function contextFor(step) {
+    var entry = state.data[step];
+    return entry && Date.now() - entry.at < CONTEXT_MS ? entry.d : {};
+  }
+
+  function dataFromPush(step, params) {
+    var d = Object.assign({}, contextFor(step));
+    if (!cartLines(d) && state.cart) d.cart = state.cart;
+    if (real(params.shipping_tier)) d.shippingMethod = params.shipping_tier;
+    if (real(params.payment_type)) d.evt = Object.assign({}, d.evt, { paymentMethod: params.payment_type });
+    if (real(params.coupon)) d.pushCoupon = params.coupon;
+    if (step === 'purchase') {
+      if (real(params.transaction_id)) d.orderName = params.transaction_id;
+      if (params.tax != null && params.tax !== '') d.tax = params.tax;
+      if (params.shipping != null && params.shipping !== '') d.shippingTotal = params.shipping;
+    }
+    return d;
+  }
+
+  function onGoKwikEvent(step, params) {
+    var now = Date.now();
+    var pending = state.pending[step];
+    if (pending) { clearTimeout(pending.timer); state.pending[step] = null; }
+    var prevPush = state.lastPushAt[step];
+    state.lastPushAt[step] = now;
+    if (prevPush && now - prevPush < SAME_EVENT_MS) return; // dataLayer object + gtag copy
+    var last = state.lastSent[step];
+    if (last && last.via === 'fallback' && now - last.at < MERGE_MS) return; // already sent for this action
+    // After this push has finished (GTM has seen GoKwik's event) and after our
+    // message listener has stored GoKwik's data for the same action.
+    setTimeout(function () { send(step, dataFromPush(step, params), 'mirror'); }, 0);
+  }
+
+  function gkActive() {
+    return !!document.getElementById('gokwik-iframe') || Date.now() - lastGkSignalAt < 10000;
+  }
+
+  var seenPushes = typeof WeakSet === 'function' ? new WeakSet() : null;
+  function inspectPush(o) {
+    if (!o || typeof o !== 'object') return;
+    if (seenPushes) {
+      if (seenPushes.has(o)) return;
+      seenPushes.add(o);
+    }
+    var name, params;
+    if (o[0] === 'event' && typeof o[1] === 'string') { // gtag("event", name, params)
+      name = o[1];
+      params = o[2] || {};
+    } else {
+      name = o.event;
+      params = Object.assign({}, o, o.ecommerce && typeof o.ecommerce === 'object' ? o.ecommerce : {});
+    }
+    var step = MIRROR[String(name || '')];
+    if (!step || !gkActive()) return;
+    onGoKwikEvent(step, params);
+  }
+
+  // GTM wraps dataLayer.push when it loads; re-hooking afterwards is safe
+  // because each pushed object is inspected only once (seenPushes).
+  function hookDataLayer() {
+    var dl = window.dataLayer = window.dataLayer || [];
+    if (typeof dl.push !== 'function' || dl.push.__perforaGkMirror) return;
+    var inner = dl.push;
+    var wrapped = function () {
+      var result = inner.apply(this, arguments);
+      for (var i = 0; i < arguments.length; i++) {
+        try { inspectPush(arguments[i]); } catch (e) {}
+      }
+      return result;
+    };
+    wrapped.__perforaGkMirror = true;
+    dl.push = wrapped;
+  }
+  hookDataLayer();
+  setInterval(hookDataLayer, 2000);
+
+  // ── 2. fallback from GoKwik's iframe messages ───────────────────────────
+  // isOpen: the popup-opening last resort for begin_checkout_ce -- not a
+  // GoKwik action itself, so it neither starts nor ends one.
+  function scheduleFallback(step, wait, isOpen) {
+    var now = Date.now();
+    if (state.lastPushAt[step] && now - state.lastPushAt[step] < MERGE_MS) return; // already mirrored
+    if (!isOpen) {
+      // Copies of one action arrive within milliseconds of its first message.
+      if (state.actionAt[step] && now - state.actionAt[step] < MERGE_MS) return;
+      state.actionAt[step] = now;
+    }
+    var pending = state.pending[step];
+    if (pending && pending.due <= now + wait) return; // an earlier send is queued
+    if (pending) clearTimeout(pending.timer);
+    state.pending[step] = {
+      due: now + wait,
+      timer: setTimeout(function () {
+        state.pending[step] = null;
+        var entry = state.data[step];
+        send(step, entry ? entry.d : {}, 'fallback');
+      }, wait)
+    };
+  }
+
+  function onGoKwikMessage(name, data) {
     var step = stepOf(name);
     if (!step) return;
     data = data || {};
-    if (step === 'begin') onBegin(data);
-    else if (step === 'shipping') onShipping(data);
-    else if (step === 'payment') onPayment(data);
-    else if (step === 'purchase') onPurchase(data);
-    else if (step === 'close') resetSession();
+    lastGkSignalAt = Date.now();
+    if (step === 'close') { onClose(); return; }
+    var lines = cartLines(data);
+    if (lines) state.cart = data.cart;
+    // Merge the integration copies of one action (one has the cart, another
+    // the address / payment details).
+    var prev = state.data[step];
+    var merged = prev && Date.now() - prev.at < MERGE_MS ? Object.assign({}, prev.d, data) : Object.assign({}, data);
+    if (!lines && prev && cartLines(prev.d) && Date.now() - prev.at < MERGE_MS) merged.cart = prev.d.cart;
+    state.data[step] = { d: merged, at: Date.now() };
+    scheduleFallback(step, FALLBACK_MS);
+  }
+
+  var lastOpenAt = 0;
+  function onOpen() {
+    var now = Date.now();
+    lastGkSignalAt = now;
+    if (now - lastOpenAt < 5000) return; // double click / re-init
+    lastOpenAt = now;
+    resetState();
+    scheduleFallback('begin', BEGIN_FALLBACK_MS, true);
+  }
+
+  function onClose() {
+    state.cart = null;
+    state.data = {};
   }
 
   // ── listeners ───────────────────────────────────────────────────────────
@@ -312,18 +418,18 @@
       if (!sameOrigin && !fromGoKwik) return;
 
       if (sameOrigin) {
-        // 1. gokwikSdk.initCheckout(merchantInfo) -> popup opening
-        if (d.type === 'merchantInfo' && d.mid) { onBegin({}, true); return; }
-        // 2. gokwik.js re-post (Shopify analytics integration)
-        if (d.type === 'gokwik_events' && d.data) { handle(d.data.eventname, d.data); return; }
+        // gokwikSdk.initCheckout(merchantInfo) -> popup opening
+        if (d.type === 'merchantInfo' && d.mid) { onOpen(); return; }
+        // gokwik.js re-post (Shopify analytics integration)
+        if (d.type === 'gokwik_events' && d.data) { onGoKwikMessage(d.data.eventname, d.data); return; }
         return;
       }
 
-      // 3. analytics message from the GoKwik checkout iframe
-      if (d.analyticsName && d.eventName) { handle(d.eventName, d.data); return; }
-      if (d.type === 'appCallback' && d.response && d.response.name) { handle(d.response.name, d.response); return; }
-      // 4. older / generic shapes
-      handle(d.event || d.eventName || d.name, d.data || d.payload);
+      // analytics message from the GoKwik checkout iframe
+      if (d.analyticsName && d.eventName) { onGoKwikMessage(d.eventName, d.data); return; }
+      if (d.type === 'appCallback' && d.response && d.response.name) { onGoKwikMessage(d.response.name, d.response); return; }
+      // older / generic shapes
+      onGoKwikMessage(d.event || d.eventName || d.name, d.data || d.payload);
     } catch (err) {}
   }, false);
 
@@ -331,12 +437,11 @@
   document.addEventListener('gokwikEventOccurred', function (e) {
     try {
       var detail = e.detail || {};
-      handle(detail.event || detail.eventName, detail.data || detail.payload);
+      onGoKwikMessage(detail.event || detail.eventName, detail.data || detail.payload);
     } catch (err) {}
   }, false);
 
-  // Popup closed -> the next open is a new checkout attempt.
-  function onClose() { resetSession(); }
+  // Popup closed
   function hookSdk() {
     var sdk = window.gokwikSdk;
     if (!sdk || typeof sdk.on !== 'function') return false;
@@ -354,10 +459,10 @@
   // Manual triggers for GTM / QA testing, e.g.
   //   __perforaGA4GK.firePayment({ evt: { paymentMethod: 'upi' } })
   window.__perforaGA4GK = {
-    fireBegin: function (d) { onBegin(d || {}); },
-    fireShipping: function (d) { onShipping(typeof d === 'string' ? { shippingMethod: d } : (d || {})); },
-    firePayment: function (d) { onPayment(typeof d === 'string' ? { paymentMethod: d } : (d || {})); },
-    reset: resetSession
+    fireBegin: function (d) { send('begin', d || {}, 'manual'); },
+    fireShipping: function (d) { send('shipping', typeof d === 'string' ? { shippingMethod: d } : (d || {}), 'manual'); },
+    firePayment: function (d) { send('payment', typeof d === 'string' ? { paymentMethod: d } : (d || {}), 'manual'); },
+    reset: resetState
   };
 })();
 </script>
