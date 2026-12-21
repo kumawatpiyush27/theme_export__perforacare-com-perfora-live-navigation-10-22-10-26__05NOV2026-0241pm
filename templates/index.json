@@ -1,1 +1,985 @@
-{"sections":{"image_banner_cjgfbC":{"type":"image-banner","blocks":{"extra_banner_fUMMQn":{"type":"extra_banner","settings":{"image":"shopify:\/\/shop_images\/mango-bite-desktop-banner-model_2.png","mobile_image":"shopify:\/\/shop_images\/mango-bite-desktop-mobile-model_2.png","link":"https:\/\/perforacare.com\/products\/mango-bite-inspired-fluoride-toothpaste","open_new_tab":false,"alt":""}},"extra_banner_h8jRAC":{"type":"extra_banner","settings":{"image":"shopify:\/\/shop_images\/IMG_1924.png","mobile_image":"shopify:\/\/shop_images\/Purple-Mouthwash-Back-in-Stock-Mobile-Banner.png","link":"shopify:\/\/products\/purple-magic-whitening-mouthwash-copy-2","open_new_tab":false,"alt":""}},"content_YJajcG":{"type":"content","disabled":true,"settings":{"content_position":"center-xs top-xs ta-left","show_higlighte_below":false,"subheading":"Paraben Free","subheading2":"Clinically Tested","subheading3":"","subheading4":"","subheading5":"","subheading6":"","heading":"Your Complete  Oral Ritual.","description":"<p>The full Perfora regimen - brush, whiten, rinse, repeat.<\/p>","primary_button_label":"Shop Oral Healthcare","primary_button_link":"shopify:\/\/collections","secondary_button_label":"","secondary_button_link":"#"}}},"block_order":["extra_banner_fUMMQn","extra_banner_h8jRAC","content_YJajcG"],"name":"t:general.image_banner","settings":{"ga4_promotion_name":"hero_banner","ga4_creative_slot":"1-1","ga4_creative_name":"Your Complete Oral Ritual","classname":"home-slidershow1","color_scheme":"scheme-d4a0de74-a800-4077-8c28-b80cd17e4e04","enable_large_heading":false,"enable_fullwidth_banner":true,"section_overlay_opacity":0,"section_mask_overlay_color":"#000000","section_content_overlay_color":"#ffffff","height_desktop":"adapt_img","height_mobile":"adapt_img","remove_padding_top":true,"remove_padding_bottom":true,"enable_parallax_effect":false,"desktop_background_image":"shopify:\/\/shop_images\/homepage-banner_desktop.jpg","mobile_background_image":"shopify:\/\/shop_images\/homepage-banner_mobile.jpg","badge_text":"","badge_color":"color-accent-1","badge_position":"p-badge--top-right","badge_shape":"badge--star","image_banner_link":"shopify:\/\/collections\/teeth-whitening-products","multi_layout":"slider","multi_autoplay":true,"multi_seconds":5,"multi_arrows":true,"multi_dots":true}},"running_gallery_BKECfa":{"type":"running-gallery","blocks":{"image_link_3XXVhU":{"type":"image_link","settings":{"image":"shopify:\/\/shop_images\/Group_46.png","heading":"","description":"","link":"shopify:\/\/pages\/press","brand_name":""}},"image_link_wffbpK":{"type":"image_link","settings":{"image":"shopify:\/\/shop_images\/Group_44.png","heading":"","description":"","link":"shopify:\/\/pages\/press","brand_name":""}},"image_link_3qYAeM":{"type":"image_link","settings":{"image":"shopify:\/\/shop_images\/Group_25.webp","heading":"","description":"","link":"shopify:\/\/pages\/press","brand_name":""}},"image_link_nyeAYh":{"type":"image_link","settings":{"image":"shopify:\/\/shop_images\/Group_28.webp","heading":"","description":"","link":"shopify:\/\/pages\/press","brand_name":""}},"image_link_8XCJKj":{"type":"image_link","settings":{"image":"shopify:\/\/shop_images\/Group_47.png","heading":"","description":"","link":"shopify:\/\/pages\/press","brand_name":""}},"image_link_RXHhjQ":{"type":"image_link","settings":{"image":"shopify:\/\/shop_images\/Group_42.png","heading":"","description":"","link":"shopify:\/\/pages\/press","brand_name":""}},"image_link_HPKFzr":{"type":"image_link","settings":{"image":"shopify:\/\/shop_images\/Group_45.png","heading":"","description":"","link":"shopify:\/\/pages\/press","brand_name":""}},"image_link_aVTHW9":{"type":"image_link","settings":{"image":"shopify:\/\/shop_images\/the-hard-copy-logo-exact-crop_1.png","heading":"","description":"","link":"shopify:\/\/pages\/press","brand_name":""}},"image_link_kzkY4w":{"type":"image_link","settings":{"image":"shopify:\/\/shop_images\/Group_43.png","heading":"","description":"","link":"shopify:\/\/pages\/press","brand_name":""}},"image_link_ba4PYT":{"type":"image_link","settings":{"image":"shopify:\/\/shop_images\/perfora_press_moneycontrol.png","heading":"","description":"","link":"shopify:\/\/pages\/press","brand_name":""}},"image_link_DpMPjw":{"type":"image_link","disabled":true,"settings":{"image":"shopify:\/\/shop_images\/perfora_press_outlook-india.png","heading":"","description":"","link":"shopify:\/\/pages\/press","brand_name":""}},"image_link_FmqTFg":{"type":"image_link","disabled":true,"settings":{"image":"shopify:\/\/shop_images\/Container_3.png","heading":"","description":"","link":"shopify:\/\/pages\/press","brand_name":""}},"image_link_6m4ytf":{"type":"image_link","disabled":true,"settings":{"image":"shopify:\/\/shop_images\/Container_4.png","heading":"","description":"","link":"shopify:\/\/pages\/press","brand_name":""}},"image_link_bjaNDV":{"type":"image_link","disabled":true,"settings":{"image":"shopify:\/\/shop_images\/Container_5.png","heading":"","description":"","link":"shopify:\/\/pages\/press","brand_name":""}}},"block_order":["image_link_3XXVhU","image_link_wffbpK","image_link_3qYAeM","image_link_nyeAYh","image_link_8XCJKj","image_link_RXHhjQ","image_link_HPKFzr","image_link_aVTHW9","image_link_kzkY4w","image_link_ba4PYT","image_link_DpMPjw","image_link_FmqTFg","image_link_6m4ytf","image_link_bjaNDV"],"name":"t:general.running_gallery","settings":{"color_scheme":"","section_css_class":"","heading":"","heading_size":"h3","description":"","running_direction":"left","rotating_speed":"slow","hover_interaction":"slow_down","list_alignment":"top","item_shape":"auto","content_position":"middle","content_alignment":"ta-center","badge_text":"","badge_color":"color-accent-1","badge_position":"p-badge--bottom-right","badge_shape":"badge--star"}},"image_with_text_columns_KRTcjA":{"type":"image-with-text-columns","blocks":{"text_MEVp3C":{"type":"text","settings":{"image":"shopify:\/\/shop_images\/august22.png","heading":"Build Your Own Box","description":"","link":"shopify:\/\/collections\/3-in-599"}},"text_VRwpND":{"type":"text","settings":{"image":"shopify:\/\/shop_images\/icons-02_d92a2121-f22f-40c2-ab06-21dfdb5b6846.png","heading":"Electric Toothbrush","description":"","link":"shopify:\/\/collections\/electric-toothbrush"}},"text_6GY4M4":{"type":"text","settings":{"image":"shopify:\/\/shop_images\/icons-04_1b6bb515-282a-496d-ba04-ccc0dfa2f7fa.png","heading":"Teeth Whitening","description":"","link":"shopify:\/\/collections\/teeth-whitening-products"}},"text_KVn4y7":{"type":"text","settings":{"image":"shopify:\/\/shop_images\/icons-03_097bf172-d1b7-464f-9e05-b6423d48bca1.png","heading":"Dental Flosser","description":"","link":"shopify:\/\/collections\/dental-flossers"}},"text_pfToothpaste":{"type":"text","settings":{"image":"shopify:\/\/shop_images\/august-41.png","heading":"Toothpaste","description":"","link":"shopify:\/\/collections\/toothpaste"}},"text_pfMouthwash":{"type":"text","settings":{"image":"shopify:\/\/shop_images\/august-42.png","heading":"Mouthwash","description":"","link":"shopify:\/\/collections\/mouthwash"}},"text_pfPurple":{"type":"text","settings":{"image":"shopify:\/\/shop_images\/pf-nav-purple-collection.png","heading":"Purple Collection","description":"","link":"shopify:\/\/collections\/purple-collection"}},"text_HRQYx7":{"type":"text","settings":{"image":"shopify:\/\/shop_images\/icons-17.png","heading":"Value Packs","description":"","link":"shopify:\/\/collections\/value-pack"}},"text_QWF93R":{"type":"text","settings":{"image":"shopify:\/\/shop_images\/icons-05_d1c46ecb-4fa8-4396-9f94-4328fa8126bf.png","heading":"Toothie Picks","description":"","link":"shopify:\/\/collections\/mouth-freshners-copy"}},"text_pfKids":{"type":"text","settings":{"image":"shopify:\/\/shop_images\/pf-nav-kids.png","heading":"Kids Range","description":"","link":"shopify:\/\/collections\/kids-range"}}},"block_order":["text_MEVp3C","text_VRwpND","text_6GY4M4","text_KVn4y7","text_pfToothpaste","text_pfMouthwash","text_pfPurple","text_HRQYx7","text_QWF93R","text_pfKids"],"name":"t:general.image_with_text_columns","settings":{"classname":"image-with-text-pro","color_scheme":"","subheading":"","heading":"Explore <em>Oral Care<\/em>","description":"","items_per_row_on_desktop":"6","content_alignment":"ta-center","enable_carousel":true,"show_navigation":true,"remove_padding_top":false,"remove_padding_bottom":false,"image_ratio":"3\/4","text":"","link":"","badge_text":"","badge_color":"color-accent-1","badge_position":"p-badge--bottom-right","badge_shape":"badge--star"}},"shop_by_concern_VKDT3r":{"type":"shop-by-concern","blocks":{"col_tab_BVnJdr":{"type":"col_tab","settings":{"col_text":"Yellow Teeth","collection":"teeth-whitening-products"}},"col_tab_HryQUd":{"type":"col_tab","settings":{"col_text":"Plaque Build Up","collection":"plaque-removal"}},"col_tab_ng8hgB":{"type":"col_tab","settings":{"col_text":"Bad Breath","collection":"fresh-breath"}},"col_tab_3hPzkJ":{"type":"col_tab","settings":{"col_text":"Sensitive Teeth","collection":"sensitivity"}},"col_tab_nc79RV":{"type":"col_tab","settings":{"col_text":"Shop by Concern","collection":"bestsellers"}}},"block_order":["col_tab_BVnJdr","col_tab_HryQUd","col_tab_ng8hgB","col_tab_3hPzkJ","col_tab_nc79RV"],"name":"Shop by Concern","settings":{"subheading":"","heading":"<p>Shop by <em>Concern<\/em><\/p>\n<span class=\"sub-side-text\">Find what works for you<\/span>","button_text":"Shop by concern","button_link":"","collection":"bestsellers","desktop_columns":4,"tablet_columns":2,"mobile_columns":1.2,"card_variant_picker":"dropdown"}},"home_image_withh_text_7GkHrw":{"type":"home-image-withh-text","name":"Home Image with Text","settings":{"color_scheme":"","content_alignment":"ta-left","content_position":"middle","remove_padding_top":false,"remove_padding_bottom":false,"badge_name":"CLINICALLY VERIFIED","primary_image":"shopify:\/\/shop_images\/ChatGPT_Image_Aug_4_2026_04_30_13_PM.png","primary_image_ratio":"square","secondary_image_ratio":"portrait","subheading":"","heading":"Clinically proven. <em>Professionally trusted.<\/em>","enable_large_heading":false,"description":"<p>“Every Perfora product is created alongside dental experts, combining scientific research, modern technology, and user-first design to make everyday oral care more effective.”<\/p>","button_main_text":"","button_main_link":"","button_sub_text":"","button_sub_link":"","badge_text":"","badge_color":"color-accent-1","badge_position":"p-badge--bottom-right","badge_shape":"badge--star","doc_tag":"AV","doc_name":"Dr. Anjali Verma<span>BDS . R&amp;D Expert<\/span>","dentist_trust":"<span>5+<\/span><br>years of R&amp;D","avrage_rating":"<span>5<\/span><br>Million + Satisfied Customers","patient_recommend":"<span>10+<\/span><br>Million products delivered.","result":"<span>5+<\/span><br>dedicated experts team"}},"featured_collections_Px8GY4":{"type":"featured-collections","blocks":{"collection_zigfJD":{"type":"collection","settings":{"collection":"bestsellers","heading":"Bestsellers"}},"collection_3KTBWp":{"type":"collection","settings":{"collection":"founder-favourite","heading":"Founders' Favourite"}},"collection_p9YUXy":{"type":"collection","settings":{"collection":"value-pack","heading":"Value Pack"}},"collection_Tzh6RG":{"type":"collection","settings":{"collection":"newly-launched","heading":"Newly Launched"}}},"block_order":["collection_zigfJD","collection_3KTBWp","collection_p9YUXy","collection_Tzh6RG"],"name":"t:general.featured_collections","settings":{"classname":"tab-section-wrap","color_scheme":"","subheading":"","heading":"Oral Care Essentials","description":"","card_variant_picker":"dropdown","desktop_layout":"carousel","style_card":"standard","items_per_row_on_desktop":"4","items_per_row_on_mobile":"1","content_alignment":"ta-left","items_to_show":4,"enable_carousel":true,"show_navigation":true,"remove_padding_top":false,"remove_padding_bottom":false,"show_view_all_button":true,"button_text":"Show More","badge_text":"","badge_color":"color-accent-1","badge_position":"p-badge--top-right","badge_shape":"badge--star"}},"home_banner_Y6niRY":{"type":"home-banner","name":"Home Banner","settings":{"ga4_promotion_name":"middle_banner","ga4_creative_slot":"1-2","ga4_creative_name":"Which toothbrush is perfect for you?","heading":"","image":"shopify:\/\/shop_images\/Brush_Change_Desktop_4.gif","mobimage":"shopify:\/\/shop_images\/Brush_Change_Mobile_3.gif","banner_link":"shopify:\/\/collections\/electric-toothbrush","button_text":"","button_link":"shopify:\/\/collections\/electric-toothbrush","bg_color":"#5d4697"}},"1784006042450da154":{"type":"apps","blocks":{"shoppable_video_instagram_reel_app_block_Xry9RQ":{"type":"shopify:\/\/apps\/shoppable-video-instagram-reel\/blocks\/app-block\/f19e5d4b-198e-478b-9f10-15eb1964910e","settings":{"carousel_name":"Homepage 1"}}},"block_order":["shoppable_video_instagram_reel_app_block_Xry9RQ"],"settings":{"title":"Real People, Real Results","color_scheme":"","enable_content_fullwidth":true,"remove_padding_top":false,"remove_padding_bottom":false}},"customer_stories_GMCbYM":{"type":"customer-stories","blocks":{"testimonial_8brkre":{"type":"testimonial","settings":{"image":"shopify:\/\/shop_images\/image_6.png","name":"Arjun Sharma","location":"Mumbai","review":"Used it for two weeks and the yellow tint on my teeth genuinely faded — noticeable in photos. A little goes a long way, so the bottle lasts much longer than I expected.","product":"Purple Serum","star_rating":4.5,"time":"10 days ago"}},"testimonial_7yAr4g":{"type":"testimonial","settings":{"name":"Priya Nair","location":"Delhi","review":"My teeth feel dentist-clean every morning and the two-minute timer keeps me honest. Battery easily lasts a couple of weeks on one charge, which is perfect for travel.","product":"Oscillating Toothbrush","star_rating":4.1,"time":"15 days ago"}},"testimonial_rdVJy6":{"type":"testimonial","settings":{"name":"Rohan Mehta","location":"Bengaluru","review":"Swishing for 60 seconds left my teeth looking brighter and my mouth feeling clean without any harsh burning. The purple color is odd at first, but the fresh finish won me over.","product":"Purple Mouthwash","star_rating":5,"time":"2 days ago"}},"testimonial_Q8XECx":{"type":"testimonial","settings":{"name":"Ananya Iyer","location":"Hyderabad","review":"Brightens while it cleans — my teeth looked one shade whiter after just a few days of regular brushing. It foams nicely and rinses clean without staining my sink like I feared.","product":"Purple Toothpaste","star_rating":5,"time":"12 days ago"}},"testimonial_Nfe3Lp":{"type":"testimonial","settings":{"name":"Neha Reddy","location":"Kolkata","review":"Honestly makes flossing something I actually look forward to now — it's fast and my mouth feels incredibly fresh after. It can splash a bit until you get the angle right, but that's a minor learning curve.","product":"Dental Flosser","star_rating":5,"time":"1 month ago"}},"testimonial_ABBWgr":{"type":"testimonial","settings":{"name":"Aditya Verma","location":"Ahmedabad","review":"These stuck well and didn't slip around while I wore them, unlike other strips I've used. Saw a real difference in brightness after the full course without any sensitivity.","product":"Purple Strips","star_rating":4.1,"time":"10 days ago"}},"testimonial_hFYVjC":{"type":"testimonial","settings":{"name":"Kavya Menon","location":"Pune","review":"Easy to apply and comfortable enough that I forgot I had them on. My smile lifted a few shades over the treatment, and my teeth never felt sensitive afterward.","product":"Teeth Whitening Strips","star_rating":4.5,"time":"15 days ago"}},"testimonial_CjzF9x":{"type":"testimonial","settings":{"name":"Karan Malhotra","location":"Jaipur","review":"It lifts surface stains from coffee and tea surprisingly well, leaving my teeth feeling polished. The black paste looks alarming at first but rinses away completely with no mess.","product":"Charcoal Toothpaste","star_rating":4.5,"time":"2 days ago"}}},"block_order":["testimonial_8brkre","testimonial_7yAr4g","testimonial_rdVJy6","testimonial_Q8XECx","testimonial_Nfe3Lp","testimonial_ABBWgr","testimonial_hFYVjC","testimonial_CjzF9x"],"name":"Customer Stories","settings":{"classname":"trusted-section","subheading":"","heading":"<p>Trusted by <em>Millions of teeth.<\/em><\/p>","content":"Real people. Real routines. Real visible results.","rating":"4.8\/5","review_text":"Based on 12,000+ verified reviews"}},"founders_story_KmbCrf":{"type":"founders-story","settings":{"heading_line_1":"We’re making oral care","heading_line_2":"more effective, easier, and more fun!","beat_1":"We were disappointed by the existing oral care solutions available\nto us and felt our teeth deserved better.","beat_2":"So, we set out to build oral care that’s more effective, easier to use,\nand genuinely better for your teeth.","button_text":"Know More","button_link":"shopify:\/\/pages\/about","image":"shopify:\/\/shop_images\/founders-caricature-v2.png","color_background":"#432a8c"}},"image_banner_ag7dKE":{"type":"image-banner","blocks":{"content_tEbfFQ":{"type":"content","disabled":true,"settings":{"content_position":"center-xs top-xs ta-left","show_higlighte_below":true,"subheading":"Praben Free","subheading2":"Clinically Tested","subheading3":"Clinically Tested","subheading4":"Clinically Tested","subheading5":"Clinically Tested","subheading6":"Clinically Tested","heading":"What makes perfora different","description":"","primary_button_label":"","primary_button_link":"","secondary_button_label":"","secondary_button_link":""}}},"block_order":["content_tEbfFQ"],"disabled":true,"name":"t:general.image_banner","settings":{"ga4_promotion_name":"bottom_banner","ga4_creative_slot":"1-3","ga4_creative_name":"We believe everyone should have great-looking teeth!","classname":"why-makes-section","color_scheme":"scheme-d4a0de74-a800-4077-8c28-b80cd17e4e04","enable_large_heading":false,"enable_fullwidth_banner":true,"section_overlay_opacity":0,"section_mask_overlay_color":"#000000","section_content_overlay_color":"#ffffff","height_desktop":"adapt_img","height_mobile":"adapt_img","remove_padding_top":true,"remove_padding_bottom":true,"enable_parallax_effect":false,"desktop_background_image":"shopify:\/\/shop_images\/why_us_banner_desktop.jpg","mobile_background_image":"shopify:\/\/shop_images\/why_us_banner_desktop_v2.png","badge_text":"","badge_color":"color-accent-1","badge_position":"p-badge--top-right","badge_shape":"badge--star","image_banner_link":"https:\/\/perforacare.com\/collections\/our-collection","multi_layout":"slider","multi_autoplay":true,"multi_seconds":5,"multi_arrows":true,"multi_dots":true}},"running_gallery_yMRNkt":{"type":"running-gallery","blocks":{"image_link_N6WTDb":{"type":"image_link","settings":{"image":"shopify:\/\/shop_images\/blinkit.png","heading":"","description":"","link":"","brand_name":""}},"image_link_CTFdFE":{"type":"image_link","settings":{"image":"shopify:\/\/shop_images\/Group_32.png","heading":"","description":"","link":"","brand_name":""}},"image_link_NaC8Cr":{"type":"image_link","settings":{"image":"shopify:\/\/shop_images\/perfora_retail_zepto.svg","heading":"","description":"","link":"","brand_name":""}},"image_link_Czjm84":{"type":"image_link","settings":{"image":"shopify:\/\/shop_images\/Flipkart_Logo_1700x500_85160ba0-3853-4a1a-a9cf-2738b053fcf9.png","heading":"","description":"","link":"","brand_name":""}},"image_link_EKnwwb":{"type":"image_link","settings":{"image":"shopify:\/\/shop_images\/perfora_retail_nykaa.svg","heading":"","description":"","link":"","brand_name":""}},"image_link_7wpwDz":{"type":"image_link","settings":{"image":"shopify:\/\/shop_images\/Group_37.png","heading":"","description":"","link":"","brand_name":""}},"image_link_EkfKhp":{"type":"image_link","disabled":true,"settings":{"image":"shopify:\/\/shop_images\/Container_5.png","heading":"","description":"","link":"","brand_name":""}},"image_link_JRXaJC":{"type":"image_link","disabled":true,"settings":{"image":"shopify:\/\/shop_images\/Container.jpg","heading":"","description":"","link":"","brand_name":""}},"image_link_MgLcTW":{"type":"image_link","disabled":true,"settings":{"image":"shopify:\/\/shop_images\/Container_1.png","heading":"","description":"","link":"","brand_name":""}},"image_link_TQzxRF":{"type":"image_link","disabled":true,"settings":{"image":"shopify:\/\/shop_images\/Container_1.jpg","heading":"","description":"","link":"","brand_name":""}},"image_link_AiEWCW":{"type":"image_link","disabled":true,"settings":{"image":"shopify:\/\/shop_images\/Container_2.png","heading":"","description":"","link":"","brand_name":""}},"image_link_HkeFnf":{"type":"image_link","disabled":true,"settings":{"image":"shopify:\/\/shop_images\/Container_3.png","heading":"","description":"","link":"","brand_name":""}},"image_link_3YD89M":{"type":"image_link","disabled":true,"settings":{"image":"shopify:\/\/shop_images\/Container_4.png","heading":"","description":"","link":"","brand_name":""}},"image_link_k4aBmX":{"type":"image_link","disabled":true,"settings":{"image":"shopify:\/\/shop_images\/Container_5.png","heading":"","description":"","link":"","brand_name":""}}},"block_order":["image_link_N6WTDb","image_link_CTFdFE","image_link_NaC8Cr","image_link_Czjm84","image_link_EKnwwb","image_link_7wpwDz","image_link_EkfKhp","image_link_JRXaJC","image_link_MgLcTW","image_link_TQzxRF","image_link_AiEWCW","image_link_HkeFnf","image_link_3YD89M","image_link_k4aBmX"],"name":"t:general.running_gallery","settings":{"color_scheme":"","section_css_class":"bottom-running-wrap","heading":"","heading_size":"h3","description":"","running_direction":"left","rotating_speed":"slow","hover_interaction":"slow_down","list_alignment":"top","item_shape":"auto","content_position":"middle","content_alignment":"ta-center","badge_text":"","badge_color":"color-accent-1","badge_position":"p-badge--bottom-right","badge_shape":"badge--star"}}},"order":["image_banner_cjgfbC","running_gallery_BKECfa","image_with_text_columns_KRTcjA","shop_by_concern_VKDT3r","home_image_withh_text_7GkHrw","featured_collections_Px8GY4","home_banner_Y6niRY","1784006042450da154","customer_stories_GMCbYM","founders_story_KmbCrf","image_banner_ag7dKE","running_gallery_yMRNkt"]}
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+  "sections": {
+    "image_banner_cjgfbC": {
+      "type": "image-banner",
+      "blocks": {
+        "extra_banner_fUMMQn": {
+          "type": "extra_banner",
+          "settings": {
+            "image": "shopify://shop_images/mango-bite-desktop-banner-model_2.png",
+            "mobile_image": "shopify://shop_images/mango-bite-desktop-mobile-model_2.png",
+            "link": "https://perforacare.com/products/mango-bite-inspired-fluoride-toothpaste",
+            "open_new_tab": false,
+            "alt": ""
+          }
+        },
+        "extra_banner_h8jRAC": {
+          "type": "extra_banner",
+          "settings": {
+            "image": "shopify://shop_images/IMG_1924.png",
+            "mobile_image": "shopify://shop_images/Purple-Mouthwash-Back-in-Stock-Mobile-Banner.png",
+            "link": "shopify://products/purple-magic-whitening-mouthwash-perfora-2",
+            "open_new_tab": false,
+            "alt": ""
+          }
+        },
+        "content_YJajcG": {
+          "type": "content",
+          "disabled": true,
+          "settings": {
+            "content_position": "center-xs top-xs ta-left",
+            "show_higlighte_below": false,
+            "subheading": "Paraben Free",
+            "subheading2": "Clinically Tested",
+            "subheading3": "",
+            "subheading4": "",
+            "subheading5": "",
+            "subheading6": "",
+            "heading": "Your Complete  Oral Ritual.",
+            "description": "<p>The full Perfora regimen - brush, whiten, rinse, repeat.</p>",
+            "primary_button_label": "Shop Oral Healthcare",
+            "primary_button_link": "shopify://collections",
+            "secondary_button_label": "",
+            "secondary_button_link": "#"
+          }
+        }
+      },
+      "block_order": [
+        "extra_banner_fUMMQn",
+        "extra_banner_h8jRAC",
+        "content_YJajcG"
+      ],
+      "name": "t:general.image_banner",
+      "settings": {
+        "ga4_promotion_name": "hero_banner",
+        "ga4_creative_slot": "1-1",
+        "ga4_creative_name": "Your Complete Oral Ritual",
+        "classname": "home-slidershow1",
+        "color_scheme": "scheme-d4a0de74-a800-4077-8c28-b80cd17e4e04",
+        "enable_large_heading": false,
+        "enable_fullwidth_banner": true,
+        "section_overlay_opacity": 0,
+        "section_mask_overlay_color": "#000000",
+        "section_content_overlay_color": "#ffffff",
+        "height_desktop": "adapt_img",
+        "height_mobile": "adapt_img",
+        "remove_padding_top": true,
+        "remove_padding_bottom": true,
+        "enable_parallax_effect": false,
+        "desktop_background_image": "shopify://shop_images/homepage-banner_desktop.jpg",
+        "mobile_background_image": "shopify://shop_images/homepage-banner_mobile.jpg",
+        "badge_text": "",
+        "badge_color": "color-accent-1",
+        "badge_position": "p-badge--top-right",
+        "badge_shape": "badge--star",
+        "image_banner_link": "shopify://collections/teeth-whitening-products",
+        "multi_layout": "slider",
+        "multi_autoplay": true,
+        "multi_seconds": 5,
+        "multi_arrows": true,
+        "multi_dots": true
+      }
+    },
+    "running_gallery_BKECfa": {
+      "type": "running-gallery",
+      "blocks": {
+        "image_link_3XXVhU": {
+          "type": "image_link",
+          "settings": {
+            "image": "shopify://shop_images/Group_46.png",
+            "heading": "",
+            "description": "",
+            "link": "shopify://pages/press",
+            "brand_name": ""
+          }
+        },
+        "image_link_wffbpK": {
+          "type": "image_link",
+          "settings": {
+            "image": "shopify://shop_images/Group_44.png",
+            "heading": "",
+            "description": "",
+            "link": "shopify://pages/press",
+            "brand_name": ""
+          }
+        },
+        "image_link_3qYAeM": {
+          "type": "image_link",
+          "settings": {
+            "image": "shopify://shop_images/Group_25.webp",
+            "heading": "",
+            "description": "",
+            "link": "shopify://pages/press",
+            "brand_name": ""
+          }
+        },
+        "image_link_nyeAYh": {
+          "type": "image_link",
+          "settings": {
+            "image": "shopify://shop_images/Group_28.webp",
+            "heading": "",
+            "description": "",
+            "link": "shopify://pages/press",
+            "brand_name": ""
+          }
+        },
+        "image_link_8XCJKj": {
+          "type": "image_link",
+          "settings": {
+            "image": "shopify://shop_images/Group_47.png",
+            "heading": "",
+            "description": "",
+            "link": "shopify://pages/press",
+            "brand_name": ""
+          }
+        },
+        "image_link_RXHhjQ": {
+          "type": "image_link",
+          "settings": {
+            "image": "shopify://shop_images/Group_42.png",
+            "heading": "",
+            "description": "",
+            "link": "shopify://pages/press",
+            "brand_name": ""
+          }
+        },
+        "image_link_HPKFzr": {
+          "type": "image_link",
+          "settings": {
+            "image": "shopify://shop_images/Group_45.png",
+            "heading": "",
+            "description": "",
+            "link": "shopify://pages/press",
+            "brand_name": ""
+          }
+        },
+        "image_link_aVTHW9": {
+          "type": "image_link",
+          "settings": {
+            "image": "shopify://shop_images/the-hard-copy-logo-exact-crop_1.png",
+            "heading": "",
+            "description": "",
+            "link": "shopify://pages/press",
+            "brand_name": ""
+          }
+        },
+        "image_link_kzkY4w": {
+          "type": "image_link",
+          "settings": {
+            "image": "shopify://shop_images/Group_43.png",
+            "heading": "",
+            "description": "",
+            "link": "shopify://pages/press",
+            "brand_name": ""
+          }
+        },
+        "image_link_ba4PYT": {
+          "type": "image_link",
+          "settings": {
+            "image": "shopify://shop_images/perfora_press_moneycontrol.png",
+            "heading": "",
+            "description": "",
+            "link": "shopify://pages/press",
+            "brand_name": ""
+          }
+        },
+        "image_link_DpMPjw": {
+          "type": "image_link",
+          "disabled": true,
+          "settings": {
+            "image": "shopify://shop_images/perfora_press_outlook-india.png",
+            "heading": "",
+            "description": "",
+            "link": "shopify://pages/press",
+            "brand_name": ""
+          }
+        },
+        "image_link_FmqTFg": {
+          "type": "image_link",
+          "disabled": true,
+          "settings": {
+            "image": "shopify://shop_images/Container_3.png",
+            "heading": "",
+            "description": "",
+            "link": "shopify://pages/press",
+            "brand_name": ""
+          }
+        },
+        "image_link_6m4ytf": {
+          "type": "image_link",
+          "disabled": true,
+          "settings": {
+            "image": "shopify://shop_images/Container_4.png",
+            "heading": "",
+            "description": "",
+            "link": "shopify://pages/press",
+            "brand_name": ""
+          }
+        },
+        "image_link_bjaNDV": {
+          "type": "image_link",
+          "disabled": true,
+          "settings": {
+            "image": "shopify://shop_images/Container_5.png",
+            "heading": "",
+            "description": "",
+            "link": "shopify://pages/press",
+            "brand_name": ""
+          }
+        }
+      },
+      "block_order": [
+        "image_link_3XXVhU",
+        "image_link_wffbpK",
+        "image_link_3qYAeM",
+        "image_link_nyeAYh",
+        "image_link_8XCJKj",
+        "image_link_RXHhjQ",
+        "image_link_HPKFzr",
+        "image_link_aVTHW9",
+        "image_link_kzkY4w",
+        "image_link_ba4PYT",
+        "image_link_DpMPjw",
+        "image_link_FmqTFg",
+        "image_link_6m4ytf",
+        "image_link_bjaNDV"
+      ],
+      "name": "t:general.running_gallery",
+      "settings": {
+        "color_scheme": "",
+        "section_css_class": "",
+        "heading": "",
+        "heading_size": "h3",
+        "description": "",
+        "running_direction": "left",
+        "rotating_speed": "slow",
+        "hover_interaction": "slow_down",
+        "list_alignment": "top",
+        "item_shape": "auto",
+        "content_position": "middle",
+        "content_alignment": "ta-center",
+        "badge_text": "",
+        "badge_color": "color-accent-1",
+        "badge_position": "p-badge--bottom-right",
+        "badge_shape": "badge--star"
+      }
+    },
+    "image_with_text_columns_KRTcjA": {
+      "type": "image-with-text-columns",
+      "blocks": {
+        "text_MEVp3C": {
+          "type": "text",
+          "settings": {
+            "image": "shopify://shop_images/august22.png",
+            "heading": "Build Your Own Box",
+            "description": "",
+            "link": "shopify://collections/3-in-599"
+          }
+        },
+        "text_VRwpND": {
+          "type": "text",
+          "settings": {
+            "image": "shopify://shop_images/icons-02_d92a2121-f22f-40c2-ab06-21dfdb5b6846.png",
+            "heading": "Electric Toothbrush",
+            "description": "",
+            "link": "shopify://collections/electric-toothbrush"
+          }
+        },
+        "text_6GY4M4": {
+          "type": "text",
+          "settings": {
+            "image": "shopify://shop_images/icons-04_1b6bb515-282a-496d-ba04-ccc0dfa2f7fa.png",
+            "heading": "Teeth Whitening",
+            "description": "",
+            "link": "shopify://collections/teeth-whitening-products"
+          }
+        },
+        "text_KVn4y7": {
+          "type": "text",
+          "settings": {
+            "image": "shopify://shop_images/icons-03_097bf172-d1b7-464f-9e05-b6423d48bca1.png",
+            "heading": "Dental Flosser",
+            "description": "",
+            "link": "shopify://collections/dental-flossers"
+          }
+        },
+        "text_pfToothpaste": {
+          "type": "text",
+          "settings": {
+            "image": "shopify://shop_images/august-41.png",
+            "heading": "Toothpaste",
+            "description": "",
+            "link": "shopify://collections/toothpaste"
+          }
+        },
+        "text_pfMouthwash": {
+          "type": "text",
+          "settings": {
+            "image": "shopify://shop_images/august-42.png",
+            "heading": "Mouthwash",
+            "description": "",
+            "link": "shopify://collections/mouthwash"
+          }
+        },
+        "text_pfPurple": {
+          "type": "text",
+          "settings": {
+            "image": "shopify://shop_images/pf-nav-purple-collection.png",
+            "heading": "Purple Collection",
+            "description": "",
+            "link": "shopify://collections/purple-collection"
+          }
+        },
+        "text_HRQYx7": {
+          "type": "text",
+          "settings": {
+            "image": "shopify://shop_images/icons-17.png",
+            "heading": "Value Packs",
+            "description": "",
+            "link": "shopify://collections/value-pack"
+          }
+        },
+        "text_QWF93R": {
+          "type": "text",
+          "settings": {
+            "image": "shopify://shop_images/icons-05_d1c46ecb-4fa8-4396-9f94-4328fa8126bf.png",
+            "heading": "Toothie Picks",
+            "description": "",
+            "link": "shopify://collections/mouth-freshners-copy"
+          }
+        },
+        "text_pfKids": {
+          "type": "text",
+          "settings": {
+            "image": "shopify://shop_images/pf-nav-kids.png",
+            "heading": "Kids Range",
+            "description": "",
+            "link": "shopify://collections/kids-range"
+          }
+        }
+      },
+      "block_order": [
+        "text_MEVp3C",
+        "text_VRwpND",
+        "text_6GY4M4",
+        "text_KVn4y7",
+        "text_pfToothpaste",
+        "text_pfMouthwash",
+        "text_pfPurple",
+        "text_HRQYx7",
+        "text_QWF93R",
+        "text_pfKids"
+      ],
+      "name": "t:general.image_with_text_columns",
+      "settings": {
+        "classname": "image-with-text-pro",
+        "color_scheme": "",
+        "subheading": "",
+        "heading": "Explore <em>Oral Care</em>",
+        "description": "",
+        "items_per_row_on_desktop": "6",
+        "content_alignment": "ta-center",
+        "enable_carousel": true,
+        "show_navigation": true,
+        "remove_padding_top": false,
+        "remove_padding_bottom": false,
+        "image_ratio": "3/4",
+        "text": "",
+        "link": "",
+        "badge_text": "",
+        "badge_color": "color-accent-1",
+        "badge_position": "p-badge--bottom-right",
+        "badge_shape": "badge--star"
+      }
+    },
+    "shop_by_concern_VKDT3r": {
+      "type": "shop-by-concern",
+      "blocks": {
+        "col_tab_BVnJdr": {
+          "type": "col_tab",
+          "settings": {
+            "col_text": "Yellow Teeth",
+            "collection": "teeth-whitening-products"
+          }
+        },
+        "col_tab_HryQUd": {
+          "type": "col_tab",
+          "settings": {
+            "col_text": "Plaque Build Up",
+            "collection": "plaque-removal"
+          }
+        },
+        "col_tab_ng8hgB": {
+          "type": "col_tab",
+          "settings": {
+            "col_text": "Bad Breath",
+            "collection": "fresh-breath"
+          }
+        },
+        "col_tab_3hPzkJ": {
+          "type": "col_tab",
+          "settings": {
+            "col_text": "Sensitive Teeth",
+            "collection": "sensitivity"
+          }
+        },
+        "col_tab_nc79RV": {
+          "type": "col_tab",
+          "settings": {
+            "col_text": "Shop by Concern",
+            "collection": "bestsellers"
+          }
+        }
+      },
+      "block_order": [
+        "col_tab_BVnJdr",
+        "col_tab_HryQUd",
+        "col_tab_ng8hgB",
+        "col_tab_3hPzkJ",
+        "col_tab_nc79RV"
+      ],
+      "name": "Shop by Concern",
+      "settings": {
+        "subheading": "",
+        "heading": "<p>Shop by <em>Concern</em></p>\n<span class=\"sub-side-text\">Find what works for you</span>",
+        "button_text": "Shop by concern",
+        "button_link": "",
+        "collection": "bestsellers",
+        "desktop_columns": 4,
+        "tablet_columns": 2,
+        "mobile_columns": 1.2,
+        "card_variant_picker": "dropdown"
+      }
+    },
+    "home_image_withh_text_7GkHrw": {
+      "type": "home-image-withh-text",
+      "name": "Home Image with Text",
+      "settings": {
+        "color_scheme": "",
+        "content_alignment": "ta-left",
+        "content_position": "middle",
+        "remove_padding_top": false,
+        "remove_padding_bottom": false,
+        "badge_name": "CLINICALLY VERIFIED",
+        "primary_image": "shopify://shop_images/ChatGPT_Image_Aug_4_2026_04_30_13_PM.png",
+        "primary_image_ratio": "square",
+        "secondary_image_ratio": "portrait",
+        "subheading": "",
+        "heading": "Clinically proven. <em>Professionally trusted.</em>",
+        "enable_large_heading": false,
+        "description": "<p>“Every Perfora product is created alongside dental experts, combining scientific research, modern technology, and user-first design to make everyday oral care more effective.”</p>",
+        "button_main_text": "",
+        "button_main_link": "",
+        "button_sub_text": "",
+        "button_sub_link": "",
+        "badge_text": "",
+        "badge_color": "color-accent-1",
+        "badge_position": "p-badge--bottom-right",
+        "badge_shape": "badge--star",
+        "doc_tag": "AV",
+        "doc_name": "Dr. Anjali Verma<span>BDS . R&amp;D Expert</span>",
+        "dentist_trust": "<span>5+</span><br>years of R&amp;D",
+        "avrage_rating": "<span>5</span><br>Million + Satisfied Customers",
+        "patient_recommend": "<span>10+</span><br>Million products delivered.",
+        "result": "<span>5+</span><br>dedicated experts team"
+      }
+    },
+    "featured_collections_Px8GY4": {
+      "type": "featured-collections",
+      "blocks": {
+        "collection_zigfJD": {
+          "type": "collection",
+          "settings": {
+            "collection": "bestsellers",
+            "heading": "Bestsellers"
+          }
+        },
+        "collection_3KTBWp": {
+          "type": "collection",
+          "settings": {
+            "collection": "founder-favourite",
+            "heading": "Founders' Favourite"
+          }
+        },
+        "collection_p9YUXy": {
+          "type": "collection",
+          "settings": {
+            "collection": "value-pack",
+            "heading": "Value Pack"
+          }
+        },
+        "collection_Tzh6RG": {
+          "type": "collection",
+          "settings": {
+            "collection": "newly-launched",
+            "heading": "Newly Launched"
+          }
+        }
+      },
+      "block_order": [
+        "collection_zigfJD",
+        "collection_3KTBWp",
+        "collection_p9YUXy",
+        "collection_Tzh6RG"
+      ],
+      "name": "t:general.featured_collections",
+      "settings": {
+        "classname": "tab-section-wrap",
+        "color_scheme": "",
+        "subheading": "",
+        "heading": "Oral Care Essentials",
+        "description": "",
+        "card_variant_picker": "dropdown",
+        "desktop_layout": "carousel",
+        "style_card": "standard",
+        "items_per_row_on_desktop": "4",
+        "items_per_row_on_mobile": "1",
+        "content_alignment": "ta-left",
+        "items_to_show": 4,
+        "enable_carousel": true,
+        "show_navigation": true,
+        "remove_padding_top": false,
+        "remove_padding_bottom": false,
+        "show_view_all_button": true,
+        "button_text": "Show More",
+        "badge_text": "",
+        "badge_color": "color-accent-1",
+        "badge_position": "p-badge--top-right",
+        "badge_shape": "badge--star"
+      }
+    },
+    "home_banner_Y6niRY": {
+      "type": "home-banner",
+      "name": "Home Banner",
+      "settings": {
+        "ga4_promotion_name": "middle_banner",
+        "ga4_creative_slot": "1-2",
+        "ga4_creative_name": "Which toothbrush is perfect for you?",
+        "heading": "",
+        "image": "shopify://shop_images/Brush_Change_Desktop_4.gif",
+        "mobimage": "shopify://shop_images/Brush_Change_Mobile_3.gif",
+        "banner_link": "shopify://collections/electric-toothbrush",
+        "button_text": "",
+        "button_link": "shopify://collections/electric-toothbrush",
+        "bg_color": "#5d4697"
+      }
+    },
+    "1784006042450da154": {
+      "type": "apps",
+      "blocks": {
+        "shoppable_video_instagram_reel_app_block_Xry9RQ": {
+          "type": "shopify://apps/shoppable-video-instagram-reel/blocks/app-block/f19e5d4b-198e-478b-9f10-15eb1964910e",
+          "settings": {
+            "carousel_name": "Homepage 1"
+          }
+        }
+      },
+      "block_order": [
+        "shoppable_video_instagram_reel_app_block_Xry9RQ"
+      ],
+      "settings": {
+        "title": "Real People, Real Results",
+        "color_scheme": "",
+        "enable_content_fullwidth": true,
+        "remove_padding_top": false,
+        "remove_padding_bottom": false
+      }
+    },
+    "customer_stories_GMCbYM": {
+      "type": "customer-stories",
+      "blocks": {
+        "testimonial_8brkre": {
+          "type": "testimonial",
+          "settings": {
+            "image": "shopify://shop_images/image_6.png",
+            "name": "Arjun Sharma",
+            "location": "Mumbai",
+            "review": "Used it for two weeks and the yellow tint on my teeth genuinely faded — noticeable in photos. A little goes a long way, so the bottle lasts much longer than I expected.",
+            "product": "Purple Serum",
+            "star_rating": 4.5,
+            "time": "10 days ago"
+          }
+        },
+        "testimonial_7yAr4g": {
+          "type": "testimonial",
+          "settings": {
+            "name": "Priya Nair",
+            "location": "Delhi",
+            "review": "My teeth feel dentist-clean every morning and the two-minute timer keeps me honest. Battery easily lasts a couple of weeks on one charge, which is perfect for travel.",
+            "product": "Oscillating Toothbrush",
+            "star_rating": 4.1,
+            "time": "15 days ago"
+          }
+        },
+        "testimonial_rdVJy6": {
+          "type": "testimonial",
+          "settings": {
+            "name": "Rohan Mehta",
+            "location": "Bengaluru",
+            "review": "Swishing for 60 seconds left my teeth looking brighter and my mouth feeling clean without any harsh burning. The purple color is odd at first, but the fresh finish won me over.",
+            "product": "Purple Mouthwash",
+            "star_rating": 5,
+            "time": "2 days ago"
+          }
+        },
+        "testimonial_Q8XECx": {
+          "type": "testimonial",
+          "settings": {
+            "name": "Ananya Iyer",
+            "location": "Hyderabad",
+            "review": "Brightens while it cleans — my teeth looked one shade whiter after just a few days of regular brushing. It foams nicely and rinses clean without staining my sink like I feared.",
+            "product": "Purple Toothpaste",
+            "star_rating": 5,
+            "time": "12 days ago"
+          }
+        },
+        "testimonial_Nfe3Lp": {
+          "type": "testimonial",
+          "settings": {
+            "name": "Neha Reddy",
+            "location": "Kolkata",
+            "review": "Honestly makes flossing something I actually look forward to now — it's fast and my mouth feels incredibly fresh after. It can splash a bit until you get the angle right, but that's a minor learning curve.",
+            "product": "Dental Flosser",
+            "star_rating": 5,
+            "time": "1 month ago"
+          }
+        },
+        "testimonial_ABBWgr": {
+          "type": "testimonial",
+          "settings": {
+            "name": "Aditya Verma",
+            "location": "Ahmedabad",
+            "review": "These stuck well and didn't slip around while I wore them, unlike other strips I've used. Saw a real difference in brightness after the full course without any sensitivity.",
+            "product": "Purple Strips",
+            "star_rating": 4.1,
+            "time": "10 days ago"
+          }
+        },
+        "testimonial_hFYVjC": {
+          "type": "testimonial",
+          "settings": {
+            "name": "Kavya Menon",
+            "location": "Pune",
+            "review": "Easy to apply and comfortable enough that I forgot I had them on. My smile lifted a few shades over the treatment, and my teeth never felt sensitive afterward.",
+            "product": "Teeth Whitening Strips",
+            "star_rating": 4.5,
+            "time": "15 days ago"
+          }
+        },
+        "testimonial_CjzF9x": {
+          "type": "testimonial",
+          "settings": {
+            "name": "Karan Malhotra",
+            "location": "Jaipur",
+            "review": "It lifts surface stains from coffee and tea surprisingly well, leaving my teeth feeling polished. The black paste looks alarming at first but rinses away completely with no mess.",
+            "product": "Charcoal Toothpaste",
+            "star_rating": 4.5,
+            "time": "2 days ago"
+          }
+        }
+      },
+      "block_order": [
+        "testimonial_8brkre",
+        "testimonial_7yAr4g",
+        "testimonial_rdVJy6",
+        "testimonial_Q8XECx",
+        "testimonial_Nfe3Lp",
+        "testimonial_ABBWgr",
+        "testimonial_hFYVjC",
+        "testimonial_CjzF9x"
+      ],
+      "name": "Customer Stories",
+      "settings": {
+        "classname": "trusted-section",
+        "subheading": "",
+        "heading": "<p>Trusted by <em>Millions of teeth.</em></p>",
+        "content": "Real people. Real routines. Real visible results.",
+        "rating": "4.8/5",
+        "review_text": "Based on 12,000+ verified reviews"
+      }
+    },
+    "founders_story_KmbCrf": {
+      "type": "founders-story",
+      "settings": {
+        "heading_line_1": "We’re making oral care",
+        "heading_line_2": "more effective, easier, and more fun!",
+        "beat_1": "We were disappointed by the existing oral care solutions available\nto us and felt our teeth deserved better.",
+        "beat_2": "So, we set out to build oral care that’s more effective, easier to use,\nand genuinely better for your teeth.",
+        "button_text": "Know More",
+        "button_link": "shopify://pages/about",
+        "image": "shopify://shop_images/founders-caricature-v2.png",
+        "color_background": "#432a8c"
+      }
+    },
+    "image_banner_ag7dKE": {
+      "type": "image-banner",
+      "blocks": {
+        "content_tEbfFQ": {
+          "type": "content",
+          "disabled": true,
+          "settings": {
+            "content_position": "center-xs top-xs ta-left",
+            "show_higlighte_below": true,
+            "subheading": "Praben Free",
+            "subheading2": "Clinically Tested",
+            "subheading3": "Clinically Tested",
+            "subheading4": "Clinically Tested",
+            "subheading5": "Clinically Tested",
+            "subheading6": "Clinically Tested",
+            "heading": "What makes perfora different",
+            "description": "",
+            "primary_button_label": "",
+            "primary_button_link": "",
+            "secondary_button_label": "",
+            "secondary_button_link": ""
+          }
+        }
+      },
+      "block_order": [
+        "content_tEbfFQ"
+      ],
+      "disabled": true,
+      "name": "t:general.image_banner",
+      "settings": {
+        "ga4_promotion_name": "bottom_banner",
+        "ga4_creative_slot": "1-3",
+        "ga4_creative_name": "We believe everyone should have great-looking teeth!",
+        "classname": "why-makes-section",
+        "color_scheme": "scheme-d4a0de74-a800-4077-8c28-b80cd17e4e04",
+        "enable_large_heading": false,
+        "enable_fullwidth_banner": true,
+        "section_overlay_opacity": 0,
+        "section_mask_overlay_color": "#000000",
+        "section_content_overlay_color": "#ffffff",
+        "height_desktop": "adapt_img",
+        "height_mobile": "adapt_img",
+        "remove_padding_top": true,
+        "remove_padding_bottom": true,
+        "enable_parallax_effect": false,
+        "desktop_background_image": "shopify://shop_images/why_us_banner_desktop.jpg",
+        "mobile_background_image": "shopify://shop_images/why_us_banner_desktop_v2.png",
+        "badge_text": "",
+        "badge_color": "color-accent-1",
+        "badge_position": "p-badge--top-right",
+        "badge_shape": "badge--star",
+        "image_banner_link": "https://perforacare.com/collections/our-collection",
+        "multi_layout": "slider",
+        "multi_autoplay": true,
+        "multi_seconds": 5,
+        "multi_arrows": true,
+        "multi_dots": true
+      }
+    },
+    "running_gallery_yMRNkt": {
+      "type": "running-gallery",
+      "blocks": {
+        "image_link_N6WTDb": {
+          "type": "image_link",
+          "settings": {
+            "image": "shopify://shop_images/blinkit.png",
+            "heading": "",
+            "description": "",
+            "link": "",
+            "brand_name": ""
+          }
+        },
+        "image_link_CTFdFE": {
+          "type": "image_link",
+          "settings": {
+            "image": "shopify://shop_images/Group_32.png",
+            "heading": "",
+            "description": "",
+            "link": "",
+            "brand_name": ""
+          }
+        },
+        "image_link_NaC8Cr": {
+          "type": "image_link",
+          "settings": {
+            "image": "shopify://shop_images/perfora_retail_zepto.svg",
+            "heading": "",
+            "description": "",
+            "link": "",
+            "brand_name": ""
+          }
+        },
+        "image_link_Czjm84": {
+          "type": "image_link",
+          "settings": {
+            "image": "shopify://shop_images/Flipkart_Logo_1700x500_85160ba0-3853-4a1a-a9cf-2738b053fcf9.png",
+            "heading": "",
+            "description": "",
+            "link": "",
+            "brand_name": ""
+          }
+        },
+        "image_link_EKnwwb": {
+          "type": "image_link",
+          "settings": {
+            "image": "shopify://shop_images/perfora_retail_nykaa.svg",
+            "heading": "",
+            "description": "",
+            "link": "",
+            "brand_name": ""
+          }
+        },
+        "image_link_7wpwDz": {
+          "type": "image_link",
+          "settings": {
+            "image": "shopify://shop_images/Group_37.png",
+            "heading": "",
+            "description": "",
+            "link": "",
+            "brand_name": ""
+          }
+        },
+        "image_link_EkfKhp": {
+          "type": "image_link",
+          "disabled": true,
+          "settings": {
+            "image": "shopify://shop_images/Container_5.png",
+            "heading": "",
+            "description": "",
+            "link": "",
+            "brand_name": ""
+          }
+        },
+        "image_link_JRXaJC": {
+          "type": "image_link",
+          "disabled": true,
+          "settings": {
+            "image": "shopify://shop_images/Container.jpg",
+            "heading": "",
+            "description": "",
+            "link": "",
+            "brand_name": ""
+          }
+        },
+        "image_link_MgLcTW": {
+          "type": "image_link",
+          "disabled": true,
+          "settings": {
+            "image": "shopify://shop_images/Container_1.png",
+            "heading": "",
+            "description": "",
+            "link": "",
+            "brand_name": ""
+          }
+        },
+        "image_link_TQzxRF": {
+          "type": "image_link",
+          "disabled": true,
+          "settings": {
+            "image": "shopify://shop_images/Container_1.jpg",
+            "heading": "",
+            "description": "",
+            "link": "",
+            "brand_name": ""
+          }
+        },
+        "image_link_AiEWCW": {
+          "type": "image_link",
+          "disabled": true,
+          "settings": {
+            "image": "shopify://shop_images/Container_2.png",
+            "heading": "",
+            "description": "",
+            "link": "",
+            "brand_name": ""
+          }
+        },
+        "image_link_HkeFnf": {
+          "type": "image_link",
+          "disabled": true,
+          "settings": {
+            "image": "shopify://shop_images/Container_3.png",
+            "heading": "",
+            "description": "",
+            "link": "",
+            "brand_name": ""
+          }
+        },
+        "image_link_3YD89M": {
+          "type": "image_link",
+          "disabled": true,
+          "settings": {
+            "image": "shopify://shop_images/Container_4.png",
+            "heading": "",
+            "description": "",
+            "link": "",
+            "brand_name": ""
+          }
+        },
+        "image_link_k4aBmX": {
+          "type": "image_link",
+          "disabled": true,
+          "settings": {
+            "image": "shopify://shop_images/Container_5.png",
+            "heading": "",
+            "description": "",
+            "link": "",
+            "brand_name": ""
+          }
+        }
+      },
+      "block_order": [
+        "image_link_N6WTDb",
+        "image_link_CTFdFE",
+        "image_link_NaC8Cr",
+        "image_link_Czjm84",
+        "image_link_EKnwwb",
+        "image_link_7wpwDz",
+        "image_link_EkfKhp",
+        "image_link_JRXaJC",
+        "image_link_MgLcTW",
+        "image_link_TQzxRF",
+        "image_link_AiEWCW",
+        "image_link_HkeFnf",
+        "image_link_3YD89M",
+        "image_link_k4aBmX"
+      ],
+      "name": "t:general.running_gallery",
+      "settings": {
+        "color_scheme": "",
+        "section_css_class": "bottom-running-wrap",
+        "heading": "",
+        "heading_size": "h3",
+        "description": "",
+        "running_direction": "left",
+        "rotating_speed": "slow",
+        "hover_interaction": "slow_down",
+        "list_alignment": "top",
+        "item_shape": "auto",
+        "content_position": "middle",
+        "content_alignment": "ta-center",
+        "badge_text": "",
+        "badge_color": "color-accent-1",
+        "badge_position": "p-badge--bottom-right",
+        "badge_shape": "badge--star"
+      }
+    }
+  },
+  "order": [
+    "image_banner_cjgfbC",
+    "running_gallery_BKECfa",
+    "image_with_text_columns_KRTcjA",
+    "shop_by_concern_VKDT3r",
+    "home_image_withh_text_7GkHrw",
+    "featured_collections_Px8GY4",
+    "home_banner_Y6niRY",
+    "1784006042450da154",
+    "customer_stories_GMCbYM",
+    "founders_story_KmbCrf",
+    "image_banner_ag7dKE",
+    "running_gallery_yMRNkt"
+  ]
+}
